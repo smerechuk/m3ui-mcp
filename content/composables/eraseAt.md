@@ -11,13 +11,13 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:52-53"
   - "pkg:src/composables/drawGeometry.ts:239-245"
   - "pkg:src/composables/drawGeometry.ts:281-306"
-  - "pkg:src/components/MDrawCanvas.vue:352-363"
-  - "pkg:src/components/MDrawCanvas.vue:439-463"
+  - "pkg:src/components/MDrawCanvas.vue:353-364"
+  - "pkg:src/components/MDrawCanvas.vue:440-464"
   - "pkg:src/__tests__/drawGeometry.test.ts:14-27"
-  - "lib@9f843a3:CHANGELOG.md:495"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "lib@cdd6293:CHANGELOG.md:1127"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -27,10 +27,10 @@ The stroke-cutting eraser as a pure function: for one item and an eraser circle 
 
 ## Usage
 
-- Signature: `eraseAt(item, x, y, r): DrawItem[]`. Call it for every item on every eraser move and `flatMap` the results back into the drawing (source: pkg:src/components/MDrawCanvas.vue:439-463).
-- Result values mean: `[item]` (the same object) = untouched; `[]` = gone; two or more = a stroke was cut. Comparing `kept.length === 1 && kept[0] === item` tells whether anything changed without a deep comparison (source: pkg:src/composables/drawGeometry.ts:281-284; pkg:src/__tests__/drawGeometry.test.ts:24-27; pkg:src/components/MDrawCanvas.vue:457-458).
-- `r` is in drawing units: the canvas passes `eraserSize / zoom`, and moves the eraser in steps of half a radius so a fast swipe does not skip over strokes (source: pkg:src/components/MDrawCanvas.vue:352-363; pkg:src/components/MDrawCanvas.vue:440).
-- For whole-item erasing (no cutting) use `hitItem` on each item instead (the canvas `stroke-eraser` tool) (source: pkg:src/components/MDrawCanvas.vue:451-455).
+- Signature: `eraseAt(item, x, y, r): DrawItem[]`. Call it for every item on every eraser move and `flatMap` the results back into the drawing (source: pkg:src/components/MDrawCanvas.vue:440-464).
+- Result values mean: `[item]` (the same object) = untouched; `[]` = gone; two or more = a stroke was cut. Comparing `kept.length === 1 && kept[0] === item` tells whether anything changed without a deep comparison (source: pkg:src/composables/drawGeometry.ts:281-284; pkg:src/__tests__/drawGeometry.test.ts:24-27; pkg:src/components/MDrawCanvas.vue:458-459).
+- `r` is in drawing units: the canvas passes `eraserSize / zoom`, and moves the eraser in steps of half a radius so a fast swipe does not skip over strokes (source: pkg:src/components/MDrawCanvas.vue:353-364; pkg:src/components/MDrawCanvas.vue:441).
+- For whole-item erasing (no cutting) use `hitItem` on each item instead (the canvas `stroke-eraser` tool) (source: pkg:src/components/MDrawCanvas.vue:452-456).
 
 ## Returns
 
@@ -38,7 +38,7 @@ The stroke-cutting eraser as a pure function: for one item and an eraser circle 
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server and in tests. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM; safe on the server and in tests. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -159,11 +159,11 @@ const left = computed(() => eraseAt(arrow, 25, 0, 5).length) // 0: shapes go who
 ## Pitfalls
 
 - Shapes and text are removed whole, not cut: "partial erase" only exists for strokes (source: pkg:src/composables/drawGeometry.ts:283).
-- Sampling matters: with a fast pointer the eraser circle jumps over thin strokes. The function covers the gap *inside* one stroke between samples but not between two eraser positions, so interpolate the eraser path as in the advanced example (source: pkg:src/components/MDrawCanvas.vue:352-363).
+- Sampling matters: with a fast pointer the eraser circle jumps over thin strokes. The function covers the gap *inside* one stroke between samples but not between two eraser positions, so interpolate the eraser path as in the advanced example (source: pkg:src/components/MDrawCanvas.vue:353-364).
 - New ids come from `drawId()`, which is not stable between runs: do not use a cut stroke's id for anything persistent before you commit the result.
-- It ignores layers and locks; skip locked or hidden items before calling (the canvas does) (source: pkg:src/components/MDrawCanvas.vue:445-449).
-- Undo: apply the whole sweep to a draft and commit once when the pointer is released, so one undo restores the whole swipe (source: pkg:src/components/MDrawCanvas.vue:436-463).
+- It ignores layers and locks; skip locked or hidden items before calling (the canvas does) (source: pkg:src/components/MDrawCanvas.vue:446-450).
+- Undo: apply the whole sweep to a draft and commit once when the pointer is released, so one undo restores the whole swipe (source: pkg:src/components/MDrawCanvas.vue:437-464).
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The cutting eraser is described in the 1.3.0 notes (source: lib@9f843a3:CHANGELOG.md:495).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The cutting eraser is described in the 1.3.0 notes (source: lib@cdd6293:CHANGELOG.md:1127).

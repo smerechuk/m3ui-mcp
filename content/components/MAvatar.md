@@ -15,15 +15,15 @@ sources:
   - "pkg:src/components/MChatBubble.vue"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/data-display/MAvatar.vue"
-  - "docs@5c4de07:src/examples/registry.ts"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/data-display/MAvatar.vue"
+  - "docs@e5c48b9:src/examples/registry.ts"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
 
-`MAvatar` is a circle showing a photo (`src`), an icon (`icon`) or up to two initials of a name. A photo that fails to load falls back to the icon or the initials, so a broken URL never shows a broken image; the default slot replaces the content entirely (source: pkg:src/components/MAvatar.vue:1-24; pkg:src/components/MAvatar.vue:35-60; lib@9f843a3:CHANGELOG.md:55). It is a library component without an M3 counterpart.
+`MAvatar` is a circle showing a photo (`src`), an icon (`icon`) or up to two initials of a name. A photo that fails to load falls back to the icon or the initials, so a broken URL never shows a broken image; the default slot replaces the content entirely (source: pkg:src/components/MAvatar.vue:1-24; pkg:src/components/MAvatar.vue:35-60; lib@cdd6293:CHANGELOG.md:687). It is a library component without an M3 counterpart.
 
 ## Usage
 
@@ -31,7 +31,7 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 
 - A compact identity mark for a person in a list row, a chip (the avatar slot of an input `MChip`) or a header; with a profile photo when there is one (source: pkg:src/components/MAvatar.vue:11-24).
 - A neutral placeholder: a custom short text (`fallback="AB"`) or an icon (`icon="group"`) (source: pkg:src/components/MAvatar.vue:13-23).
-- In list rows prefer `MListItem` with `avatarName` and `avatarSrc`; in chat `MChatBubble` with `avatarSrc` (source: pkg:src/components/MListItem.vue:48-50; pkg:src/components/MChatBubble.vue:27).
+- In list rows prefer `MListItem` with `avatarName` and `avatarSrc`; in chat `MChatBubble` with `avatarSrc` (source: pkg:src/components/MListItem.vue:55-57; pkg:src/components/MChatBubble.vue:27).
 
 ### When not to use
 
@@ -148,7 +148,7 @@ defineProps<{ picker: string; photo?: string }>()
 
 ## Pitfalls
 
-- Older notes (and models trained on them) say there is no image prop; since 1.11.0 there is `src` (source: lib@9f843a3:CHANGELOG.md:55; lib@9f843a3:CHANGELOG.md:1066).
+- Older notes (and models trained on them) say there is no image prop; since 1.11.0 there is `src` (source: lib@cdd6293:CHANGELOG.md:687; lib@cdd6293:CHANGELOG.md:1698).
 - `fallback` is used only when `name` is missing or gives no initials; it never shows next to initials, and `icon` wins over both (source: pkg:src/components/MAvatar.vue:25-33; pkg:src/components/MAvatar.vue:58-59).
 - `size` is a number of pixels, not a Tailwind class or a string like `"lg"` (source: pkg:src/components/MAvatar.vue:16-24).
 - A broken `src` fails silently into the initials: if a missing photo is an error for you (an upload), report it yourself (source: pkg:src/components/MAvatar.vue:35-37).

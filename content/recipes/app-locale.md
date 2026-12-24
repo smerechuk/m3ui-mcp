@@ -8,8 +8,8 @@ guidelines: [i18n, accessibility]
 keywords: [locale, i18n, translation, m3locale, preset, delocale, german, plural, plural forms, formatmessage, language, lang, aria labels]
 sources:
   - "pkg:src/composables/_countLabel.ts:1-10"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "nuxtrepo@3a11195:CHANGELOG.md:21-28"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "nuxtrepo@792a350:CHANGELOG.md:42-49"
   - "https://m3.material.io/foundations/layout/bidirectionality-rtl"
   - "https://m3ui.dev/getting-started/i18n.md"
   - "pkg:src/composables/useLocale.ts"
@@ -32,17 +32,17 @@ verified:
 
 ## When
 
-Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale. The library ships complete presets with plural forms in `@m3ui-vue/m3ui-vue/locales`, and the Nuxt module accepts their codes, for example `locale: 'de'` (source: pkg:src/locales/index.ts:1-10; pkg:src/locales/de.ts:3-4; nuxtrepo@3a11195:CHANGELOG.md:21-28).
+Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale. The library ships complete presets with plural forms in `@m3ui-vue/m3ui-vue/locales`, and the Nuxt module accepts their codes, for example `locale: 'de'` (source: pkg:src/locales/index.ts:1-10; pkg:src/locales/de.ts:3-4; nuxtrepo@792a350:CHANGELOG.md:42-49).
 
 You do not write the object yourself. Write only the keys you want to word differently, on top of the preset. The examples below use the German preset, `deLocale`; the other presets work the same way.
 
 ## Components
 
 - The presets come from the `@m3ui-vue/m3ui-vue/locales` entry; each is a full `M3Locale` with its `lang`, for example `deLocale` with `lang: 'de'` (source: pkg:src/locales/index.ts:1-10; pkg:src/locales/de.ts:3-4).
-- `createM3UI({ locale })` takes a `Partial<M3Locale>`, a plain object or a ref; in Nuxt `m3ui: { locale: 'de' }` (or `'auto'` with `@nuxtjs/i18n`, which maps `de-DE` to the German preset) (source: pkg:src/plugin.ts:59; nuxt:dist/module.d.mts:4-23; nuxt:dist/runtime/plugin.js:35-40).
-- `useLocale()` (Nuxt: `useM3Locale()`) returns the merged texts; read it in your own components that must say the same word as a library component (source: pkg:src/composables/useLocale.ts:1965-1974).
-- `formatMessage(template, vars, lang)` fills `{name}` placeholders and ICU-style plural blocks `{n, plural, one {…} few {…} many {…} other {…}}` with `Intl.PluralRules`; it is exported, so your own texts can use the same syntax (source: pkg:src/composables/useLocale.ts:1895-1920; pkg:src/index.ts:33).
-- `useToast`, `useConfirm` and `useNotification` mount in an app of their own; the plugin hands them the same locale (source: pkg:src/composables/useLocale.ts:1885-1893).
+- `createM3UI({ locale })` takes a `Partial<M3Locale>`, a plain object or a ref; in Nuxt `m3ui: { locale: 'de' }` (or `'auto'` with `@nuxtjs/i18n`, which maps `de-DE` to the German preset) (source: pkg:src/plugin.ts:69; nuxt:dist/module.d.mts:4-23; nuxt:dist/runtime/plugin.js:39-44).
+- `useLocale()` (Nuxt: `useM3Locale()`) returns the merged texts; read it in your own components that must say the same word as a library component (source: pkg:src/composables/useLocale.ts:3658-3667).
+- `formatMessage(template, vars, lang)` fills `{name}` placeholders and ICU-style plural blocks `{n, plural, one {…} few {…} many {…} other {…}}` with `Intl.PluralRules`; it is exported, so your own texts can use the same syntax (source: pkg:src/composables/useLocale.ts:3588-3613; pkg:src/index.ts:43).
+- `useToast`, `useConfirm` and `useNotification` mount in an app of their own; the plugin hands them the same locale (source: pkg:src/composables/useLocale.ts:3578-3586).
 
 ## M3 guideline
 
@@ -133,7 +133,7 @@ describe('M3UI text overrides', () => {
 
 ### Switching the language while the app runs (plain Vue)
 
-`createM3UI` accepts a ref: the components read it through `toValue` in a `watchEffect`, so changing the ref re-renders every library text, toasts included (source: pkg:src/plugin.ts:206-208; pkg:src/composables/useLocale.ts:1965-1974).
+`createM3UI` accepts a ref: the components read it through `toValue` in a `watchEffect`, so changing the ref re-renders every library text, toasts included (source: pkg:src/plugin.ts:291-293; pkg:src/composables/useLocale.ts:3658-3667).
 
 ```ts
 // locales/active.ts
@@ -153,7 +153,7 @@ export function setLanguage(lang: 'de' | 'en') {
 
 ### Switching the language in Nuxt
 
-A fixed `m3ui.locale` (a preset code or an object) is serialized at build time, so it cannot change while the app runs. To switch, install `@nuxtjs/i18n` and set `m3ui.locale: 'auto'`: the module follows the i18n language on the server and in the browser, and `de` / `de-DE` select `deLocale` (source: nuxt:dist/runtime/plugin.js:35-40; nuxt:dist/module.mjs:6). Everything else is explained in the `nuxt/i18n-auto` card.
+A fixed `m3ui.locale` (a preset code or an object) is serialized at build time, so it cannot change while the app runs. To switch, install `@nuxtjs/i18n` and set `m3ui.locale: 'auto'`: the module follows the i18n language on the server and in the browser, and `de` / `de-DE` select `deLocale` (source: nuxt:dist/runtime/plugin.js:39-44; nuxt:dist/module.mjs:6). Everything else is explained in the `nuxt/i18n-auto` card.
 
 ## Phone
 
@@ -161,14 +161,14 @@ Check the translated labels at 360 px: translated words are often longer, so a n
 
 ## Wide window
 
-The table footer and the pagination are the most visible library texts. `MPagination` fills its texts with `formatMessage`, so the preset's "1–10 von 240" and "Seite 1 von 24" are right (source: pkg:src/components/MPagination.vue). Since 1.11.1 the `MDataTable` counter does the same ("240 Datensätze") (source: pkg:src/components/MDataTable.vue:636).
+The table footer and the pagination are the most visible library texts. `MPagination` fills its texts with `formatMessage`, so the preset's "1–10 von 240" and "Seite 1 von 24" are right (source: pkg:src/components/MPagination.vue). Since 1.11.1 the `MDataTable` counter does the same ("240 Datensätze") (source: pkg:src/components/MDataTable.vue:806).
 
 ## Pitfalls
 
-- Overrides of `selectedCount`, `recordCount`, `jsonElements` and `jsonFields` (and the `selected-text` / `records-text` props) must be templates with `{count}`, for example `recordCount: '{count, plural, one {# Bestellung} other {# Bestellungen}}'`. A bare word is shown after the number for every count ("1 Bestellungen"); since 1.11.1 nothing is appended to it (source: pkg:src/composables/_countLabel.ts:8-10; pkg:src/locales/de.ts:22-23).
-- `formatMessage` without its third argument uses English plural rules, which is wrong for languages with more plural forms. Pass `locale.lang` (source: pkg:src/composables/useLocale.ts:1901).
-- A few components (`MBodyMap`, `MDashboardGrid`) still fill placeholders with `String.replace`, which replaces only the first occurrence and ignores plural blocks; do not repeat a placeholder in an override of their keys (source: pkg:src/components/MBodyMap.vue:109-110; pkg:src/components/MDashboardGrid.vue:260).
-- An override object without `...deLocale` replaces the preset: every key you did not list falls back to English, not to the preset (source: pkg:src/composables/useLocale.ts:1965-1974).
+- Overrides of `selectedCount`, `recordCount`, `jsonElements` and `jsonFields` (and the `selected-text` / `records-text` props) must be templates with `{count}`, for example `recordCount: '{count, plural, one {# Bestellung} other {# Bestellungen}}'`. A bare word is shown after the number for every count ("1 Bestellungen"); since 1.11.1 nothing is appended to it (source: pkg:src/composables/_countLabel.ts:8-10; pkg:src/locales/de.ts:23-24).
+- `formatMessage` without its third argument uses English plural rules, which is wrong for languages with more plural forms. Pass `locale.lang` (source: pkg:src/composables/useLocale.ts:3594).
+- A few components (`MBodyMap`, `MDashboardGrid`) still fill placeholders with `String.replace`, which replaces only the first occurrence and ignores plural blocks; do not repeat a placeholder in an override of their keys (source: pkg:src/components/MBodyMap.vue:109-110; pkg:src/components/MDashboardGrid.vue:236).
+- An override object without `...deLocale` replaces the preset: every key you did not list falls back to English, not to the preset (source: pkg:src/composables/useLocale.ts:3658-3667).
 - A new library version may add keys; the preset comes with it, but your own full copy (an old hand-written locale file) does not. Delete such a copy and keep only the overrides.
 - In Nuxt the locale passes through module options, so an object there must be plain strings; a function or a ref will not survive the build (source: nuxt:dist/module.mjs).
 - Set `lang="de"` on `<html>` yourself (as in the Nuxt config above): the locale's `lang` key formats dates and plurals but does not touch the document.

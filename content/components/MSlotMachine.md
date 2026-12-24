@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/games.test.ts:194-206"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:37"
-  - "docs@5c4de07:src/pages/components/games/MSlotMachine.vue"
+  - "lib@cdd6293:CHANGELOG.md:669"
+  - "docs@e5c48b9:src/pages/components/games/MSlotMachine.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MSlotMachine` shows reels of symbols that spin and stop one after another, each with a small overshoot as it lands. `spin(['cherry', 'cherry', 'seven'])` stops the reels on those symbols on the middle row; without them each reel picks by `weight` with `crypto.getRandomValues`. Whether that is a win is yours to decide: pass the winning reels to `highlight` to light them (source: pkg:src/components/MSlotMachine.vue:21-32; lib@9f843a3:CHANGELOG.md:37). Not an M3 component.
+`MSlotMachine` shows reels of symbols that spin and stop one after another, each with a small overshoot as it lands. `spin(['cherry', 'cherry', 'seven'])` stops the reels on those symbols on the middle row; without them each reel picks by `weight` with `crypto.getRandomValues`. Whether that is a win is yours to decide: pass the winning reels to `highlight` to light them (source: pkg:src/components/MSlotMachine.vue:21-32; lib@cdd6293:CHANGELOG.md:669). Not an M3 component.
 
 ## Usage
 
@@ -143,4 +143,4 @@ const symbols: SlotSymbol[] = [
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/games/MSlotMachine.vue and https://m3ui.dev/components/games/mslotmachine ; the `casino` example shows a paytable computed from the weights.
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/games/MSlotMachine.vue and https://m3ui.dev/components/games/mslotmachine ; the `casino` example shows a paytable computed from the weights.

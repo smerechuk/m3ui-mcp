@@ -11,7 +11,7 @@ related: [MMap, MMapDraw, MMapRoute, MMapGeoJson]
 keywords: [map cluster, cluster, points, geojson, heatmap, bubbles, zoom, group]
 sources:
   - "pkg:src/components/MMapCluster.vue:1-295"
-  - "pkg:src/composables/useLocale.ts:1249"
+  - "pkg:src/composables/useLocale.ts:2307"
   - "pkg:dist/api.json"
   - "pkg:src/components/MMap.vue:325-330"
 verified:
@@ -39,7 +39,7 @@ verified:
 ## Anatomy and variants
 
 - The component renders no element in place (`inheritAttrs: false`, so `class`/`style` passed to it go nowhere). Its template is only one `<Teleport v-for="b in shown" :to="b.el">` per visible cluster; `b.el` is the `div.m3-map-cluster` element handed to `new maplibregl.Marker({ element, anchor: 'center' })` (source: pkg:src/components/MMapCluster.vue:37-38; pkg:src/components/MMapCluster.vue:149-152; pkg:src/components/MMapCluster.vue:273).
-- Default bubble: `button.m3-map-cluster__bubble`, `rounded-full border-2 border-surface`, `bg-<color> text-on-<color>`, inline `width`/`height` of 32 px (<10 points), 40 (<100), 48 (<1000), 56 px; text is the compact count (`1.2K`, via `Intl.NumberFormat` with `notation: 'compact'`, using `<html lang>`), `aria-label` is `M3Locale.mapClusterZoom` with `{count}` replaced (`'{count} places, zoom in'` in English) (source: pkg:src/components/MMapCluster.vue:96-103; pkg:src/components/MMapCluster.vue:245; pkg:src/components/MMapCluster.vue:283-292; pkg:src/composables/useLocale.ts:1249).
+- Default bubble: `button.m3-map-cluster__bubble`, `rounded-full border-2 border-surface`, `bg-<color> text-on-<color>`, inline `width`/`height` of 32 px (<10 points), 40 (<100), 48 (<1000), 56 px; text is the compact count (`1.2K`, via `Intl.NumberFormat` with `notation: 'compact'`, using `<html lang>`), `aria-label` is `M3Locale.mapClusterZoom` with `{count}` replaced (`'{count} places, zoom in'` in English) (source: pkg:src/components/MMapCluster.vue:96-103; pkg:src/components/MMapCluster.vue:245; pkg:src/components/MMapCluster.vue:283-292; pkg:src/composables/useLocale.ts:2307).
 - Single points: a MapLibre `circle` layer (radius 6, stroke 2 px in the `surface` color) filtered with `['!', ['has', 'point_count']]`; layer ids are `<sourceId>-point-<index>` (source: pkg:src/components/MMapCluster.vue:76-86).
 - `color` is `'primary' | 'secondary' | 'tertiary'` only (default `'primary'`) (source: pkg:src/components/MMapCluster.vue:47; pkg:src/components/MMapCluster.vue:89-93).
 
@@ -161,4 +161,4 @@ const data = ref({
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/map/MMapCluster.vue and https://m3ui.dev/components/map/mmapcluster
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/map/MMapCluster.vue and https://m3ui.dev/components/map/mmapcluster

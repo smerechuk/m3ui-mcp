@@ -14,15 +14,15 @@ sources:
   - "pkg:src/__tests__/MPagination.test.ts"
   - "pkg:src/composables/useLocale.ts"
   - "pkg:src/plugin.ts"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/navigation/MPagination.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/navigation/MPagination.vue"
   - "pkg:src/locales/de.ts"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
 
-A pager in two variants: `simple` (default), a range label ("11–20 of 25"), a page label ("Page 2 of 3") and previous/next icon buttons; and, since 1.11.0, `pages`, the page numbers between the arrows (1 … 4 5 6 … 20) with the current one highlighted. `showFirstLast` adds first/last buttons. It does not slice your data: you pass `page`, `perPage` and `total` and apply the page yourself (source: pkg:src/components/MPagination.vue:1-28; pkg:src/components/MPagination.vue:70-133; lib@9f843a3:CHANGELOG.md:54).
+A pager in two variants: `simple` (default), a range label ("11–20 of 25"), a page label ("Page 2 of 3") and previous/next icon buttons; and, since 1.11.0, `pages`, the page numbers between the arrows (1 … 4 5 6 … 20) with the current one highlighted. `showFirstLast` adds first/last buttons. It does not slice your data: you pass `page`, `perPage` and `total` and apply the page yourself (source: pkg:src/components/MPagination.vue:1-28; pkg:src/components/MPagination.vue:75-140; lib@cdd6293:CHANGELOG.md:686).
 
 ## Usage
 
@@ -39,36 +39,36 @@ A pager in two variants: `simple` (default), a range label ("11–20 of 25"), a 
 
 ## Anatomy and variants
 
-- `simple`: left the range label; right the page label and two `MIconButton`s (`chevron_left`, `chevron_right`), with `first_page` / `last_page` around them when `showFirstLast`. The row wraps (`flex-wrap`) and puts the two groups at the ends (source: pkg:src/components/MPagination.vue:70-92).
-- `pages`: a `<nav>` with a list of round 40 px page buttons between the arrows; the current page is `secondary-container`, gaps are `…`. `siblings` (default 1) is how many pages show on each side of the current one; `showRange` adds the range label on the left, otherwise the list is centred (source: pkg:src/components/MPagination.vue:20-28; pkg:src/components/MPagination.vue:93-133).
-- Empty list (`total === 0`): the range label shows the locale's "No results" text (`noResults`), the page label reads "Page 1 of 1" (source: pkg:src/components/MPagination.vue:32-40; pkg:src/__tests__/MPagination.test.ts:16-19).
+- `simple`: left the range label; right the page label and two `MIconButton`s (`chevron_left`, `chevron_right`), with `first_page` / `last_page` around them when `showFirstLast`. The row wraps (`flex-wrap`) and puts the two groups at the ends (source: pkg:src/components/MPagination.vue:75-98).
+- `pages`: a `<nav>` with a list of round 40 px page buttons between the arrows; the current page is `secondary-container`, gaps are `…`. `siblings` (default 1) is how many pages show on each side of the current one; `showRange` adds the range label on the left, otherwise the list is centred (source: pkg:src/components/MPagination.vue:20-28; pkg:src/components/MPagination.vue:99-140).
+- Empty list (`total === 0`): the range label shows the locale's "No results" text (`noResults`), the page label reads "Page 1 of 1" (source: pkg:src/components/MPagination.vue:37-45; pkg:src/__tests__/MPagination.test.ts:16-19).
 - No sizes.
 
 ## Behavior
 
-- Pages are 1-based. The total page count is `max(1, ceil(total / perPage))` (source: pkg:src/components/MPagination.vue:32).
-- The previous button is disabled at `page <= 1`, the next at `page >= totalPages`; each click emits `update:page` with `page - 1` or `page + 1` (source: pkg:src/components/MPagination.vue:79-90; pkg:src/__tests__/MPagination.test.ts:31-35).
-- `page` is a `v-model:page` pair: the component never changes `page` itself, so without a listener the buttons do nothing visible (source: pkg:src/components/MPagination.vue:3-8; pkg:src/components/MPagination.vue:29).
-- The range label is `{from}–{to} of {total}` with `to` clamped to `total` (source: pkg:src/components/MPagination.vue:34-39).
-- Page numbers (`pages`): always the first and last page and the current one with `siblings` on each side; a gap replaces two or more hidden pages, a single hidden page is shown as its number, so the bar keeps the same width while paging through the middle. A click on a number emits `update:page`, clamped to the range (source: pkg:src/components/MPagination.vue:42-66).
-- Nothing clamps an out-of-range `page`: with `page` greater than the last page the next button is disabled and the range label shows a "from" beyond `total` (inferred from source: pkg:src/components/MPagination.vue:34-39; pkg:src/components/MPagination.vue:85-90).
+- Pages are 1-based. The total page count is `max(1, ceil(total / perPage))` (source: pkg:src/components/MPagination.vue:37).
+- The previous button is disabled at `page <= 1`, the next at `page >= totalPages`; each click emits `update:page` with `page - 1` or `page + 1` (source: pkg:src/components/MPagination.vue:85-96; pkg:src/__tests__/MPagination.test.ts:31-35).
+- `page` is a `v-model:page` pair: the component never changes `page` itself, so without a listener the buttons do nothing visible (source: pkg:src/components/MPagination.vue:3-8; pkg:src/components/MPagination.vue:34).
+- The range label is `{from}–{to} of {total}` with `to` clamped to `total` (source: pkg:src/components/MPagination.vue:39-44).
+- Page numbers (`pages`): always the first and last page and the current one with `siblings` on each side; a gap replaces two or more hidden pages, a single hidden page is shown as its number, so the bar keeps the same width while paging through the middle. A click on a number emits `update:page`, clamped to the range (source: pkg:src/components/MPagination.vue:47-71).
+- Nothing clamps an out-of-range `page`: with `page` greater than the last page the next button is disabled and the range label shows a "from" beyond `total` (inferred from source: pkg:src/components/MPagination.vue:39-44; pkg:src/components/MPagination.vue:91-96).
 
 ## Styling
 
-- Text is `body-medium` in `text-on-surface-variant`; the arrows are `MIconButton` and follow its styling (source: pkg:src/components/MPagination.vue:71-84).
-- Layout through `class` on the root `<div>` (single root, attributes fall through) (inferred from source: pkg:src/components/MPagination.vue:71).
+- Text is `body-medium` in `text-on-surface-variant`; the arrows are `MIconButton` and follow its styling (source: pkg:src/components/MPagination.vue:76-90).
+- Layout through `class` on the root `<div>` (single root, attributes fall through) (inferred from source: pkg:src/components/MPagination.vue:76).
 
 ## Accessibility
 
-- The arrows have `aria-label`s from the locale (`previousPage`, `nextPage`, `firstPage`, `lastPage`) and are disabled at the ends (source: pkg:src/components/MPagination.vue:79-91; pkg:src/__tests__/MPagination.test.ts:8-14).
-- `pages` is a `<nav>` named by the locale key `pagination`; each number is a button named "Page N" (`goToPage`), and the current one has `aria-current="page"`. The `…` gaps are hidden from screen readers (source: pkg:src/components/MPagination.vue:93-123).
-- The range and page labels are plain `<span>`s with no live region, so a screen reader is not told when the page changes (inferred from source: pkg:src/components/MPagination.vue:75-77).
+- The arrows have `aria-label`s from the locale (`previousPage`, `nextPage`, `firstPage`, `lastPage`) and are disabled at the ends (source: pkg:src/components/MPagination.vue:85-97; pkg:src/__tests__/MPagination.test.ts:8-14).
+- `pages` is a `<nav>` named by the locale key `pagination`; each number is a button named "Page N" (`goToPage`), and the current one has `aria-current="page"`. The `…` gaps are hidden from screen readers (source: pkg:src/components/MPagination.vue:99-130).
+- The range and page labels are plain `<span>`s with no live region, so a screen reader is not told when the page changes (inferred from source: pkg:src/components/MPagination.vue:81-83).
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MPagination>`. Strings come from `useLocale()`, which reads the app locale provided by `createM3UI({ locale })` or the Nuxt module's `locale` option (source: pkg:src/composables/useLocale.ts:1961-1974; pkg:src/plugin.ts:206-208).
-- Without any locale the text is English: "1–10 of 25", "Page 1 of 3", "Previous page", "Next page". The texts are filled with `formatMessage` in the locale's `lang` (source: pkg:src/components/MPagination.vue:33-40; pkg:src/composables/useLocale.ts:1218-1221).
-- Since 1.11.0 every preset covers all of them: `createM3UI({ locale: deLocale })`, or `m3ui: { locale: 'de' }` in Nuxt (see the `app-locale` recipe) (source: pkg:src/locales/de.ts:203-204).
+- Auto-imported as `<MPagination>`. Strings come from `useLocale()`, which reads the app locale provided by `createM3UI({ locale })` or the Nuxt module's `locale` option (source: pkg:src/composables/useLocale.ts:3654-3667; pkg:src/plugin.ts:291-293).
+- Without any locale the text is English: "1–10 of 25", "Page 1 of 3", "Previous page", "Next page". The texts are filled with `formatMessage` in the locale's `lang` (source: pkg:src/components/MPagination.vue:38-45; pkg:src/composables/useLocale.ts:2276-2279).
+- Since 1.11.0 every preset covers all of them: `createM3UI({ locale: deLocale })`, or `m3ui: { locale: 'de' }` in Nuxt (see the `app-locale` recipe) (source: pkg:src/locales/de.ts:321-322).
 
 ## Examples
 
@@ -165,12 +165,12 @@ const total = computed(() => data.value?.total ?? 0)
 ## Pitfalls
 
 - Without a locale the texts are English; install a locale preset (see SSR / Nuxt).
-- `variant="pages"` with `siblings` 1 and both first/last buttons is about 11 buttons of 40 px; on a phone use the `simple` variant (inferred from source: pkg:src/components/MPagination.vue:52-66; pkg:src/components/MPagination.vue:100-131).
+- `variant="pages"` with `siblings` 1 and both first/last buttons is about 11 buttons of 40 px; on a phone use the `simple` variant (inferred from source: pkg:src/components/MPagination.vue:57-71; pkg:src/components/MPagination.vue:107-138).
 - Changing the filter without resetting `page` can leave you past the last page (see Behavior); reset it in a watcher (Examples, "Advanced: server-side paging that resets on a filter change").
-- `perPage` of 0 gives `Infinity` pages (`NaN` when `total` is also 0) in the page label and a range label like "1–0 of 25": never pass 0 (inferred from source: pkg:src/components/MPagination.vue:32-40).
+- `perPage` of 0 gives `Infinity` pages (`NaN` when `total` is also 0) in the page label and a range label like "1–0 of 25": never pass 0 (inferred from source: pkg:src/components/MPagination.vue:37-45).
 - The component paginates nothing: with `MDataTable` check whether the table already pages internally so you do not stack two pagers.
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/navigation/MPagination.vue; site: https://m3ui.dev/components/navigation/mpagination.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/navigation/MPagination.vue; site: https://m3ui.dev/components/navigation/mpagination.
 - No example app uses it directly.

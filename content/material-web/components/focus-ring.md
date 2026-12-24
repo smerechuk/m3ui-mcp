@@ -16,8 +16,8 @@ sources:
   - "material-web@875a8b6:tokens/_md-comp-focus-ring.scss:20-55"
   - "https://m3.material.io/foundations/designing/focus-indicators"
   - "pkg:dist/api.json"
-  - "pkg:src/directives/vFocusRing.ts:1-50"
-  - "pkg:src/styles/theme.css:479-485"
+  - "pkg:src/directives/vFocusRing.ts:1-58"
+  - "pkg:src/styles/theme.css:613-619"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -53,11 +53,11 @@ alternative: WCAG 2.4.7 requires a visible focus.
 
 - `vFocusRing` directive, registered globally as `v-focus-ring` by `createM3UI()` (or imported): `v-focus-ring`,
   `v-focus-ring="false"`, `v-focus-ring="'#e91e63'"`, or `{ disabled, color, inset, within }` (source:
-  pkg:src/directives/vFocusRing.ts:1-50).
+  pkg:src/directives/vFocusRing.ts:1-58).
 - Visual: a `3px solid` outline in `secondary` (`--m3-focus-ring-color`) with a 2px offset, on `:focus-visible` only;
   `inset` moves the ring to `-3px` for elements clipped by a parent; `within` also shows while a descendant has
   keyboard focus. It wins over an `outline-none` utility on the same element
-  (source: pkg:src/styles/theme.css:479-485).
+  (source: pkg:src/styles/theme.css:613-619).
 - Many components draw their own ring instead (for example `peer-focus-visible:ring-2 ring-secondary` on `MSwitch`,
   `focus-visible:ring-2 ring-inset ring-secondary` on `MMenuItem`).
 

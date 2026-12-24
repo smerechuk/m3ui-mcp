@@ -13,11 +13,11 @@ sources:
   - "pkg:src/__tests__/flowLayout.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/examples/automations/useWorkflow.ts"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/examples/automations/useWorkflow.ts"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/flowFormats.ts"
-  - "docs@5c4de07:src/examples/automations/README.md"
+  - "docs@e5c48b9:src/examples/automations/README.md"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -28,7 +28,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Usage
 
 - Use it for workflows, pipelines, state machines, dependency graphs: anything with joins, several parents or long edges. For plain trees use `layoutTree` (source: pkg:src/composables/flowLayout.ts:108-112).
-- By hand: `const at = layoutLayered(nodes, edges, { direction: 'LR', defaultSize, gap, levelGap })`. Through the canvas: `<MFlow layout="layered">` (re-runs when the shape changes) or `useFlow().layout('layered')` (once, animated, undoable) (source: pkg:src/components/MFlow.vue:1051-1076).
+- By hand: `const at = layoutLayered(nodes, edges, { direction: 'LR', defaultSize, gap, levelGap })`. Through the canvas: `<MFlow layout="layered">` (re-runs when the shape changes) or `useFlow().layout('layered')` (once, animated, undoable) (source: pkg:src/components/MFlow.vue:1040-1065).
 - The options are those of `layoutTree`: `direction` (`TB` default, `BT`, `LR`, `RL`), `gap` (40) between nodes of a level, `levelGap` (80) between levels, `sizes`, `defaultSize` (180 x 60) (source: pkg:src/composables/flowLayout.ts:9-20).
 - `parseDot` and `parseMermaid` call it for what they read, unless `layout: 'tree'` or `layout: false` is asked for (source: pkg:src/composables/flowFormats.ts:142-146).
 - Import from `@m3ui-vue/m3ui-vue/flow`.
@@ -40,7 +40,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function; safe on the server and in workers (source: pkg:src/composables/flowLayout.ts:1-5).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:69-71).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:82-84).
 - It is deterministic for the same input (fixed number of sweeps: 4 crossing-reduction rounds, 3 relaxation rounds) (inferred from source: pkg:src/composables/flowLayout.ts:262; pkg:src/composables/flowLayout.ts:288-291).
 
 ## Behavior
@@ -191,9 +191,9 @@ const graph = computed(() => {
 - Fixed `width` and `height` on a node are used only when **both** are set; otherwise `defaultSize` applies (source: pkg:src/composables/flowLayout.ts:71).
 - Nodes in groups (with `parentId`) are not laid out; edges into them count as edges into the group. `parseDot` / `parseMermaid` handle groups for you (source: pkg:src/composables/flowLayout.ts:43-62; pkg:src/composables/flowFormats.ts:81-83).
 - Duplicate edges and self loops are dropped from the layering (an edge `a > a` is ignored) (source: pkg:src/composables/flowLayout.ts:59-60).
-- `layout="layered"` rewrites positions whenever the set of nodes or edges changes, including ones the user dragged; use `useFlow().layout('layered')` on a button when manual placement should survive (source: pkg:src/components/MFlow.vue:1068-1076).
+- `layout="layered"` rewrites positions whenever the set of nodes or edges changes, including ones the user dragged; use `useFlow().layout('layered')` on a button when manual placement should survive (source: pkg:src/components/MFlow.vue:1057-1065).
 - Very large graphs: the placeholders add one entry per level crossed by a long edge, so layout time grows with edge length x edges (inferred from source: pkg:src/composables/flowLayout.ts:219-244).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. The `automations` example places its starting steps with it and offers a "tidy up" button (source: docs@5c4de07:src/examples/automations/useWorkflow.ts:49-50; docs@5c4de07:src/examples/automations/README.md:33).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. The `automations` example places its starting steps with it and offers a "tidy up" button (source: docs@e5c48b9:src/examples/automations/useWorkflow.ts:49-50; docs@e5c48b9:src/examples/automations/README.md:33).

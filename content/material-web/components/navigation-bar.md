@@ -17,7 +17,7 @@ sources:
   - "material-web@875a8b6:labs/README.md:3-6"
   - "https://m3.material.io/components/navigation-bar"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MNavigationBar.vue:1-64"
+  - "pkg:src/components/MNavigationBar.vue:1-85"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -51,7 +51,7 @@ rather than tabs; treat the tablist role as a workaround of the labs version.
 - `MNavigationBar`: `v-model`, `items` (`{ value, label, icon, badge?, badgeDot? }`) (source: pkg:dist/api.json).
   Root `<nav class="flex h-20 ...">` (80dp, `bg-surface-container`, `shadow-elevation-2`), one `<button type="button">`
   per item with a pill of `h-8` that is `w-16` and `bg-secondary-container` when active and grows on hover; label
-  `label-medium` (source: pkg:src/components/MNavigationBar.vue:28-50).
+  `label-medium` (source: pkg:src/components/MNavigationBar.vue:65-83).
 - No `aria-label`, `aria-current` or roles, no arrow handling, no `focus-visible` ring class beyond
   `focus-visible:outline-none` (inferred from source).
 - `MShortNavigationBar` is the Expressive 64dp bar (`arrangement`, `iconPosition`); `MNavigationRail` and

@@ -5,10 +5,10 @@ summary: "The module auto-imports a component or composable of an optional entry
 keywords: [nuxt, nuxt module, m3ui nuxt, optional, peer dependency, chart.js, maplibre-gl, pdfjs-dist, codemirror, tiptap, worker, mapworker, setpdfworker, restart, clientonly, pdf]
 options: [components, composables, mapWorker]
 sources:
-  - "nuxt:dist/module.mjs:7-18"
-  - "nuxt:dist/module.mjs:52-72"
-  - "nuxt:dist/module.mjs:74-89"
-  - "nuxt:README.md:98-113"
+  - "nuxt:dist/module.mjs:8-19"
+  - "nuxt:dist/module.mjs:65-85"
+  - "nuxt:dist/module.mjs:105-120"
+  - "nuxt:README.md:116-131"
   - "pkg:src/composables/usePdf.ts:107-109"
 verified:
   by: "nuxt-coverage"
@@ -20,13 +20,13 @@ verified:
 
 ## Summary
 
-Heavy components live in their own entry points (`@m3ui-vue/m3ui-vue/chart`, `/map`, `/pdf`, `/pdf-sign`, `/code-editor`, `/markdown`, `/rich-text-editor`, `/terminal`, `/qrcode`, `/barcode`), each tied to one peer package. The Nuxt module registers them only when that package is installed in the app (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:52-64). Nothing fails at build time when it is missing: the tag simply stays an unknown element, so a blank `<MChart>` or `<MMap>` usually means the peer is not installed.
+Heavy components live in their own entry points (`@m3ui-vue/m3ui-vue/chart`, `/map`, `/pdf`, `/pdf-sign`, `/code-editor`, `/markdown`, `/rich-text-editor`, `/terminal`, `/qrcode`, `/barcode`), each tied to one peer package. The Nuxt module registers them only when that package is installed in the app (source: nuxt:dist/module.mjs:8-19; nuxt:dist/module.mjs:65-77). Nothing fails at build time when it is missing: the tag simply stays an unknown element, so a blank `<MChart>` or `<MMap>` usually means the peer is not installed.
 
 ## Details
 
 ### Which package unlocks which entry point
 
-The module checks exactly one package per entry point (source: nuxt:dist/module.mjs:7-18):
+The module checks exactly one package per entry point (source: nuxt:dist/module.mjs:8-19):
 
 | Entry point | Package the module looks for |
 |---|---|
@@ -45,13 +45,13 @@ An entry point may need more packages than the one the module looks for (for exa
 
 ### What is skipped
 
-- Components: every component whose `import` is an optional entry point is skipped when the package does not resolve (source: nuxt:dist/module.mjs:59-64).
-- Composables: the same check applies to the `use*` values of that entry point, so `useM3Map`, `useM3MapLayers`, `useM3MapFilter` or `useM3Pdf` do not exist either (source: nuxt:dist/module.mjs:65-72). Calling them gives "useM3Map is not defined" at run time.
-- The check runs once while Nuxt builds (`tryResolveModule` from the app's `modulesDir`), so after `npm i maplibre-gl` restart `nuxt dev` (source: nuxt:dist/module.mjs:52-58).
+- Components: every component whose `import` is an optional entry point is skipped when the package does not resolve (source: nuxt:dist/module.mjs:72-77).
+- Composables: the same check applies to the `use*` values of that entry point, so `useM3Map`, `useM3MapLayers`, `useM3MapFilter` or `useM3Pdf` do not exist either (source: nuxt:dist/module.mjs:78-85). Calling them gives "useM3Map is not defined" at run time.
+- The check runs once while Nuxt builds (`tryResolveModule` from the app's `modulesDir`), so after `npm i maplibre-gl` restart `nuxt dev` (source: nuxt:dist/module.mjs:65-71).
 
 ### Workers
 
-- **Map (maplibre-gl 6):** with `mapWorker: true` (default) the module emits the worker file and adds a client plugin that calls `setMapWorker()`; maplibre-gl 5 needs nothing (source: nuxt:dist/module.mjs:74-89). Set `mapWorker: false` only when you call `setMapWorker()` yourself.
+- **Map (maplibre-gl 6):** with `mapWorker: true` (default) the module emits the worker file and adds a client plugin that calls `setMapWorker()`; maplibre-gl 5 needs nothing (source: nuxt:dist/module.mjs:105-120). Set `mapWorker: false` only when you call `setMapWorker()` yourself.
 - **PDF:** the module does not set the pdf.js worker. Call `setPdfWorker()` from `@m3ui-vue/m3ui-vue/pdf` in a client plugin; without it pdf.js parses on the main thread (source: pkg:src/composables/usePdf.ts:107-109). Details: `get_api` setPdfWorker.
 
 ### Explicit imports still work

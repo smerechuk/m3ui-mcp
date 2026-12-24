@@ -11,25 +11,25 @@ sources:
   - "pkg:src/composables/useColorPalette.ts"
   - "pkg:src/plugin.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/composables/useColorPalette.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/composables/useColorPalette.vue"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
 
 ## Summary
 
-The string `'seed'`: the palette id in use while a generated (dynamic colour) scheme is active, as set by `useColorPalette().setSeed()` or `createM3UI({ seed })` (source: pkg:src/composables/useColorPalette.ts:69-70).
+The string `'seed'`: the palette id in use while a generated (dynamic colour) scheme is active, as set by `useColorPalette().setSeed()` or `createM3UI({ seed })` (source: pkg:src/composables/useColorPalette.ts:70-71).
 
 ## Usage
 
 - Compare `useColorPalette().palette.value` with it to know "a seed scheme is active, not a named palette".
-- The generated CSS is written under `[data-palette='seed']`, so `<html data-palette="seed">` is how the page shows it (source: pkg:src/composables/useColorPalette.ts:231-235; pkg:src/composables/useColorPalette.ts:144-148).
-- Do not use `'seed'` as a `customPalettes` id: it is the generated scheme's own id (inferred from source: pkg:src/composables/useColorPalette.ts:231).
+- The generated CSS is written under `[data-palette='seed']`, so `<html data-palette="seed">` is how the page shows it (source: pkg:src/composables/useColorPalette.ts:235-239; pkg:src/composables/useColorPalette.ts:148-152).
+- Do not use `'seed'` as a `customPalettes` id: it is the generated scheme's own id (inferred from source: pkg:src/composables/useColorPalette.ts:235).
 
 ## Behavior
 
-- `setSeed()` switches `palette` to `'seed'` and keeps the seed in `seed`; `set(id)` afterwards returns to a named palette (source: pkg:src/composables/useColorPalette.ts:281-288; pkg:src/__tests__/dynamicColor.test.ts:73-82).
-- With `createM3UI({ seed, initialState })` and no `palette`, the resolved initial state reports `'seed'` as the palette id (source: pkg:src/plugin.ts:130-148).
+- `setSeed()` switches `palette` to `'seed'` and keeps the seed in `seed`; `set(id)` afterwards returns to a named palette (source: pkg:src/composables/useColorPalette.ts:293-300; pkg:src/__tests__/dynamicColor.test.ts:73-82).
+- With `createM3UI({ seed, initialState })` and no `palette`, the resolved initial state reports `'seed'` as the palette id (source: pkg:src/plugin.ts:193-212).
 
 ## Examples
 
@@ -84,9 +84,9 @@ const swatch = computed(() =>
 
 ## Pitfalls
 
-- `'seed'` is not in `palettes` and not a `PaletteId`, so `palettes.find(p => p.id === 'seed')` is `undefined` (source: pkg:src/composables/useColorPalette.ts:17-64).
-- Persisted state is the seed (`m3-seed`) plus the palette id `'seed'` (`m3-palette`); clearing only one of them leaves an inconsistent pair (inferred from source: pkg:src/composables/useColorPalette.ts:76-78; pkg:src/composables/useColorPalette.ts:233-235).
+- `'seed'` is not in `palettes` and not a `PaletteId`, so `palettes.find(p => p.id === 'seed')` is `undefined` (source: pkg:src/composables/useColorPalette.ts:18-65).
+- Persisted state is the seed (`m3-seed`) plus the palette id `'seed'` (`m3-palette`); clearing only one of them leaves an inconsistent pair (inferred from source: pkg:src/composables/useColorPalette.ts:77-79; pkg:src/composables/useColorPalette.ts:237-239).
 
 ## Demo
 
-- Source: docs@5c4de07:src/pages/composables/useColorPalette.vue
+- Source: docs@e5c48b9:src/pages/composables/useColorPalette.vue

@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/flowLayout.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/flow/MFlow.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/flow/MFlow.vue"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/useFlow.ts"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
@@ -22,11 +22,11 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 
 ## Summary
 
-`getSmoothStepPath(params)` returns an SVG path made of right-angled steps with rounded corners between two points, leaving and arriving square to the nodes' sides, plus the label position and end angles. It is the shape of an `MFlow` edge with `type: 'smoothstep'` (source: pkg:src/composables/flowPaths.ts:234-237; pkg:src/components/MFlow.vue:642-644).
+`getSmoothStepPath(params)` returns an SVG path made of right-angled steps with rounded corners between two points, leaving and arriving square to the nodes' sides, plus the label position and end angles. It is the shape of an `MFlow` edge with `type: 'smoothstep'` (source: pkg:src/composables/flowPaths.ts:234-237; pkg:src/components/MFlow.vue:636).
 
 ## Usage
 
-- Use it for orthogonal diagrams (workflows, circuits, org charts) in a `#edge-<type>` slot or an exported SVG. For a plain `MFlow` set `type: 'smoothstep'` on the edge or in `defaultEdgeOptions` (source: pkg:src/composables/useFlow.ts:73; pkg:src/components/MFlow.vue:649).
+- Use it for orthogonal diagrams (workflows, circuits, org charts) in a `#edge-<type>` slot or an exported SVG. For a plain `MFlow` set `type: 'smoothstep'` on the edge or in `defaultEdgeOptions` (source: pkg:src/composables/useFlow.ts:73; pkg:src/components/MFlow.vue:637).
 - Options on top of the ends: `borderRadius` (default 8, `0` gives sharp corners), `offset` (default 20, how far the path leaves a node before turning) and `centerX` / `centerY` (move the middle run off the halfway point, for example to keep two edges apart) (source: pkg:src/composables/flowPaths.ts:84-90; pkg:src/composables/flowPaths.ts:234-237).
 - `getStepPath` is the same with sharp corners. To run through chosen corners use `getRoutedPath`; for the corner points alone use `smoothStepPoints` (source: pkg:src/composables/flowPaths.ts:303-306; pkg:src/composables/flowPaths.ts:229-232).
 - Import from `@m3ui-vue/m3ui-vue/flow`.
@@ -38,7 +38,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function, safe on the server (source: pkg:src/composables/flowPaths.ts:1-3).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:69-71).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:82-84).
 
 ## Behavior
 
@@ -48,7 +48,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 - Test: `(0,0)` leaving `right` to `(200,100)` arriving at `left` gives points `[[0,0],[100,0],[100,100],[200,100]]`, the path contains `Q100,0 100,8`, label `(100, 50)`; `right` to `top` gives `[[0,0],[200,0],[200,100]]` (source: pkg:src/__tests__/flowLayout.test.ts:89-106).
 - Exact output for that case (run once): `M0,0 L92,0 Q100,0 100,8 L100,92 Q100,100 108,100 L200,100` (inferred from source: pkg:src/composables/flowPaths.ts:239-255).
 - Target behind a `right` source (`200,0` to `0,100`, `offset: 20`): the path passes `[220,0]` and `[-20,100]` before arriving (source: pkg:src/__tests__/flowLayout.test.ts:97-102).
-- `MFlow` uses `borderRadius` 8 for `smoothstep` and 0 for `step`; an edge with its own `route` is drawn by `getRoutedPath` instead, and `edgeSpacing` feeds `centerX` / `centerY` (source: pkg:src/components/MFlow.vue:722; lib@9f843a3:CHANGELOG.md:339-342).
+- `MFlow` uses `borderRadius` 8 for `smoothstep` and 0 for `step`; an edge with its own `route` is drawn by `getRoutedPath` instead, and `edgeSpacing` feeds `centerX` / `centerY` (source: pkg:src/components/MFlow.vue:710; lib@cdd6293:CHANGELOG.md:971-974).
 
 ## Examples
 
@@ -147,8 +147,8 @@ const d = computed(() =>
 - `centerX` applies to the case where the run is vertical (sides left/right facing each other with room); `centerY` to the horizontal run. A value for the wrong axis is ignored (source: pkg:src/composables/flowPaths.ts:104-128).
 - With default sides (`bottom` to `top`) a left-to-right layout produces vertical steps; pass `right` and `left` explicitly (source: pkg:src/composables/flowPaths.ts:93-96).
 - A slot edge's hit area follows `pathType`; set `pathType: 'smoothstep'` or the click target is a bezier (source: pkg:src/composables/useFlow.ts:75-79).
-- `route` on an edge is honoured only for `smoothstep` and `step` edges not touching circle nodes (source: pkg:src/components/MFlow.vue:643-644; pkg:src/components/MFlow.vue:687-688).
+- `route` on an edge is honoured only for `smoothstep` and `step` edges not touching circle nodes (source: pkg:src/components/MFlow.vue:636; pkg:src/components/MFlow.vue:675-676).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

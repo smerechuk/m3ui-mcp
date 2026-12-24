@@ -10,19 +10,19 @@ nuxt: { autoImport: true, name: MDice }
 related: [MCoinFlip, MSpinWheel, MSlotMachine]
 keywords: [dice, die, roll, d6, 3d dice, board game, random number, game]
 sources:
-  - "pkg:src/components/MDice.vue:1-193"
+  - "pkg:src/components/MDice.vue:1-192"
   - "pkg:src/composables/_gameMotion.ts:30-38"
-  - "pkg:src/__tests__/games.test.ts:208-217"
+  - "pkg:src/__tests__/games.test.ts:208-218"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:38"
-  - "docs@5c4de07:src/pages/components/games/MDice.vue"
+  - "lib@cdd6293:CHANGELOG.md:670"
+  - "docs@e5c48b9:src/pages/components/games/MDice.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MDice` draws six-sided dice in 3D that tumble and land on their values. `roll([3, 5])` lands on those values (from your server, for anything that matters); `roll()` draws them with `crypto.getRandomValues`. The values are a `v-model`, tapping the dice rolls them (`rollOnClick`), and opposite faces add up to 7 like real dice (source: pkg:src/components/MDice.vue:2-9; lib@9f843a3:CHANGELOG.md:38). Not an M3 component.
+`MDice` draws six-sided dice in 3D that tumble and land on their values. `roll([3, 5])` lands on those values (from your server, for anything that matters); `roll()` draws them with `crypto.getRandomValues`. The values are a `v-model`, tapping the dice rolls them (`rollOnClick`), and opposite faces add up to 7 like real dice (source: pkg:src/components/MDice.vue:2-9; lib@cdd6293:CHANGELOG.md:670). Not an M3 component.
 
 ## Usage
 
@@ -38,25 +38,25 @@ verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ## Anatomy and variants
 
 - One 3D cube per die, with pips on a 3×3 grid (source: pkg:src/components/MDice.vue:52-61; pkg:src/components/MDice.vue:156-175).
-- `modelValue` (v-model, `number[]`): the faces showing; its length is the number of dice, otherwise `count` (default 1) (source: pkg:src/components/MDice.vue:18-21; pkg:src/components/MDice.vue:43).
-- `size`: edge in px (default 64) (source: pkg:src/components/MDice.vue:22-23).
-- `color`: body color, an M3 role or any CSS color (ivory by default, with a red single pip); `pipColor` overrides the pips (source: pkg:src/components/MDice.vue:24-27; pkg:src/components/MDice.vue:172).
+- `modelValue` (v-model, `number[]`): the faces showing; its length is the number of dice, otherwise `count` (default 1) (source: pkg:src/components/MDice.vue:19-22; pkg:src/components/MDice.vue:44).
+- `size`: edge in px (default 64) (source: pkg:src/components/MDice.vue:23-24).
+- `color`: body color, an M3 role or any CSS color (ivory by default, with a red single pip); `pipColor` overrides the pips (source: pkg:src/components/MDice.vue:25-28; pkg:src/components/MDice.vue:172).
 
 ## Behavior
 
 - Exposed `roll(to?)` resolves with the values when every die has landed; `roll-start(values)`, `update:modelValue(values)` and `end(values)` are emitted. A call during a roll returns the running roll; with `disabled` it resolves with the current values (source: pkg:src/components/MDice.vue:85-135; pkg:src/components/MDice.vue:141).
-- Values outside 1–6 are rounded and clamped (`7` becomes 6, `0` becomes 1) (source: pkg:src/components/MDice.vue:46; pkg:src/components/MDice.vue:89).
-- `duration` (default 1400 ms) plus 120 ms per extra die; with reduced motion 300 ms without tumbling (source: pkg:src/components/MDice.vue:28-29; pkg:src/components/MDice.vue:98-106).
-- `rollOnClick` (default `true`) makes the dice a button that rolls them with a random result (source: pkg:src/components/MDice.vue:30-31; pkg:src/components/MDice.vue:147-155).
+- Values outside 1–6 are rounded and clamped (`7` becomes 6, `0` becomes 1) (source: pkg:src/components/MDice.vue:47; pkg:src/components/MDice.vue:89).
+- `duration` (default 1400 ms) plus 120 ms per extra die; with reduced motion 300 ms without tumbling (source: pkg:src/components/MDice.vue:29-30; pkg:src/components/MDice.vue:98-106).
+- `rollOnClick` (default `true`) makes the dice a button that rolls them with a random result (source: pkg:src/components/MDice.vue:31-32; pkg:src/components/MDice.vue:147-155).
 - Exposed: `roll` and `rolling` (source: pkg:src/components/MDice.vue:141).
 
 ## Styling
 
-- The root is an inline flex row that wraps; gaps and padding scale with `size` (source: pkg:src/components/MDice.vue:155; pkg:src/components/MDice.vue:182-191).
+- The root is an inline flex row that wraps; gaps and padding scale with `size` (source: pkg:src/components/MDice.vue:155; pkg:src/components/MDice.vue:181-190).
 
 ## Accessibility
 
-- With `rollOnClick` the root is a `<button>` named "Roll. Showing 3, 5" from the locale (`diceRoll`, `diceShowing`); without it, `role="img"` with the showing label. A polite live region announces `diceRolling` and then `diceResult` with the values and the total (source: pkg:src/components/MDice.vue:143-155; pkg:src/components/MDice.vue:132; pkg:src/components/MDice.vue:144; pkg:src/components/MDice.vue:179).
+- With `rollOnClick` the root is a `<button>` named "Roll. Showing 3, 5" from the locale (`diceRoll`, `diceShowing`); without it, `role="img"` with the showing label. A polite live region announces `diceRolling` and then `diceResult` with the values and the total (source: pkg:src/components/MDice.vue:143-155; pkg:src/components/MDice.vue:132; pkg:src/components/MDice.vue:144; pkg:src/components/MDice.vue:178).
 
 ## SSR / Nuxt
 
@@ -128,10 +128,10 @@ function onEnd(v: number[]) {
 
 ## Pitfalls
 
-- Out-of-range values are clamped, not rejected: a server bug that sends `7` shows a 6. Validate before `roll()` (source: pkg:src/components/MDice.vue:46).
-- With `rollOnClick` (the default) any click rolls a random result on the client; for server-decided games set `:roll-on-click="false"` and call `roll(values)` yourself (source: pkg:src/components/MDice.vue:30-31; pkg:src/components/MDice.vue:155).
-- The number of dice follows `modelValue.length`; `count` is used only without a `v-model` (source: pkg:src/components/MDice.vue:18-21; pkg:src/components/MDice.vue:43).
+- Out-of-range values are clamped, not rejected: a server bug that sends `7` shows a 6. Validate before `roll()` (source: pkg:src/components/MDice.vue:47).
+- With `rollOnClick` (the default) any click rolls a random result on the client; for server-decided games set `:roll-on-click="false"` and call `roll(values)` yourself (source: pkg:src/components/MDice.vue:31-32; pkg:src/components/MDice.vue:155).
+- The number of dice follows `modelValue.length`; `count` is used only without a `v-model` (source: pkg:src/components/MDice.vue:19-22; pkg:src/components/MDice.vue:44).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/games/MDice.vue and https://m3ui.dev/components/games/mdice ; the `casino` example uses two dice for Over / Under.
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/games/MDice.vue and https://m3ui.dev/components/games/mdice ; the `casino` example uses two dice for Over / Under.

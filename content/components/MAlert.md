@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MAlert.vue"
   - "pkg:src/__tests__/MAlert.test.ts"
   - "pkg:dist/api.json"
-  - "docs@5c4de07:src/pages/components/feedback/MAlert.vue"
-  - "pkg:src/components/MSnackbar.vue:50-60"
-  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/feedback/MAlert.vue"
+  - "pkg:src/components/MSnackbar.vue:56-66"
+  - "lib@cdd6293:CHANGELOG.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -50,7 +50,7 @@ An inline banner for contextual status messages in four tones (info, success, wa
 | `error` | `error` | `bg-error-container` / `text-on-error-container` | `text-error` |
 
 - The icon is fixed per type and cannot be replaced; there is no `icon` prop or slot (source: pkg:src/components/MAlert.vue:13-23).
-- `success`, `warning` and `error` use their own status roles (`warning*` since 1.11.0; it was the tertiary pair before). There is no `info` role, so `info` borrows the primary pair, while `MSnackbar` paints info with `secondary-container`: an inline info alert and an info toast differ (source: pkg:src/components/MAlert.vue:34-55; pkg:src/components/MSnackbar.vue:50-60; lib@9f843a3:CHANGELOG.md:71).
+- `success`, `warning` and `error` use their own status roles (`warning*` since 1.11.0; it was the tertiary pair before). There is no `info` role, so `info` borrows the primary pair, while `MSnackbar` paints info with `secondary-container`: an inline info alert and an info toast differ (source: pkg:src/components/MAlert.vue:34-55; pkg:src/components/MSnackbar.vue:56-66; lib@cdd6293:CHANGELOG.md:703).
 - The warning and success roles keep the `theme.css` colors under a ready-made palette and are harmonized with the seed under `setSeed` or `MScheme` (see the `color` foundation card). `MAlert` has no `color` prop or class hook to swap its container; for another status color build your own banner from role classes (source: pkg:src/components/MAlert.vue:13-28; pkg:src/components/MAlert.vue:59).
 
 ## Behavior
@@ -179,5 +179,5 @@ const props = defineProps<{ offline: boolean; pendingScans: number }>()
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/feedback/MAlert.vue; site: https://m3ui.dev/components/feedback/malert.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/feedback/MAlert.vue; site: https://m3ui.dev/components/feedback/malert.
 - No example application uses it.

@@ -10,38 +10,38 @@ nuxt: { autoImport: true, name: MStatCard }
 related: [MCard, MAnimatedNumber, MSparkline, MMeterGroup, MSkeleton]
 keywords: [stat card, kpi card, metric card, trend, dashboard, skeleton]
 sources:
-  - "pkg:src/components/MStatCard.vue:1-70"
-  - "pkg:src/components/MIcon.vue:47-54"
-  - "pkg:src/__tests__/ssr.test.ts:71-84"
+  - "pkg:src/components/MStatCard.vue:1-89"
+  - "pkg:src/components/MIcon.vue:50-58"
+  - "pkg:src/__tests__/ssr.test.ts:111-124"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "docs@5c4de07:src/pages/components/data-display/MStatCard.vue"
-  - "docs@5c4de07:src/examples/registry.ts"
+  - "docs@e5c48b9:src/pages/components/data-display/MStatCard.vue"
+  - "docs@e5c48b9:src/examples/registry.ts"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MStatCard` is a compact KPI card displaying a `title`, a prominent `value`, an optional Material Symbol `icon` inside a colored container, a percentage `trend` indicator with `trendLabel`, a loading skeleton state, and an optional `#footer` slot (source: pkg:src/components/MStatCard.vue:2-70). Built from M3 surface, outline and container color tokens rather than a standalone M3 spec component (inferred from source: pkg:src/components/MStatCard.vue:48-69).
+`MStatCard` is a compact KPI card displaying a `title`, a prominent `value`, an optional Material Symbol `icon` inside a colored container, a percentage `trend` indicator with `trendLabel`, a loading skeleton state, and an optional `#footer` slot (source: pkg:src/components/MStatCard.vue:2-89). Built from M3 surface, outline and container color tokens rather than a standalone M3 spec component (inferred from source: pkg:src/components/MStatCard.vue:62-88).
 
 ## Usage
 
 ### When to use
 
-- Manager or dashboard KPI grids showing single metrics (orders today, packed shipments, pending queues, return rate) with optional trend comparison (docs@5c4de07:src/pages/components/data-display/MStatCard.vue; docs@5c4de07:src/examples/registry.ts:45).
-- Adding a compact inline trend chart (`MSparkline`), action chip or secondary note inside `#footer` (source: pkg:src/components/MStatCard.vue:5-6; pkg:src/components/MStatCard.vue:61-68).
+- Manager or dashboard KPI grids showing single metrics (orders today, packed shipments, pending queues, return rate) with optional trend comparison (docs@e5c48b9:src/pages/components/data-display/MStatCard.vue; docs@e5c48b9:src/examples/registry.ts:72).
+- Adding a compact inline trend chart (`MSparkline`), action chip or secondary note inside `#footer` (source: pkg:src/components/MStatCard.vue:5-6; pkg:src/components/MStatCard.vue:80-87).
 
 ### When not to use
 
 - Interactive clickable cards, media headers or multi-button card layouts: use `MCard`.
-- Metrics where the primary number itself should roll smoothly like an odometer: `MStatCard` takes `value` as a `string | number` prop with no value slot, so compose `MCard` + `MAnimatedNumber` instead (inferred from source: pkg:src/components/MStatCard.vue:15; pkg:src/components/MStatCard.vue:55).
+- Metrics where the primary number itself should roll smoothly like an odometer: `MStatCard` takes `value` as a `string | number` prop with no value slot, so compose `MCard` + `MAnimatedNumber` instead (inferred from source: pkg:src/components/MStatCard.vue:19; pkg:src/components/MStatCard.vue:69).
 - Multi-segment capacity breakdown: use `MMeterGroup`.
 
 ## Anatomy and variants
 
-- Root card: `<div class="flex flex-col gap-2 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest p-4">` (source: pkg:src/components/MStatCard.vue:48).
-- Top row: left column with truncated `title` (`text-label-large text-on-surface-variant`) and `value` (`text-headline-medium font-medium text-on-surface`) or loading skeleton (`h-8 w-24 animate-pulse rounded-md bg-on-surface/10`); right side optional `44×44` px (`h-11 w-11 rounded-xl`) icon badge (`MIcon` with `MIcon.size` 24) (source: pkg:src/components/MStatCard.vue:49-60).
-- `color`: strictly `'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning'` (default `'primary'`; `warning` since 1.11.0), controlling the icon container background and foreground token pair (`bg-<color>-container text-on-<color>-container`) (source: pkg:src/components/MStatCard.vue:23; pkg:src/components/MStatCard.vue:28-35).
+- Root card: `<div class="flex flex-col gap-2 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest p-4">` (source: pkg:src/components/MStatCard.vue:62).
+- Top row: left column with truncated `title` (`text-label-large text-on-surface-variant`) and `value` (`text-headline-medium font-medium text-on-surface`) or loading skeleton (`h-8 w-24 animate-pulse rounded-md bg-on-surface/10`); right side optional `44×44` px (`h-11 w-11 rounded-xl`) icon badge (`MIcon` with `MIcon.size` 24) (source: pkg:src/components/MStatCard.vue:63-79).
+- `color`: strictly `'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning'` (default `'primary'`; `warning` since 1.11.0), controlling the icon container background and foreground token pair (`bg-<color>-container text-on-<color>-container`) (source: pkg:src/components/MStatCard.vue:36; pkg:src/components/MStatCard.vue:41-49).
 - What each `color` paints on the icon badge (only the badge; the card, value and title never change colour):
 
 | `color` | Badge fill / icon | Notes |
@@ -54,34 +54,34 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 | `warning` | `warning-container` / `on-warning-container` | theme role since 1.11.0; a seed harmonizes it |
 | `info`, any other string | no class: the icon is drawn with no badge colour (inherits the page text colour on a transparent 44 px square) | not supported |
 
-  There is no `info` colour; use `primary` or `secondary` for an informational card (source: pkg:src/components/MStatCard.vue:23; pkg:src/components/MStatCard.vue:28-35; pkg:src/components/MStatCard.vue:57).
-- The trend text colour is independent of `color`: it is `success` for `trend > 0`, `error` for `trend < 0` and `on-surface-variant` for `0` (source: pkg:src/components/MStatCard.vue:37-40).
-- Footer row: rendered only when `trend != null`, `trendLabel` is truthy, or `#footer` slot is provided (source: pkg:src/components/MStatCard.vue:61-68).
+  There is no `info` colour; use `primary` or `secondary` for an informational card (source: pkg:src/components/MStatCard.vue:36; pkg:src/components/MStatCard.vue:41-49; pkg:src/components/MStatCard.vue:76).
+- The trend text colour is independent of `color`: it is `success` for `trend > 0`, `error` for `trend < 0` and `on-surface-variant` for `0` (source: pkg:src/components/MStatCard.vue:51-54).
+- Footer row: rendered only when `trend != null`, `trendLabel` is truthy, or `#footer` slot is provided (source: pkg:src/components/MStatCard.vue:80-87).
 
 ## Behavior
 
 - Trend rendering:
-  - `trend > 0`: `trending_up` icon (`16px` in trend row), `text-success`, formatted as `+<trend>%` (source: pkg:src/components/MStatCard.vue:37-44; pkg:src/components/MStatCard.vue:62-65).
-  - `trend < 0`: `trending_down` icon, `text-error`, formatted as `<trend>%` (source: pkg:src/components/MStatCard.vue:39-43; pkg:src/components/MStatCard.vue:64).
-  - `trend === 0`: `trending_flat` icon, `text-on-surface-variant`, formatted as `0%` (source: pkg:src/components/MStatCard.vue:39-43; pkg:src/components/MStatCard.vue:64).
-- `loading`: replaces only the `value` text with the pulsing skeleton rectangle; `title`, `icon`, `trend`, `trendLabel` and `#footer` remain visible (source: pkg:src/components/MStatCard.vue:52-68).
-- Text overflow: both `title` and `value` have `truncate` inside a `min-w-0` flex column so long values clip with an ellipsis instead of pushing the icon container off-card (source: pkg:src/components/MStatCard.vue:50-55).
+  - `trend > 0`: `trending_up` icon (`16px` in trend row), `text-success`, formatted as `+<trend>%` (source: pkg:src/components/MStatCard.vue:51-58; pkg:src/components/MStatCard.vue:81-84).
+  - `trend < 0`: `trending_down` icon, `text-error`, formatted as `<trend>%` (source: pkg:src/components/MStatCard.vue:53-57; pkg:src/components/MStatCard.vue:83).
+  - `trend === 0`: `trending_flat` icon, `text-on-surface-variant`, formatted as `0%` (source: pkg:src/components/MStatCard.vue:53-57; pkg:src/components/MStatCard.vue:83).
+- `loading`: replaces only the `value` text with the pulsing skeleton rectangle; `title`, `icon`, `trend`, `trendLabel` and `#footer` remain visible (source: pkg:src/components/MStatCard.vue:66-87).
+- Text overflow: both `title` and `value` have `truncate` inside a `min-w-0` flex column so long values clip with an ellipsis instead of pushing the icon container off-card (source: pkg:src/components/MStatCard.vue:64-69).
 
 ## Styling
 
-- Uses M3 semantic utility classes (`bg-surface-container-lowest`, `border-outline-variant`, `text-on-surface`, `text-on-surface-variant`, `text-success`, `text-error`, and `*-container` icon badges) (source: pkg:src/components/MStatCard.vue:28-68).
-- Unlike `MTicket` or `MCalendarHeatmap`, `color` does **not** accept arbitrary CSS color strings — only the six named semantic variants exist (source: pkg:src/components/MStatCard.vue:23; pkg:src/components/MStatCard.vue:28-35; pkg:dist/api.json).
-- Extra classes and attributes fall through directly to the root `<div>` (inferred from source: pkg:src/components/MStatCard.vue:48).
+- Uses M3 semantic utility classes (`bg-surface-container-lowest`, `border-outline-variant`, `text-on-surface`, `text-on-surface-variant`, `text-success`, `text-error`, and `*-container` icon badges) (source: pkg:src/components/MStatCard.vue:41-87).
+- Unlike `MTicket` or `MCalendarHeatmap`, `color` does **not** accept arbitrary CSS color strings — only the six named semantic variants exist (source: pkg:src/components/MStatCard.vue:36; pkg:src/components/MStatCard.vue:41-49; pkg:dist/api.json).
+- Extra classes and attributes fall through directly to the root `<div>` (inferred from source: pkg:src/components/MStatCard.vue:62).
 
 ## Accessibility
 
-- Renders plain `<span>` text and decorative `MIcon`s (`aria-hidden="true"` by default when given no `label`), so screen readers read `title`, `value`, `trend` text and `trendLabel` cleanly (source: pkg:src/components/MStatCard.vue:51-66; pkg:src/components/MIcon.vue:47-54).
-- `loading` shows a visual skeleton bar without `aria-busy` or screen-reader loading text; add `aria-busy` or status text on a wrapper if dynamic loading announcements are needed (inferred from source: pkg:src/components/MStatCard.vue:52-54).
+- Renders plain `<span>` text and decorative `MIcon`s (`aria-hidden="true"` by default when given no `label`), so screen readers read `title`, `value`, `trend` text and `trendLabel` cleanly (source: pkg:src/components/MStatCard.vue:65-85; pkg:src/components/MIcon.vue:50-58).
+- `loading` shows a visual skeleton bar without `aria-busy` or screen-reader loading text; add `aria-busy` or status text on a wrapper if dynamic loading announcements are needed (inferred from source: pkg:src/components/MStatCard.vue:66-68).
 
 ## SSR / Nuxt
 
-- Purely declarative template with zero browser APIs (`window` / `document`); renders identically on the server (`ssr.test.ts` passes) (source: pkg:src/components/MStatCard.vue:1-70; pkg:src/__tests__/ssr.test.ts:71-84).
-- Auto-imported in Nuxt as `<MStatCard>` (source: nuxt:dist/module.mjs:58-62).
+- Purely declarative template with zero browser APIs (`window` / `document`); renders identically on the server (`ssr.test.ts` passes) (source: pkg:src/components/MStatCard.vue:1-89; pkg:src/__tests__/ssr.test.ts:111-124).
+- Auto-imported in Nuxt as `<MStatCard>` (source: nuxt:dist/module.mjs:71-75).
 
 ## Examples
 
@@ -178,15 +178,15 @@ const props = defineProps<{
 
 ## Pitfalls
 
-- There is no value or default slot: `value` accepts only `string | number`, so you cannot place `MAnimatedNumber` inside the main value without building a custom `MCard` (source: pkg:src/components/MStatCard.vue:15; pkg:src/components/MStatCard.vue:55; pkg:dist/api.json).
-- `loading` hides only the `value` line (`trend`, `trendLabel` and `#footer` stay visible); pass `:trend="undefined"` while loading if stale trend data shouldn't show alongside the skeleton (source: pkg:src/components/MStatCard.vue:52-68).
-- `color` only supports `'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning'`; a hex string or `info` falls back to no icon background class (source: pkg:src/components/MStatCard.vue:28-35; pkg:src/components/MStatCard.vue:57).
-- Trend colour is sign-based, not meaning-based: a positive `trend` is always green with an up arrow and a negative one always red with a down arrow. For a metric where lower is better (backorders, return rate, pick time) a falling number shows red, which reads as bad. Pass the sign you want shown, or leave `trend` unset and put your own coloured text in `#footer` (source: pkg:src/components/MStatCard.vue:37-44; pkg:src/components/MStatCard.vue:62-65).
-- `trend` is printed as a raw number plus `%` (`+12.4%`, `-8%`) with no rounding or locale formatting, and the minus is a hyphen; round it before passing it (source: pkg:src/components/MStatCard.vue:64).
-- The skeleton is a plain `animate-pulse` block inside the card, not the `MSkeleton` component (source: pkg:src/components/MStatCard.vue:52-54).
-- `MStatCard` has no dedicated unit test file in `src/__tests__/` (it is covered by the global SSR smoke test) (source: pkg:src/__tests__/ssr.test.ts:71-84).
+- There is no value or default slot: `value` accepts only `string | number`, so you cannot place `MAnimatedNumber` inside the main value without building a custom `MCard` (source: pkg:src/components/MStatCard.vue:19; pkg:src/components/MStatCard.vue:69; pkg:dist/api.json).
+- `loading` hides only the `value` line (`trend`, `trendLabel` and `#footer` stay visible); pass `:trend="undefined"` while loading if stale trend data shouldn't show alongside the skeleton (source: pkg:src/components/MStatCard.vue:66-87).
+- `color` only supports `'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning'`; a hex string or `info` falls back to no icon background class (source: pkg:src/components/MStatCard.vue:41-49; pkg:src/components/MStatCard.vue:76).
+- Trend colour is sign-based, not meaning-based: a positive `trend` is always green with an up arrow and a negative one always red with a down arrow. For a metric where lower is better (backorders, return rate, pick time) a falling number shows red, which reads as bad. Pass the sign you want shown, or leave `trend` unset and put your own coloured text in `#footer` (source: pkg:src/components/MStatCard.vue:51-58; pkg:src/components/MStatCard.vue:81-84).
+- `trend` is printed as a raw number plus `%` (`+12.4%`, `-8%`) with no rounding or locale formatting, and the minus is a hyphen; round it before passing it (source: pkg:src/components/MStatCard.vue:83).
+- The skeleton is a plain `animate-pulse` block inside the card, not the `MSkeleton` component (source: pkg:src/components/MStatCard.vue:66-68).
+- `MStatCard` has no dedicated unit test file in `src/__tests__/` (it is covered by the global SSR smoke test) (source: pkg:src/__tests__/ssr.test.ts:111-124).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MStatCard.vue and https://m3ui.dev/components/data-display/mstatcard
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MStatCard.vue and https://m3ui.dev/components/data-display/mstatcard
 - Used by example apps: dashboard (https://m3ui.dev/examples).

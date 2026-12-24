@@ -10,12 +10,12 @@ keywords: [layer order, z order, stacking, sort items, drawing order, layers, bo
 sources:
   - "pkg:src/composables/drawGeometry.ts:44-49"
   - "pkg:src/composables/drawGeometry.ts:360-379"
-  - "pkg:src/components/MDrawCanvas.vue:124-133"
-  - "pkg:src/components/MDrawCanvas.vue:465-473"
-  - "lib@9f843a3:CHANGELOG.md:495"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "pkg:src/components/MDrawCanvas.vue:127-136"
+  - "pkg:src/components/MDrawCanvas.vue:466-474"
+  - "lib@cdd6293:CHANGELOG.md:1127"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
 
@@ -25,9 +25,9 @@ Puts drawing items in painting order: by their layer (bottom layer first), and i
 
 ## Usage
 
-- Signature: `sortByLayer(items, layers?: string[]): DrawItem[]`, where `layers` is the list of layer ids **bottom first**, the order of `DrawContext.layers` / `v-model:layers` (source: pkg:src/composables/drawGeometry.ts:371; pkg:src/components/MDrawCanvas.vue:133).
-- Use it before you paint items yourself, to find the topmost item under a pointer (iterate from the end) and for custom exports. `toDrawSvg` calls it with its `layers` option (source: pkg:src/composables/drawGeometry.ts:382; pkg:src/components/MDrawCanvas.vue:465-473).
-- Hiding is separate: filter by `layer.visible` yourself, or pass `hiddenLayers` to `toDrawSvg` (source: pkg:src/components/MDrawCanvas.vue:133; pkg:src/composables/drawGeometry.ts:368).
+- Signature: `sortByLayer(items, layers?: string[]): DrawItem[]`, where `layers` is the list of layer ids **bottom first**, the order of `DrawContext.layers` / `v-model:layers` (source: pkg:src/composables/drawGeometry.ts:371; pkg:src/components/MDrawCanvas.vue:136).
+- Use it before you paint items yourself, to find the topmost item under a pointer (iterate from the end) and for custom exports. `toDrawSvg` calls it with its `layers` option (source: pkg:src/composables/drawGeometry.ts:382; pkg:src/components/MDrawCanvas.vue:466-474).
+- Hiding is separate: filter by `layer.visible` yourself, or pass `hiddenLayers` to `toDrawSvg` (source: pkg:src/components/MDrawCanvas.vue:136; pkg:src/composables/drawGeometry.ts:368).
 
 ## Returns
 
@@ -35,14 +35,14 @@ Without a `layers` list (or an empty one) the **same array** you passed, not a c
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
 - Rank is the index of `item.layer` in `layers`; an item with no `layer` has rank 0 (the first, bottom layer) (source: pkg:src/composables/drawGeometry.ts:377).
 - An item whose layer id is not in the list also gets rank 0 (`Math.max(0, indexOf)` turns -1 into 0) (source: pkg:src/composables/drawGeometry.ts:377).
 - The sort is stable by the original index, so items on one layer keep the order they were drawn in (source: pkg:src/composables/drawGeometry.ts:378).
-- With no layers declared the drawing has one implicit layer and the order is simply the array order (source: pkg:src/composables/drawGeometry.ts:376; pkg:src/components/MDrawCanvas.vue:103).
+- With no layers declared the drawing has one implicit layer and the order is simply the array order (source: pkg:src/composables/drawGeometry.ts:376; pkg:src/components/MDrawCanvas.vue:106).
 - Items are not copied; the output holds the same object references (source: pkg:src/composables/drawGeometry.ts:378).
 
 ## Examples
@@ -136,11 +136,11 @@ const ordered = computed(() => sortByLayer(props.items, ['background', 'notes'])
 
 ## Pitfalls
 
-- Pass layer ids bottom first. `MDrawLayers` shows layers top first, but `DrawContext.layers` and the model are bottom first (source: pkg:src/composables/drawGeometry.ts:371; pkg:src/components/MDrawCanvas.vue:103).
+- Pass layer ids bottom first. `MDrawLayers` shows layers top first, but `DrawContext.layers` and the model are bottom first (source: pkg:src/composables/drawGeometry.ts:371; pkg:src/components/MDrawCanvas.vue:106).
 - Without `layers` it returns the very same array; do not mutate the result if you meant to keep the input untouched (source: pkg:src/composables/drawGeometry.ts:376).
 - It does not hide anything: items on hidden layers are still in the result.
 - Unknown layer ids fall to the bottom, so a typo in `item.layer` puts the item behind everything (source: pkg:src/composables/drawGeometry.ts:377).
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Layers belong to the 1.3.0 canvas (source: lib@9f843a3:CHANGELOG.md:495).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Layers belong to the 1.3.0 canvas (source: lib@cdd6293:CHANGELOG.md:1127).

@@ -256,19 +256,19 @@ tokens:
 sources:
   - "https://m3.material.io/styles/color/roles"
   - "https://m3.material.io/styles/color/advanced/define-new-colors"
-  - "pkg:src/styles/theme.css:23-93"
-  - "pkg:src/styles/theme.css:282-338"
-  - "pkg:src/components/MButton.vue:171-197"
+  - "pkg:src/styles/theme.css:23-100"
+  - "pkg:src/styles/theme.css:306-367"
+  - "pkg:src/components/MButton.vue:237-268"
   - "pkg:src/components/MAlert.vue:34-55"
-  - "pkg:src/components/MSnackbar.vue:50-87"
-  - "pkg:src/components/MChip.vue:20-107"
-  - "pkg:src/components/MStatCard.vue:23-39"
-  - "pkg:src/components/MScheme.vue:5-16"
+  - "pkg:src/components/MSnackbar.vue:56-93"
+  - "pkg:src/components/MChip.vue:21-109"
+  - "pkg:src/components/MStatCard.vue:36-53"
+  - "pkg:src/components/MScheme.vue:5-22"
   - "pkg:src/composables/_themeTransition.ts:13-71"
-  - "pkg:src/composables/useThemeTokens.ts:59-63"
-  - "pkg:src/components/MCard.vue:80-104"
-  - "pkg:src/components/MToolbar.vue:51-52"
-  - "pkg:src/composables/dynamicColor.ts:34"
+  - "pkg:src/composables/useThemeTokens.ts:63-67"
+  - "pkg:src/components/MCard.vue:100-150"
+  - "pkg:src/components/MToolbar.vue:95-96"
+  - "pkg:src/composables/dynamicColor.ts:40"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -281,7 +281,7 @@ Material 3 colors are **roles**, not swatches: every role has a job (fill an acc
 paint a surface, draw a boundary). M3UI defines all of them as Tailwind v4 `@theme` variables in `theme.css`
 (`--color-*`), redefines them for `.dark`, for every palette (`[data-palette]`) and for contrast levels
 (`[data-contrast]`), so a component styled with role utilities follows every theme change for free
-(source: pkg:src/styles/theme.css:23-93; pkg:src/styles/theme.css:282-338).
+(source: pkg:src/styles/theme.css:23-100; pkg:src/styles/theme.css:306-367).
 
 ## Principles
 
@@ -298,7 +298,7 @@ Each filled role has an on-role for content placed on it. Mixing pairs (text in 
 `on-surface` on `secondary-container`) can break legibility when the scheme or the contrast level changes
 (source: https://m3.material.io/styles/color/roles). Components already pair correctly, e.g. filled `MButton` is
 `bg-primary text-on-primary`, tonal is `bg-secondary-container text-on-secondary-container`
-(source: pkg:src/components/MButton.vue:171-197).
+(source: pkg:src/components/MButton.vue:237-268).
 
 ### containers-are-fills
 
@@ -310,8 +310,8 @@ or icons (source: https://m3.material.io/styles/color/roles).
 M3 replaced shadow-based "surface at +1…+5" with tone-based surface containers. Nest regions by stepping up the ladder
 (`surface` → `surface-container-low` → `surface-container` → `-high` → `-highest`) and use `surface-dim` /
 `surface-bright` to separate large regions (source: https://m3.material.io/styles/color/roles). In M3UI elevated
-`MCard` is `bg-surface-container-low` with `shadow-elevation-1` (source: pkg:src/components/MCard.vue:80-104) and a
-surface `MToolbar` is `bg-surface-container` (source: pkg:src/components/MToolbar.vue:51-52).
+`MCard` is `bg-surface-container-low` with `shadow-elevation-1` (source: pkg:src/components/MCard.vue:100-150) and a
+surface `MToolbar` is `bg-surface-container` (source: pkg:src/components/MToolbar.vue:95-96).
 
 ### variant-means-lower-emphasis
 
@@ -322,7 +322,7 @@ outlines, while `outline` marks boundaries that matter, such as a text field (so
 
 `primary-fixed`, `primary-fixed-dim`, `on-primary-fixed`, `on-primary-fixed-variant` (and secondary/tertiary) stay the
 same in light and dark; `theme.css` does not override them under `.dark` (source: pkg:src/styles/theme.css:39-51;
-pkg:src/styles/theme.css:282-338).
+pkg:src/styles/theme.css:306-367).
 
 ### inverse-for-contrast-moments
 
@@ -335,9 +335,9 @@ M3's scheme has `error` but no success or warning; extra semantic colors are cus
 logic (source: https://m3.material.io/styles/color/advanced/define-new-colors). M3UI ships two such families as library
 extensions: `success` (green) and, since 1.11.0, `warning` (amber), each as `<name>`, `on-<name>`, `<name>-container`
 and `on-<name>-container`, light and dark in `theme.css` (source: pkg:src/styles/theme.css:58-68;
-pkg:src/styles/theme.css:305-313). A generated scheme (`generateScheme`, `setSeed`, `MScheme`, `schemeToCss`) adds
+pkg:src/styles/theme.css:329-337). A generated scheme (`generateScheme`, `setSeed`, `MScheme`, `schemeToCss`) adds
 both families as M3 custom colors harmonized with the seed, as Android does (source:
-pkg:src/composables/dynamicColor.ts:30-33; pkg:src/composables/dynamicColor.ts:80-97). There is no `info` role.
+pkg:src/composables/dynamicColor.ts:36-39; pkg:src/composables/dynamicColor.ts:86-106). There is no `info` role.
 
 #### Which semantic roles exist (1.11.0)
 
@@ -348,14 +348,14 @@ pkg:src/composables/dynamicColor.ts:30-33; pkg:src/composables/dynamicColor.ts:8
 | `warning*` | yes (#ffb300 base, tone 40 `#7e5700`) | yes, harmonized with the seed | no: the `theme.css` amber |
 | `info*` | no | no | no |
 
-(source: pkg:src/styles/theme.css:58-68; pkg:src/styles/theme.css:305-313; pkg:src/composables/dynamicColor.ts:80-97)
+(source: pkg:src/styles/theme.css:58-68; pkg:src/styles/theme.css:329-337; pkg:src/composables/dynamicColor.ts:86-106)
 
 Components paint statuses with these roles: `MAlert` (`warning-container`, `success-container`, `error-container`, and
 `primary-container` for `info`), `MResult type="warning"`, `MSnackbar` and `useToast` (success and warning containers;
 `info` stays `secondary-container`), `MChip` (`tone` `warning` is a named tone), `MStatCard` and `MKanban` columns
-(`color="warning"`) (source: pkg:src/components/MAlert.vue:34-55; pkg:src/components/MSnackbar.vue:50-87;
-pkg:src/components/MChip.vue:20; pkg:src/components/MChip.vue:102; pkg:src/components/MStatCard.vue:23;
-lib@9f843a3:CHANGELOG.md:71).
+(`color="warning"`) (source: pkg:src/components/MAlert.vue:34-55; pkg:src/components/MSnackbar.vue:56-93;
+pkg:src/components/MChip.vue:21; pkg:src/components/MChip.vue:103; pkg:src/components/MStatCard.vue:36;
+lib@cdd6293:CHANGELOG.md:703).
 
 ```vue
 <script setup lang="ts">
@@ -374,11 +374,11 @@ Behaviour of the status roles:
 
 - **Ready-made palettes do not change them.** The `[data-palette='…']` blocks in `palettes.css` set only the M3 roles, so
   `success` and `warning` keep the `theme.css` colors in every ready-made palette; a seed (`setSeed`, `MScheme`) does
-  harmonize them (source: pkg:src/composables/dynamicColor.ts:80-97).
+  harmonize them (source: pkg:src/composables/dynamicColor.ts:86-106).
 - **They fade on a theme switch** like the other roles: the transition list covers the `success` and `warning`
   families (source: pkg:src/composables/_themeTransition.ts:13-20).
 - **JavaScript reads them like any role:** `useThemeTokens(['warning'] as const)` returns `colors.value.warning` (source:
-  pkg:src/composables/useThemeTokens.ts:59-63).
+  pkg:src/composables/useThemeTokens.ts:63-67).
 - **An `info` role** is still missing: add it with your own `@theme` variables (four in light, four in `.dark`), the same
   way the library declares `success` (source: pkg:src/styles/theme.css:16; pkg:src/styles/theme.css:58-68).
 
@@ -402,7 +402,7 @@ Behaviour of the status roles:
 ## Pitfalls
 
 - Hex values or Tailwind palette classes (`text-red-600`) bypass themes and contrast tokens.
-- `success*` and `warning*` keep the `theme.css` colors under a ready-made palette (`data-palette`); only a seed harmonizes them. On a strongly colored palette check their contrast (source: pkg:src/composables/dynamicColor.ts:80-97).
+- `success*` and `warning*` keep the `theme.css` colors under a ready-made palette (`data-palette`); only a seed harmonizes them. On a strongly colored palette check their contrast (source: pkg:src/composables/dynamicColor.ts:86-106).
 - An app that defined its own `--color-warning*` before 1.11.0 now declares the role twice; the definition that comes later in the CSS wins. Drop the app's block to use the library's role (inferred from source: pkg:src/styles/theme.css:65-68).
-- `MAlert type="info"` is `primary-container`, not `secondary-container` like the info toast (source: pkg:src/components/MAlert.vue:35-39; pkg:src/components/MSnackbar.vue:51-60).
+- `MAlert type="info"` is `primary-container`, not `secondary-container` like the info toast (source: pkg:src/components/MAlert.vue:35-39; pkg:src/components/MSnackbar.vue:57-66).
 - `on-*-container` text on a plain `surface` is not a valid pair; use `on-surface` or the accent role itself.

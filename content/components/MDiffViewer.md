@@ -11,9 +11,9 @@ related: [MCodeEditor, MRichTextEditor]
 keywords: [diff, compare, text diff, side by side, unified, changes, code review, diff viewer]
 sources:
   - "pkg:dist/api.json"
-  - "pkg:src/components/MDiffViewer.vue:1-234"
+  - "pkg:src/components/MDiffViewer.vue:1-406"
   - "pkg:src/composables/textDiff.ts:1-106"
-  - "pkg:src/index.ts:1-405"
+  - "pkg:src/index.ts:1-627"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -62,11 +62,11 @@ Covered helpers: `diffLines(a, b)`, `diffWords(a, b)`, `diffStats(a, b)` — imp
 
 ## Styling
 
-- **Layout**: the single root is `<div dir="ltr" class="m3-diff overflow-hidden rounded-md border ...">` (class/style fall through); it has no height of its own. The diff body is `overflow-auto font-mono text-[13px] leading-5` with an inline `max-height` from the `maxHeight` prop, so it only scrolls internally when `maxHeight` is set; otherwise it grows with the content (source: pkg:src/components/MDiffViewer.vue:42; pkg:src/components/MDiffViewer.vue:148; pkg:src/components/MDiffViewer.vue:171).
+- **Layout**: the single root is `<div dir="ltr" class="m3-diff overflow-hidden rounded-md border ...">` (class/style fall through); it has no height of its own. The diff body is `overflow-auto font-mono text-[13px] leading-5` with an inline `max-height` from the `maxHeight` prop, so it only scrolls internally when `maxHeight` is set; otherwise it grows with the content (source: pkg:src/components/MDiffViewer.vue:48; pkg:src/components/MDiffViewer.vue:239; pkg:src/components/MDiffViewer.vue:293).
 
 ## SSR / Nuxt
 
-- No `<ClientOnly>` needed and no hydration mismatch: `width` starts at `0`, so the server and the first client render both show the `mode` view and no split/unified toggle (`toggle` needs `width >= breakpoint`); after mount a `ResizeObserver` measures the root and a narrow container then switches `split` to `unified` and the toggle appears (a one-frame layout change) (source: pkg:src/components/MDiffViewer.vue:51; pkg:src/components/MDiffViewer.vue:54; pkg:src/components/MDiffViewer.vue:131-138; pkg:src/components/MDiffViewer.vue:162-163).
+- No `<ClientOnly>` needed and no hydration mismatch: `width` starts at `0`, so the server and the first client render both show the `mode` view and no split/unified toggle (`toggle` needs `width >= breakpoint`); after mount a `ResizeObserver` measures the root and a narrow container then switches `split` to `unified` and the toggle appears (a one-frame layout change) (source: pkg:src/components/MDiffViewer.vue:75; pkg:src/components/MDiffViewer.vue:78; pkg:src/components/MDiffViewer.vue:191-198; pkg:src/components/MDiffViewer.vue:284-285).
 
 ## Examples
 
@@ -123,10 +123,10 @@ const mode = ref<'split' | 'unified'>('unified')
 ```
 
 ## Pitfalls
-- `diffLines(a, b)`, `diffWords(a, b)` and `diffStats(diff)` are pure functions exported from the main entry (not a sub-entry), usable on the server or in workers without the component. `diffStats` takes the `DiffLine[]` returned by `diffLines`, not two strings (source: pkg:src/composables/textDiff.ts:65; pkg:src/composables/textDiff.ts:86; pkg:src/composables/textDiff.ts:104; pkg:src/index.ts:205-206).
+- `diffLines(a, b)`, `diffWords(a, b)` and `diffStats(diff)` are pure functions exported from the main entry (not a sub-entry), usable on the server or in workers without the component. `diffStats` takes the `DiffLine[]` returned by `diffLines`, not two strings (source: pkg:src/composables/textDiff.ts:65; pkg:src/composables/textDiff.ts:86; pkg:src/composables/textDiff.ts:104; pkg:src/index.ts:323-324).
 - The diff algorithm is Myers (standard line diff), with word-level highlighting as a secondary pass.
-- The diff is computed synchronously in a `computed` over `original`/`modified` (a simple Myers O(ND) implementation), so very large or very different texts block the main thread on every change; use `maxHeight` to scroll inside the viewer, and precompute with `diffLines` in a worker if needed (source: pkg:src/components/MDiffViewer.vue:60-61; pkg:src/components/MDiffViewer.vue:171; pkg:src/composables/textDiff.ts:25-32).
+- The diff is computed synchronously in a `computed` over `original`/`modified` (a simple Myers O(ND) implementation), so very large or very different texts block the main thread on every change; use `maxHeight` to scroll inside the viewer, and precompute with `diffLines` in a worker if needed (source: pkg:src/components/MDiffViewer.vue:84-85; pkg:src/components/MDiffViewer.vue:293; pkg:src/composables/textDiff.ts:25-32).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/editors/MDiffViewer.vue and https://m3ui.dev/components/editors/mdiffviewer
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/editors/MDiffViewer.vue and https://m3ui.dev/components/editors/mdiffviewer

@@ -14,41 +14,41 @@ sources:
   - "pkg:src/__tests__/themeInitScript.test.ts"
   - "nuxt:dist/runtime/plugin.js"
   - "nuxt:README.md"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/NuxtPage.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/NuxtPage.vue"
   - "https://m3ui.dev/getting-started/nuxt.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
 
 ## Summary
 
-Returns a string of plain ES5 JavaScript to inline in `<head>` of a server-rendered page, so the dark class, the palette and the contrast level are already on `<html>` before the first paint instead of when the app's JS loads (source: pkg:src/composables/themeInitScript.ts:15-27; pkg:src/composables/themeInitScript.ts:36-53).
+Returns a string of plain ES5 JavaScript to inline in `<head>` of a server-rendered page, so the dark class, the palette and the contrast level are already on `<html>` before the first paint instead of when the app's JS loads (source: pkg:src/composables/themeInitScript.ts:30-42; pkg:src/composables/themeInitScript.ts:53-72).
 
 ## Usage
 
-- Use it on a custom SSR setup (Vite SSR, Express, Hono...). In Nuxt you do not call it: `@m3ui-vue/nuxt` inlines it for you through `useHead` with `tagPriority: 'critical'` whenever the `themeScript` option is on, which is the default (source: nuxt:dist/runtime/plugin.js:41-49; nuxt:README.md:111).
-- Pass it the same options as `createM3UI`: `palette`, `contrast`, `persistPalette` and `storagePrefix`. It then reproduces what `useTheme` and `useColorPalette` would decide once they load (source: pkg:src/composables/themeInitScript.ts:4-13; pkg:src/composables/themeInitScript.ts:15-22).
-- It only sets `<html>` state; it does not write storage or cookies and does not touch `createM3UI` (inferred from source: pkg:src/composables/themeInitScript.ts:37-53).
+- Use it on a custom SSR setup (Vite SSR, Express, Hono...). In Nuxt you do not call it: `@m3ui-vue/nuxt` inlines it for you through `useHead` with `tagPriority: 'critical'` whenever the `themeScript` option is on, which is the default (source: nuxt:dist/runtime/plugin.js:45-58; nuxt:README.md:129).
+- Pass it the same options as `createM3UI`: `palette`, `contrast`, `persistPalette` and `storagePrefix`. It then reproduces what `useTheme` and `useColorPalette` would decide once they load (source: pkg:src/composables/themeInitScript.ts:5-28; pkg:src/composables/themeInitScript.ts:30-37).
+- It only sets `<html>` state; it does not write storage or cookies and does not touch `createM3UI` (inferred from source: pkg:src/composables/themeInitScript.ts:54-72).
 
 ## Returns
 
-A string `(function(o){...})({...})` (an immediately invoked function with the options as a JSON literal). It has no dependencies and no module syntax, so it can be placed in a `<script>` tag as is (source: pkg:src/composables/themeInitScript.ts:36-53).
+A string `(function(o){...})({...})` (an immediately invoked function with the options as a JSON literal). It has no dependencies and no module syntax, so it can be placed in a `<script>` tag as is (source: pkg:src/composables/themeInitScript.ts:53-72).
 
 ## Lifecycle and SSR
 
-- Runs in the browser before anything else, once, while the HTML is parsed. Calling `themeInitScript()` itself is pure string building and safe on the server (source: pkg:src/composables/themeInitScript.ts:27-35).
-- What it applies, in order (source: pkg:src/composables/themeInitScript.ts:42-52):
+- Runs in the browser before anything else, once, while the HTML is parsed. Calling `themeInitScript()` itself is pure string building and safe on the server (source: pkg:src/composables/themeInitScript.ts:42-52).
+- What it applies, in order (source: pkg:src/composables/themeInitScript.ts:59-71):
   1. Theme: the stored value or `'system'`; the `dark` class is on `<html>` for `dark`, or for `system` when `prefers-color-scheme: dark` matches.
   2. Palette: the stored palette, else `options.palette`; with `persistPalette: false` the option wins over the stored value. `purple` gets no `data-palette` because it is the `:root` baseline.
   3. Cached CSS of a generated (seed) palette is injected into a `<style id="m3-dynamic-palette">` only when the cached id equals the palette being applied.
   4. Contrast: stored value (an unknown stored value counts as `standard`), else `options.contrast`, else `standard`; `system` resolves to `high` when `prefers-contrast: more` matches. `data-contrast` is omitted for `standard`.
-- Storage keys are `m3-theme`, `m3-palette`, `m3-contrast` and `m3-palette-css`, each with `storagePrefix` in front when it is set (source: pkg:src/composables/themeInitScript.ts:29-31; pkg:src/__tests__/themeInitScript.test.ts:53-61).
+- Storage keys are `m3-theme`, `m3-palette`, `m3-contrast` and `m3-palette-css`, each with `storagePrefix` in front when it is set (source: pkg:src/composables/themeInitScript.ts:44-46; pkg:src/__tests__/themeInitScript.test.ts:53-61).
 
 ## Behavior
 
-- Reading falls back to a cookie of the same name when `localStorage` has no value, so a choice stored only in a cookie counts (a server can set `m3-theme` to apply a theme saved in a user account). `localStorage` wins when it has a value, and the generated-palette CSS is never read from a cookie (source: pkg:src/composables/themeInitScript.ts:39-40; pkg:src/__tests__/themeInitScript.test.ts:105-121; nuxt:README.md:157-161).
-- A blocked or throwing `localStorage` does not break the script; the defaults are used (source: pkg:src/composables/themeInitScript.ts:40; pkg:src/__tests__/themeInitScript.test.ts:123-127).
-- The options are inlined as JSON with every `<` escaped as `\u003c`, so a value cannot close the script tag (source: pkg:src/composables/themeInitScript.ts:35; pkg:src/__tests__/themeInitScript.test.ts:129-131).
+- Reading falls back to a cookie of the same name when `localStorage` has no value, so a choice stored only in a cookie counts (a server can set `m3-theme` to apply a theme saved in a user account). `localStorage` wins when it has a value, and the generated-palette CSS is never read from a cookie (source: pkg:src/composables/themeInitScript.ts:56-57; pkg:src/__tests__/themeInitScript.test.ts:119-135; nuxt:README.md:176-180).
+- A blocked or throwing `localStorage` does not break the script; the defaults are used (source: pkg:src/composables/themeInitScript.ts:57; pkg:src/__tests__/themeInitScript.test.ts:137-141).
+- The options are inlined as JSON with every `<` escaped as `\u003c`, so a value cannot close the script tag (source: pkg:src/composables/themeInitScript.ts:52; pkg:src/__tests__/themeInitScript.test.ts:143-145).
 - A first-visit `palette` default is used only when nothing is stored; a stored palette wins (source: pkg:src/__tests__/themeInitScript.test.ts:45-51).
 
 ## Examples
@@ -67,7 +67,7 @@ const { theme, cycle } = useM3Theme()
 </template>
 ```
 
-`themeScript: true` is the default; the module calls `themeInitScript` with its own `palette`, `contrast`, `persistPalette` and `storagePrefix` options (source: nuxt:dist/runtime/plugin.js:41-49).
+`themeScript: true` is the default; the module calls `themeInitScript` with its own `palette`, `contrast`, `persistPalette` and `storagePrefix` options (source: nuxt:dist/runtime/plugin.js:45-58).
 
 ### Typical: your own Vite SSR template
 
@@ -88,7 +88,7 @@ export function renderHtml(appHtml: string): string {
 }
 ```
 
-On the client use the very same `options` in `createM3UI(options)` so the script and the plugin agree (source: pkg:src/composables/themeInitScript.ts:19-22).
+On the client use the very same `options` in `createM3UI(options)` so the script and the plugin agree (source: pkg:src/composables/themeInitScript.ts:34-37).
 
 ### Advanced: forced company palette and a Content-Security-Policy hash
 
@@ -104,11 +104,11 @@ export const cspScriptSrc = `script-src 'self' 'sha256-${hash}'`
 export const headScript = `<script>${script}</script>`
 ```
 
-`persistPalette: false` makes the given palette win over whatever is stored. The `'brand'` id must exist as a `customPalettes` entry in `createM3UI`; the script only sets `data-palette` and cannot generate CSS (source: pkg:src/composables/themeInitScript.ts:45-47).
+`persistPalette: false` makes the given palette win over whatever is stored. The `'brand'` id must exist as a `customPalettes` entry in `createM3UI`; the script only sets `data-palette` and cannot generate CSS (source: pkg:src/composables/themeInitScript.ts:62-66).
 
 ### Scenario: one config for the worker app and the manager panel
 
-Both interfaces run from one codebase, so the Nuxt module config is where the options live; the inlined script follows it automatically (source: nuxt:dist/runtime/plugin.js:41-49).
+Both interfaces run from one codebase, so the Nuxt module config is where the options live; the inlined script follows it automatically (source: nuxt:dist/runtime/plugin.js:45-58).
 
 ```vue
 <!-- nuxt -->
@@ -124,13 +124,13 @@ const { theme } = useM3Theme()
 
 ## Pitfalls
 
-- Passing different options than `createM3UI`: the script paints one palette and the plugin switches to another once the app loads, which is a visible flash (source: pkg:src/composables/themeInitScript.ts:19-22).
-- A `seed` default cannot be generated this early: on the first visit the page shows the baseline palette until the app loads; later visits use the cached CSS (source: pkg:src/composables/themeInitScript.ts:20-21; nuxt:README.md:171-172).
-- Calling it in Nuxt in addition to the module's own `themeScript` duplicates the script (inferred from source: nuxt:dist/runtime/plugin.js:41-49).
+- Passing different options than `createM3UI`: the script paints one palette and the plugin switches to another once the app loads, which is a visible flash (source: pkg:src/composables/themeInitScript.ts:34-37).
+- A `seed` default cannot be generated this early: on the first visit the page shows the baseline palette until the app loads; later visits use the cached CSS (source: pkg:src/composables/themeInitScript.ts:35-36; nuxt:README.md:192-193).
+- Calling it in Nuxt in addition to the module's own `themeScript` duplicates the script (inferred from source: nuxt:dist/runtime/plugin.js:45-58).
 - Forgetting `storagePrefix` when the plugin has one: the script reads `m3-theme` instead of `admin-m3-theme` and applies another app's choice (source: pkg:src/__tests__/themeInitScript.test.ts:53-61).
-- With the `system` theme or contrast the server cannot know the result; only the browser decides, which is exactly what this script does before paint (nuxt:README.md:155-159).
+- With the `system` theme or contrast the server cannot know the result; only the browser decides, which is exactly what this script does before paint (nuxt:README.md:174-178).
 
 ## Demo
 
 - Docs: https://m3ui.dev/getting-started/nuxt.md
-- Source: docs@5c4de07:src/pages/NuxtPage.vue
+- Source: docs@e5c48b9:src/pages/NuxtPage.vue

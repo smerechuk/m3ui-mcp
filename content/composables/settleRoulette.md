@@ -10,11 +10,11 @@ related: [MRouletteTable, MRoulette, MBetChip]
 keywords: [roulette, roulette rules, payout, settle bets, european wheel, american wheel, red numbers, pocket order, bet key, outside bets]
 sources:
   - "pkg:src/composables/roulette.ts:1-89"
-  - "pkg:src/index.ts:281-286"
+  - "pkg:src/index.ts:439-444"
   - "pkg:src/__tests__/games.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:36"
-  - "docs@5c4de07:src/pages/components/games/MRouletteTable.vue"
+  - "lib@cdd6293:CHANGELOG.md:668"
+  - "docs@e5c48b9:src/pages/components/games/MRouletteTable.vue"
 verified:
   by: "update-1.13.0"
   at: "2026-12-05"
@@ -23,7 +23,7 @@ verified:
 
 ## Summary
 
-The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client (source: pkg:src/composables/roulette.ts:1-4; lib@9f843a3:CHANGELOG.md:36).
+The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client (source: pkg:src/composables/roulette.ts:1-4; lib@cdd6293:CHANGELOG.md:668).
 
 - `settleRoulette(bets, result)` — settles `RouletteBet[]` against the pocket the ball landed in and returns `RouletteSettlement`: `staked` (everything on the table), `returned` (winning stakes plus winnings), `net` (`returned − staked`) and `winners` (source: pkg:src/composables/roulette.ts:65-89).
 - `roulettePayoutRate(bet)` — what a winning bet pays per unit, stake not included: `Math.floor(36 / numbers.length) - 1`, so 35 for a number, 17 a split, 11 a street or trio, 8 a corner or first four, 6 the American top line, 5 a line, 2 a column or dozen, 1 the even-money bets (source: pkg:src/composables/roulette.ts:55-59).
@@ -32,9 +32,9 @@ The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the b
 - `rouletteBetKey(bet)` — `kind:` plus the sorted numbers: the same key for two bets on the same spot, used to merge chips (source: pkg:src/composables/roulette.ts:61-63).
 - `EUROPEAN_WHEEL`, `AMERICAN_WHEEL` — pocket order clockwise from 0 on a real single- and double-zero wheel; `rouletteWheel(variant = 'european')` returns one of them. `RED_NUMBERS` — the 18 red numbers (source: pkg:src/composables/roulette.ts:11-21).
 
-Types: `RouletteNumber` (`number | '00'`), `RouletteVariant` (`'european' | 'american'`), `RouletteColor`, `RouletteBetKind` (`straight`, `split`, `street`, `trio`, `corner`, `first-four`, `top-line`, `line`, `column`, `dozen`, `low`, `high`, `even`, `odd`, `red`, `black`), `RouletteBet` (`{ kind, numbers, amount }`), `RouletteSettlement` (source: pkg:src/composables/roulette.ts:6-37; pkg:src/index.ts:286).
+Types: `RouletteNumber` (`number | '00'`), `RouletteVariant` (`'european' | 'american'`), `RouletteColor`, `RouletteBetKind` (`straight`, `split`, `street`, `trio`, `corner`, `first-four`, `top-line`, `line`, `column`, `dozen`, `low`, `high`, `even`, `odd`, `red`, `black`), `RouletteBet` (`{ kind, numbers, amount }`), `RouletteSettlement` (source: pkg:src/composables/roulette.ts:6-37; pkg:src/index.ts:444).
 
-Not auto-imported in Nuxt (the module auto-imports only `use*` values): import them from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:283-285).
+Not auto-imported in Nuxt (the module auto-imports only `use*` values): import them from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:441-443).
 
 ## Usage
 
@@ -100,4 +100,4 @@ export function pay(bets: (RouletteBet & { index?: number })[], result: Roulette
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/games/MRouletteTable.vue ; site: https://m3ui.dev/components/games/mroulettetable. The `casino` example pays roulette with `settleRoulette()`.
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/games/MRouletteTable.vue ; site: https://m3ui.dev/components/games/mroulettetable. The `casino` example pays roulette with `settleRoulette()`.

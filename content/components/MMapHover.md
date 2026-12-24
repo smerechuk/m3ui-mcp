@@ -17,15 +17,15 @@ sources:
   - "pkg:src/components/MMapHover.vue:1-132"
   - "pkg:src/composables/mapAdapters.ts:138-177"
   - "pkg:src/composables/useMap.ts:98-121"
-  - "pkg:src/composables/useLocale.ts:263"
+  - "pkg:src/composables/useLocale.ts:401"
   - "pkg:src/__tests__/MMapLayers.test.ts:274-301"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:674"
-  - "docs@5c4de07:src/pages/components/map/MMapHover.vue"
-  - "docs@5c4de07:src/examples/orvian/OrvianExample.vue:81"
-  - "docs@5c4de07:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:16"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:1306"
+  - "docs@e5c48b9:src/pages/components/map/MMapHover.vue"
+  - "docs@e5c48b9:src/examples/orvian/OrvianExample.vue:81"
+  - "docs@e5c48b9:src/examples/registry.ts:153"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -68,13 +68,13 @@ verified:
 
 ## Accessibility
 
-- The corner toggle button has `aria-label` and a `v-tooltip` (the library's tooltip directive, no native `title` attribute) both set to `t.mapHoverInfo` (`"Info on hover"` by default), and `aria-pressed` bound to `modelValue` (source: pkg:src/components/MMapHover.vue:98-101; pkg:src/composables/useLocale.ts:263).
+- The corner toggle button has `aria-label` and a `v-tooltip` (the library's tooltip directive, no native `title` attribute) both set to `t.mapHoverInfo` (`"Info on hover"` by default), and `aria-pressed` bound to `modelValue` (source: pkg:src/components/MMapHover.vue:98-101; pkg:src/composables/useLocale.ts:401).
 - Because hover is pointer-only, pair `MMapHover` with `MMapIdentify` or an accessible list when the same information must be reachable by touch or keyboard (source: pkg:src/components/MMapHover.vue:5).
 
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapHover` calls `useMap()` and `useMapLayers()` without arguments, which throw outside `<MMap>`, while inside `<MMap>` it never mounts during SSR because `<MMap>` gates its slot on a v-if over the map instance (source: pkg:src/components/MMapHover.vue:34-35; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapHover>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
+- Nuxt auto-imports `<MMapHover>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:16; nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -208,5 +208,5 @@ const adapter = orvianAdapter()
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/map/MMapHover.vue and https://m3ui.dev/components/map/mmaphover
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/map/MMapHover.vue and https://m3ui.dev/components/map/mmaphover
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

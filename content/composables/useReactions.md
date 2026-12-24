@@ -13,41 +13,41 @@ sources:
   - "pkg:src/composables/_effectCanvas.ts"
   - "pkg:src/__tests__/useReactions.test.ts"
   - "pkg:src/index.ts"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/composables/useReactions.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/composables/useReactions.vue"
   - "https://m3ui.dev/composables/usereactions.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-An emoji, short text or Material Symbol pops up at a point and floats away swaying, like reactions over a live stream. `useReactions()` returns `react`, the same function as `fireReaction(origin, content, options)` (source: pkg:src/composables/useReactions.ts:1-4; pkg:src/composables/useReactions.ts:118-124).
+An emoji, short text or Material Symbol pops up at a point and floats away swaying, like reactions over a live stream. `useReactions()` returns `react`, the same function as `fireReaction(origin, content, options)` (source: pkg:src/composables/useReactions.ts:1-4; pkg:src/composables/useReactions.ts:125-131).
 
 ## Usage
 
 - Small, playful acknowledgement of a tap: a "like", a thumbs-up, a "+1" next to a counter. It is lighter than `useConfetti` and works for repeated taps.
-- `react(origin, content, options?)`: `origin` is a click event (the pointer, or the element's centre for a keyboard click), an element, a viewport point `{ x, y }` or `undefined` (the screen's centre-lower point). `content` is a string (any text: `'🎉'`, `'+1'`) or `{ icon, filled?, color? }` for a Material Symbol (source: pkg:src/composables/useReactions.ts:7-8; pkg:src/composables/useReactions.ts:70-72; pkg:src/composables/_effectCanvas.ts:97-110).
-- Options (`ReactionOptions`): `count` (default 1), `size` px (32), `distance` px (260), `duration` ms (2200), `sway` px (20) (source: pkg:src/composables/useReactions.ts:10-21).
+- `react(origin, content, options?)`: `origin` is a click event (the pointer, or the element's centre for a keyboard click), an element, a viewport point `{ x, y }` or `undefined` (the screen's centre-lower point). `content` is a string (any text: `'🎉'`, `'+1'`) or `{ icon, filled?, color? }` for a Material Symbol (source: pkg:src/composables/useReactions.ts:8-9; pkg:src/composables/useReactions.ts:76-78; pkg:src/composables/_effectCanvas.ts:103-116).
+- Options (`ReactionOptions`): `count` (default 1), `size` px (32), `distance` px (260), `duration` ms (2200), `sway` px (20) (source: pkg:src/composables/useReactions.ts:11-22).
 
 ## Returns
 
 | Field | Meaning |
 |---|---|
-| `react(origin, content, options?)` | Starts the reaction(s); returns nothing, so they cannot be stopped from outside (source: pkg:src/composables/useReactions.ts:70; pkg:src/composables/useReactions.ts:122-124) |
+| `react(origin, content, options?)` | Starts the reaction(s); returns nothing, so they cannot be stopped from outside (source: pkg:src/composables/useReactions.ts:76; pkg:src/composables/useReactions.ts:129-131) |
 
 ## Lifecycle and SSR
 
-- Browser only: returns at once without `window`. No component lifecycle (source: pkg:src/composables/useReactions.ts:70-71).
-- Each reaction is a `<span>` in one fixed layer (`pointer-events: none`, `aria-hidden`, `overflow: hidden`, `z-index: 2147483000`) created with the first and removed after the last finishes; the movement is a Web Animation, run by the compositor (source: pkg:src/composables/useReactions.ts:1-4; pkg:src/composables/useReactions.ts:26-45; pkg:src/composables/useReactions.ts:107-114).
+- Browser only: returns at once without `window`. No component lifecycle (source: pkg:src/composables/useReactions.ts:76-77).
+- Each reaction is a `<span>` in one fixed layer (`pointer-events: none`, `aria-hidden`, `overflow: hidden`, `z-index: 2147483000`) created with the first and removed after the last finishes; the movement is a Web Animation, run by the compositor (source: pkg:src/composables/useReactions.ts:1-4; pkg:src/composables/useReactions.ts:27-51; pkg:src/composables/useReactions.ts:114-121).
 - Nuxt: auto-imported as `useM3Reactions`; import `fireReaction` directly for the function.
 
 ## Behavior
 
-- Motion: rises `distance` px with an ease-out, sways sideways with a sine wave that grows as it climbs, tilts up to 10 degrees, pops in to 1.15 times its size, then shrinks to 0.85 while fading from 65 % of its life. Each reaction varies at random: its duration by up to 10 %, its distance by up to 20 % and its sway by up to 30 % (source: pkg:src/composables/useReactions.ts:47-67; pkg:src/composables/useReactions.ts:94-106).
-- With `count > 1` they start 90 ms apart (source: pkg:src/composables/useReactions.ts:107).
-- Under reduced motion they do not move: each fades in and out in place for 1.2 s. The check is done per call (source: pkg:src/composables/useReactions.ts:75; pkg:src/composables/useReactions.ts:95-100; pkg:src/__tests__/useReactions.test.ts:45-51).
-- An icon is rendered with the class `material-symbols-outlined`, filled by default (`filled: false` to turn off), coloured with `color` or else the theme's `--color-primary` read at the origin (so an `MScheme` around it gives its colour), falling back to `currentColor` (source: pkg:src/composables/useReactions.ts:77-91; pkg:src/__tests__/useReactions.test.ts:29-43).
-- `count` below 1 is raised to 1 (source: pkg:src/composables/useReactions.ts:74).
+- Motion: rises `distance` px with an ease-out, sways sideways with a sine wave that grows as it climbs, tilts up to 10 degrees, pops in to 1.15 times its size, then shrinks to 0.85 while fading from 65 % of its life. Each reaction varies at random: its duration by up to 10 %, its distance by up to 20 % and its sway by up to 30 % (source: pkg:src/composables/useReactions.ts:53-73; pkg:src/composables/useReactions.ts:101-113).
+- With `count > 1` they start 90 ms apart (source: pkg:src/composables/useReactions.ts:114).
+- Under reduced motion they do not move: each fades in and out in place for 1.2 s. The check is done per call (source: pkg:src/composables/useReactions.ts:81; pkg:src/composables/useReactions.ts:102-107; pkg:src/__tests__/useReactions.test.ts:45-51).
+- An icon is rendered with the class `material-symbols-outlined`, filled by default (`filled: false` to turn off), coloured with `color` or else the theme's `--color-primary` read at the origin (so an `MScheme` around it gives its colour), falling back to `currentColor` (source: pkg:src/composables/useReactions.ts:83-98; pkg:src/__tests__/useReactions.test.ts:29-43).
+- `count` below 1 is raised to 1 (source: pkg:src/composables/useReactions.ts:80).
 
 ## Examples
 
@@ -155,13 +155,13 @@ function markDone(e: MouseEvent) {
 
 ## Pitfalls
 
-- Needs the Material Symbols font for icon content (the span uses `material-symbols-outlined`); emoji and text content do not (source: pkg:src/composables/useReactions.ts:87).
+- Needs the Material Symbols font for icon content (the span uses `material-symbols-outlined`); emoji and text content do not (source: pkg:src/composables/useReactions.ts:93).
 - Under reduced motion it only fades in place: nothing is lost, but nothing floats either.
-- A component instance is not a valid origin: pass the element (`$el`), the event or a point (source: pkg:src/composables/_effectCanvas.ts:94-109).
-- The layer is `overflow: hidden` on the viewport, so a reaction near the top edge is cut off as it rises (inferred from source: pkg:src/composables/useReactions.ts:33).
-- Reaction elements are plain `<span>`s appended to `document.body` (through the fixed layer) and styled with inline CSS, so they are not part of the Vue tree and are never touched by hydration (source: pkg:src/composables/useReactions.ts:29-36; pkg:src/composables/useReactions.ts:83-92).
-- Many rapid taps create many elements at once (each lives about 2 s); keep `count` low for a tap handler that can repeat quickly (inferred from source: pkg:src/composables/useReactions.ts:82-114).
+- A component instance is not a valid origin: pass the element (`$el`), the event or a point (source: pkg:src/composables/_effectCanvas.ts:100-115).
+- The layer is `overflow: hidden` on the viewport, so a reaction near the top edge is cut off as it rises (inferred from source: pkg:src/composables/useReactions.ts:39).
+- Reaction elements are plain `<span>`s appended to `document.body` (through the fixed layer) and styled with inline CSS, so they are not part of the Vue tree and are never touched by hydration (source: pkg:src/composables/useReactions.ts:30-42; pkg:src/composables/useReactions.ts:89-99).
+- Many rapid taps create many elements at once (each lives about 2 s); keep `count` low for a tap handler that can repeat quickly (inferred from source: pkg:src/composables/useReactions.ts:88-121).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useReactions.vue ; site: https://m3ui.dev/composables/usereactions. Added in 1.2.2 (source: lib@9f843a3:CHANGELOG.md:510).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/composables/useReactions.vue ; site: https://m3ui.dev/composables/usereactions. Added in 1.2.2 (source: lib@cdd6293:CHANGELOG.md:1142).

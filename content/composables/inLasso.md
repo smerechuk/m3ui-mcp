@@ -10,12 +10,12 @@ keywords: [lasso, select by area, polygon selection, free selection, multi selec
 sources:
   - "pkg:src/composables/drawGeometry.ts:246-257"
   - "pkg:src/composables/drawGeometry.ts:308-329"
-  - "pkg:src/components/MDrawCanvas.vue:428-436"
+  - "pkg:src/components/MDrawCanvas.vue:429-437"
   - "pkg:src/__tests__/drawGeometry.test.ts:34-38"
-  - "lib@9f843a3:CHANGELOG.md:495"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "lib@cdd6293:CHANGELOG.md:1127"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -26,8 +26,8 @@ Decides whether a lasso (a closed polygon drawn by the user) selects a drawing i
 ## Usage
 
 - Signature: `inLasso(item, poly: [number, number][]): boolean`. The polygon is closed implicitly (last point joins the first) and needs at least 3 points, otherwise the answer is `false` (source: pkg:src/composables/drawGeometry.ts:318-319).
-- Filter the drawing with it when the lasso ends: `items.filter((i) => inLasso(i, poly))`. In `mode="pages"` subtract the page offset from the polygon's y per item, as the canvas does (source: pkg:src/components/MDrawCanvas.vue:434).
-- Skip hidden and locked layers before calling; the function does not know about layers (source: pkg:src/components/MDrawCanvas.vue:434).
+- Filter the drawing with it when the lasso ends: `items.filter((i) => inLasso(i, poly))`. In `mode="pages"` subtract the page offset from the polygon's y per item, as the canvas does (source: pkg:src/components/MDrawCanvas.vue:435).
+- Skip hidden and locked layers before calling; the function does not know about layers (source: pkg:src/components/MDrawCanvas.vue:435).
 - For clicking one item use `hitItem`.
 
 ## Returns
@@ -36,7 +36,7 @@ Decides whether a lasso (a closed polygon drawn by the user) selects a drawing i
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -45,7 +45,7 @@ Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from
 - The item is taken when `inside >= max(1, points * 0.5)`: half or more of its points (source: pkg:src/composables/drawGeometry.ts:327-328).
 - Test: a lasso (x from -10 to 60) that encloses a whole 50-unit line takes it; the same lasso covers only the left part of a 200-unit line and does not take it (source: pkg:src/__tests__/drawGeometry.test.ts:34-38).
 - Only the outline is sampled, so a big filled rectangle is selected by its edges, not its area (inferred from source: pkg:src/composables/drawGeometry.ts:247-251).
-- The canvas passes the drawn points of the lasso, supports adding to a selection (`Shift`) and writes the result to `selection` (source: pkg:src/components/MDrawCanvas.vue:428-436).
+- The canvas passes the drawn points of the lasso, supports adding to a selection (`Shift`) and writes the result to `selection` (source: pkg:src/components/MDrawCanvas.vue:429-437).
 
 ## Examples
 
@@ -151,12 +151,12 @@ const inside = computed(() => inLasso(box, [[0, 0], [50, 0], [50, 50], [0, 50]])
 
 ## Pitfalls
 
-- A lasso with fewer than 3 points selects nothing and returns `false`; treat a plain click as "clear selection" (as the canvas does) (source: pkg:src/components/MDrawCanvas.vue:428-432).
+- A lasso with fewer than 3 points selects nothing and returns `false`; treat a plain click as "clear selection" (as the canvas does) (source: pkg:src/components/MDrawCanvas.vue:429-433).
 - A long stroke is taken only when half of it is inside; a lasso that grazes a long line will miss it.
 - A lasso that crosses itself uses even-odd filling: the doubly covered area counts as outside.
 - Text is judged by its estimated corners (see `textBox`), not by the real glyph box.
-- Remember that coordinates are item coordinates: in `mode="pages"` shift the polygon by the item's page offset (source: pkg:src/components/MDrawCanvas.vue:434).
+- Remember that coordinates are item coordinates: in `mode="pages"` shift the polygon by the item's page offset (source: pkg:src/components/MDrawCanvas.vue:435).
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The lasso tool is part of the 1.3.0 canvas (source: lib@9f843a3:CHANGELOG.md:495).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The lasso tool is part of the 1.3.0 canvas (source: lib@cdd6293:CHANGELOG.md:1127).

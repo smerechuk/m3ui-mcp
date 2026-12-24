@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/ganttSchedule.test.ts"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:492"
-  - "docs@5c4de07:src/pages/components/gantt/MGantt.vue"
+  - "lib@cdd6293:CHANGELOG.md:1124"
+  - "docs@e5c48b9:src/pages/components/gantt/MGantt.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -32,7 +32,7 @@ Counts the working days from `start` to `end`, both dates included (`YYYY-MM-DD`
 ## Lifecycle and SSR
 
 - Synchronous, no Vue, safe on the server. It loops day by day, so a span of many years is a loop of that many iterations (source: pkg:src/composables/ganttSchedule.ts:177).
-- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:68-71).
+- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:81-84).
 
 ## Behavior
 
@@ -148,5 +148,5 @@ const left = computed(() => Math.max(0, workingDays(props.today, props.deadline,
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list).
 - Example apps that use it: `roadmap` schedules with a Monday to Friday calendar (https://m3ui.dev/examples/roadmap).

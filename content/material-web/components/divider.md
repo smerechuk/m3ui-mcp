@@ -16,7 +16,7 @@ sources:
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-divider.scss"
   - "https://m3.material.io/components/divider"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MDivider.vue:1-32"
+  - "pkg:src/components/MDivider.vue:1-107"
   - "material-web@875a8b6:labs/gb/components/all.ts"
   - "material-web@875a8b6:docs/components/menu.md"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
@@ -49,7 +49,7 @@ can stay unannounced.
 - `MDivider`: `vertical`, `label` (horizontal only, centred between two lines, `label-small`, `on-surface-variant`),
   `inset` (source: pkg:dist/api.json). Horizontal form is a `div` with `role="separator"` made of 1px (`h-px`)
   `bg-outline-variant` lines; vertical form is `w-px self-stretch` with `role="separator"`
-  (source: pkg:src/components/MDivider.vue:16-32).
+  (source: pkg:src/components/MDivider.vue:68-88).
 - `inset` adds `ml-16` (64px) on the leading side only, to align with content that has a leading icon.
 - `MMenuDivider` (with `gap` for expressive menus) and `MListSubheader` serve the same purpose inside menus and lists.
 

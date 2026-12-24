@@ -10,11 +10,11 @@ nuxt: { autoImport: true, name: MPasswordMeter }
 related: [MTextField, MProgressBar, MPinInput]
 keywords: [password strength, password meter, strength bar, score, validation, sign up, register]
 sources:
-  - "pkg:src/components/MPasswordMeter.vue:1-63"
+  - "pkg:src/components/MPasswordMeter.vue:1-65"
   - "pkg:src/__tests__/MPasswordMeter.test.ts:6-43"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:1173"
-  - "docs@5c4de07:src/pages/components/inputs/MPasswordMeter.vue"
+  - "lib@cdd6293:CHANGELOG.md:1805"
+  - "docs@e5c48b9:src/pages/components/inputs/MPasswordMeter.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -39,10 +39,10 @@ gate a submit button on it. It displays and scores; it does not hold the passwor
 ## Anatomy and variants
 
 - Five 4px-high rounded segments; `score + 1` of them are filled for a non-empty password, so one segment is the minimum visible state
-  (source: pkg:src/components/MPasswordMeter.vue:37-39; pkg:src/components/MPasswordMeter.vue:53-60).
+  (source: pkg:src/components/MPasswordMeter.vue:37-39; pkg:src/components/MPasswordMeter.vue:55-62).
 - Fill color by score: error (0 and 1), tertiary (2), primary (3), success (4) (source: pkg:src/components/MPasswordMeter.vue:41-45).
 - A label under the bar for a non-empty password, taken from `labels[score]`; an empty password shows no segments and no label
-  (source: pkg:src/components/MPasswordMeter.vue:46; pkg:src/components/MPasswordMeter.vue:61; pkg:src/__tests__/MPasswordMeter.test.ts:6-10).
+  (source: pkg:src/components/MPasswordMeter.vue:46; pkg:src/components/MPasswordMeter.vue:63; pkg:src/__tests__/MPasswordMeter.test.ts:6-10).
 - The only props are `value` (the password to score, not a v-model), `labels` (five strings, weakest first) and `minLength` (default 8)
   (source: pkg:dist/api.json).
 
@@ -51,28 +51,28 @@ gate a submit button on it. It displays and scores; it does not hold the passwor
 - **Scoring**: one point each for length of at least `minLength`, length of at least `minLength + 4`, both lowercase and uppercase letters, a digit, and a character outside
   `a-zA-Z0-9`; capped at 4 (source: pkg:src/components/MPasswordMeter.vue:27-35; pkg:src/__tests__/MPasswordMeter.test.ts:11-20; pkg:src/__tests__/MPasswordMeter.test.ts:36-42).
 - **Event**: `@score` emits the score whenever `value` or the score changes, `-1` for an empty value, and also once immediately when the component is created
-  (source: pkg:src/components/MPasswordMeter.vue:48; pkg:src/__tests__/MPasswordMeter.test.ts:21-28).
+  (source: pkg:src/components/MPasswordMeter.vue:50; pkg:src/__tests__/MPasswordMeter.test.ts:21-28).
 - **Labels**: `labels` is indexed by score; fewer than five labels leaves the label empty for missing indexes (source: pkg:src/components/MPasswordMeter.vue:46; pkg:src/__tests__/MPasswordMeter.test.ts:29-35).
-- The component is purely visual and has no interaction, focus or keyboard behavior (source: pkg:src/components/MPasswordMeter.vue:51-62).
+- The component is purely visual and has no interaction, focus or keyboard behavior (source: pkg:src/components/MPasswordMeter.vue:53-64).
 
 ## Styling
 
 - Uses the role tokens `error`, `tertiary`, `primary`, `success` and `surface-container-highest` for the empty segments; retheme through the palette, not with classes
-  (source: pkg:src/components/MPasswordMeter.vue:41-45; pkg:src/components/MPasswordMeter.vue:58).
-- Width is fluid (`flex-1` segments inside a column); constrain it with the parent, normally the same width as the password field (source: pkg:src/components/MPasswordMeter.vue:52-60).
-- Label text is `text-body-small` in the color of the current level (source: pkg:src/components/MPasswordMeter.vue:61).
+  (source: pkg:src/components/MPasswordMeter.vue:41-45; pkg:src/components/MPasswordMeter.vue:60).
+- Width is fluid (`flex-1` segments inside a column); constrain it with the parent, normally the same width as the password field (source: pkg:src/components/MPasswordMeter.vue:54-62).
+- Label text is `text-body-small` in the color of the current level (source: pkg:src/components/MPasswordMeter.vue:63).
 
 ## Accessibility
 
 - The bar and label have no role, no `aria-live` and no `aria-valuenow`; a screen reader user is not told when the strength changes
-  (inferred from source: pkg:src/components/MPasswordMeter.vue:51-62). Announce it yourself, for example by echoing the label into a polite live region or into the
+  (inferred from source: pkg:src/components/MPasswordMeter.vue:53-64). Announce it yourself, for example by echoing the label into a polite live region or into the
   field's `aria-describedby` text.
-- The level is carried by color and by the label text, so it is not color-only (source: pkg:src/components/MPasswordMeter.vue:61).
+- The level is carried by color and by the label text, so it is not color-only (source: pkg:src/components/MPasswordMeter.vue:63).
 - It uses no `M3Locale` keys; pass translated text in `labels` (source: pkg:src/components/MPasswordMeter.vue:20).
 
 ## SSR / Nuxt
 
-- Pure function of the props; the immediate `@score` emit happens during setup, also on the server, where a parent listener runs once (inferred from source: pkg:src/components/MPasswordMeter.vue:48).
+- Pure function of the props; the immediate `@score` emit happens during setup, also on the server, where a parent listener runs once (inferred from source: pkg:src/components/MPasswordMeter.vue:50).
 - Do not bind the password in a way that sends it through the server render; it is only a prop here.
 - Nuxt: auto-registered as `<MPasswordMeter>`.
 
@@ -173,18 +173,18 @@ const labels = ['Very weak', 'Weak', 'Fair', 'Good', 'Strong']
   (inferred from source: pkg:src/components/MPasswordMeter.vue:33).
 - The bar never shows zero segments for a non-empty value; the weakest password still fills one (source: pkg:src/components/MPasswordMeter.vue:39).
 - `@score` also fires on creation (with `-1` for an empty value); initialize your ref to `-1` to avoid a flash of "enabled" logic
-  (source: pkg:src/components/MPasswordMeter.vue:48).
+  (source: pkg:src/components/MPasswordMeter.vue:50).
 - The meter has no two-way binding: pass the password with `value`, not `modelValue` (source: pkg:dist/api.json).
 - `labels` must have five entries; a shorter array leaves higher levels without a label (source: pkg:src/components/MPasswordMeter.vue:46).
 - Not announced to assistive technology (see Accessibility).
 
-- The root is `<div class="flex flex-col gap-1">`, so `class` and attributes fall through to it; the bar has no fixed width and takes the width of its container (source: pkg:src/components/MPasswordMeter.vue:52-60).
-- `value` is required and must be a string: `undefined` or `null` throws on `value.length`, so bind `password ?? ''` (source: pkg:src/components/MPasswordMeter.vue:13; pkg:src/components/MPasswordMeter.vue:37).
+- The root is `<div class="flex flex-col gap-1">`, so `class` and attributes fall through to it; the bar has no fixed width and takes the width of its container (source: pkg:src/components/MPasswordMeter.vue:54-62).
+- `value` is required and must be a string: `undefined` or `null` throws on `value.length`, so bind `password ?? ''` (source: pkg:src/components/MPasswordMeter.vue:14; pkg:src/components/MPasswordMeter.vue:37).
 - Hydration is safe: the markup is a pure function of `value`, `labels` and `minLength` (source: pkg:src/components/MPasswordMeter.vue:37-46).
 - A `minLength` of 8 awards the "long" points at 8 and 12 characters; a larger value (for example 12) moves them to 12 and 16, so lowering it makes weak passwords score higher (source: pkg:src/components/MPasswordMeter.vue:29-30).
 
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mpasswordmeter
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MPasswordMeter.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MPasswordMeter.vue
 - No example app in the docs registry uses it.

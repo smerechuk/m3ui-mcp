@@ -20,13 +20,13 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 
 ## Summary
 
-`getStraightPath(params)` returns the SVG path of a straight line between two points, with the label position at its middle and the angle for an arrowhead. It is the shape of an `MFlow` edge with `type: 'straight'` and the default for edges that touch `circle` nodes (source: pkg:src/composables/flowPaths.ts:40-45; pkg:src/components/MFlow.vue:645; pkg:src/components/MFlow.vue:685).
+`getStraightPath(params)` returns the SVG path of a straight line between two points, with the label position at its middle and the angle for an arrowhead. It is the shape of an `MFlow` edge with `type: 'straight'` and the default for edges that touch `circle` nodes (source: pkg:src/composables/flowPaths.ts:40-45; pkg:src/components/MFlow.vue:636; pkg:src/components/MFlow.vue:673).
 
 ## Usage
 
 - Use it for network graphs and mind maps where direction matters more than sides, or for the plain line in an exported SVG. In a plain `MFlow` set `type: 'straight'` (source: pkg:src/composables/useFlow.ts:73).
 - It reads only the two points: `sourcePosition` and `targetPosition` of the params are accepted (the type is shared) and ignored (source: pkg:src/composables/flowPaths.ts:41-45).
-- Edges that touch a `circle` node run center to center as straight lines unless they have a `type`, and are cut at the circles' rims (source: pkg:src/components/MFlow.vue:660-686).
+- Edges that touch a `circle` node run center to center as straight lines unless they have a `type`, and are cut at the circles' rims (source: pkg:src/components/MFlow.vue:648-674).
 - Import from `@m3ui-vue/m3ui-vue/flow`.
 
 ## Returns
@@ -36,7 +36,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function, safe on the server (source: pkg:src/composables/flowPaths.ts:1-3).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:69-71).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:82-84).
 
 ## Behavior
 
@@ -137,8 +137,8 @@ const d = getStraightPath({ sourceX: 0, sourceY: 0, targetX: 120, targetY: 80 })
 
 - A straight edge ignores node sides: it can run through the node it leaves or arrives at, because the points are the handles' positions, not the nodes' edges (inferred from source: pkg:src/composables/flowPaths.ts:41-45).
 - In a `#edge-<type>` slot the hit area follows `pathType`; set `pathType: 'straight'` for a straight slot edge (source: pkg:src/composables/useFlow.ts:75-79).
-- Opposite edges between the same two circles are drawn side by side with a 6 px offset; a single straight line would overlap (source: pkg:src/components/MFlow.vue:671-673).
+- Opposite edges between the same two circles are drawn side by side with a 6 px offset; a single straight line would overlap (source: pkg:src/components/MFlow.vue:659-661).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

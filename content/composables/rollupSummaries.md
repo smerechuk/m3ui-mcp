@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MGantt.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:488"
-  - "docs@5c4de07:src/pages/components/gantt/MGantt.vue"
-  - "docs@5c4de07:src/examples/roadmap/RoadmapExample.vue"
+  - "lib@cdd6293:CHANGELOG.md:1120"
+  - "docs@e5c48b9:src/pages/components/gantt/MGantt.vue"
+  - "docs@e5c48b9:src/examples/roadmap/RoadmapExample.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -26,14 +26,14 @@ Pure function that gives every summary task (one that has children through `pare
 
 ## Usage
 
-- `MGantt` already rolls summaries up for what it draws and for every array it emits, so you do not call this to feed the chart (source: pkg:src/components/MGantt.vue:146-147; pkg:src/components/MGantt.vue:156-158).
-- Use it when you show or store tasks outside the chart: a progress figure, a report, saving after an import, or before `criticalPath` on tasks that did not come from the chart (the roadmap demo rolls up before computing the finish) (source: docs@5c4de07:src/examples/roadmap/RoadmapExample.vue:47; docs@5c4de07:src/examples/roadmap/RoadmapExample.vue:59).
+- `MGantt` already rolls summaries up for what it draws and for every array it emits, so you do not call this to feed the chart (source: pkg:src/components/MGantt.vue:148-149; pkg:src/components/MGantt.vue:158-160).
+- Use it when you show or store tasks outside the chart: a progress figure, a report, saving after an import, or before `criticalPath` on tasks that did not come from the chart (the roadmap demo rolls up before computing the finish) (source: docs@e5c48b9:src/examples/roadmap/RoadmapExample.vue:47; docs@e5c48b9:src/examples/roadmap/RoadmapExample.vue:59).
 - A task is a summary when another task names it as `parentId`, or when its `type` is `'summary'` (source: pkg:src/composables/ganttSchedule.ts:75-81).
 
 ## Lifecycle and SSR
 
 - No Vue or DOM, safe on the server (source: pkg:src/composables/ganttSchedule.ts:1-4).
-- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:68-71).
+- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:81-84).
 
 ## Behavior
 
@@ -163,5 +163,5 @@ const phases = computed(() => {
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt.
 - Example apps that use it: `roadmap` (https://m3ui.dev/examples/roadmap).

@@ -10,15 +10,15 @@ nuxt: { autoImport: true, name: MBottomAppBar }
 related: [MToolbar, MFab, MIconButton, MNavigationBar, MShortNavigationBar, MTopAppBar]
 keywords: [bottom app bar, bottom bar, action bar, bottom actions, fab bar, flexible bottom app bar, docked toolbar, exit always, safe area]
 sources:
-  - "pkg:src/components/MBottomAppBar.vue:1-181"
-  - "pkg:src/__tests__/MBottomAppBar.test.ts:15-71"
-  - "pkg:src/components/MFab.vue:102-106"
-  - "pkg:src/components/MFab.vue:375-377"
-  - "pkg:src/components/MToolbar.vue:260"
+  - "pkg:src/components/MBottomAppBar.vue:1-252"
+  - "pkg:src/__tests__/MBottomAppBar.test.ts:15-103"
+  - "pkg:src/components/MFab.vue:163-167"
+  - "pkg:src/components/MFab.vue:701-703"
+  - "pkg:src/components/MToolbar.vue:490"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:720"
-  - "lib@9f843a3:CHANGELOG.md:738"
-  - "docs@5c4de07:src/pages/components/navigation/MBottomAppBar.vue"
+  - "lib@cdd6293:CHANGELOG.md:1352"
+  - "lib@cdd6293:CHANGELOG.md:1370"
+  - "docs@e5c48b9:src/pages/components/navigation/MBottomAppBar.vue"
   - "https://m3.material.io/components/app-bars/overview"
 verified: { by: "B4", at: "2026-11-26", method: "test-read" }
 ---
@@ -44,38 +44,38 @@ FAB at the end, in a standard 80px bar or Expressive's shorter flexible 64px bar
 ## Anatomy and variants
 
 - Standard: an `h-20` (80px) row on `surface-container` with `px-1 pt-1`; the actions share a `flex-1` area, the `#fab` slot sits
-  at the end, 12px from the top and 16px from the end edge (the library's `pt-2 pr-3` plus the row padding) (source: pkg:src/components/MBottomAppBar.vue:159-178).
-- `flexible` (Expressive's `FlexibleBottomAppBar`, `DockedToolbarTokens`): an `h-16` (64px) row with `px-4`, actions only: the template has no FAB slot for this variant (source: pkg:src/components/MBottomAppBar.vue:165-169; lib@9f843a3:CHANGELOG.md:720).
-- `arrangement` spreads the actions: `start` (standard bar's default), `between` (flexible default), `around`, `evenly`, and `fixed` (centred, 32px apart) (source: pkg:src/components/MBottomAppBar.vue:46-52; pkg:src/__tests__/MBottomAppBar.test.ts:16-24).
-- `color`: `surface` gives `surface-container`; `primary`, `secondary` and `tertiary` give that role's `-container` colour with its `on-…-container` text, a "vibrant" bar (source: pkg:src/components/MBottomAppBar.vue:39-44).
-- A bottom safe-area padding (`env(safe-area-inset-bottom)`) is added inside the bar, below its fixed height (source: pkg:src/components/MBottomAppBar.vue:161-163).
+  at the end, 12px from the top and 16px from the end edge (the library's `pt-2 pr-3` plus the row padding) (source: pkg:src/components/MBottomAppBar.vue:224-249).
+- `flexible` (Expressive's `FlexibleBottomAppBar`, `DockedToolbarTokens`): an `h-16` (64px) row with `px-4`, actions only: the template has no FAB slot for this variant (source: pkg:src/components/MBottomAppBar.vue:236-240; lib@cdd6293:CHANGELOG.md:1352).
+- `arrangement` spreads the actions: `start` (standard bar's default), `between` (flexible default), `around`, `evenly`, and `fixed` (centred, 32px apart) (source: pkg:src/components/MBottomAppBar.vue:61-67; pkg:src/__tests__/MBottomAppBar.test.ts:16-24).
+- `color`: `surface` gives `surface-container`; `primary`, `secondary` and `tertiary` give that role's `-container` colour with its `on-…-container` text, a "vibrant" bar (source: pkg:src/components/MBottomAppBar.vue:54-59).
+- A bottom safe-area padding (`env(safe-area-inset-bottom)`) is added inside the bar, below its fixed height (source: pkg:src/components/MBottomAppBar.vue:228-230).
 
 ## Behavior
 
-- An `MFab` anywhere inside the bar defaults to `secondary` and loses its shadow, as in M3 (the bar provides a flag the FAB reads); an explicit `color` on the FAB still wins, and a FAB outside the bar is unchanged (source: pkg:src/components/MBottomAppBar.vue:36-37; pkg:src/components/MFab.vue:102-106; pkg:src/components/MFab.vue:375-377; pkg:src/__tests__/MBottomAppBar.test.ts:26-35; lib@9f843a3:CHANGELOG.md:738).
-- `scrollBehavior="pinned"` (default) does nothing: the bar does not stick or float by itself, you place it (in a flex column below the scroller, or `fixed bottom-0`) (source: pkg:src/__tests__/MBottomAppBar.test.ts:64-70; pkg:src/components/MBottomAppBar.vue:138).
-- `exit-always` follows the scrolling element (`scrollTarget`: an element or selector; the window by default): scrolling down shrinks the bar's height from its top edge down to 0 by the scrolled delta, scrolling up grows it back, and a half-way bar snaps to the closer end 150 ms after scrolling stops, on the Fast spatial spring (source: pkg:src/__tests__/MBottomAppBar.test.ts:37-62; pkg:src/components/MBottomAppBar.vue:72-127).
-- The collapse changes the bar's own height, so it gives its space back to the layout: in a flex column the list grows. Over fixed positioning nothing reflows (inferred from source: pkg:src/components/MBottomAppBar.vue:70-75; pkg:src/components/MBottomAppBar.vue:160).
-- The scroll listener attaches after mount and when `scrollBehavior` or `scrollTarget` change (source: pkg:src/components/MBottomAppBar.vue:136-156).
-- Not ported: dragging the bar and fling decay (native momentum is used); the bar is not turned off under a screen reader (source: lib@9f843a3:CHANGELOG.md:720).
+- An `MFab` anywhere inside the bar defaults to `secondary` and loses its shadow, as in M3 (the bar provides a flag the FAB reads); an explicit `color` on the FAB still wins, and a FAB outside the bar is unchanged (source: pkg:src/components/MBottomAppBar.vue:51-52; pkg:src/components/MFab.vue:163-167; pkg:src/components/MFab.vue:701-703; pkg:src/__tests__/MBottomAppBar.test.ts:26-35; lib@cdd6293:CHANGELOG.md:1370).
+- `scrollBehavior="pinned"` (default) does nothing: the bar does not stick or float by itself, you place it (in a flex column below the scroller, or `fixed bottom-0`) (source: pkg:src/__tests__/MBottomAppBar.test.ts:96-102; pkg:src/components/MBottomAppBar.vue:195).
+- `exit-always` follows the scrolling element (`scrollTarget`: an element or selector; the window by default): scrolling down shrinks the bar's height from its top edge down to 0 by the scrolled delta, scrolling up grows it back, and a half-way bar snaps to the closer end 150 ms after scrolling stops, on the Fast spatial spring (source: pkg:src/__tests__/MBottomAppBar.test.ts:37-62; pkg:src/components/MBottomAppBar.vue:89-160).
+- The collapse changes the bar's own height, so it gives its space back to the layout: in a flex column the list grows. Over fixed positioning nothing reflows (inferred from source: pkg:src/components/MBottomAppBar.vue:87-92; pkg:src/components/MBottomAppBar.vue:225).
+- The scroll listener attaches after mount and when `scrollBehavior` or `scrollTarget` change (source: pkg:src/components/MBottomAppBar.vue:193-221).
+- Not ported: dragging the bar and fling decay (native momentum is used); the bar is not turned off under a screen reader (source: lib@cdd6293:CHANGELOG.md:1352).
 
 ## Styling
 
-- Container and text colours are the `-container` roles, not the plain ones `MAppBar` uses; pick `color` rather than a background class, which would fight the colour of the root (source: pkg:src/components/MBottomAppBar.vue:39-44; pkg:src/components/MBottomAppBar.vue:160).
-- The root is `w-full shrink-0 overflow-hidden`: it clips anything that spills out of the bar, such as a FAB menu opening upward, a tooltip or a badge outside the box (source: pkg:src/components/MBottomAppBar.vue:160).
+- Container and text colours are the `-container` roles, not the plain ones `MAppBar` uses; pick `color` rather than a background class, which would fight the colour of the root (source: pkg:src/components/MBottomAppBar.vue:54-59; pkg:src/components/MBottomAppBar.vue:225).
+- The root is `w-full shrink-0 overflow-hidden`: it clips anything that spills out of the bar, such as a FAB menu opening upward, a tooltip or a badge outside the box (source: pkg:src/components/MBottomAppBar.vue:225).
 - Height, paddings and the FAB offsets are M3 tokens; adjust the FAB's look through the FAB, not the bar.
 - The bar has no border or shadow of its own.
 
 ## Accessibility
 
 - The root is a `<div>` with no landmark, no `role="toolbar"` and no `aria-label` (searched the template). If the actions are a toolbar for the screen, wrap the bar in a `<nav>` or give the root `role="toolbar"` and `aria-label` through attributes (which land on the root).
-- Name every icon-only action (`MIconButton.label`). A FAB with `MFab.label` and `expanded` set to false is icon-only and gets that label as `aria-label` (source: pkg:src/components/MFab.vue:377).
+- Name every icon-only action (`MIconButton.label`). A FAB with `MFab.label` and `expanded` set to false is icon-only and gets that label as `aria-label` (source: pkg:src/components/MFab.vue:703).
 - Contrast pairs come from the colour roles (`on-…-container` on `…-container`).
-- A bar that collapses while scrolling takes its actions with it: keep every action reachable another way (the screen's top bar, a menu) (inferred from source: pkg:src/components/MBottomAppBar.vue:70-75).
+- A bar that collapses while scrolling takes its actions with it: keep every action reachable another way (the screen's top bar, a menu) (inferred from source: pkg:src/components/MBottomAppBar.vue:87-92).
 
 ## SSR / Nuxt
 
-Renders the same on server and client; scrolling code is attached after mount and the target lookup returns `null` without a window (source: pkg:src/components/MBottomAppBar.vue:129-134; pkg:src/components/MBottomAppBar.vue:154). Auto-imported as `<MBottomAppBar>`.
+Renders the same on server and client; scrolling code is attached after mount and the target lookup returns `null` without a window (source: pkg:src/components/MBottomAppBar.vue:186-191; pkg:src/components/MBottomAppBar.vue:219). Auto-imported as `<MBottomAppBar>`.
 
 ## Examples
 
@@ -168,15 +168,15 @@ const props = defineProps<{ canUndo: boolean }>()
 
 ## Pitfalls
 
-- With `flexible` the `#fab` slot is never rendered; put the primary action in the default slot or use the standard bar (source: pkg:src/components/MBottomAppBar.vue:166-177).
-- The bar is not positioned for you. A page that renders it after the list in normal flow shows it at the end of the content, not at the screen bottom; use a flex column with a scrolling `main` or `fixed bottom-0` (inferred from source: pkg:src/components/MBottomAppBar.vue:160).
-- `overflow-hidden` clips an `MFabMenu` or any overlay that opens upward from inside the bar; render such overlays outside the bar (inferred from source: pkg:src/components/MBottomAppBar.vue:160).
-- `scrollTarget` as a selector is resolved when the bar mounts: the element must already exist (source: pkg:src/components/MBottomAppBar.vue:129-143).
-- A `fixed` bar over scrolling content hides the last rows: add bottom padding equal to the bar's height to the content (inferred from source: pkg:src/components/MBottomAppBar.vue:165).
-- A collapsed bar has height 0 but its content is still in the DOM and focusable (no `inert` is set), so keyboard users can focus invisible actions (inferred from source: pkg:src/components/MBottomAppBar.vue:72-76); `MToolbar` does set `inert` on what it hides (source: pkg:src/components/MToolbar.vue:260).
+- With `flexible` the `#fab` slot is never rendered; put the primary action in the default slot or use the standard bar (source: pkg:src/components/MBottomAppBar.vue:237-248).
+- The bar is not positioned for you. A page that renders it after the list in normal flow shows it at the end of the content, not at the screen bottom; use a flex column with a scrolling `main` or `fixed bottom-0` (inferred from source: pkg:src/components/MBottomAppBar.vue:225).
+- `overflow-hidden` clips an `MFabMenu` or any overlay that opens upward from inside the bar; render such overlays outside the bar (inferred from source: pkg:src/components/MBottomAppBar.vue:225).
+- `scrollTarget` as a selector is resolved when the bar mounts: the element must already exist (source: pkg:src/components/MBottomAppBar.vue:186-203).
+- A `fixed` bar over scrolling content hides the last rows: add bottom padding equal to the bar's height to the content (inferred from source: pkg:src/components/MBottomAppBar.vue:236).
+- A collapsed bar has height 0 but its content is still in the DOM and focusable (no `inert` is set), so keyboard users can focus invisible actions (inferred from source: pkg:src/components/MBottomAppBar.vue:89-93); `MToolbar` does set `inert` on what it hides (source: pkg:src/components/MToolbar.vue:490).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/navigation/MBottomAppBar.vue
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/navigation/MBottomAppBar.vue
 - Site: https://m3ui.dev/components/navigation/mbottomappbar (Markdown: https://m3ui.dev/components/navigation/mbottomappbar.md)
 - Not used by any of the 24 example apps (inferred from a search of `src/examples` at docs@5c4de07).

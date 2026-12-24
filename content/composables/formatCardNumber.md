@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/MCreditCardInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/inputs/MCreditCardInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -24,8 +24,8 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Usage
 
-- Use it to display a stored (digits-only) number or to format a text field as the user types; `MCreditCardInput` keeps digits only in its value and shows them through this function (source: pkg:src/__tests__/MCreditCardInput.test.ts:47-54; pkg:src/components/MCreditCardInput.vue:81).
-- It does not shorten the number: cap the length yourself with the network's `lengths` from `detectCardBrand` (source: pkg:src/composables/cardBrand.ts:74-82; pkg:src/components/MCreditCardInput.vue:140).
+- Use it to display a stored (digits-only) number or to format a text field as the user types; `MCreditCardInput` keeps digits only in its value and shows them through this function (source: pkg:src/__tests__/MCreditCardInput.test.ts:47-54; pkg:src/components/MCreditCardInput.vue:83).
+- It does not shorten the number: cap the length yourself with the network's `lengths` from `detectCardBrand` (source: pkg:src/composables/cardBrand.ts:74-82; pkg:src/components/MCreditCardInput.vue:142).
 - The library has no masking helper: to show only the last digits, split the formatted result into groups, as in the advanced example (inferred from source: pkg:src/composables/cardBrand.ts:74-83).
 
 ## Returns
@@ -34,7 +34,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous; no browser APIs. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:205; nuxt:dist/module.mjs:67-71).
+Pure and synchronous; no browser APIs. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:323; nuxt:dist/module.mjs:80-84).
 
 ## Behavior
 
@@ -105,11 +105,11 @@ const brand = computed(() => detectCardBrand(props.number).name)
 
 ## Pitfalls
 
-- The caret jumps when you rewrite an input's value on every keystroke; `MCreditCardInput` restores it with its own logic. For a hand-made field format on blur, or accept the jump (inferred from source: pkg:src/components/MCreditCardInput.vue:140-142).
+- The caret jumps when you rewrite an input's value on every keystroke; `MCreditCardInput` restores it with its own logic. For a hand-made field format on blur, or accept the jump (inferred from source: pkg:src/components/MCreditCardInput.vue:142-144).
 - Gaps depend on the network, which depends on the prefix: the first digits of a number the library cannot place are grouped 4-4-4-4 (source: pkg:src/composables/cardBrand.ts:43).
 - Do not store the formatted string: keep digits only (what `MCreditCardInput` does) and format for display (source: pkg:src/__tests__/MCreditCardInput.test.ts:47-54).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:80-84).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@9f843a3:CHANGELOG.md:320).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@cdd6293:CHANGELOG.md:952).

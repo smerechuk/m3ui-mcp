@@ -12,10 +12,10 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:342-358"
   - "pkg:src/composables/drawGeometry.ts:381-388"
   - "pkg:src/__tests__/drawGeometry.test.ts:50-57"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
-  - "pkg:src/components/MDrawCanvas.vue:622-624"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
+  - "pkg:src/components/MDrawCanvas.vue:620-622"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -27,7 +27,7 @@ One drawing item (stroke, shape or text) as an SVG markup string, with colours, 
 
 - Signature: `itemSvg(item, fontFamily = 'sans-serif'): string`. The result is a fragment (`<path>`, `<path><path>` or `<text>`), not a standalone document: put it inside an `<svg>` (source: pkg:src/composables/drawGeometry.ts:344-357).
 - Use it for thumbnails, custom exports, or to render selected items differently. To produce a whole file use `toDrawSvg`.
-- Pass the CSS font family that the text should use (the canvas passes the computed `font-family` of its root); `sans-serif` is the default (source: pkg:src/components/MDrawCanvas.vue:622-624).
+- Pass the CSS font family that the text should use (the canvas passes the computed `font-family` of its root); `sans-serif` is the default (source: pkg:src/components/MDrawCanvas.vue:620-622).
 
 ## Returns
 
@@ -35,7 +35,7 @@ A markup string. Insert it with `v-html` inside an `<svg>` or concatenate it int
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server and during SSR. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM; safe on the server and during SSR. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -134,4 +134,4 @@ const markup = itemSvg(label) // "A &amp; B" is escaped
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@9f843a3:CHANGELOG.md:497).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@cdd6293:CHANGELOG.md:1129).

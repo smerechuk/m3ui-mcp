@@ -16,19 +16,19 @@ sources:
   - "pkg:src/components/MMapMeasure.vue:1-458"
   - "pkg:src/composables/_mapGeometry.ts:1-75"
   - "pkg:src/composables/useMap.ts:38-42"
-  - "pkg:src/composables/_useEscapeStack.ts:1-35"
-  - "pkg:src/composables/useThemeTokens.ts:59-108"
-  - "pkg:src/composables/useLocale.ts:265-269"
+  - "pkg:src/composables/_useEscapeStack.ts:1-51"
+  - "pkg:src/composables/useThemeTokens.ts:63-116"
+  - "pkg:src/composables/useLocale.ts:403-407"
   - "pkg:src/__tests__/MMapTools.test.ts:41-183"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:566"
-  - "lib@9f843a3:CHANGELOG.md:575"
-  - "lib@9f843a3:CHANGELOG.md:676"
-  - "docs@5c4de07:src/pages/components/map/MMapMeasure.vue"
-  - "docs@5c4de07:src/examples/orvian/OrvianExample.vue:80"
-  - "docs@5c4de07:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:16"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:1198"
+  - "lib@cdd6293:CHANGELOG.md:1207"
+  - "lib@cdd6293:CHANGELOG.md:1308"
+  - "docs@e5c48b9:src/pages/components/map/MMapMeasure.vue"
+  - "docs@e5c48b9:src/examples/orvian/OrvianExample.vue:80"
+  - "docs@e5c48b9:src/examples/registry.ts:153"
   - "pkg:src/components/MMapIdentify.vue:47"
 verified:
   by: "R2"
@@ -74,13 +74,13 @@ verified:
 
 ## Accessibility
 
-- Control buttons carry localized `title` (adopted into M3 tooltips and `aria-label` by `MMap`) and `aria-pressed` states (`t.mapMeasureDistance`, `t.mapMeasureArea`, `t.mapClearMeasurements`), and each measurement delete chip button has `aria-label` and `title` (`t.mapDeleteMeasurement`) with a visible focus outline (`focus-visible:outline-2 focus-visible:outline-on-primary`) (source: pkg:src/components/MMapMeasure.vue:413-454; pkg:src/composables/useLocale.ts:265-269).
+- Control buttons carry localized `title` (adopted into M3 tooltips and `aria-label` by `MMap`) and `aria-pressed` states (`t.mapMeasureDistance`, `t.mapMeasureArea`, `t.mapClearMeasurements`), and each measurement delete chip button has `aria-label` and `title` (`t.mapDeleteMeasurement`) with a visible focus outline (`focus-visible:outline-2 focus-visible:outline-on-primary`) (source: pkg:src/components/MMapMeasure.vue:413-454; pkg:src/composables/useLocale.ts:403-407).
 - Keyboard shortcuts `Enter` and `Escape` finish the active draft; vertex addition and editing are pointer/touch interactions (source: pkg:src/components/MMapMeasure.vue:224-227; pkg:src/components/MMapMeasure.vue:324-366).
 
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapMeasure` calls `useMap()` without arguments, which throws outside `<MMap>`, while inside `<MMap>` it never mounts on the server because `<MMap>` gates its slot on a v-if over the map instance (source: pkg:src/components/MMapMeasure.vue:44; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapMeasure>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
+- Nuxt auto-imports `<MMapMeasure>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:16; nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -217,5 +217,5 @@ const activeMode = ref<'distance' | 'area' | null>(null)
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/map/MMapMeasure.vue and https://m3ui.dev/components/map/mmapmeasure
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/map/MMapMeasure.vue and https://m3ui.dev/components/map/mmapmeasure
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

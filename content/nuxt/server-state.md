@@ -5,12 +5,12 @@ summary: "useM3Toast, useM3Notification, useM3PageProgress and the effect compos
 keywords: [nuxt, nuxt module, m3ui nuxt, ssr, shared state, cross-request, toast, notification, page progress, middleware, plugin, import.meta.client, onmounted, usefetch, page:start]
 options: [composables]
 sources:
-  - "pkg:src/composables/useToast.ts:25-41"
-  - "pkg:src/composables/useToast.ts:59-91"
-  - "pkg:src/composables/useNotification.ts:23-37"
+  - "pkg:src/composables/useToast.ts:26-44"
+  - "pkg:src/composables/useToast.ts:61-90"
+  - "pkg:src/composables/useNotification.ts:24-40"
   - "pkg:src/composables/usePageProgress.ts:3-23"
   - "pkg:src/components/MPageProgress.vue:34-44"
-  - "pkg:src/composables/_ssrState.ts:26-41"
+  - "pkg:src/composables/_ssrState.ts:40-55"
   - "https://nuxt.com/docs/api/advanced/hooks"
 verified:
   by: "nuxt-coverage"
@@ -22,7 +22,7 @@ verified:
 
 ## Summary
 
-A few composables keep their state in module-level variables, so on a Node server one list is shared by every request. The theme composables handle this themselves (they report the request's initial state on the server; source: pkg:src/composables/_ssrState.ts:26-41). The message and progress composables do not: calling their actions while the server renders a page pushes into the shared list and starts server timers, and the next request's HTML may render it. Show messages and drive progress from the browser only.
+A few composables keep their state in module-level variables, so on a Node server one list is shared by every request. The theme composables handle this themselves (they report the request's initial state on the server; source: pkg:src/composables/_ssrState.ts:40-55). The message and progress composables do not: calling their actions while the server renders a page pushes into the shared list and starts server timers, and the next request's HTML may render it. Show messages and drive progress from the browser only.
 
 ## Details
 
@@ -30,8 +30,8 @@ A few composables keep their state in module-level variables, so on a Node serve
 
 | Nuxt name | Module-level state | What happens on the server |
 |---|---|---|
-| `useM3Toast` | `toasts`, `timers`, `nextId` (source: pkg:src/composables/useToast.ts:25-30) | `show()` skips mounting the host (no `document`) but still pushes the toast and starts its `setTimeout` (source: pkg:src/composables/useToast.ts:34-41; pkg:src/composables/useToast.ts:59-91) |
-| `useM3Notification` | `notifications`, `timers` (source: pkg:src/composables/useNotification.ts:23-37) | same arrangement as toasts |
+| `useM3Toast` | `toasts`, `timers`, `nextId` (source: pkg:src/composables/useToast.ts:26-33) | `show()` skips mounting the host (no `document`) but still pushes the toast and starts its `setTimeout` (source: pkg:src/composables/useToast.ts:37-44; pkg:src/composables/useToast.ts:61-90) |
+| `useM3Notification` | `notifications`, `timers` (source: pkg:src/composables/useNotification.ts:24-40) | same arrangement as toasts |
 | `useM3PageProgress` | `progress`, `isActive`, timers (source: pkg:src/composables/usePageProgress.ts:3-7) | `start()` sets `isActive` and an interval that only `set()` or `done()` clears (source: pkg:src/composables/usePageProgress.ts:15-23) |
 
 Calling `useM3Toast()` itself in `setup` is safe; it only returns the shared helpers. The problem is calling `success()`, `error()`, `start()` and the like while the server renders.

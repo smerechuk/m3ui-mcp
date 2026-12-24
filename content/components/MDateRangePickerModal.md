@@ -2,10 +2,7 @@
 name: MDateRangePickerModal
 category: inputs
 entry: "@m3ui-vue/m3ui-vue"
-m3:
-  component: "Date pickers"
-  url: "https://m3.material.io/components/date-pickers/overview"
-  expressive: false
+m3: null
 since: null
 ssr: ok
 peerDependencies: []
@@ -13,199 +10,133 @@ nuxt: { autoImport: true, name: MDateRangePickerModal }
 related: [MDateRangePicker, MDatePickerModal, MDatePicker, MAvailabilityCalendar, MDialog]
 keywords: [date range modal, modal range picker, dialog date range, period dialog]
 sources:
-  - "pkg:src/components/MDateRangePickerModal.vue:18-46"
-  - "pkg:src/components/MDateRangePickerModal.vue:60-145"
-  - "pkg:src/components/MDateRangePickerModal.vue:149-247"
-  - "pkg:src/components/MDialog.vue:57-73"
-  - "pkg:src/composables/_useCalendarMonth.ts:24-103"
-  - "pkg:src/composables/useLocale.ts:699"
-  - "pkg:src/composables/useLocale.ts:726-730"
-  - "pkg:src/__tests__/pickerModals.test.ts:20-66"
-  - "pkg:src/__tests__/calendarMonth.test.ts:148-162"
-  - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:287"
-  - "lib@9f843a3:CHANGELOG.md:652-653"
-  - "docs@5c4de07:src/pages/components/inputs/MDateRangePickerModal.vue"
-  - "https://m3.material.io/components/date-pickers/overview"
-  - "pkg:src/components/_MYearGrid.vue:43-53"
-  - "https://nuxt.com/docs/4.x/api/components/teleports"
-verified: { by: "R2", at: "2026-12-02", method: "source-read" }
+  - "pkg:src/components/MDateRangePickerModal.vue"
+  - "docs@e5c48b9:src/pages/components/inputs/MDateRangePickerModal.vue"
+verified: { by: "draft-cards", at: "2026-12-24", method: "demo-read" }
 ---
 
 ## Summary
 
-A centered modal date range picker built on `MDialog` (`bare`), holding draft `start` and `end` dates inside clickable header cards until both endpoints are selected and confirmed with OK (source: pkg:src/components/MDateRangePickerModal.vue:1-8; pkg:src/components/MDateRangePickerModal.vue:149-247).
-
-## Usage
-
-### When to use
-
-- Picking a date range from a chip, filter button, or mobile screen where an explicit draft-and-confirm dialog prevents half-picked ranges from triggering data fetches (source: pkg:src/components/MDateRangePickerModal.vue:135-140; pkg:src/components/MDateRangePickerModal.vue:150).
-
-### When not to use
-
-- Inline form fields where the chosen period stays visible inside an outlined input: use `MDateRangePicker`.
-- Overnight stays with per-night pricing, unavailable nights, and min/max stay validation: use `MAvailabilityCalendar`.
-- Single dates (with optional keyboard text entry): use `MDatePickerModal`.
-- M3 guidance: https://m3.material.io/components/date-pickers/overview
-
-## Anatomy and variants
-
-- Built on `MDialog` (`MDialog.bare`, max width 360px), inheriting scrim click dismissal, Escape stack, and scroll lock (source: pkg:src/components/MDateRangePickerModal.vue:149-150; pkg:src/__tests__/pickerModals.test.ts:20-66).
-- Header: `title` (or `selectRange`) above two side-by-side endpoint cards (`pickStart` and `pickEnd`) showing formatted dates (`month: 'short', day: 'numeric'` or `'—'`); the active endpoint uses `bg-primary-container text-on-primary-container` (source: pkg:src/components/MDateRangePickerModal.vue:126-130; pkg:src/components/MDateRangePickerModal.vue:152-175).
-- Calendar: month/year button + prev/next month arrows (hidden while the year grid is open), Monday-first 6-week day grid with `bg-primary` endpoints and `bg-primary/12` in-range highlight, and overlaid 3-column year grid (`yearRange` default `1900`–`2100`) (source: pkg:src/components/MDateRangePickerModal.vue:180-239; pkg:src/composables/_useCalendarMonth.ts:50-90).
-- Footer: `Cancel` and `OK` text `MButton`s; `OK` is disabled until both `start` and `end` are set (source: pkg:src/components/MDateRangePickerModal.vue:242-245).
-
-## Behavior
-
-- **Draft state**: when `show` becomes `true`, `start` and `end` copy from `modelValue`, picking mode becomes `'end'` if `start` exists without `end` (otherwise `'start'`), the year picker closes, and the calendar jumps to `start` or today (source: pkg:src/components/MDateRangePickerModal.vue:66-76).
-- **Selecting endpoints**: clicking a day in `'start'` mode sets `start`, clears `end`, and switches to `'end'`; in `'end'` mode, clicking a day earlier than `start` restarts `start` (clearing `end`), while clicking a day `>= start` sets `end` and switches back to `'start'` without closing (source: pkg:src/components/MDateRangePickerModal.vue:100-115).
-- **Header card switching and hover preview**: clicking the start card activates start picking; clicking the end card activates end picking only when `start` is already chosen. Hovering in `'end'` mode previews the range band (source: pkg:src/components/MDateRangePickerModal.vue:117-123; pkg:src/components/MDateRangePickerModal.vue:157-173; pkg:src/components/MDateRangePickerModal.vue:222).
-- **Confirm and cancel**: clicking `OK` emits `update:modelValue` with `{ start, end }` and `update:show` with `false`; Cancel, Escape, or scrim click closes without emitting `update:modelValue` (source: pkg:src/components/MDateRangePickerModal.vue:133-145; pkg:src/__tests__/pickerModals.test.ts:37-52).
-
-## Styling
-
-- Uses `MDialog`'s `surface-container-high` surface (max width 360px), `primary-container` for the active endpoint header card, `primary` for selected endpoint days, `primary/12` for in-range/preview days, and `outline-variant` divider (source: pkg:src/components/MDateRangePickerModal.vue:150-220).
-
-## Accessibility
-
-- Exposes `role="dialog"`, `aria-modal="true"`, and `aria-label` from `title || locale.selectRange` via `MDialog` (source: pkg:src/components/MDateRangePickerModal.vue:150; pkg:src/__tests__/pickerModals.test.ts:27-35).
-- The month/year button (`aria-expanded`, `aria-live="polite"`) and year grid (`role="radiogroup"`, arrow keys) match `MDatePickerModal` (source: pkg:src/components/MDateRangePickerModal.vue:182-237; pkg:src/__tests__/calendarMonth.test.ts:148-162).
-- Gap: the two header endpoint cards are clickable `<div>` elements with no `tabindex` or role, so keyboard users cannot switch between start and end cards directly (source: pkg:src/components/MDateRangePickerModal.vue:157-173).
-- The day cells are plain `<button>`s named only by the day number: no full-date `aria-label`, no `aria-pressed`, no arrow-key navigation between days, and nothing announces the range band; only the year grid has arrow keys (source: pkg:src/components/MDateRangePickerModal.vue:203-226; pkg:src/components/_MYearGrid.vue:43-53).
-- Neither `MDialog` nor the picker moves focus into the dialog on open or restores it on close; only opening the year grid focuses a year (source: pkg:src/components/MDialog.vue:129-151; pkg:src/components/_MYearGrid.vue:33-41).
-
-## SSR / Nuxt
-
-- Auto-imported as `<MDateRangePickerModal>` in Nuxt. Passes SSR rendering both closed and with `show: true` without touching browser globals before mount (source: pkg:src/__tests__/ssr.test.ts:54-82).
-- **Hydration risk checked: not a problem while closed.** Setup calls `new Date()` (`viewDate`, `todayIso`) and the calendar uses `Intl`, but `MDialog` renders its content only with v-if="modelValue" inside `<Teleport to="body">`, so a closed picker outputs no markup that could differ between server and client (source: pkg:src/components/MDateRangePickerModal.vue:64; pkg:src/components/MDateRangePickerModal.vue:98; pkg:src/components/MDialog.vue:159-164). Keep `show` false on the server and set it from a click or `onMounted`.
-- With `show` already `true` during SSR the grid (today's circle, month on view) comes from the server's clock and is teleported to `body`, outside the app's own markup, and `start`/`end` are not filled from `modelValue` (the watcher is not `immediate`); open it after mount (source: pkg:src/components/MDateRangePickerModal.vue:66-76; pkg:src/components/MDialog.vue:158-164).
-
-- **Nuxt and `Teleport to="body"`**: Nuxt documents SSR support for teleports to the #teleports target only, and expects `<ClientOnly>` for other targets such as `body` (source: https://nuxt.com/docs/4.x/api/components/teleports). While the teleported part is closed (v-if) there is nothing to hydrate, but if a hydration warning ever names the teleport (for example after opening it before hydration finishes), wrap the component in `<ClientOnly>`.
+**Deprecated since 2.0.0: use MDateRangePicker with `mode="modal"`, or MDateRangePickerInline inside an MDialog. Kept working until it is removed in a later major.** A modal date range picker, Compose's `DateRangePicker` in a dialog as its DateRangePickerSample lays it out: a row with close and Save over the picker (the header leaves its 60dp to that row), then the month grid with the range highlighted or, with the header's toggle (or `displayMode="input"`), the two dates typed in the locale's order. Adaptive by default (`fullscreen="auto"`): full screen on a phone-sized window, as the sample's `fillMaxSize` (M3's full-screen range picker), and a centered dialog 360px wide and at most 568dp tall (DatePickerModalTokens.ContainerHeight) while picking on a wider one. The rule is MDC-Android's MaterialDatePicker (RangeDateSelector.getDefaultThemeResId): full screen while the window's shorter side is at most 480dp (`mtrl_calendar_maximum_default_fullscreen_minor_axis`), switching live as the window is resized. `:fullscreen="true"`/`"false"` force one. For a field that opens it, use MDateRangePicker; for the picker laid out in the page, MDateRangePickerInline (the same insides).
 
 ## Examples
 
-### Minimal
+### Date Range Picker Modal
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MButton, MDateRangePickerModal } from '@m3ui-vue/m3ui-vue'
+import { MButton, MDateRangePickerModal, type DateRange } from '@m3ui-vue/m3ui-vue'
 
 const show = ref(false)
-const range = ref<{ start: string | null; end: string | null }>({ start: null, end: null })
+const range = ref<DateRange>({ start: null, end: null })
 </script>
 
 <template>
-  <MButton @click="show = true">Pick a period</MButton>
+  <div class="flex items-center gap-4">
+    <MButton @click="show = true">Pick range</MButton>
+    <span v-if="range.start" class="text-body-medium text-on-surface-variant">
+      {{ range.start }} → {{ range.end ?? '...' }}
+    </span>
+  </div>
   <MDateRangePickerModal v-model="range" v-model:show="show" />
 </template>
 ```
 
-### Typical: filter chip opening the modal with bounded dates
-
-```vue
-<script setup lang="ts">
-import { computed, ref } from 'vue'
-import { MChip, MDateRangePickerModal } from '@m3ui-vue/m3ui-vue'
-
-const show = ref(false)
-const range = ref<{ start: string | null; end: string | null }>({
-  start: '2026-11-20',
-  end: '2026-11-27',
-})
-const label = computed(() =>
-  range.value.start && range.value.end ? `${range.value.start} → ${range.value.end}` : 'Period',
-)
-</script>
-
-<template>
-  <MChip
-    type="filter"
-    icon="date_range"
-    :selected="Boolean(range.start && range.end)"
-    @click="show = true"
-  >
-    {{ label }}
-  </MChip>
-  <MDateRangePickerModal
-    v-model="range"
-    v-model:show="show"
-    title="Summary period"
-    min="2026-01-01"
-    max="2026-12-31"
-    locale="de-DE"
-  />
-</template>
-```
-
-### Advanced: planning a stocktake window across months
+### Typing the range
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MButton, MDateRangePickerModal } from '@m3ui-vue/m3ui-vue'
+import { MButton, MDateRangePickerModal, type DateRange } from '@m3ui-vue/m3ui-vue'
 
 const show = ref(false)
-const stocktake = ref<{ start: string | null; end: string | null }>({ start: null, end: null })
+const range = ref<DateRange>({ start: null, end: null })
+</script>
 
-function reset() {
-  stocktake.value = { start: null, end: null }
+<template>
+  <div class="flex items-center gap-4">
+    <MButton @click="show = true">Type a range</MButton>
+    <span v-if="range.start" class="text-body-medium text-on-surface-variant">
+      {{ range.start }} → {{ range.end ?? '...' }}
+    </span>
+  </div>
+  <MDateRangePickerModal v-model="range" v-model:show="show" display-mode="input" />
+</template>
+```
+
+### Adding Multi-day Events
+
+```vue
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { MButton, MDateRangePickerModal, MScheduler, MSegmentedButton, MSelect, MTextField } from '@m3ui-vue/m3ui-vue'
+import type { DateRange, SchedulerEvent } from '@m3ui-vue/m3ui-vue'
+
+// Dates relative to this week, so every demo shows something whenever you open the page.
+const pad = (n: number) => String(n).padStart(2, '0')
+const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+const monday = (() => {
+  const d = new Date()
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7))
+  return d
+})()
+/** Day `offset` of this week (0 = Monday), as a date or a date-time. */
+function day(offset: number, time?: string) {
+  const d = new Date(monday)
+  d.setDate(d.getDate() + offset)
+  return time ? `${iso(d)}T${time}` : iso(d)
+}
+
+const events = ref<SchedulerEvent[]>([
+  { id: 'trip', title: 'Trip to Lisbon', start: day(4), end: day(8), allDay: true, color: 'tertiary' },
+  { id: 'hackathon', title: 'Hackathon', start: day(1, '18:00'), end: day(2, '14:00'), color: 'error' },
+])
+const title = ref('Conference')
+const range = ref<DateRange>({ start: day(2), end: day(4) })
+const picking = ref(false)
+const kind = ref<'allDay' | 'timed'>('allDay')
+const hourOptions = Array.from({ length: 15 }, (_, i) => ({ label: `${pad(i + 7)}:00`, value: i + 7 }))
+const from = ref(9)
+const to = ref(17)
+const date = ref(day(0))
+const rangeLabel = computed(() => {
+  const f = (d: string | null) => (d ? new Date(`${d}T00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : '…')
+  return `${f(range.value.start)} – ${f(range.value.end)}`
+})
+const canAdd = computed(() => !!range.value.start && !!range.value.end)
+function add() {
+  const { start, end } = range.value
+  if (!start || !end) return
+  const event: SchedulerEvent =
+    kind.value === 'allDay'
+      ? { id: `long-${Date.now()}`, title: title.value || 'Untitled', start, end, allDay: true, color: 'secondary' }
+      : { id: `long-${Date.now()}`, title: title.value || 'Untitled', start: `${start}T${pad(from.value)}:00`, end: `${end}T${pad(to.value)}:00`, color: 'primary' }
+  events.value = [...events.value, event]
+  date.value = start
 }
 </script>
 
 <template>
-  <div class="flex items-center gap-2">
-    <MButton variant="tonal" icon="inventory_2" @click="show = true">
-      {{ stocktake.start ? `${stocktake.start} – ${stocktake.end}` : 'Schedule a stocktake' }}
-    </MButton>
-    <MButton v-if="stocktake.start" variant="text" @click="reset">Clear</MButton>
+  <div class="flex w-full flex-col gap-4">
+    <div class="flex flex-wrap items-end gap-3">
+      <MTextField v-model="title" label="Title" class="w-48" />
+      <MButton variant="outlined" icon="date_range" @click="picking = true">{{ rangeLabel }}</MButton>
+      <MDateRangePickerModal v-model="range" v-model:show="picking" title="Event dates" />
+      <MSegmentedButton v-model="kind" :options="[{ value: 'allDay', label: 'All day' }, { value: 'timed', label: 'Timed' }]" density="compact" />
+      <template v-if="kind === 'timed'">
+        <MSelect v-model="from" :options="hourOptions" label="Starts" class="w-28" />
+        <MSelect v-model="to" :options="hourOptions" label="Ends" class="w-28" />
+      </template>
+      <MButton icon="add" :disabled="!canAdd" @click="add">Add</MButton>
+    </div>
+    <MScheduler v-model:date="date" :events="events" :start-hour="8" :end-hour="20" :hour-height="40" class="h-[480px]" @event-click="(e) => (events = events.filter((x) => x.id !== e.id))" />
+    <p class="text-body-small text-on-surface-variant">Click an event to remove it.</p>
   </div>
-  <MDateRangePickerModal
-    v-model="stocktake"
-    v-model:show="show"
-    title="Stocktake dates"
-    min="2026-11-27"
-    :year-range="[2026, 2028]"
-    locale="de-DE"
-  />
 </template>
 ```
-
-### Scenario: mobile shift-report period selector in Nuxt
-
-```vue
-<!-- nuxt -->
-<script setup lang="ts">
-const open = ref(false)
-const range = ref<{ start: string | null; end: string | null }>({
-  start: '2026-11-21',
-  end: '2026-11-27',
-})
-</script>
-
-<template>
-  <MButton size="md" variant="outlined" icon="date_range" @click="open = true">
-    {{ range.start && range.end ? `${range.start} → ${range.end}` : 'Pick a range' }}
-  </MButton>
-  <MDateRangePickerModal
-    v-model="range"
-    v-model:show="open"
-    title="Shift report range"
-    locale="de-DE"
-  />
-</template>
-```
-
-## Pitfalls
-
-- `MDateRangePickerModal` has no text-input mode (unlike `MDatePickerModal`) and no `pickStartText`/`pickEndText`/`prevMonthLabel`/`nextMonthLabel` props (unlike `MDateRangePicker`) — those labels come strictly from `useLocale()` (source: pkg:src/components/MDateRangePickerModal.vue:23-44; pkg:src/components/MDateRangePickerModal.vue:162-191).
-- Header cards show `{ month: 'short', day: 'numeric' }` without the year (source: pkg:src/components/MDateRangePickerModal.vue:126-130).
-- Confirming requires both `start` and `end` to be selected (a single-day range is allowed by clicking the same day twice, because `day.iso >= start`), and there is no clear button inside the modal (source: pkg:src/components/MDateRangePickerModal.vue:107-113; pkg:src/components/MDateRangePickerModal.vue:244).
-- Draft state initializes inside `watch(() => props.show)` without `{ immediate: true }`, so mounting with `show` already `true` does not populate `start`/`end` from `modelValue` until `show` toggles (inferred from source: pkg:src/components/MDateRangePickerModal.vue:66-76).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MDateRangePickerModal.vue; site: https://m3ui.dev/components/inputs/mdaterangepickermodal.
-- Used by example apps: `travel` (https://m3ui.dev/examples).
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MDateRangePickerModal.vue and https://m3ui.dev/components/inputs/mdaterangepickermodal

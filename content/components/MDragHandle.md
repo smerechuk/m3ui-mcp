@@ -11,18 +11,18 @@ related: [MSplitter, MBottomSheet, MSideSheet, MDivider, useSpring]
 keywords: [drag handle, resize handle, grabber, capsule, pane divider, bottom sheet handle, drag]
 sources:
   - "pkg:src/components/MDragHandle.vue:1-54"
-  - "pkg:src/components/MSplitter.vue:124-128"
+  - "pkg:src/components/MSplitter.vue:137-141"
   - "pkg:dist/api.json"
-  - "pkg:src/composables/_useSpring.ts:27-84"
+  - "pkg:src/composables/_useSpring.ts:49-108"
   - "pkg:src/__tests__/MDragHandle.test.ts:16-34"
-  - "lib@9f843a3:CHANGELOG.md:777"
-  - "docs@5c4de07:src/pages/components/layout/MDragHandle.vue"
+  - "lib@cdd6293:CHANGELOG.md:1409"
+  - "docs@e5c48b9:src/pages/components/layout/MDragHandle.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-M3's drag handle: the capsule users drag to resize or move something, such as the divider between two panes. It is a port of Compose's `VerticalDragHandle`. It only draws the handle and its pressed or dragged look; the dragging is done by the parent (`MSplitter` uses it) (source: pkg:src/components/MDragHandle.vue:2-6; lib@9f843a3:CHANGELOG.md:777).
+M3's drag handle: the capsule users drag to resize or move something, such as the divider between two panes. It is a port of Compose's `VerticalDragHandle`. It only draws the handle and its pressed or dragged look; the dragging is done by the parent (`MSplitter` uses it) (source: pkg:src/components/MDragHandle.vue:2-6; lib@cdd6293:CHANGELOG.md:1409).
 
 ## Usage
 
@@ -48,28 +48,28 @@ M3's drag handle: the capsule users drag to resize or move something, such as th
 ## Behavior
 
 - Active look: shown while `dragging` is `true` or while the pointer is pressed on the handle's own area (`pointerdown` sets it, `pointerup`, `pointerleave` and `pointercancel` clear it) (source: pkg:src/components/MDragHandle.vue:23; pkg:src/components/MDragHandle.vue:43-46).
-- Animation: the size springs between the two states with the Standard FastSpatial spring (`useSpring`), written to the element's inline `width` and `height`, a deliberate departure from Compose, which switches sizes instantly (source: pkg:src/components/MDragHandle.vue:19-34; pkg:src/composables/_useSpring.ts:27-84).
+- Animation: the size springs between the two states with the Standard FastSpatial spring (`useSpring`), written to the element's inline `width` and `height`, a deliberate departure from Compose, which switches sizes instantly (source: pkg:src/components/MDragHandle.vue:19-34; pkg:src/composables/_useSpring.ts:49-108).
 - `orientation` change: the handle redraws immediately (`snap`) without animating, because the sizes are the same on the other axis (source: pkg:src/components/MDragHandle.vue:35-36).
-- Held pointer outside: `pointerleave` clears the pressed state; for a drag that leaves the handle, keep `dragging` true from the parent, as `MSplitter` does (source: pkg:src/components/MDragHandle.vue:45; pkg:src/components/MSplitter.vue:124-128).
+- Held pointer outside: `pointerleave` clears the pressed state; for a drag that leaves the handle, keep `dragging` true from the parent, as `MSplitter` does (source: pkg:src/components/MDragHandle.vue:45; pkg:src/components/MSplitter.vue:137-141).
 - It has no events, no slots, no model and no exposed members (source: pkg:dist/api.json).
 
 ## Styling
 
 - Colours come from roles: `outline` at rest, `on-surface` when active; both follow the theme and dark mode. No prop recolours it (source: pkg:src/components/MDragHandle.vue:51).
-- Position and size of the touch area come from the component; add `class` for margins or rounding of the hit area (`MSplitter` adds `rounded-md` and a focus outline) (source: pkg:src/components/MSplitter.vue:127).
+- Position and size of the touch area come from the component; add `class` for margins or rounding of the hit area (`MSplitter` adds `rounded-md` and a focus outline) (source: pkg:src/components/MSplitter.vue:140).
 - Do not set `width` or `height` on the inner capsule; the spring writes them every frame.
 
 ## Accessibility
 
-- No role, no name, not focusable: it is a visual affordance. The control that owns it must provide `role="separator"` or a button with a label and keyboard handling, as `MSplitter` does (source: pkg:src/components/MDragHandle.vue:39-53; pkg:src/components/MSplitter.vue:105-123).
+- No role, no name, not focusable: it is a visual affordance. The control that owns it must provide `role="separator"` or a button with a label and keyboard handling, as `MSplitter` does (source: pkg:src/components/MDragHandle.vue:39-53; pkg:src/components/MSplitter.vue:117-136).
 - The 24dp-wide touch area is under M3's 48dp minimum in one dimension; the 52dp length meets it (source: pkg:src/components/MDragHandle.vue:42).
-- The size animation respects no reduced-motion setting by itself (inferred from source: pkg:src/composables/_useSpring.ts:27-84).
+- The size animation respects no reduced-motion setting by itself (inferred from source: pkg:src/composables/_useSpring.ts:49-108).
 
 ## SSR / Nuxt
 
 - Auto-imported as `<MDragHandle>`.
-- The capsule size is written in `onMounted`; the server renders the capsule with no width and height, so it is invisible until hydration and then appears at 4 by 48px (inferred from source: pkg:src/composables/_useSpring.ts:80; pkg:src/components/MDragHandle.vue:25-34).
-- The spring runs on `requestAnimationFrame`, which exists only on the client (source: pkg:src/composables/_useSpring.ts:61-67).
+- The capsule size is written in `onMounted`; the server renders the capsule with no width and height, so it is invisible until hydration and then appears at 4 by 48px (inferred from source: pkg:src/composables/_useSpring.ts:104; pkg:src/components/MDragHandle.vue:25-34).
+- The spring runs on `requestAnimationFrame`, which exists only on the client (source: pkg:src/composables/_useSpring.ts:83-91).
 
 ## Examples
 
@@ -174,5 +174,5 @@ For complete split-pane layouts on desktop screens, prefer `MSplitter` over buil
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MDragHandle.vue; site: https://m3ui.dev/components/layout/mdraghandle.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MDragHandle.vue; site: https://m3ui.dev/components/layout/mdraghandle.
 - No example app uses it directly; `MSplitter` does.

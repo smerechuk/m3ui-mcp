@@ -9,11 +9,11 @@ related: [eraseAt, inLasso, itemBox, textBox, MDrawCanvas]
 keywords: [hit test, hit detection, pick, click on item, select item, point in shape, tolerance, eraser, stroke eraser]
 sources:
   - "pkg:src/composables/drawGeometry.ts:239-279"
-  - "pkg:src/components/MDrawCanvas.vue:439-473"
+  - "pkg:src/components/MDrawCanvas.vue:440-474"
   - "pkg:src/__tests__/drawGeometry.test.ts:28-33"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -24,8 +24,8 @@ Tells whether a point `(x, y)`, with a tolerance, touches a drawing item: stroke
 ## Usage
 
 - Signature: `hitItem(item, x, y, tolerance = 4): boolean`. Coordinates are in the item's own space (drawing units; in `mode="pages"` relative to the item's page).
-- Use it for picking (tap to select), the whole-item eraser and hover effects. The canvas calls it with `6 / zoom` for picking and with the eraser radius for `stroke-eraser`, so the touch area stays constant on screen at any zoom (source: pkg:src/components/MDrawCanvas.vue:465-473; pkg:src/components/MDrawCanvas.vue:439-455).
-- To pick the topmost item iterate from the end of the drawing-order list (`sortByLayer`) and stop at the first hit (source: pkg:src/components/MDrawCanvas.vue:465-473).
+- Use it for picking (tap to select), the whole-item eraser and hover effects. The canvas calls it with `6 / zoom` for picking and with the eraser radius for `stroke-eraser`, so the touch area stays constant on screen at any zoom (source: pkg:src/components/MDrawCanvas.vue:466-474; pkg:src/components/MDrawCanvas.vue:440-456).
+- To pick the topmost item iterate from the end of the drawing-order list (`sortByLayer`) and stop at the first hit (source: pkg:src/components/MDrawCanvas.vue:466-474).
 - To cut strokes instead of picking them use `eraseAt`; to select by an area use `inLasso`.
 
 ## Returns
@@ -34,7 +34,7 @@ Tells whether a point `(x, y)`, with a tolerance, touches a drawing item: stroke
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server and in tests. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM; safe on the server and in tests. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -44,7 +44,7 @@ Pure, no Vue, no DOM; safe on the server and in tests. Not auto-imported in Nuxt
 - An unfilled rect is hit only on its outline: the middle returns `false` (source: pkg:src/__tests__/drawGeometry.test.ts:30-31).
 - A single-point stroke (a dot) uses plain distance to that point (source: pkg:src/composables/drawGeometry.ts:276).
 - A stroke with no points never hits (the loop does not run) (inferred from source: pkg:src/composables/drawGeometry.ts:274-278).
-- It ignores layers, locking and visibility: filter with your own rules first (the canvas does so before calling) (source: pkg:src/components/MDrawCanvas.vue:470).
+- It ignores layers, locking and visibility: filter with your own rules first (the canvas does so before calling) (source: pkg:src/components/MDrawCanvas.vue:471).
 
 ## Examples
 
@@ -139,11 +139,11 @@ const hit = computed(() => hitItem(label, 20, 20))
 ## Pitfalls
 
 - Tolerance is in drawing units, not pixels: divide a pixel target by the zoom (the canvas uses `6 / zoom`).
-- It ignores `visible` and `locked` layers; check them before calling or hidden items will be picked (source: pkg:src/components/MDrawCanvas.vue:470).
+- It ignores `visible` and `locked` layers; check them before calling or hidden items will be picked (source: pkg:src/components/MDrawCanvas.vue:471).
 - An unfilled rectangle or ellipse has no inside; users who tap the middle will miss. Give shapes a `fill`, or use a larger tolerance.
 - For a `fill` of `null` or an empty string the shape counts as unfilled (source: pkg:src/composables/drawGeometry.ts:265).
 - Complexity is linear in the number of points: for thousands of strokes prefilter by `itemBox` first (inferred from source: pkg:src/composables/drawGeometry.ts:274-277).
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@9f843a3:CHANGELOG.md:497).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@cdd6293:CHANGELOG.md:1129).

@@ -389,7 +389,9 @@ export function checkSections(ctx: CoverageContext, report: Report, f: ContentFi
     if (!f.sections.some((s) => s.heading === heading && s.text)) report.error('section', f.file, null, `required section "## ${heading}" is missing`)
   }
   if (spec.codeSection) {
-    const minimum = f.kind === 'component' ? 3 : spec.required.includes(spec.codeSection) ? 1 : 0
+    // A card drafted by draft-cards has the demos its docs page has
+    const drafted = (f.frontmatter as any)?.verified?.by === 'draft-cards'
+    const minimum = f.kind === 'component' ? (drafted ? 1 : 3) : spec.required.includes(spec.codeSection) ? 1 : 0
     const code = f.examples.filter((e) => ['vue', 'ts', 'js'].includes(e.lang))
     if (code.length < minimum) {
       report.error('examples', f.file, null, `at least ${minimum} code example(s) required in ## ${spec.headings.find(([, k]) => k === spec.codeSection)![0]} (has ${code.length})`)

@@ -7,12 +7,12 @@ composables: []
 guidelines: [accessibility]
 keywords: [otp, sms code, verification code, one time code, two factor, 2fa, pin, resend code, countdown, timer, verify phone, activation code]
 sources:
-  - "pkg:src/components/MPinInput.vue:1-10"
-  - "pkg:src/components/MPinInput.vue:97"
-  - "pkg:src/components/MPinInput.vue:121"
-  - "pkg:src/components/MPinInput.vue:134-140"
-  - "pkg:src/components/MPinInput.vue:251"
-  - "pkg:src/components/MPinInput.vue:254"
+  - "pkg:src/components/MPinInput.vue:1-11"
+  - "pkg:src/components/MPinInput.vue:107"
+  - "pkg:src/components/MPinInput.vue:131"
+  - "pkg:src/components/MPinInput.vue:144-150"
+  - "pkg:src/components/MPinInput.vue:249"
+  - "pkg:src/components/MPinInput.vue:252"
   - "pkg:src/components/MCountdown.vue:16-26"
   - "pkg:src/components/MCountdown.vue:143"
   - "pkg:src/components/MCountdown.vue:148-152"
@@ -32,7 +32,7 @@ Do not use it for a password (use `MTextField` with `type="password"`) or for a 
 
 ## Components
 
-- `MPinInput`: one box per character, `v-model` with the code as a string, `length` (default 6), `type="numeric"` (default) or `"alphanumeric"`, `error` (a message or `true`), `hint`, `label`, `autoFocus`, `disabled`. It emits `complete` once with the full code when every box is filled: the place to submit (source: pkg:src/components/MPinInput.vue:1-10; pkg:src/components/MPinInput.vue:134-140). The boxes use `autocomplete="one-time-code"`, so phones offer the code from the SMS above the keyboard (source: pkg:src/components/MPinInput.vue:251).
+- `MPinInput`: one box per character, `v-model` with the code as a string, `length` (default 6), `type="numeric"` (default) or `"alphanumeric"`, `error` (a message or `true`), `hint`, `label`, `autoFocus`, `disabled`. It emits `complete` once with the full code when every box is filled: the place to submit (source: pkg:src/components/MPinInput.vue:1-11; pkg:src/components/MPinInput.vue:144-150). The boxes use `autocomplete="one-time-code"`, so phones offer the code from the SMS above the keyboard (source: pkg:src/components/MPinInput.vue:249).
 - `MCountdown`: counts down to a moment (`to`: a `Date`, a timestamp or a date string) and emits `finished` once when it reaches zero. `units: ['seconds']` shows only seconds (a minute folds into 60 s); the default slot replaces its rendering and receives `{ minutes, seconds, total, finished }`, so the text is yours (source: pkg:src/components/MCountdown.vue:16-26; pkg:src/components/MCountdown.vue:143; pkg:src/components/MCountdown.vue:169-171).
 - `MButton` for "Confirm" and the text button "Resend code".
 
@@ -139,7 +139,7 @@ function resend() {
 
 ## Phone
 
-Keep the boxes, the button and the resend line in the upper half of the screen: the keyboard covers the lower half. `type="numeric"` opens the numeric keyboard and `autocomplete="one-time-code"` lets iOS and Android offer the code from the SMS, so most users never type it (source: pkg:src/components/MPinInput.vue:251). Auto-submit on `complete` saves a tap; keep the "Confirm" button anyway, for a code pasted with a gap or a failed request.
+Keep the boxes, the button and the resend line in the upper half of the screen: the keyboard covers the lower half. `type="numeric"` opens the numeric keyboard and `autocomplete="one-time-code"` lets iOS and Android offer the code from the SMS, so most users never type it (source: pkg:src/components/MPinInput.vue:249). Auto-submit on `complete` saves a tap; keep the "Confirm" button anyway, for a code pasted with a gap or a failed request.
 
 ## Wide window
 
@@ -147,9 +147,9 @@ Center a narrow column (`max-w-md`); the boxes do not grow with the window. On a
 
 ## Pitfalls
 
-- A skipped box (the user clicks past an empty one) is stored as `"\0"` inside the value, so `code.length === 6` is not enough: check for `"\0"` too, as `complete` does above. `complete` fires only for a code with no gaps (source: pkg:src/components/MPinInput.vue:121; pkg:src/components/MPinInput.vue:134-140).
-- Clearing `v-model` clears the boxes but does not move focus: focus the first `<input>` yourself after a wrong code or a resend. The component's own focus helper is used only by form validation (source: pkg:src/components/MPinInput.vue:97).
+- A skipped box (the user clicks past an empty one) is stored as `"\0"` inside the value, so `code.length === 6` is not enough: check for `"\0"` too, as `complete` does above. `complete` fires only for a code with no gaps (source: pkg:src/components/MPinInput.vue:131; pkg:src/components/MPinInput.vue:144-150).
+- Clearing `v-model` clears the boxes but does not move focus: focus the first `<input>` yourself after a wrong code or a resend. The component's own focus helper is used only by form validation (source: pkg:src/components/MPinInput.vue:107).
 - `MCountdown` counts to a moment, not a duration: set `to` to `Date.now() + 60_000` when the code is sent. Changing `to` restarts it, and `finished` is not emitted on mount when `to` is already in the past, so start with `canResend = false` only when the moment is in the future (source: pkg:src/components/MCountdown.vue:143; pkg:src/components/MCountdown.vue:148-152).
 - `MCountdown` renders `role="timer"` with the time as its accessible name; screen readers do not announce each second, which is what you want. Announce the end yourself if it matters (the resend button appears in its place here) (source: pkg:src/components/MCountdown.vue:169).
-- The boxes are named "Digit N of M" in English whatever the app's language (source: pkg:src/components/MPinInput.vue:254).
+- The boxes are named "Digit N of M" in English whatever the app's language (source: pkg:src/components/MPinInput.vue:252).
 - Do not verify the code in the browser: the right code above is a stand-in for your API call. Limit attempts on the server.

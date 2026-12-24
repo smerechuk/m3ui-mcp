@@ -23,14 +23,14 @@ sources:
   - "pkg:src/__tests__/MMapLayers.test.ts:236-272"
   - "pkg:src/__tests__/MMapTools.test.ts:155-164"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:663"
-  - "lib@9f843a3:CHANGELOG.md:674"
-  - "lib@9f843a3:CHANGELOG.md:676"
-  - "docs@5c4de07:src/pages/components/map/MMapIdentify.vue"
-  - "docs@5c4de07:src/examples/orvian/OrvianExample.vue:82"
-  - "docs@5c4de07:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:16"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:1295"
+  - "lib@cdd6293:CHANGELOG.md:1306"
+  - "lib@cdd6293:CHANGELOG.md:1308"
+  - "docs@e5c48b9:src/pages/components/map/MMapIdentify.vue"
+  - "docs@e5c48b9:src/examples/orvian/OrvianExample.vue:82"
+  - "docs@e5c48b9:src/examples/registry.ts:153"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -45,7 +45,7 @@ verified:
 
 ### When to use
 
-- Letting users click vector or GeoJSON features in a styled `MMap` to inspect formatted attributes in a popup (`popup: true`) or external panel (`:popup="false"` with `@identify` + `MMapFeatureInfo`) (source: pkg:src/components/MMapIdentify.vue:3-6; docs@5c4de07:src/examples/orvian/OrvianExample.vue:82-103).
+- Letting users click vector or GeoJSON features in a styled `MMap` to inspect formatted attributes in a popup (`popup: true`) or external panel (`:popup="false"` with `@identify` + `MMapFeatureInfo`) (source: pkg:src/components/MMapIdentify.vue:3-6; docs@e5c48b9:src/examples/orvian/OrvianExample.vue:82-103).
 - Respecting `MMap`'s `activeTool` coordination so inspecting features automatically yields while drawing or measuring (source: pkg:src/components/MMapIdentify.vue:27; pkg:src/components/MMapIdentify.vue:46-47; pkg:src/__tests__/MMapTools.test.ts:155-164).
 
 ### When not to use
@@ -79,7 +79,7 @@ verified:
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapIdentify` calls `useMap()` and `useMapLayers()` without arguments, which throw outside `<MMap>`, while inside `<MMap>` it never mounts during SSR because `<MMap>` gates its slot on a v-if over the map instance (source: pkg:src/components/MMapIdentify.vue:38-39; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapIdentify>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
+- Nuxt auto-imports `<MMapIdentify>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:16; nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -228,5 +228,5 @@ function onIdentify(found: MapIdentifyResult[]) {
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/map/MMapIdentify.vue and https://m3ui.dev/components/map/mmapidentify
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/map/MMapIdentify.vue and https://m3ui.dev/components/map/mmapidentify
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

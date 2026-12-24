@@ -126,12 +126,12 @@ describe.skipIf(!hasCache)('check-coverage: component', () => {
     expect(unknown.issues.some((i) => i.code === 'batch')).toBe(true)
   })
 
-  it('empty content: coverage 0/251, an error for each missing component', () => {
+  it('empty content: coverage 0/363, an error for each missing component', () => {
     const r = run(writeContent({}))
-    expect(r.coverage.components.total).toBe(251)
+    expect(r.coverage.components.total).toBe(363)
     expect(r.coverage.components.done).toBe(0)
     expect(r.ok).toBe(false)
-    expect(r.issues.filter((i) => i.code === 'coverage' && i.file?.startsWith('content/components/')).length).toBe(251)
+    expect(r.issues.filter((i) => i.code === 'coverage' && i.file?.startsWith('content/components/')).length).toBe(363)
   })
 })
 

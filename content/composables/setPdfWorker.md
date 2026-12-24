@@ -13,8 +13,8 @@ sources:
   - "pkg:src/pdf.ts"
   - "pkg:src/composables/useMap.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/main.ts"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/main.ts"
   - "https://m3ui.dev/composables/usepdf.md"
 verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "source-read" }
 ---
@@ -25,7 +25,7 @@ Sets the pdf.js worker URL once for the whole app, used by every `usePdf` and `M
 
 ## Usage
 
-- Call it once at startup, before the first PDF loads. With Vite: `import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'` then `setPdfWorker(workerSrc)` (source: pkg:src/composables/usePdf.ts:58-61; docs@5c4de07:src/main.ts:5-17).
+- Call it once at startup, before the first PDF loads. With Vite: `import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'` then `setPdfWorker(workerSrc)` (source: pkg:src/composables/usePdf.ts:58-61; docs@e5c48b9:src/main.ts:6-19).
 - A single viewer or composable can take its own `workerSrc` option or prop; that wins over the global value (source: pkg:src/composables/usePdf.ts:114-118; pkg:src/components/MPdfViewer.vue:144-145).
 - Needs the `pdfjs-dist` package installed (an optional peer of the library) (source: pkg:src/components/MPdfViewer.vue:86).
 
@@ -33,7 +33,7 @@ Sets the pdf.js worker URL once for the whole app, used by every `usePdf` and `M
 
 - It only stores a string, so it is safe anywhere. pdf.js itself is imported dynamically on the first `usePdf` load in the browser (`typeof window === 'undefined'` skips loading on the server) (source: pkg:src/composables/usePdf.ts:104-124; pkg:src/composables/usePdf.ts:192-195).
 - The URL is applied once, when pdf.js is first loaded: the loader caches its promise in a module variable, so later calls (or a different `workerSrc`) do not reconfigure a loaded pdf.js (inferred from source: pkg:src/composables/usePdf.ts:111-123).
-- Nuxt: the module does not register a PDF worker for you (only the map worker); set it in a client plugin (inferred from source: nuxt:dist/module.mjs:74-89).
+- Nuxt: the module does not register a PDF worker for you (only the map worker); set it in a client plugin (inferred from source: nuxt:dist/module.mjs:105-120).
 
 ## Behavior
 
@@ -106,4 +106,4 @@ export default defineNuxtPlugin(() => {
 
 ## Demo
 
-- The docs app sets both workers in its `main.ts`: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/main.ts ; reference page: https://m3ui.dev/composables/usepdf.
+- The docs app sets both workers in its `main.ts`: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/main.ts ; reference page: https://m3ui.dev/composables/usepdf.

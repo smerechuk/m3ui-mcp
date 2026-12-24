@@ -163,17 +163,17 @@ sources:
   - "https://m3.material.io/styles/motion/transitions/applying-transitions"
   - "https://m3.material.io/foundations/usability/overview"
   - "https://m3.material.io/styles/motion/transitions/applying-transitions"
-  - "pkg:src/styles/theme.css:129-156"
+  - "pkg:src/styles/theme.css:136-163"
   - "pkg:src/composables/motion.ts:1-100"
   - "pkg:src/__tests__/motion.test.ts"
-  - "pkg:src/components/MTransition.vue:16"
-  - "pkg:src/components/MContainerTransform.vue:34"
+  - "pkg:src/components/MTransition.vue:17"
+  - "pkg:src/components/MContainerTransform.vue:35"
   - "pkg:src/composables/useScrollReveal.ts:51-127"
-  - "pkg:src/components/MLoadingIndicator.vue:157-181"
+  - "pkg:src/components/MLoadingIndicator.vue:290-375"
   - "pkg:src/__tests__/MTransition.test.ts"
-  - "pkg:src/composables/_useSpring.ts:10-84"
-  - "pkg:src/components/MWindow.vue:744"
-  - "pkg:src/components/MShape.vue:59-89"
+  - "pkg:src/composables/_useSpring.ts:10-108"
+  - "pkg:src/components/MWindow.vue:739"
+  - "pkg:src/components/MShape.vue:62-93"
 verified:
   by: "A3"
   at: "2026-11-26"
@@ -186,7 +186,7 @@ M3's motion system is physics-based: **motion schemes** (expressive, standard) o
 (position, size, shape) and **effects** (color, opacity), each fast/default/slow (source:
 https://m3.material.io/styles/motion/overview/how-it-works). Easing and duration tokens remain for CSS and simple
 tweens (source: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs). M3UI has both: CSS
-`--ease-*` / `--duration-*` (source: pkg:src/styles/theme.css:129-156), the same values in JS (`motionEasings`,
+`--ease-*` / `--duration-*` (source: pkg:src/styles/theme.css:136-163), the same values in JS (`motionEasings`,
 `motionDurations`, `cubicBezier`) and spring specs (`motionSprings`, `useSpring`) (source: pkg:src/composables/motion.ts:1-100).
 Spring details are in the springs guideline.
 
@@ -197,8 +197,8 @@ Spring details are in the springs guideline.
 The scheme is chosen at product level and tokens refer to it, so swapping schemes needs no retuning
 (source: https://m3.material.io/styles/motion/overview/how-it-works). M3UI exposes both schemes as constants and, since
 1.11.0, an app-level switch: `createM3UI({ motionScheme })` (Nuxt: `motionScheme`), read with `getMotionScheme()`; the
-library's springs follow it, except components that are Expressive by design (source: pkg:src/plugin.ts:113-118;
-pkg:src/composables/_useSpring.ts:10-23; pkg:src/composables/motion.ts:39-48).
+library's springs follow it, except components that are Expressive by design (source: pkg:src/plugin.ts:134-139;
+pkg:src/composables/_useSpring.ts:10-25; pkg:src/composables/motion.ts:39-48).
 
 ### easing-duration-pairs
 
@@ -207,7 +207,7 @@ Suggested defaults: emphasized 500ms (on screen), emphasized decelerate 400ms (e
 https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration). On the web the full
 emphasized curve is a path that CSS cannot express; M3 suggests standard as the CSS fallback
 (source: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs), and M3UI's `--ease-emphasized`
-indeed equals `--ease-standard`, `cubic-bezier(0.2, 0, 0, 1)` (source: pkg:src/styles/theme.css:132-135).
+indeed equals `--ease-standard`, `cubic-bezier(0.2, 0, 0, 1)` (source: pkg:src/styles/theme.css:139-142).
 
 ### enter-exit-asymmetry
 
@@ -218,9 +218,9 @@ Entering: decelerate to rest; exiting for good: accelerate away, shorter
 
 Container transform, shared axis, fade through and fade (source:
 https://m3.material.io/styles/motion/transitions/applying-transitions). `MTransition` implements shared-axis and
-fade-through (source: pkg:src/components/MTransition.vue:16; pkg:src/__tests__/MTransition.test.ts);
+fade-through (source: pkg:src/components/MTransition.vue:17; pkg:src/__tests__/MTransition.test.ts);
 `MContainerTransform` + `useContainerTransform` the container transform (source:
-pkg:src/components/MContainerTransform.vue:34). Plain fade is a Vue `<Transition>` with the tokens.
+pkg:src/components/MContainerTransform.vue:35). Plain fade is a Vue `<Transition>` with the tokens.
 
 ### container-transform-sparingly
 
@@ -236,11 +236,11 @@ Motion emphasizes key moments but can distract (source: https://m3.material.io/f
 With reduced motion on, transitions should become subtle fades and decorative effects (parallax, shape morphing)
 should stop (source: https://m3.material.io/styles/motion/transitions/applying-transitions).
 `useScrollReveal`/`v-reveal` turn off (source: pkg:src/composables/useScrollReveal.ts:51-127); `MLoadingIndicator`
-morphs slower on an ease instead of a spring and stops rotating (source: pkg:src/components/MLoadingIndicator.vue:157-181). Since 1.11.0 every
+morphs slower on an ease instead of a spring and stops rotating (source: pkg:src/components/MLoadingIndicator.vue:290-375). Since 1.11.0 every
 built-in check goes through `shouldReduceMotion()`, which also honours `createM3UI({ reducedMotion: 'always' })` (Nuxt:
 `reducedMotion: 'always'`, set as `data-m3-motion="reduce"` on `<html>` from the server render on) (source:
-pkg:src/composables/motion.ts:50-58; pkg:src/plugin.ts:119-123). The public `useSpring` does not check the setting itself
-(inferred from source: pkg:src/composables/_useSpring.ts:27-84).
+pkg:src/composables/motion.ts:50-58; pkg:src/plugin.ts:150-155). The public `useSpring` does not check the setting itself
+(inferred from source: pkg:src/composables/_useSpring.ts:49-108).
 
 ## In M3UI
 
@@ -250,7 +250,7 @@ pkg:src/composables/motion.ts:50-58; pkg:src/plugin.ts:119-123). The public `use
 - View transitions: `<MTransition type="shared-axis" :reverse="goingBack">`; route changes between unrelated tabs:
   `type="fade-through"`.
 - `MWindow` and context menus use emphasized-decelerate open / accelerate close internally
-  (source: pkg:src/components/MWindow.vue:744).
+  (source: pkg:src/components/MWindow.vue:739).
 
 ## Application guide
 

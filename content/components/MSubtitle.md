@@ -12,11 +12,11 @@ keywords: [subtitle, secondary text, muted text, caption, body text, description
 sources:
   - "pkg:src/components/MSubtitle.vue:1-38"
   - "pkg:src/components/MText.vue:52-54"
-  - "pkg:src/styles/theme.css:196-202"
-  - "pkg:src/__tests__/ssr.test.ts:65-77"
+  - "pkg:src/styles/theme.css:214-222"
+  - "pkg:src/__tests__/ssr.test.ts:105-117"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:1516"
-  - "docs@5c4de07:src/pages/components/layout/MSubtitle.vue"
+  - "lib@cdd6293:CHANGELOG.md:2148"
+  - "docs@e5c48b9:src/pages/components/layout/MSubtitle.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -40,9 +40,9 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Renders `MText` forwarding `variant`, `color`, `align` and `truncate` with the `default` slot (source: pkg:src/components/MSubtitle.vue:34-37).
 - `size`:
-  - `large` (default) → `MText.variant="body-large"` (`<p>`, 16px) (source: pkg:src/components/MSubtitle.vue:22-29; pkg:src/components/MText.vue:52; pkg:src/styles/theme.css:196).
-  - `medium` → `MText.variant="body-medium"` (`<p>`, 14px) (source: pkg:src/components/MSubtitle.vue:27; pkg:src/components/MText.vue:53; pkg:src/styles/theme.css:199).
-  - `small` → `MText.variant="body-small"` (`<p>`, 12px) (source: pkg:src/components/MSubtitle.vue:28; pkg:src/components/MText.vue:54; pkg:src/styles/theme.css:202).
+  - `large` (default) → `MText.variant="body-large"` (`<p>`, 16px) (source: pkg:src/components/MSubtitle.vue:22-29; pkg:src/components/MText.vue:52; pkg:src/styles/theme.css:214).
+  - `medium` → `MText.variant="body-medium"` (`<p>`, 14px) (source: pkg:src/components/MSubtitle.vue:27; pkg:src/components/MText.vue:53; pkg:src/styles/theme.css:218).
+  - `small` → `MText.variant="body-small"` (`<p>`, 12px) (source: pkg:src/components/MSubtitle.vue:28; pkg:src/components/MText.vue:54; pkg:src/styles/theme.css:222).
 - `color`: defaults to `'on-surface-variant'`, also accepts `'on-surface'`, `'primary'`, `'secondary'`, `'tertiary'`, `'error'`, `'inherit'` (source: pkg:src/components/MSubtitle.vue:16; pkg:src/components/MSubtitle.vue:22).
 - `align`: `'left'`, `'center'`, `'right'`; `truncate`: `boolean` (source: pkg:src/components/MSubtitle.vue:18-20).
 
@@ -62,7 +62,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MSubtitle>` in Nuxt. Pure `<p>` markup with Tailwind classes and no browser APIs; renders identically on server and client (source: pkg:src/components/MSubtitle.vue:34-37; pkg:src/__tests__/ssr.test.ts:65-77).
+- Auto-imported as `<MSubtitle>` in Nuxt. Pure `<p>` markup with Tailwind classes and no browser APIs; renders identically on server and client (source: pkg:src/components/MSubtitle.vue:34-37; pkg:src/__tests__/ssr.test.ts:105-117).
 
 ## Examples
 
@@ -140,4 +140,4 @@ const props = defineProps<{
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MSubtitle.vue and https://m3ui.dev/components/layout/msubtitle
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MSubtitle.vue and https://m3ui.dev/components/layout/msubtitle

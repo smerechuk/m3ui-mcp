@@ -2,7 +2,7 @@
 import type { Context } from './tool.ts'
 import { sectionBody, sectionTitle } from './tool.ts'
 import type { Part, ToolResult } from './format.ts'
-import { code, joinParts, sourcesLine, withData } from './format.ts'
+import { code, joinParts, reviewNote, sourcesLine, withData } from './format.ts'
 import type { ValueRecord } from './types.ts'
 import { importNote } from './tools/get-type.ts'
 
@@ -86,7 +86,7 @@ export function renderValue(v: ValueRecord, ctx: Context, requested?: readonly s
     if (body) parts.push({ key, markdown: `## ${sectionTitle(key)}\n\n${body}` })
   }
 
-  const markdown = [header(v, card), joinParts(parts), sourcesLine(card.sources)].filter(Boolean).join('\n\n')
+  const markdown = [header(v, card), reviewNote(v.review, ctx.store.manifest()?.packages['@m3ui-vue/m3ui-vue'] ?? 'the current version'), joinParts(parts), sourcesLine(card.sources)].filter(Boolean).join('\n\n')
   return withData(markdown, {
     kind: v.kind,
     name: v.name,

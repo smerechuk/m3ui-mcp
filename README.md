@@ -5,11 +5,13 @@
 [![npm downloads](https://img.shields.io/npm/dm/m3ui-mcp)](https://www.npmjs.com/package/m3ui-mcp)
 [![license](https://img.shields.io/npm/l/m3ui-mcp)](LICENSE)
 [![node](https://img.shields.io/node/v/m3ui-mcp)](https://nodejs.org)
-[![@m3ui-vue/m3ui-vue](https://img.shields.io/badge/%40m3ui--vue%2Fm3ui--vue-1.13.1-6750A4)](https://www.npmjs.com/package/@m3ui-vue/m3ui-vue)
-[![@m3ui-vue/nuxt](https://img.shields.io/badge/%40m3ui--vue%2Fnuxt-0.8.2-00DC82)](https://www.npmjs.com/package/@m3ui-vue/nuxt)
+[![@m3ui-vue/m3ui-vue](https://img.shields.io/badge/%40m3ui--vue%2Fm3ui--vue-2.4.0-6750A4)](https://www.npmjs.com/package/@m3ui-vue/m3ui-vue)
+[![@m3ui-vue/nuxt](https://img.shields.io/badge/%40m3ui--vue%2Fnuxt-0.11.0-00DC82)](https://www.npmjs.com/package/@m3ui-vue/nuxt)
 [![MCP](https://img.shields.io/badge/MCP-stdio-000000)](https://modelcontextprotocol.io)
 
-A local MCP server (stdio) with a complete, verified knowledge base for **`@m3ui-vue/m3ui-vue` (1.13.1)**, the optional **`@m3ui-vue/nuxt` (0.8.2)** module, and **Material Design 3** / **M3 Expressive** guidelines — designed for any **Vue 3** project (Vite, SPA, SSR, Astro) or **Nuxt 3/4**.
+> **Review status for 2.4.0**: the API tables come from 2.4.0. The cards written for 1.13.1 were not all read again: the tools mark each line citing code that changed since with `[1.13.1?]` and list what the changelog says of that component. Cards for what is new were drafted from the library's own descriptions and docs demos (`node scripts/draft-cards.ts`, `verified.by: draft-cards`) and have not been reviewed by hand.
+
+A local MCP server (stdio) with a complete, verified knowledge base for **`@m3ui-vue/m3ui-vue` (2.4.0)**, the optional **`@m3ui-vue/nuxt` (0.11.0)** module, and **Material Design 3** / **M3 Expressive** guidelines — designed for any **Vue 3** project (Vite, SPA, SSR, Astro) or **Nuxt 3/4**.
 
 Search works on English names and descriptions, with synonyms, typo tolerance and prefixes.
 
@@ -31,13 +33,13 @@ M3 guidelines, writes the code and checks it with `check_template`.
 
 | | |
 |---|---|
-| Components | 251 cards: API from `dist/api.json`, curated usage, pitfalls, SSR and accessibility notes, verified examples |
-| Composables, functions, directives | 184 composables and functions, 11 directives |
-| Types and tokens | 195 exported types, 183 theme tokens with Tailwind classes, 828 `M3Locale` keys |
+| Components | 363 cards: API from `dist/api.json`, curated usage, pitfalls, SSR and accessibility notes, verified examples |
+| Composables, functions, directives | 401 composables and functions, 15 directives |
+| Types and tokens | 345 exported types, 187 theme tokens with Tailwind classes, 1581 `M3Locale` keys |
 | Guidelines | 18 Material 3 / M3 Expressive cards and 36 Material Web spec cards |
 | Recipes | 37 screen patterns with code (phone and wide window), including Electron and Tauri desktop apps |
-| Examples | 24 summaries of the library's example apps |
-| Icons | 3946 Material Symbols names, searchable |
+| Examples | 27 summaries of the library's example apps |
+| Icons | 3949 Material Symbols names, searchable |
 | Nuxt | `@m3ui-vue/nuxt` options, auto-imports and `useM3*` composables |
 
 ### Why an MCP server, when the library has `llms.txt`?

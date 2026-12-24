@@ -126,19 +126,19 @@ sources:
   - "https://m3.material.io/components/all-buttons"
   - "https://m3.material.io/components/buttons/guidelines"
   - "https://m3.material.io/components/button-groups/accessibility"
-  - "pkg:src/components/MButton.vue:1-62"
-  - "pkg:src/components/MIconButton.vue:30-67"
-  - "pkg:src/components/MToggleButton.vue:1-35"
-  - "pkg:src/components/MButtonGroup.vue:1-40"
-  - "pkg:src/components/MButtonGroup.vue:85-95"
-  - "pkg:src/components/MSplitButton.vue:1-13"
-  - "pkg:src/components/MFab.vue:31-81"
-  - "pkg:src/components/MFabMenu.vue:1-12"
-  - "pkg:src/components/MToolbar.vue:1-40"
-  - "pkg:src/components/MLoadingIndicator.vue:1-36"
-  - "pkg:src/components/MTopAppBar.vue:1-60"
-  - "pkg:src/components/MNavigationSuite.vue:1-12"
-  - "pkg:README.md:152-162"
+  - "pkg:src/components/MButton.vue:1-122"
+  - "pkg:src/components/MIconButton.vue:37-102"
+  - "pkg:src/components/MToggleButton.vue:1-39"
+  - "pkg:src/components/MButtonGroup.vue:1-96"
+  - "pkg:src/components/MButtonGroup.vue:215-225"
+  - "pkg:src/components/MSplitButton.vue:1-17"
+  - "pkg:src/components/MFab.vue:40-135"
+  - "pkg:src/components/MFabMenu.vue:1-18"
+  - "pkg:src/components/MToolbar.vue:1-80"
+  - "pkg:src/components/MLoadingIndicator.vue:66-124"
+  - "pkg:src/components/MTopAppBar.vue:1-107"
+  - "pkg:src/components/MNavigationSuite.vue:1-15"
+  - "pkg:README.md:173-183"
   - "pkg:dist/api.json"
 verified:
   by: "A3"
@@ -175,37 +175,37 @@ the table below is the quick map. Props are generated into each component card; 
 
 ### button-sizes
 
-(source: pkg:src/components/MButton.vue:42-49; pkg:src/components/MIconButton.vue:38). Icon button widths (narrow,
+(source: pkg:src/components/MButton.vue:86-93; pkg:src/components/MIconButton.vue:45). Icon button widths (narrow,
 default, wide) of the Expressive icon button have no prop in `MIconButton` (inferred from source: the prop list in
 pkg:dist/api.json).
 
 ### toggle-button
 
-(source: pkg:src/components/MToggleButton.vue:1-35).
+(source: pkg:src/components/MToggleButton.vue:1-39).
 
 ### button-groups
 
-(source: pkg:src/components/MButtonGroup.vue:1-40). M3 asks each button in a group for a 48x48 target (source:
+(source: pkg:src/components/MButtonGroup.vue:1-96). M3 asks each button in a group for a 48x48 target (source:
 https://m3.material.io/components/button-groups/accessibility); `MButtonGroup` sizes are 32/40/56/64/80px (source:
-pkg:src/components/MButtonGroup.vue:90-94).
+pkg:src/components/MButtonGroup.vue:220-224).
 
 ### split-button
 
-(source: pkg:src/components/MSplitButton.vue:1-13).
+(source: pkg:src/components/MSplitButton.vue:1-17).
 
 ### fab-and-fab-menu
 
 M3 positions the FAB menu as the high-emphasis option for several actions (source:
-https://m3.material.io/components/all-buttons). Props: (source: pkg:src/components/MFab.vue:31-81;
-pkg:src/components/MFabMenu.vue:1-12).
+https://m3.material.io/components/all-buttons). Props: (source: pkg:src/components/MFab.vue:40-135;
+pkg:src/components/MFabMenu.vue:1-18).
 
 ### toolbars
 
-A floating toolbar collapses into its FAB (80px) or to its center (source: pkg:src/components/MToolbar.vue:1-12).
+A floating toolbar collapses into its FAB (80px) or to its center (source: pkg:src/components/MToolbar.vue:1-14).
 
 ### loading-indicator
 
-(source: pkg:src/components/MLoadingIndicator.vue:1-36).
+(source: pkg:src/components/MLoadingIndicator.vue:66-124).
 
 ### wavy-progress
 
@@ -217,11 +217,11 @@ A floating toolbar collapses into its FAB (80px) or to its center (source: pkg:s
 
 ### app-bars
 
-(source: pkg:src/components/MTopAppBar.vue:1-60).
+(source: pkg:src/components/MTopAppBar.vue:1-107).
 
 ### navigation-expressive
 
-The adaptive breakpoint decides between the short bar and rail (source: pkg:src/components/MNavigationSuite.vue:62-68).
+The adaptive breakpoint decides between the short bar and rail (source: pkg:src/components/MNavigationSuite.vue:153-159).
 
 ## In M3UI
 
@@ -243,7 +243,7 @@ const options = [
 </template>
 ```
 
-Options are `{ value, label?, icon?, disabled? }` (source: pkg:src/components/MButtonGroup.vue:2-7).
+Options are `{ value, label?, icon?, disabled? }` (source: pkg:src/components/MButtonGroup.vue:2-35).
 
 ## Application guide
 

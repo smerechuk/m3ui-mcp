@@ -16,8 +16,8 @@ sources:
   - "pkg:src/composables/_useEscapeStack.ts"
   - "pkg:src/composables/_useScrollLock.ts"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/layout/MOverlay.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/layout/MOverlay.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -29,7 +29,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Building a custom full-screen viewer (photo, barcode zoom, story, or fullscreen preview) where `MDialog` chrome is unwanted (source: pkg:src/components/MOverlay.vue:3-5; docs@5c4de07:src/pages/components/layout/MOverlay.vue:69-86).
+- Building a custom full-screen viewer (photo, barcode zoom, story, or fullscreen preview) where `MDialog` chrome is unwanted (source: pkg:src/components/MOverlay.vue:3-5; docs@e5c48b9:src/pages/components/layout/MOverlay.vue:73-96).
 - Coordinating stacked modal layers that need shared Escape ordering (`closeOnEscape`) and safe nested body scroll locking (`lockScroll`) (source: pkg:src/components/MOverlay.vue:27-32; pkg:src/__tests__/MOverlay.test.ts:34-48).
 
 ### When not to use
@@ -41,21 +41,21 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Anatomy and variants
 
 - Teleported `<div class="fixed inset-0">` rendered when `modelValue` is truthy and layered with `zIndex` (default `50`) (source: pkg:src/components/MOverlay.vue:36; pkg:src/components/MOverlay.vue:63-65).
-- Optional scrim `<div v-if="scrim" class="absolute inset-0 bg-scrim/32" @click="close" />` behind the content layer (`scrim` defaults to `true`) (source: pkg:src/components/MOverlay.vue:36; pkg:src/components/MOverlay.vue:66-70; lib@9f843a3:CHANGELOG.md:1064).
-- Content layer `<div class="relative h-full w-full" v-bind="$attrs">` holding the default slot; attribute fallthrough on the root is disabled (`inheritAttrs: false`), so consumer `class`, `style`, `role`, `aria-*`, and event listeners attach to this content layer rather than the teleported outer wrapper (source: pkg:src/components/MOverlay.vue:16; pkg:src/components/MOverlay.vue:71-73; lib@9f843a3:CHANGELOG.md:577).
+- Optional scrim `<div v-if="scrim" class="absolute inset-0 bg-scrim/32" @click="close" />` behind the content layer (`scrim` defaults to `true`) (source: pkg:src/components/MOverlay.vue:36; pkg:src/components/MOverlay.vue:66-70; lib@cdd6293:CHANGELOG.md:1696).
+- Content layer `<div class="relative h-full w-full" v-bind="$attrs">` holding the default slot; attribute fallthrough on the root is disabled (`inheritAttrs: false`), so consumer `class`, `style`, `role`, `aria-*`, and event listeners attach to this content layer rather than the teleported outer wrapper (source: pkg:src/components/MOverlay.vue:16; pkg:src/components/MOverlay.vue:71-73; lib@cdd6293:CHANGELOG.md:1209).
 - When `transition` is omitted, uses a built-in fade (`transition-opacity duration-200` enter, `duration-150` leave, `opacity-0`); when `transition` is set, passes `{ name: transition }` to `<Transition appear>` (source: pkg:src/components/MOverlay.vue:54-59; pkg:src/components/MOverlay.vue:64).
 
 ## Behavior
 
 - `modelValue` defaults to `true` (so `<MOverlay>` without `v-model` starts open). Clicking the scrim or pressing Escape when `closeOnEscape` is `true` emits `update:modelValue` with `false`; the parent updates the bound state (source: pkg:src/components/MOverlay.vue:36; pkg:src/components/MOverlay.vue:47-51).
-- `closeOnEscape` defaults to `false`; when enabled while `modelValue` is `true`, it pushes onto the shared internal Escape stack so a topmost `MDialog` or `MMenu` receives Escape first and `MOverlay` stays open underneath (source: pkg:src/components/MOverlay.vue:36; pkg:src/components/MOverlay.vue:51; pkg:src/composables/_useEscapeStack.ts:20-35; pkg:src/__tests__/MOverlay.test.ts:21-41).
+- `closeOnEscape` defaults to `false`; when enabled while `modelValue` is `true`, it pushes onto the shared internal Escape stack so a topmost `MDialog` or `MMenu` receives Escape first and `MOverlay` stays open underneath (source: pkg:src/components/MOverlay.vue:36; pkg:src/components/MOverlay.vue:51; pkg:src/composables/_useEscapeStack.ts:36-51; pkg:src/__tests__/MOverlay.test.ts:21-41).
 - `lockScroll` defaults to `false`; when enabled while `modelValue` is `true`, it acquires the shared counted body scroll lock (`document.body.style.overflow = 'hidden'`) and releases it when `modelValue` becomes `false` or on unmount (source: pkg:src/components/MOverlay.vue:36; pkg:src/components/MOverlay.vue:52; pkg:src/composables/_useScrollLock.ts:15-40; pkg:src/__tests__/MOverlay.test.ts:43-48).
 - Because the content layer is `relative h-full w-full` placed after the scrim in DOM order without `pointer-events-none`, it sits over the scrim and intercepts pointer clicks across the full viewport unless you allow clicks through (source: pkg:src/components/MOverlay.vue:66-73).
 
 ## Styling
 
 - Pass background, flex/grid layout, and padding classes directly on `MOverlay` — they land on the `relative h-full w-full` content layer (for example `class="flex flex-col bg-black text-white"` when `scrim` is `false`) (source: pkg:src/components/MOverlay.vue:4-5; pkg:src/components/MOverlay.vue:71).
-- Because `<Teleport to="body">` renders outside the parent component's DOM tree, CSS classes for a custom `transition` name must be unscoped (`<style>`) or wrapped in `:global()` (inferred from source: pkg:src/components/MOverlay.vue:63-64; lib@9f843a3:CHANGELOG.md:535).
+- Because `<Teleport to="body">` renders outside the parent component's DOM tree, CSS classes for a custom `transition` name must be unscoped (`<style>`) or wrapped in `:global()` (inferred from source: pkg:src/components/MOverlay.vue:63-64; lib@cdd6293:CHANGELOG.md:1167).
 
 ## Accessibility
 
@@ -64,7 +64,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## SSR / Nuxt
 
-- The internal Escape-stack and scroll-lock helpers both guard `typeof document === 'undefined'`, and `MOverlay` is verified open in the library's Node SSR test suite (`renders MOverlay open`) (source: pkg:src/composables/_useEscapeStack.ts:23; pkg:src/composables/_useScrollLock.ts:33; pkg:src/__tests__/ssr.test.ts:56; pkg:src/__tests__/ssr.test.ts:79-82).
+- The internal Escape-stack and scroll-lock helpers both guard `typeof document === 'undefined'`, and `MOverlay` is verified open in the library's Node SSR test suite (`renders MOverlay open`) (source: pkg:src/composables/_useEscapeStack.ts:39; pkg:src/composables/_useScrollLock.ts:33; pkg:src/__tests__/ssr.test.ts:80; pkg:src/__tests__/ssr.test.ts:119-122).
 - The root is `<Teleport to="body">` with no client guard and `modelValue` defaults to `true`, so a bare `<MOverlay>` is part of the first server render: Vue puts Teleport output in its teleport buffer, and Nuxt only prints only its dedicated teleports container into the page, so the overlay is absent from the server HTML and is created in `<body>` after hydration (inferred from source and Vue SSR behaviour, not run here). For an overlay that must not flash or log a Teleport mismatch, render it after mount: `v-model` bound to a ref that is set to `true` in `onMounted` (source: pkg:src/components/MOverlay.vue:36; pkg:src/components/MOverlay.vue:63-65).
 - Because `modelValue` defaults to `true`, bind `v-model` to a ref initialized to `false` when the overlay should stay closed during initial SSR (source: pkg:src/components/MOverlay.vue:36).
 - Auto-imported in Nuxt as `<MOverlay>` (source: pkg:dist/api.json).
@@ -169,9 +169,9 @@ const code = ref('5901234567890')
 - `modelValue` defaults to `true`, so omitting `v-model` renders the overlay immediately open (source: pkg:src/components/MOverlay.vue:36).
 - Because the content layer (`class="relative h-full w-full"`) covers the scrim sibling without `pointer-events-none`, clicks on empty space around a centered child card hit the content layer instead of the scrim's `@click="close"` handler. Pass `class="pointer-events-none"` on `MOverlay` and `pointer-events-auto` on the interactive panel if scrim-click dismissal is expected (inferred from source: pkg:src/components/MOverlay.vue:66-73).
 - `closeOnEscape` and `lockScroll` both default to `false`, unlike `MDialog`; enable them explicitly for modal overlays (source: pkg:src/components/MOverlay.vue:36).
-- Custom `transition` CSS rules placed inside `<style scoped>` will not apply because `<Teleport to="body">` moves the element out of the component's scope (inferred from source: pkg:src/components/MOverlay.vue:63-64; lib@9f843a3:CHANGELOG.md:535).
+- Custom `transition` CSS rules placed inside `<style scoped>` will not apply because `<Teleport to="body">` moves the element out of the component's scope (inferred from source: pkg:src/components/MOverlay.vue:63-64; lib@cdd6293:CHANGELOG.md:1167).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MOverlay.vue; site: https://m3ui.dev/components/layout/moverlay.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MOverlay.vue; site: https://m3ui.dev/components/layout/moverlay.
 - Used by example apps: `feed`, `music`, `recipes`, `travel` (https://m3ui.dev/examples).

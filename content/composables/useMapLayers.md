@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/MMapLayers.test.ts"
   - "pkg:src/map.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/composables/useMapLayers.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/composables/useMapLayers.vue"
   - "https://m3ui.dev/composables/usemaplayers.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -50,7 +50,7 @@ Reads the layers of the enclosing `MMap` as its `adapter` describes them and giv
 - Safe to call during setup: all fields are computed over `MMap`'s context, and the map itself is created only in the browser, so on the server there are no layers (source: pkg:src/composables/useMapLayers.ts:55-58; pkg:src/components/MMap.vue:282-285).
 - Visibility and opacity are read from the map on every `style.load` (`readLayerState`), so a style switch resets the panel to what the new style says (source: pkg:src/composables/useMapLayers.ts:31-44; pkg:src/components/MMap.vue:121-126).
 - No listeners to clean up: it holds only computed values and writes to the map on demand (inferred from source: pkg:src/composables/useMapLayers.ts:52-128).
-- Nuxt: auto-imported as `useM3MapLayers` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:66-71).
+- Nuxt: auto-imported as `useM3MapLayers` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:79-84).
 
 ## Behavior
 
@@ -193,5 +193,5 @@ const { layers, isVisible, toggle } = useM3MapLayers()
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useMapLayers.vue ; site: https://m3ui.dev/composables/usemaplayers.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/composables/useMapLayers.vue ; site: https://m3ui.dev/composables/usemaplayers.
 - Example app: `orvian` (https://m3ui.dev/examples/orvian).

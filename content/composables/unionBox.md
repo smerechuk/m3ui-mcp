@@ -11,11 +11,11 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:50"
   - "pkg:src/composables/drawGeometry.ts:230-237"
   - "pkg:src/composables/drawGeometry.ts:381-388"
-  - "pkg:src/components/MDrawCanvas.vue:192-204"
-  - "pkg:src/components/MDrawCanvas.vue:515-520"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "pkg:src/components/MDrawCanvas.vue:191-203"
+  - "pkg:src/components/MDrawCanvas.vue:516-521"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
 
@@ -25,9 +25,9 @@ The smallest box that contains a list of boxes, or `null` when the list is empty
 
 ## Usage
 
-- Typical use: `unionBox(items.map(itemBox))`, to get the frame of a selection, the area to export or the view to fit (source: pkg:src/components/MDrawCanvas.vue:197; pkg:src/components/MDrawCanvas.vue:515-520).
-- Always handle `null`: the canvas falls back to a centred empty view, `toDrawSvg` falls back to a 1x1 box (source: pkg:src/components/MDrawCanvas.vue:198-201; pkg:src/composables/drawGeometry.ts:384).
-- The input is any `DrawBox[]`, so you can add your own boxes (the canvas adds the background image box this way) (source: pkg:src/components/MDrawCanvas.vue:197).
+- Typical use: `unionBox(items.map(itemBox))`, to get the frame of a selection, the area to export or the view to fit (source: pkg:src/components/MDrawCanvas.vue:196; pkg:src/components/MDrawCanvas.vue:516-521).
+- Always handle `null`: the canvas falls back to a centred empty view, `toDrawSvg` falls back to a 1x1 box (source: pkg:src/components/MDrawCanvas.vue:197-200; pkg:src/composables/drawGeometry.ts:384).
+- The input is any `DrawBox[]`, so you can add your own boxes (the canvas adds the background image box this way) (source: pkg:src/components/MDrawCanvas.vue:196).
 
 ## Returns
 
@@ -35,7 +35,7 @@ The smallest box that contains a list of boxes, or `null` when the list is empty
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -140,4 +140,4 @@ const merged = computed(() => unionBox([{ x: 0, y: 0, width: 5, height: 5 }, { x
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@9f843a3:CHANGELOG.md:497).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@cdd6293:CHANGELOG.md:1129).

@@ -14,10 +14,10 @@ sources:
   - "pkg:src/__tests__/MShader.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/advanced/MShader.vue"
-  - "docs@5c4de07:src/examples/flick/README.md"
-  - "docs@5c4de07:src/examples/registry.ts"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/advanced/MShader.vue"
+  - "docs@e5c48b9:src/examples/flick/README.md"
+  - "docs@e5c48b9:src/examples/registry.ts"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -26,53 +26,53 @@ verified:
 
 ## Summary
 
-`MShader` renders custom fragment shaders onto a responsive `<canvas>`, using Shadertoy-style GLSL (`code`) on WebGL2 as the universal baseline and an optional WGSL module (`wgsl`) on WebGPU when supported, with automatic off-screen pausing, mouse/resolution/time uniforms, and imperative playback controls (source: pkg:src/components/MShader.vue:3-13; lib@9f843a3:CHANGELOG.md:1197-1199).
+`MShader` renders custom fragment shaders onto a responsive `<canvas>`, using Shadertoy-style GLSL (`code`) on WebGL2 as the universal baseline and an optional WGSL module (`wgsl`) on WebGPU when supported, with automatic off-screen pausing, mouse/resolution/time uniforms, and imperative playback controls (source: pkg:src/components/MShader.vue:3-13; lib@cdd6293:CHANGELOG.md:1829-1831).
 
 ## Usage
 
 ### When to use
 
-- Procedural backgrounds, visualizers, video-like shader scenes, or interactive GPU effects driven by elapsed time, mouse coordinates, and reactive custom `uniforms` (source: pkg:src/components/MShader.vue:28-42; docs@5c4de07:src/examples/registry.ts:117).
-- Progressive WebGPU upgrades where a single component serves WebGPU (`wgsl`) on capable browsers and falls back to WebGL2 (`code`) everywhere else under `renderer="auto"` (source: pkg:src/components/MShader.vue:3-6; pkg:src/components/MShader.vue:443-450).
+- Procedural backgrounds, visualizers, video-like shader scenes, or interactive GPU effects driven by elapsed time, mouse coordinates, and reactive custom `uniforms` (source: pkg:src/components/MShader.vue:29-43; docs@e5c48b9:src/examples/registry.ts:144).
+- Progressive WebGPU upgrades where a single component serves WebGPU (`wgsl`) on capable browsers and falls back to WebGL2 (`code`) everywhere else under `renderer="auto"` (source: pkg:src/components/MShader.vue:3-6; pkg:src/components/MShader.vue:462-469).
 
 ### When not to use
 
 - Standard data charts, images, or video files: use `MChart`, `MAspectRatio` + `<img>`, or `MVideoPlayer`.
-- Large grids of many cards at once: browsers cap live WebGL contexts (~16 per page), so render thumbnails to static images instead (source: docs@5c4de07:src/examples/flick/README.md:38).
+- Large grids of many cards at once: browsers cap live WebGL contexts (~16 per page), so render thumbnails to static images instead (source: docs@e5c48b9:src/examples/flick/README.md:38).
 
 ## Anatomy and variants
 
-- Root `<div class="relative h-full w-full overflow-hidden">` wraps a `<canvas class="block h-full w-full touch-none">` and conditional overlay containers for `#loading` (default `MSpinner`), `#fallback`, and `#error` (`{ message }`) (source: pkg:src/components/MShader.vue:579-602).
-- `code` (required): GLSL fragment shader body defining `mainImage(out vec4 fragColor, in vec2 fragCoord)` without #version, precision, or uniform declarations (source: pkg:src/components/MShader.vue:28-32; pkg:src/components/MShader.vue:127-143).
-- `wgsl`: optional WGSL fragment shader module defining `@fragment fn fs_main(...)` with manual uniform bindings (source: pkg:src/components/MShader.vue:33-35; pkg:src/components/MShader.vue:278-319).
-- `renderer`: `'auto' | 'webgpu' | 'webgl'` (default `'auto'`) (source: pkg:src/components/MShader.vue:23; pkg:src/components/MShader.vue:37; pkg:src/components/MShader.vue:49).
-- `uniforms`: `Record<string, number | number[]>` mapped to GLSL `float`/`vec2`/`vec3`/`vec4` uniforms or WGSL group `0` binding `1` `vec4f` array slots (source: pkg:src/components/MShader.vue:38-42; pkg:src/components/MShader.vue:99-104; pkg:src/components/MShader.vue:127-137; pkg:src/components/MShader.vue:341-356).
-- `paused`: freezes the animation-frame loop and preserves elapsed shader time (source: pkg:src/components/MShader.vue:44; pkg:src/components/MShader.vue:390-410; pkg:src/components/MShader.vue:544-551).
-- `pixelRatio`: overrides `Math.min(window.devicePixelRatio || 1, 2)` and resizes the canvas immediately when changed (source: pkg:src/components/MShader.vue:45-47; pkg:src/components/MShader.vue:95-97; pkg:src/components/MShader.vue:542; pkg:src/__tests__/MShader.test.ts:51-65).
-- Events: `ready` (`'webgpu' | 'webgl'`) and `error` (`message: string`) (source: pkg:src/components/MShader.vue:52-55).
-- Exposed via template ref: `canvas`, `renderer` (`'webgpu' | 'webgl' | null`), `status` (`'loading' | 'ready' | 'error' | 'fallback'`), `context()`, `pause()`, `play()`, and `restart()` (source: pkg:src/components/MShader.vue:553-574; pkg:src/__tests__/MShader.test.ts:40-49).
+- Root `<div class="relative h-full w-full overflow-hidden">` wraps a `<canvas class="block h-full w-full touch-none">` and conditional overlay containers for `#loading` (default `MSpinner`), `#fallback`, and `#error` (`{ message }`) (source: pkg:src/components/MShader.vue:599-622).
+- `code` (required): GLSL fragment shader body defining `mainImage(out vec4 fragColor, in vec2 fragCoord)` without #version, precision, or uniform declarations (source: pkg:src/components/MShader.vue:29-33; pkg:src/components/MShader.vue:128-144).
+- `wgsl`: optional WGSL fragment shader module defining `@fragment fn fs_main(...)` with manual uniform bindings (source: pkg:src/components/MShader.vue:34-36; pkg:src/components/MShader.vue:279-320).
+- `renderer`: `'auto' | 'webgpu' | 'webgl'` (default `'auto'`) (source: pkg:src/components/MShader.vue:24; pkg:src/components/MShader.vue:38; pkg:src/components/MShader.vue:50).
+- `uniforms`: `Record<string, number | number[]>` mapped to GLSL `float`/`vec2`/`vec3`/`vec4` uniforms or WGSL group `0` binding `1` `vec4f` array slots (source: pkg:src/components/MShader.vue:39-43; pkg:src/components/MShader.vue:100-105; pkg:src/components/MShader.vue:128-138; pkg:src/components/MShader.vue:342-357).
+- `paused`: freezes the animation-frame loop and preserves elapsed shader time (source: pkg:src/components/MShader.vue:45; pkg:src/components/MShader.vue:391-412; pkg:src/components/MShader.vue:564-570).
+- `pixelRatio`: overrides `Math.min(window.devicePixelRatio || 1, 2)` and resizes the canvas immediately when changed (source: pkg:src/components/MShader.vue:46-48; pkg:src/components/MShader.vue:96-98; pkg:src/components/MShader.vue:562; pkg:src/__tests__/MShader.test.ts:51-65).
+- Events: `ready` (`'webgpu' | 'webgl'`) and `error` (`message: string`) (source: pkg:src/components/MShader.vue:53-56).
+- Exposed via template ref: `canvas`, `renderer` (`'webgpu' | 'webgl' | null`), `status` (`'loading' | 'ready' | 'error' | 'fallback'`), `context()`, `pause()`, `play()`, and `restart()` (source: pkg:src/components/MShader.vue:573-594; pkg:src/__tests__/MShader.test.ts:40-49).
 
 ## Behavior
 
-- GLSL preamble automatically prepends `#version 300 es`, `precision highp float;`, built-in Shadertoy uniforms (iTime, iResolution, iMouse, iFrame), one `uniform` per key in `uniforms`, `out vec4 fragColor;`, and `main()` calling `mainImage(fragColor, gl_FragCoord.xy)` (source: pkg:src/components/MShader.vue:127-143; lib@9f843a3:CHANGELOG.md:699).
-- In WGSL, group `0` binding `0` is a 48-byte uniform buffer (`Float32Array(12)`): `[0]` time, `[2..3]` resolution width/height, `[4..7]` mouse (`x, y` always positive, `clickX, clickY` negated when released), `[8]` frame count; group `0` binding `1` (present only when `uniforms` has keys) packs one `vec4f` per key in insertion order (source: pkg:src/components/MShader.vue:242; pkg:src/components/MShader.vue:288-318; pkg:src/components/MShader.vue:330-356; docs@5c4de07:src/pages/components/advanced/MShader.vue:116-119).
-- Pointer events update iMouse in scaled device pixels (`y` flipped bottom-up to match Shadertoy) (source: pkg:src/components/MShader.vue:200-206; pkg:src/components/MShader.vue:487-503).
-- `ResizeObserver` keeps the canvas backing store sized to container dimensions × `pixelRatio`, while `IntersectionObserver` automatically pauses the render loop when scrolled out of view and resumes when visible again (source: pkg:src/components/MShader.vue:511-520).
-- Changing `code`, `wgsl`, or `renderer` tears down the active backend (without losing the WebGL context on the reused canvas) and recompiles; unmounting calls `WEBGL_lose_context` / `device.destroy()` to release GPU memory immediately (source: pkg:src/components/MShader.vue:220-228; pkg:src/components/MShader.vue:369-377; pkg:src/components/MShader.vue:531-540).
+- GLSL preamble automatically prepends `#version 300 es`, `precision highp float;`, built-in Shadertoy uniforms (iTime, iResolution, iMouse, iFrame), one `uniform` per key in `uniforms`, `out vec4 fragColor;`, and `main()` calling `mainImage(fragColor, gl_FragCoord.xy)` (source: pkg:src/components/MShader.vue:128-144; lib@cdd6293:CHANGELOG.md:1331).
+- In WGSL, group `0` binding `0` is a 48-byte uniform buffer (`Float32Array(12)`): `[0]` time, `[2..3]` resolution width/height, `[4..7]` mouse (`x, y` always positive, `clickX, clickY` negated when released), `[8]` frame count; group `0` binding `1` (present only when `uniforms` has keys) packs one `vec4f` per key in insertion order (source: pkg:src/components/MShader.vue:243; pkg:src/components/MShader.vue:289-319; pkg:src/components/MShader.vue:331-357; docs@e5c48b9:src/pages/components/advanced/MShader.vue:117-120).
+- Pointer events update iMouse in scaled device pixels (`y` flipped bottom-up to match Shadertoy) (source: pkg:src/components/MShader.vue:201-207; pkg:src/components/MShader.vue:507-523).
+- `ResizeObserver` keeps the canvas backing store sized to container dimensions × `pixelRatio`, while `IntersectionObserver` automatically pauses the render loop when scrolled out of view and resumes when visible again (source: pkg:src/components/MShader.vue:531-540).
+- Changing `code`, `wgsl`, or `renderer` tears down the active backend (without losing the WebGL context on the reused canvas) and recompiles; unmounting calls `WEBGL_lose_context` / `device.destroy()` to release GPU memory immediately (source: pkg:src/components/MShader.vue:221-229; pkg:src/components/MShader.vue:370-378; pkg:src/components/MShader.vue:551-560).
 
 ## Styling
 
-- Root wrapper uses `h-full w-full overflow-hidden`, so the parent element must provide explicit width and height (e.g. `h-72 w-full` or `MAspectRatio`) (source: pkg:src/components/MShader.vue:580; docs@5c4de07:src/pages/components/advanced/MShader.vue:319).
-- Default `#fallback` text uses `text-body-medium text-on-surface-variant`, and default `#error` renders a `<pre>` with `text-body-small text-error` (source: pkg:src/components/MShader.vue:589-601).
+- Root wrapper uses `h-full w-full overflow-hidden`, so the parent element must provide explicit width and height (e.g. `h-72 w-full` or `MAspectRatio`) (source: pkg:src/components/MShader.vue:600; docs@e5c48b9:src/pages/components/advanced/MShader.vue:324).
+- Default `#fallback` text uses `text-body-medium text-on-surface-variant`, and default `#error` renders a `<pre>` with `text-body-small text-error` (source: pkg:src/components/MShader.vue:609-621).
 
 ## Accessibility
 
-- `<canvas>` renders purely visual graphics with `touch-none` and no ARIA role or label by default; if the canvas conveys meaningful information or acts as a scene, label its wrapper container or add descriptive text, and keep `paused` accessible when users need to stop motion (inferred from source: pkg:src/components/MShader.vue:579-582).
+- `<canvas>` renders purely visual graphics with `touch-none` and no ARIA role or label by default; if the canvas conveys meaningful information or acts as a scene, label its wrapper container or add descriptive text, and keep `paused` accessible when users need to stop motion (inferred from source: pkg:src/components/MShader.vue:599-602).
 
 ## SSR / Nuxt
 
-- Caveats on SSR: renders the wrapper `<div>`, `<canvas>`, and `#loading` (`MSpinner`) on the server without touching `window` or `navigator.gpu`; GPU initialization, `ResizeObserver`, and `IntersectionObserver` run only on mount (source: pkg:src/components/MShader.vue:505-522; pkg:src/components/MShader.vue:579-587; pkg:src/__tests__/ssr.test.ts:65-77).
-- Nuxt: auto-imported as `<MShader>` with no optional peer dependencies (source: nuxt:dist/module.mjs:58-63).
+- Caveats on SSR: renders the wrapper `<div>`, `<canvas>`, and `#loading` (`MSpinner`) on the server without touching `window` or `navigator.gpu`; GPU initialization, `ResizeObserver`, and `IntersectionObserver` run only on mount (source: pkg:src/components/MShader.vue:525-542; pkg:src/components/MShader.vue:599-607; pkg:src/__tests__/ssr.test.ts:105-117).
+- Nuxt: auto-imported as `<MShader>` with no optional peer dependencies (source: nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -203,17 +203,17 @@ const code = `void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
 ## Pitfalls
 
-- `MShader` fills `h-full w-full` of its parent; mounting `<MShader :code="..." />` directly without a height-constrained wrapper collapses it to `0px` (source: pkg:src/components/MShader.vue:580).
-- `uniforms` keys and vector dimensions (`number` vs `number[]` length) are frozen when the shader compiles; adding new keys or changing a number to an array later requires changing `code`/`wgsl`/`renderer` or calling `restart()` (source: pkg:src/components/MShader.vue:418; pkg:src/components/MShader.vue:534-540; pkg:src/components/MShader.vue:568-573).
-- Passing `renderer="webgpu"` without a `wgsl` prop immediately enters `'error'` state and emits `error` (source: pkg:src/components/MShader.vue:421-426; pkg:src/__tests__/MShader.test.ts:31-38).
-- Under `renderer="auto"`, a broken `wgsl` shader displays `#error` instead of falling back to WebGL2; fallback to WebGL2 occurs only when WebGPU itself is unsupported (`UnsupportedError`) (source: pkg:src/components/MShader.vue:443-455).
-- WebGPU `@builtin(position)` has its origin at top-left (y-down), whereas GLSL `gl_FragCoord` has its origin at bottom-left (y-up); invert Y in WGSL when porting GLSL shaders (source: docs@5c4de07:src/pages/components/advanced/MShader.vue:167-168).
-- **Size the parent, not `<MShader>`**: the root already carries `h-full w-full`, and an extra height class on `<MShader>` (`h-72`) competes with `h-full` in the stylesheet instead of overriding it predictably; give a wrapper the size (`<div class="h-72"><MShader .../></div>` or `MAspectRatio`). The canvas renders at the container's CSS size times `pixelRatio` (default `min(devicePixelRatio, 2)`) and is re-measured by a `ResizeObserver` (source: pkg:src/components/MShader.vue:45-47; pkg:src/components/MShader.vue:96; pkg:src/components/MShader.vue:511-512; pkg:src/components/MShader.vue:580).
-- **Off-screen shaders stop rendering**: an `IntersectionObserver` pauses the frame loop when the container leaves the viewport and restarts it when it returns, so `iTime`/`iFrame` do not advance while hidden by scrolling; `paused` additionally freezes the shader clock (source: pkg:src/components/MShader.vue:514-519; pkg:src/components/MShader.vue:544-550).
-- **`#fallback` default text** is the locale's `shaderUnsupported` (English "Shaders are not supported in this browser."; hardcoded English before 1.13.1); supply the `#fallback` slot for your own message. Contexts are released on unmount (`teardown(true)`) (source: pkg:src/components/MShader.vue:592; pkg:src/components/MShader.vue:524-532; lib@9f843a3:CHANGELOG.md:17).
-- **Hydration**: the server HTML and the first client render are identical (`status` starts as `loading`, so the spinner is shown); `navigator.gpu`, WebGL2 and every observer are used only from `onMounted`, so no `<ClientOnly>` is needed (source: pkg:src/components/MShader.vue:60; pkg:src/components/MShader.vue:387; pkg:src/components/MShader.vue:505-522).
+- `MShader` fills `h-full w-full` of its parent; mounting `<MShader :code="..." />` directly without a height-constrained wrapper collapses it to `0px` (source: pkg:src/components/MShader.vue:600).
+- `uniforms` keys and vector dimensions (`number` vs `number[]` length) are frozen when the shader compiles; adding new keys or changing a number to an array later requires changing `code`/`wgsl`/`renderer` or calling `restart()` (source: pkg:src/components/MShader.vue:438; pkg:src/components/MShader.vue:554-560; pkg:src/components/MShader.vue:588-593).
+- Passing `renderer="webgpu"` without a `wgsl` prop immediately enters `'error'` state and emits `error` (source: pkg:src/components/MShader.vue:441-446; pkg:src/__tests__/MShader.test.ts:31-38).
+- Under `renderer="auto"`, a broken `wgsl` shader displays `#error` instead of falling back to WebGL2; fallback to WebGL2 occurs only when WebGPU itself is unsupported (`UnsupportedError`) (source: pkg:src/components/MShader.vue:462-474).
+- WebGPU `@builtin(position)` has its origin at top-left (y-down), whereas GLSL `gl_FragCoord` has its origin at bottom-left (y-up); invert Y in WGSL when porting GLSL shaders (source: docs@e5c48b9:src/pages/components/advanced/MShader.vue:168-169).
+- **Size the parent, not `<MShader>`**: the root already carries `h-full w-full`, and an extra height class on `<MShader>` (`h-72`) competes with `h-full` in the stylesheet instead of overriding it predictably; give a wrapper the size (`<div class="h-72"><MShader .../></div>` or `MAspectRatio`). The canvas renders at the container's CSS size times `pixelRatio` (default `min(devicePixelRatio, 2)`) and is re-measured by a `ResizeObserver` (source: pkg:src/components/MShader.vue:46-48; pkg:src/components/MShader.vue:97; pkg:src/components/MShader.vue:531-532; pkg:src/components/MShader.vue:600).
+- **Off-screen shaders stop rendering**: an `IntersectionObserver` pauses the frame loop when the container leaves the viewport and restarts it when it returns, so `iTime`/`iFrame` do not advance while hidden by scrolling; `paused` additionally freezes the shader clock (source: pkg:src/components/MShader.vue:534-539; pkg:src/components/MShader.vue:564-569).
+- **`#fallback` default text** is the locale's `shaderUnsupported` (English "Shaders are not supported in this browser."; hardcoded English before 1.13.1); supply the `#fallback` slot for your own message. Contexts are released on unmount (`teardown(true)`) (source: pkg:src/components/MShader.vue:612; pkg:src/components/MShader.vue:544-552; lib@cdd6293:CHANGELOG.md:649).
+- **Hydration**: the server HTML and the first client render are identical (`status` starts as `loading`, so the spinner is shown); `navigator.gpu`, WebGL2 and every observer are used only from `onMounted`, so no `<ClientOnly>` is needed (source: pkg:src/components/MShader.vue:61; pkg:src/components/MShader.vue:388; pkg:src/components/MShader.vue:525-542).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/advanced/MShader.vue and https://m3ui.dev/components/advanced/mshader
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/advanced/MShader.vue and https://m3ui.dev/components/advanced/mshader
 - Used by example apps: `flick` (https://m3ui.dev/examples).

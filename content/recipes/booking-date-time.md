@@ -7,14 +7,14 @@ composables: []
 guidelines: [accessibility, interaction-states]
 keywords: [booking, reservation, appointment, schedule a visit, date picker field, date field, time slot, available hours, calendar trigger, book a table, pick a date]
 sources:
-  - "pkg:src/components/MDatePicker.vue:2-6"
-  - "pkg:src/components/MDatePicker.vue:30-33"
-  - "pkg:src/components/MDatePicker.vue:60-64"
-  - "pkg:src/components/MDatePickerModal.vue:2-7"
-  - "pkg:src/components/MDatePickerModal.vue:21-22"
-  - "pkg:src/composables/_useCalendarMonth.ts:44-48"
-  - "pkg:src/components/MChip.vue:124"
-  - "pkg:src/components/MChip.vue:210"
+  - "pkg:src/components/MDatePicker.vue:3-8"
+  - "pkg:src/components/MDatePicker.vue:24-27"
+  - "pkg:src/components/MDatePicker.vue:45-49"
+  - "pkg:src/components/MDatePickerModal.vue:2-11"
+  - "pkg:src/components/MDatePickerModal.vue:24-25"
+  - "pkg:src/composables/_useCalendarMonth.ts:86-90"
+  - "pkg:src/components/MChip.vue:126"
+  - "pkg:src/components/MChip.vue:217"
   - "pkg:src/components/MForm.vue:2-37"
 verified:
   by: "R3"
@@ -31,9 +31,9 @@ For nights in a hotel or a rental with prices per day use `MAvailabilityCalendar
 ## Components
 
 - `MSegmentedButton` (`options` of `{ value, label, icon? }`, `v-model`): the service, two to five options.
-- `MDatePicker`: a field that opens a calendar below it. `v-model` is a `YYYY-MM-DD` string or `null`, `min` / `max` limit the days, `locale` sets month and day names, and it takes `required` and `rules` like the other fields (source: pkg:src/components/MDatePicker.vue:2-6; pkg:src/components/MDatePicker.vue:30-33; pkg:src/components/MDatePicker.vue:60-64).
-- `MDatePickerModal` (`v-model`, `v-model:show`): the same calendar in a centred dialog with a typed-date mode, opened by any trigger of yours (source: pkg:src/components/MDatePickerModal.vue:2-7; pkg:src/components/MDatePickerModal.vue:21-22).
-- `MChip type="filter"`: the free hours as one choice; each chip has `aria-pressed` (source: pkg:src/components/MChip.vue:124; pkg:src/components/MChip.vue:210).
+- `MDatePicker`: a field that opens a calendar below it. `v-model` is a `YYYY-MM-DD` string or `null`, `min` / `max` limit the days, `locale` sets month and day names, and it takes `required` and `rules` like the other fields (source: pkg:src/components/MDatePicker.vue:3-8; pkg:src/components/MDatePicker.vue:24-27; pkg:src/components/MDatePicker.vue:45-49).
+- `MDatePickerModal` (`v-model`, `v-model:show`): the same calendar in a centred dialog with a typed-date mode, opened by any trigger of yours (source: pkg:src/components/MDatePickerModal.vue:2-11; pkg:src/components/MDatePickerModal.vue:24-25).
+- `MChip type="filter"`: the free hours as one choice; each chip has `aria-pressed` (source: pkg:src/components/MChip.vue:126; pkg:src/components/MChip.vue:217).
 - `MForm`, `MTextField` and `MButton` for the contact details and the submit (source: pkg:src/components/MForm.vue:2-37).
 
 ## M3 guideline
@@ -195,9 +195,9 @@ Keep one column (`max-w-lg`): a booking read top to bottom is faster than one sp
 
 ## Pitfalls
 
-- `min` and `max` are compared as `YYYY-MM-DD` strings: pass zero-padded local dates. `new Date().toISOString().slice(0, 10)` is the UTC date and is one day off around midnight in time zones east of UTC (source: pkg:src/composables/_useCalendarMonth.ts:44-48).
+- `min` and `max` are compared as `YYYY-MM-DD` strings: pass zero-padded local dates. `new Date().toISOString().slice(0, 10)` is the UTC date and is one day off around midnight in time zones east of UTC (source: pkg:src/composables/_useCalendarMonth.ts:86-90).
 - `MDatePicker` can block only a range (`min` / `max`), not single days such as Sundays or full days: show the free hours per day as above and say when a day has none, or use `MAvailabilityCalendar` with `unavailable` for a calendar that greys out days.
 - Parse a `YYYY-MM-DD` value as local noon (``new Date(`${date}T12:00:00`)``) before formatting it; `new Date('2026-12-04')` is UTC midnight and shows the previous day west of Greenwich.
 - Reset the chosen hour when the day or the service changes, as the `watch` above does, or the summary shows an hour that was never offered for the new day.
 - The hours come from the server at the moment of display; another person can book the same hour in the meantime. Check again on submit and show a clear message ("This hour has just been taken") with the hours reloaded.
-- Without `locale` the calendar uses the app locale; set `lang` in the app locale or pass `locale` as above (source: pkg:src/components/MDatePicker.vue:60-64).
+- Without `locale` the calendar uses the app locale; set `lang` in the app locale or pass `locale` as above (source: pkg:src/components/MDatePicker.vue:45-49).

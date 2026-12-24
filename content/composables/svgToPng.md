@@ -9,23 +9,23 @@ related: [toDrawSvg, itemSvg, MDrawCanvas, useDrawing, MExportButton]
 keywords: [svg to png, export png, rasterize, canvas to blob, download image, share image, scale, retina, blob]
 sources:
   - "pkg:src/composables/drawGeometry.ts:390-405"
-  - "pkg:src/components/MDrawCanvas.vue:634"
+  - "pkg:src/components/MDrawCanvas.vue:632"
   - "pkg:src/composables/useDrawing.ts:7-14"
-  - "lib@9f843a3:CHANGELOG.md:495"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "lib@cdd6293:CHANGELOG.md:1127"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
 
 ## Summary
 
-Renders an SVG document string into a PNG `Blob` in the browser, `scale` times its own size (default 2). It is what `exportPng` of the canvas uses on the output of `toDrawSvg` (source: pkg:src/composables/drawGeometry.ts:390-405; pkg:src/components/MDrawCanvas.vue:634).
+Renders an SVG document string into a PNG `Blob` in the browser, `scale` times its own size (default 2). It is what `exportPng` of the canvas uses on the output of `toDrawSvg` (source: pkg:src/composables/drawGeometry.ts:390-405; pkg:src/components/MDrawCanvas.vue:632).
 
 ## Usage
 
 - Signature: `svgToPng(svg: string, scale = 2): Promise<Blob>`. Call it from a user action or client-only code, never during SSR (source: pkg:src/composables/drawGeometry.ts:391).
-- Typical pipeline: `svgToPng(toDrawSvg(items, { background: '#fff' }), 2)`. The canvas' own `exportPng({ page?, scale?, background? })` does the same with canvas settings (source: pkg:src/components/MDrawCanvas.vue:634; pkg:src/composables/useDrawing.ts:7-14).
+- Typical pipeline: `svgToPng(toDrawSvg(items, { background: '#fff' }), 2)`. The canvas' own `exportPng({ page?, scale?, background? })` does the same with canvas settings (source: pkg:src/components/MDrawCanvas.vue:632; pkg:src/composables/useDrawing.ts:7-14).
 - The SVG must have `width` and `height` (a `toDrawSvg` document always has them): the output size is `ceil(img.width * scale)` by `ceil(img.height * scale)` (source: pkg:src/composables/drawGeometry.ts:397-399).
 - Hand the blob to a download link, `navigator.share({ files })`, an upload (`FormData`) or `URL.createObjectURL` for a preview.
 
@@ -37,7 +37,7 @@ Renders an SVG document string into a PNG `Blob` in the browser, `scale` times i
 
 - Browser only: it uses `URL.createObjectURL`, `Image`, `document.createElement('canvas')` and `canvas.toBlob`, none of which exist on the server. Mark callers `client-only` or run them in event handlers and `onMounted` (source: pkg:src/composables/drawGeometry.ts:392-401).
 - The temporary object URL is revoked in a `finally` block, also when decoding fails (source: pkg:src/composables/drawGeometry.ts:402-404).
-- Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:65-72).
+- Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -163,4 +163,4 @@ async function toBlob() {
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@9f843a3:CHANGELOG.md:497).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@cdd6293:CHANGELOG.md:1129).

@@ -92,11 +92,11 @@ sources:
   - "https://m3.material.io/blog/building-with-m3-expressive"
   - "https://m3.material.io/foundations/usability/overview"
   - "https://m3.material.io/foundations/usability/applying-m-3-expressive"
-  - "pkg:src/components/MButton.vue:42-49"
-  - "pkg:src/components/MButton.vue:141-156"
-  - "pkg:src/components/MButton.vue:173-203"
-  - "pkg:src/components/MFab.vue:39-42"
-  - "pkg:src/styles/theme.css:165-276"
+  - "pkg:src/components/MButton.vue:86-93"
+  - "pkg:src/components/MButton.vue:207-222"
+  - "pkg:src/components/MButton.vue:266-273"
+  - "pkg:src/components/MFab.vue:50-53"
+  - "pkg:src/styles/theme.css:172-300"
   - "pkg:src/components/MBottomAppBar.vue:1-12"
   - "pkg:dist/api.json"
 verified:
@@ -120,7 +120,7 @@ pkg:src/components/MButton.vue).
 Filled is the most prominent button after the FAB; tonal and outlined are medium; text is low; elevated only for
 separation from patterned backgrounds (source: https://m3.material.io/components/all-buttons;
 https://m3.material.io/components/buttons/guidelines). `MButton` variants: elevated, filled, outlined, tonal, text
-(source: pkg:src/components/MButton.vue:173-203).
+(source: pkg:src/components/MButton.vue:266-273).
 
 ### emphasis-ladder
 
@@ -130,11 +130,11 @@ https://m3.material.io/components/all-buttons).
 ### size-for-importance
 
 Tiers: xs 32, sm 40, md 56, lg 96, xl 136px; "lg/xl are meant for hero-style prominent buttons, not everyday UI" (source:
-pkg:src/components/MButton.vue:42-45).
+pkg:src/components/MButton.vue:86-89).
 
 ### type-for-emphasis
 
-15 emphasized tokens with weight and tracking baked in (source: pkg:src/styles/theme.css:165-276). Use together with
+15 emphasized tokens with weight and tracking baked in (source: pkg:src/styles/theme.css:172-300). Use together with
 baseline styles (see typography).
 
 ### color-for-hierarchy

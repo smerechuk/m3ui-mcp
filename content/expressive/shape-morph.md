@@ -70,15 +70,15 @@ sources:
   - "https://m3.material.io/styles/shape/shape-morph"
   - "https://m3.material.io/blog/building-with-m3-expressive"
   - "https://m3.material.io/components/buttons/guidelines"
-  - "pkg:src/components/MShape.vue:1-100"
-  - "pkg:src/components/MToggleButton.vue:1-60"
-  - "pkg:src/components/MToggleButton.vue:50-60"
-  - "pkg:src/components/MLoadingIndicator.vue:61-182"
-  - "pkg:src/components/MButtonGroup.vue:85-120"
-  - "pkg:src/components/MIconButton.vue:105-138"
-  - "pkg:src/components/MButton.vue:166-169"
+  - "pkg:src/components/MShape.vue:1-104"
+  - "pkg:src/components/MToggleButton.vue:1-64"
+  - "pkg:src/components/MToggleButton.vue:54-64"
+  - "pkg:src/components/MLoadingIndicator.vue:149-376"
+  - "pkg:src/components/MButtonGroup.vue:215-360"
+  - "pkg:src/components/MIconButton.vue:142-175"
+  - "pkg:src/components/MButton.vue:232-235"
   - "pkg:src/__tests__/MShape.test.ts"
-  - "pkg:package.json:293"
+  - "pkg:package.json:341"
 verified:
   by: "A3"
   at: "2026-11-26"
@@ -90,7 +90,7 @@ verified:
 M3 Expressive's shape library has 35 shapes and a built-in morph animation, usable for decoration or dynamic changes
 (source: https://m3.material.io/blog/building-with-m3-expressive). Morph uses the expressive motion scheme by default
 and can be switched to standard (source: https://m3.material.io/styles/shape/shape-morph). `MShape` implements exactly
-that in M3UI (source: pkg:src/components/MShape.vue:1-100).
+that in M3UI (source: pkg:src/components/MShape.vue:1-104).
 
 ## Principles
 
@@ -98,24 +98,24 @@ that in M3UI (source: pkg:src/components/MShape.vue:1-100).
 
 All names come from the `shape-morph` package (source: pkg:src/components/MShape.vue:1-3). Size the component with
 classes (`class="size-16"`); it has no default width or height, and `fill` is an SVG fill, so `bg-*` classes do nothing
-(source: pkg:src/components/MShape.vue:17-29).
+(source: pkg:src/components/MShape.vue:19-31).
 
 ### morph-with-spatial-spring
 
 The morph spring is ExpressiveMotionTokens DefaultSpatial; `speed` scales it uniformly (source:
-pkg:src/components/MShape.vue:58-70). A change during a running morph restarts from the last settled shape, not from
-the in-flight outline (source: pkg:src/components/MShape.vue:80-84).
+pkg:src/components/MShape.vue:61-73). A change during a running morph restarts from the last settled shape, not from
+the in-flight outline (source: pkg:src/components/MShape.vue:84-88).
 
 ### morph-signals-state
 
-`MToggleButton` morphs its corner radius on a spring (source: pkg:src/components/MToggleButton.vue:50-60); the tier
-values are in its `sizeMap` (source: pkg:src/components/MToggleButton.vue:50-60). `MIconButton` and `MButtonGroup` carry
-checked/pressed radii as well (source: pkg:src/components/MIconButton.vue:126-128; pkg:src/components/MButtonGroup.vue:90-94).
+`MToggleButton` morphs its corner radius on a spring (source: pkg:src/components/MToggleButton.vue:54-64); the tier
+values are in its `sizeMap` (source: pkg:src/components/MToggleButton.vue:54-64). `MIconButton` and `MButtonGroup` carry
+checked/pressed radii as well (source: pkg:src/components/MIconButton.vue:163-165; pkg:src/components/MButtonGroup.vue:220-224).
 
 ### morph-as-feedback
 
-The indicator samples six shapes and drives them by a damped spring (source: pkg:src/components/MLoadingIndicator.vue:87-101);
-reduced motion path (source: pkg:src/components/MLoadingIndicator.vue:157-172).
+The indicator samples six shapes and drives them by a damped spring (source: pkg:src/components/MLoadingIndicator.vue:175-192);
+reduced motion path (source: pkg:src/components/MLoadingIndicator.vue:290-311).
 
 ### contrast-in-shape
 

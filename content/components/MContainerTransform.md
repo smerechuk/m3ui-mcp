@@ -13,15 +13,15 @@ nuxt: { autoImport: true, name: MContainerTransform }
 related: [useContainerTransform, MDialog, MSideSheet, MBottomSheet, MTransition, MCard]
 keywords: [container transform, morph, expand, hero transition, shared element, dialog, fullscreen]
 sources:
-  - "pkg:src/components/MContainerTransform.vue:1-322"
+  - "pkg:src/components/MContainerTransform.vue:1-324"
   - "pkg:src/composables/useContainerTransform.ts:1-59"
   - "pkg:src/composables/_containerTransform.ts:1-179"
-  - "pkg:src/composables/_useEscapeStack.ts:1-35"
-  - "pkg:src/composables/_useScrollLock.ts:1-41"
+  - "pkg:src/composables/_useEscapeStack.ts:1-51"
+  - "pkg:src/composables/_useScrollLock.ts:1-67"
   - "pkg:src/__tests__/MContainerTransform.test.ts:59-279"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:588-590"
-  - "docs@5c4de07:src/pages/components/utility/MContainerTransform.vue"
+  - "lib@cdd6293:CHANGELOG.md:1220-1222"
+  - "docs@e5c48b9:src/pages/components/utility/MContainerTransform.vue"
   - "https://m3.material.io/styles/motion/transitions/transition-patterns"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -36,7 +36,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Expanding a card, list item, thumbnail, or FAB into its detail view so the user retains spatial continuity between the trigger and the destination (source: https://m3.material.io/styles/motion/transitions/transition-patterns; pkg:src/components/MContainerTransform.vue:3-4).
 - Opening one shared detail panel from many cards or rows in a grid by binding a `controller` from `useContainerTransform()` and calling `controller.open($event, item)` (source: pkg:src/composables/useContainerTransform.ts:31-58).
-- Opening non-modal floating panels (such as a corner chat box or side panel) using `mode="custom"` and `:scrim="false"` (source: pkg:src/components/MContainerTransform.vue:30-43).
+- Opening non-modal floating panels (such as a corner chat box or side panel) using `mode="custom"` and `:scrim="false"` (source: pkg:src/components/MContainerTransform.vue:31-44).
 
 ### When not to use
 
@@ -46,35 +46,35 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Anatomy and variants
 
-- Anchor wrapper: `<span class="contents">` around `#default` providing `{ open, isOpen }`; omitted when `#default` is not provided and driven by `controller` (source: pkg:src/components/MContainerTransform.vue:273-275).
-- Teleported overlay (`<Teleport to="body">`): fixed backdrop container containing an optional scrim (`scrim`, 32% black opacity), a shadow wrapper, an animated clip container, a cloned ghost of the source element during transition, and the `role="dialog"` panel wrapping `#expanded` with `{ close, item }` (source: pkg:src/components/MContainerTransform.vue:276-306; pkg:src/composables/_containerTransform.ts:23).
-- `mode`: `"fullscreen"` (default, fills viewport with `inset-0`), `"dialog"` (centered panel constrained to `min(maxWidth, calc(100% - 48px))`, `maxWidth` default `"560px"`, 28px border radius, elevation 3), or `"custom"` (no preset inset or radius; positioned and sized via classes passed to the component, for example `bottom-4 end-4 w-80 h-96`; logical `start`/`end` utilities follow the page direction) (source: pkg:src/components/MContainerTransform.vue:34-37; pkg:src/components/MContainerTransform.vue:269; pkg:src/components/MContainerTransform.vue:297; pkg:src/components/MContainerTransform.vue:316-320).
-- `scrim` (default `true`): renders the dimmed backdrop, enables body scroll lock, and sets `aria-modal="true"`; when `false`, the backdrop is `pointer-events-none` and the page stays interactive (source: pkg:src/components/MContainerTransform.vue:246; pkg:src/components/MContainerTransform.vue:277-294).
+- Anchor wrapper: `<span class="contents">` around `#default` providing `{ open, isOpen }`; omitted when `#default` is not provided and driven by `controller` (source: pkg:src/components/MContainerTransform.vue:275-277).
+- Teleported overlay (`<Teleport to="body">`): fixed backdrop container containing an optional scrim (`scrim`, 32% black opacity), a shadow wrapper, an animated clip container, a cloned ghost of the source element during transition, and the `role="dialog"` panel wrapping `#expanded` with `{ close, item }` (source: pkg:src/components/MContainerTransform.vue:278-308; pkg:src/composables/_containerTransform.ts:23).
+- `mode`: `"fullscreen"` (default, fills viewport with `inset-0`), `"dialog"` (centered panel constrained to `min(maxWidth, calc(100% - 48px))`, `maxWidth` default `"560px"`, 28px border radius, elevation 3), or `"custom"` (no preset inset or radius; positioned and sized via classes passed to the component, for example `bottom-4 end-4 w-80 h-96`; logical `start`/`end` utilities follow the page direction) (source: pkg:src/components/MContainerTransform.vue:35-38; pkg:src/components/MContainerTransform.vue:271; pkg:src/components/MContainerTransform.vue:299; pkg:src/components/MContainerTransform.vue:318-322).
+- `scrim` (default `true`): renders the dimmed backdrop, enables body scroll lock, and sets `aria-modal="true"`; when `false`, the backdrop is `pointer-events-none` and the page stays interactive (source: pkg:src/components/MContainerTransform.vue:247; pkg:src/components/MContainerTransform.vue:279-296).
 
 ## Behavior
 
 - Transition engine: ports Android `MaterialContainerTransform` defaults (`500` ms open, `400` ms close on the two-segment emphasized curve, uniform scale fit-to-width or fit-to-height without stretching, clip-path morphing, and Android fade/mask thresholds), pre-sampling frames into Web Animations on the compositor (source: pkg:src/composables/_containerTransform.ts:4-25; pkg:src/composables/_containerTransform.ts:131-165).
-- Source cloning: while transitioning, the source element is hidden (`visibility: hidden`) and a `cloneNode(true)` ghost (`aria-hidden="true"`, `inert`) copies its CSS custom properties (`--*`, preserving `MScheme` colors) and typography styles (source: pkg:src/components/MContainerTransform.vue:76-96; pkg:src/components/MContainerTransform.vue:113-117).
-- Interruptible reversal: opening or closing while an animation is running reverses the active Web Animations in place (`animation.reverse()` with `fill: 'both'`) instead of jumping (source: pkg:src/components/MContainerTransform.vue:149-154; pkg:src/components/MContainerTransform.vue:174-199; pkg:src/__tests__/MContainerTransform.test.ts:128-149).
-- Dismissal: pressing Escape closes via the library's Escape stack; clicking the scrim closes in `"dialog"` and `"custom"` modes unless `persistent` is `true` (scrim click never closes `"fullscreen"` mode); when `scrim` is `false` and `persistent` is `false`, a `pointerdown` outside both the panel and the source element closes it (source: pkg:src/components/MContainerTransform.vue:247-259; pkg:src/components/MContainerTransform.vue:283; pkg:src/composables/_useEscapeStack.ts:1-35; pkg:src/__tests__/MContainerTransform.test.ts:160-209).
-- `closeOnBack` (default `true`): integrates with the browser `CloseWatcher` API (when available) so Android back closes the panel without touching router history (source: pkg:src/components/MContainerTransform.vue:214-228; pkg:src/__tests__/MContainerTransform.test.ts:226-259).
-- Reduced motion or zero-sized elements skip the Web Animation and open/close immediately (source: pkg:src/components/MContainerTransform.vue:133; pkg:src/components/MContainerTransform.vue:184-187; pkg:src/components/MContainerTransform.vue:201-205).
+- Source cloning: while transitioning, the source element is hidden (`visibility: hidden`) and a `cloneNode(true)` ghost (`aria-hidden="true"`, `inert`) copies its CSS custom properties (`--*`, preserving `MScheme` colors) and typography styles (source: pkg:src/components/MContainerTransform.vue:77-97; pkg:src/components/MContainerTransform.vue:114-118).
+- Interruptible reversal: opening or closing while an animation is running reverses the active Web Animations in place (`animation.reverse()` with `fill: 'both'`) instead of jumping (source: pkg:src/components/MContainerTransform.vue:150-155; pkg:src/components/MContainerTransform.vue:175-200; pkg:src/__tests__/MContainerTransform.test.ts:128-149).
+- Dismissal: pressing Escape closes via the library's Escape stack; clicking the scrim closes in `"dialog"` and `"custom"` modes unless `persistent` is `true` (scrim click never closes `"fullscreen"` mode); when `scrim` is `false` and `persistent` is `false`, a `pointerdown` outside both the panel and the source element closes it (source: pkg:src/components/MContainerTransform.vue:248-261; pkg:src/components/MContainerTransform.vue:285; pkg:src/composables/_useEscapeStack.ts:1-51; pkg:src/__tests__/MContainerTransform.test.ts:160-209).
+- `closeOnBack` (default `true`): integrates with the browser `CloseWatcher` API (when available) so Android back closes the panel without touching router history (source: pkg:src/components/MContainerTransform.vue:215-229; pkg:src/__tests__/MContainerTransform.test.ts:226-259).
+- Reduced motion or zero-sized elements skip the Web Animation and open/close immediately (source: pkg:src/components/MContainerTransform.vue:134; pkg:src/components/MContainerTransform.vue:185-188; pkg:src/components/MContainerTransform.vue:202-206).
 
 ## Styling
 
-- `defineOptions({ inheritAttrs: false })` forwards fallthrough attributes (`class`, `style`) to the inner `role="dialog"` panel rather than the anchor wrapper (source: pkg:src/components/MContainerTransform.vue:24; pkg:src/components/MContainerTransform.vue:289-298).
-- Default surface styling (`.m3-ct-panel` with `var(--color-surface)` / `var(--color-on-surface)`, and `.m3-ct-dialog` with `var(--color-surface-container-high)`, `28px` radius, and `var(--shadow-elevation-3)`) is placed inside `@layer base`, so Tailwind utility classes passed on the component override them in every `mode` (source: pkg:src/components/MContainerTransform.vue:310-321; pkg:src/__tests__/MContainerTransform.test.ts:173-187).
-- During transition, the clip container cuts off `box-shadow`, so the parent layer temporarily applies a `drop-shadow` filter when the panel has a computed shadow (source: pkg:src/components/MContainerTransform.vue:106-111).
+- `defineOptions({ inheritAttrs: false })` forwards fallthrough attributes (`class`, `style`) to the inner `role="dialog"` panel rather than the anchor wrapper (source: pkg:src/components/MContainerTransform.vue:25; pkg:src/components/MContainerTransform.vue:291-300).
+- Default surface styling (`.m3-ct-panel` with `var(--color-surface)` / `var(--color-on-surface)`, and `.m3-ct-dialog` with `var(--color-surface-container-high)`, `28px` radius, and `var(--shadow-elevation-3)`) is placed inside `@layer base`, so Tailwind utility classes passed on the component override them in every `mode` (source: pkg:src/components/MContainerTransform.vue:312-323; pkg:src/__tests__/MContainerTransform.test.ts:173-187).
+- During transition, the clip container cuts off `box-shadow`, so the parent layer temporarily applies a `drop-shadow` filter when the panel has a computed shadow (source: pkg:src/components/MContainerTransform.vue:107-112).
 
 ## Accessibility
 
-- The expanded panel has `role="dialog"`, `tabindex="-1"`, optional `aria-label` from `label`, and `aria-modal="true"` when `scrim` is `true` (source: pkg:src/components/MContainerTransform.vue:292-295).
-- On open, focus moves into the panel (`preventScroll: true`); on close, focus returns to the source element if focus was inside the panel or on `document.body` (source: pkg:src/components/MContainerTransform.vue:128; pkg:src/components/MContainerTransform.vue:183; pkg:src/components/MContainerTransform.vue:202).
-- Pass a meaningful `label` so screen readers announce the dialog name (inferred from source: pkg:src/components/MContainerTransform.vue:38; pkg:src/components/MContainerTransform.vue:294).
+- The expanded panel has `role="dialog"`, `tabindex="-1"`, optional `aria-label` from `label`, and `aria-modal="true"` when `scrim` is `true` (source: pkg:src/components/MContainerTransform.vue:294-297).
+- On open, focus moves into the panel (`preventScroll: true`); on close, focus returns to the source element if focus was inside the panel or on `document.body` (source: pkg:src/components/MContainerTransform.vue:129; pkg:src/components/MContainerTransform.vue:184; pkg:src/components/MContainerTransform.vue:203).
+- Pass a meaningful `label` so screen readers announce the dialog name (inferred from source: pkg:src/components/MContainerTransform.vue:39; pkg:src/components/MContainerTransform.vue:296).
 
 ## SSR / Nuxt
 
-- Safe under SSR: only the `#default` slot renders during server rendering (`mounted` starts `false`), and the teleported overlay mounts only on the client after opening (source: pkg:src/components/MContainerTransform.vue:64; pkg:src/components/MContainerTransform.vue:276-277; lib@9f843a3:CHANGELOG.md:588).
+- Safe under SSR: only the `#default` slot renders during server rendering (`mounted` starts `false`), and the teleported overlay mounts only on the client after opening (source: pkg:src/components/MContainerTransform.vue:65; pkg:src/components/MContainerTransform.vue:278-279; lib@cdd6293:CHANGELOG.md:1220).
 - Auto-imported in Nuxt as `<MContainerTransform>` and `useM3ContainerTransform` (for `useContainerTransform`).
 
 ## Examples
@@ -209,16 +209,16 @@ const open = ref(false)
 
 ## Pitfalls
 
-- `mode="custom"` does not add positioning or sizing classes (`inset-0` is omitted); without classes like `inset-y-0 end-0 w-96` or `bottom-4 end-4 w-80 h-96`, the panel has no explicit placement (source: pkg:src/components/MContainerTransform.vue:30-32; pkg:src/components/MContainerTransform.vue:297).
-- Scrim clicks do not close `mode="fullscreen"` even when `persistent` is `false`; in fullscreen mode only Escape, `close()`, `CloseWatcher`, or `v-model:open` closes it (source: pkg:src/components/MContainerTransform.vue:283).
-- The `#default` slot wrapper uses `class="contents"` and reads its first element child as the animation origin: pass a single root element inside `#default`, not bare text or multiple sibling elements (inferred from source: pkg:src/components/MContainerTransform.vue:66; pkg:src/components/MContainerTransform.vue:273).
-- **The expanded view exists only while open**: the teleported overlay (rendered only while `mounted` is true, `fixed inset-0 z-50`) is created when it opens and removed after the closing animation, so `#expanded` content loses its state (form values, scroll position, requests) on every close. Keep state in the parent or in the `item` (source: pkg:src/components/MContainerTransform.vue:123-131; pkg:src/components/MContainerTransform.vue:276-306).
-- **Calling `open()` on an open controller does not animate again**: `show()` runs only when `isOpen` flips from `false` to `true`, so a second `controller.open($event, other)` swaps `item` (and `source`) without a new transform, and the first source stays hidden until close; call `close()` first, or let the expanded view show one item at a time (inferred from source: pkg:src/components/MContainerTransform.vue:230-238; pkg:src/composables/useContainerTransform.ts:50-54).
-- **`v-model:open="true"` on first render has no origin**: `openModel` is watched with `immediate: true`; at setup the anchor element is not rendered yet, so it opens without a source to grow from (no transform, no ghost). The server HTML and the first client render are closed either way (`mounted` starts `false`), so there is no hydration mismatch; open from a click for the animation (source: pkg:src/components/MContainerTransform.vue:64-66; pkg:src/components/MContainerTransform.vue:240-245).
-- **The panel scrolls and is absolutely positioned**: it is `absolute overflow-y-auto` inside a fixed layer, so in `custom` mode a missing width/height gives an auto-sized, top-left panel, and tall content scrolls inside the panel only when you also give it a height or `max-h-*` (source: pkg:src/components/MContainerTransform.vue:296-299).
-- Elements with `id` inside `#default` have `id` stripped from the temporary cloned ghost during transition so duplicate IDs do not appear in the DOM (source: pkg:src/components/MContainerTransform.vue:78-79).
+- `mode="custom"` does not add positioning or sizing classes (`inset-0` is omitted); without classes like `inset-y-0 end-0 w-96` or `bottom-4 end-4 w-80 h-96`, the panel has no explicit placement (source: pkg:src/components/MContainerTransform.vue:31-33; pkg:src/components/MContainerTransform.vue:299).
+- Scrim clicks do not close `mode="fullscreen"` even when `persistent` is `false`; in fullscreen mode only Escape, `close()`, `CloseWatcher`, or `v-model:open` closes it (source: pkg:src/components/MContainerTransform.vue:285).
+- The `#default` slot wrapper uses `class="contents"` and reads its first element child as the animation origin: pass a single root element inside `#default`, not bare text or multiple sibling elements (inferred from source: pkg:src/components/MContainerTransform.vue:67; pkg:src/components/MContainerTransform.vue:275).
+- **The expanded view exists only while open**: the teleported overlay (rendered only while `mounted` is true, `fixed inset-0 z-50`) is created when it opens and removed after the closing animation, so `#expanded` content loses its state (form values, scroll position, requests) on every close. Keep state in the parent or in the `item` (source: pkg:src/components/MContainerTransform.vue:124-132; pkg:src/components/MContainerTransform.vue:278-308).
+- **Calling `open()` on an open controller does not animate again**: `show()` runs only when `isOpen` flips from `false` to `true`, so a second `controller.open($event, other)` swaps `item` (and `source`) without a new transform, and the first source stays hidden until close; call `close()` first, or let the expanded view show one item at a time (inferred from source: pkg:src/components/MContainerTransform.vue:231-239; pkg:src/composables/useContainerTransform.ts:50-54).
+- **`v-model:open="true"` on first render has no origin**: `openModel` is watched with `immediate: true`; at setup the anchor element is not rendered yet, so it opens without a source to grow from (no transform, no ghost). The server HTML and the first client render are closed either way (`mounted` starts `false`), so there is no hydration mismatch; open from a click for the animation (source: pkg:src/components/MContainerTransform.vue:65-67; pkg:src/components/MContainerTransform.vue:241-246).
+- **The panel scrolls and is absolutely positioned**: it is `absolute overflow-y-auto` inside a fixed layer, so in `custom` mode a missing width/height gives an auto-sized, top-left panel, and tall content scrolls inside the panel only when you also give it a height or `max-h-*` (source: pkg:src/components/MContainerTransform.vue:298-301).
+- Elements with `id` inside `#default` have `id` stripped from the temporary cloned ghost during transition so duplicate IDs do not appear in the DOM (source: pkg:src/components/MContainerTransform.vue:79-80).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/utility/MContainerTransform.vue; site: https://m3ui.dev/components/utility/mcontainertransform.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/utility/MContainerTransform.vue; site: https://m3ui.dev/components/utility/mcontainertransform.
 - Not used directly in any upstream example app in `docs@5c4de07`.

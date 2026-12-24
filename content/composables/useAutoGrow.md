@@ -12,8 +12,8 @@ sources:
   - "pkg:src/components/MTextField.vue"
   - "pkg:src/__tests__/useAutoGrow.test.ts"
   - "pkg:src/index.ts"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/composables/useAutoGrow.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/composables/useAutoGrow.vue"
   - "https://m3ui.dev/composables/useautogrow.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -24,7 +24,7 @@ Makes any `<textarea>` as tall as its text, between `minRows` and `maxRows`, scr
 
 ## Usage
 
-- For a multi-line `MTextField` do not call it yourself: set `multiline`, `autoGrow`, `rows` (the minimum) and `maxRows`; the field calls this composable (source: pkg:src/components/MTextField.vue:91-95; pkg:src/__tests__/useAutoGrow.test.ts:85-102).
+- For a multi-line `MTextField` do not call it yourself: set `multiline`, `autoGrow`, `rows` (the minimum) and `maxRows`; the field calls this composable (source: pkg:src/components/MTextField.vue:146-155; pkg:src/__tests__/useAutoGrow.test.ts:85-102).
 - Use the composable for a raw `<textarea>` of your own styled with your classes. For a library-styled field (label, outline, hint, error) use `MTextField` with `multiline` and `autoGrow` instead: it grows the same way (source: pkg:src/composables/useAutoGrow.ts:15-19).
 - `target` is a ref, a getter or an element; `null` or `undefined` detaches it (the textarea goes back to its own height) (source: pkg:src/composables/useAutoGrow.ts:21; pkg:src/composables/useAutoGrow.ts:47-56).
 
@@ -188,4 +188,4 @@ const note = defineModel<string>({ default: '' })
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useAutoGrow.vue ; site: https://m3ui.dev/composables/useautogrow. Added in 1.2.0 (source: lib@9f843a3:CHANGELOG.md:538).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/composables/useAutoGrow.vue ; site: https://m3ui.dev/composables/useautogrow. Added in 1.2.0 (source: lib@cdd6293:CHANGELOG.md:1170).

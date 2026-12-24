@@ -11,23 +11,23 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:10-24"
   - "pkg:src/composables/drawGeometry.ts:52-53"
   - "pkg:src/composables/drawGeometry.ts:305"
-  - "pkg:src/components/MDrawCanvas.vue:414"
-  - "pkg:src/components/MDrawCanvas.vue:566"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "pkg:src/components/MDrawCanvas.vue:415"
+  - "pkg:src/components/MDrawCanvas.vue:567"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
 
 ## Summary
 
-Returns a short unique-enough id (`d` + time in base 36 + a counter) for a new drawing item. The canvas uses it for every stroke, shape and text it creates, and `eraseAt` for the pieces of a cut stroke (source: pkg:src/composables/drawGeometry.ts:52-53; pkg:src/components/MDrawCanvas.vue:414; pkg:src/composables/drawGeometry.ts:305).
+Returns a short unique-enough id (`d` + time in base 36 + a counter) for a new drawing item. The canvas uses it for every stroke, shape and text it creates, and `eraseAt` for the pieces of a cut stroke (source: pkg:src/composables/drawGeometry.ts:52-53; pkg:src/components/MDrawCanvas.vue:415; pkg:src/composables/drawGeometry.ts:305).
 
 ## Usage
 
 - Use it whenever you build `DrawItem` objects yourself (imports, templates, tests, stamps), so ids look like and do not clash with canvas-made ones. Every `DrawItem` needs an `id` (source: pkg:src/composables/drawGeometry.ts:10-12).
 - It takes no arguments and returns a `string`.
-- Ids only need to be unique inside one drawing: the selection is a list of ids, and `undo` drops from it the ids that no longer exist (the history itself keeps whole snapshots of `items`, not ids) (source: pkg:src/components/MDrawCanvas.vue:135-150).
+- Ids only need to be unique inside one drawing: the selection is a list of ids, and `undo` drops from it the ids that no longer exist (the history itself keeps whole snapshots of `items`, not ids) (source: pkg:src/components/MDrawCanvas.vue:138-153).
 - It is not a database key: for rows in Supabase generate your own UUID for the document and keep `drawId` values inside its JSON.
 
 ## Returns
@@ -36,7 +36,7 @@ A string like `dm3x9k2a0`: the letter `d`, `Date.now().toString(36)`, then a mod
 
 ## Lifecycle and SSR
 
-Pure apart from a module-level counter, no DOM. Safe on the server, but the counter is per module instance: separate server and browser bundles, or several tabs, do not share it (inferred from source: pkg:src/composables/drawGeometry.ts:52). Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:65-72).
+Pure apart from a module-level counter, no DOM. Safe on the server, but the counter is per module instance: separate server and browser bundles, or several tabs, do not share it (inferred from source: pkg:src/composables/drawGeometry.ts:52). Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -133,4 +133,4 @@ function more() {
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@9f843a3:CHANGELOG.md:497).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@cdd6293:CHANGELOG.md:1129).

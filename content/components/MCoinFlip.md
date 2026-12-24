@@ -11,18 +11,18 @@ related: [MDice, MSpinWheel, MToggleButton]
 keywords: [coin flip, coin toss, heads or tails, 3d coin, random choice, game]
 sources:
   - "pkg:src/components/MCoinFlip.vue:1-182"
-  - "pkg:src/__tests__/games.test.ts:219-228"
+  - "pkg:src/__tests__/games.test.ts:220-229"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:29"
-  - "lib@9f843a3:CHANGELOG.md:38"
-  - "docs@5c4de07:src/pages/components/games/MCoinFlip.vue"
+  - "lib@cdd6293:CHANGELOG.md:661"
+  - "lib@cdd6293:CHANGELOG.md:670"
+  - "docs@e5c48b9:src/pages/components/games/MCoinFlip.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MCoinFlip` is a coin tossed in 3D that lands heads or tails. `flip('tails')` lands on that side; `flip()` draws it with `crypto.getRandomValues`. The side showing is a `v-model`. The faces are an icon and a word by default, or anything through `#heads` / `#tails` (a logo, a crest, a photo) (source: pkg:src/components/MCoinFlip.vue:5-14; lib@9f843a3:CHANGELOG.md:38). Since 1.13.0 the coin has thickness: an edge shows while it turns (source: lib@9f843a3:CHANGELOG.md:29; pkg:src/components/MCoinFlip.vue:59-66). Not an M3 component.
+`MCoinFlip` is a coin tossed in 3D that lands heads or tails. `flip('tails')` lands on that side; `flip()` draws it with `crypto.getRandomValues`. The side showing is a `v-model`. The faces are an icon and a word by default, or anything through `#heads` / `#tails` (a logo, a crest, a photo) (source: pkg:src/components/MCoinFlip.vue:5-14; lib@cdd6293:CHANGELOG.md:670). Since 1.13.0 the coin has thickness: an edge shows while it turns (source: lib@cdd6293:CHANGELOG.md:661; pkg:src/components/MCoinFlip.vue:59-66). Not an M3 component.
 
 ## Usage
 
@@ -132,4 +132,4 @@ function onEnd(side: 'heads' | 'tails') {
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/games/MCoinFlip.vue and https://m3ui.dev/components/games/mcoinflip ; the `casino` example uses it for a coin toss.
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/games/MCoinFlip.vue and https://m3ui.dev/components/games/mcoinflip ; the `casino` example uses it for a coin toss.

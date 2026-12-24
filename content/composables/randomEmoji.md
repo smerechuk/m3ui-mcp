@@ -14,19 +14,19 @@ sources:
   - "pkg:src/__tests__/MEmojiSelector.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ---
 
 ## Summary
 
-`randomEmoji(from?)` returns one random emoji: from the given array, or from `allEmojis` when none is passed. `MEmojiButton` uses it to change its emoji on hover (source: pkg:src/data/emojis.ts:43-46; pkg:src/components/MEmojiButton.vue:44-46).
+`randomEmoji(from?)` returns one random emoji: from the given array, or from `allEmojis` when none is passed. `MEmojiButton` uses it to change its emoji on hover (source: pkg:src/data/emojis.ts:43-46; pkg:src/components/MEmojiButton.vue:46-48).
 
 ## Usage
 
 - Call it from an event handler or after mount, never directly in a template or in setup code that also runs on the server (see Lifecycle and SSR).
-- Pass a pool to limit the choice: `randomEmoji(emojiCategories.find((c) => c.id === 'animals')!.emojis)`, or your own short list (source: pkg:src/data/emojis.ts:43-46; pkg:src/components/MEmojiButton.vue:34-41).
+- Pass a pool to limit the choice: `randomEmoji(emojiCategories.find((c) => c.id === 'animals')!.emojis)`, or your own short list (source: pkg:src/data/emojis.ts:43-46; pkg:src/components/MEmojiButton.vue:36-43).
 - It picks uniformly with `Math.random()`: no seed, no "different from last time" guarantee (source: pkg:src/data/emojis.ts:44-45).
 
 ## Returns
@@ -36,7 +36,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ## Lifecycle and SSR
 
 - **Not deterministic**: the server and the browser would choose different emoji, so calling it during server render produces a hydration mismatch. Call it in `onMounted`, in an event handler, or use a seeded pick (see `allEmojis`, advanced example) (inferred from source: pkg:src/data/emojis.ts:44-45).
-- No other side effects or browser APIs. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:337; nuxt:dist/module.mjs:67-71).
+- No other side effects or browser APIs. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:533; nuxt:dist/module.mjs:80-84).
 
 ## Behavior
 
@@ -111,8 +111,8 @@ Do not use random emoji to signal status on warehouse screens; use `useToast` te
 - Hydration mismatch when used during server rendering (see above).
 - `randomEmoji([])` returns `undefined` (inferred from source: pkg:src/data/emojis.ts:43-46).
 - The pool may include glyphs a device cannot draw (Emoji 15 on old systems).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:80-84).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MEmojiSelector.vue (the component the data belongs to). `MEmojiButton` is the in-library use (source: pkg:src/components/MEmojiButton.vue:44-46).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MEmojiSelector.vue (the component the data belongs to). `MEmojiButton` is the in-library use (source: pkg:src/components/MEmojiButton.vue:46-48).

@@ -10,19 +10,19 @@ nuxt: { autoImport: true, name: MResourceTimeline }
 related: [MGantt, MGanttControls, useResourceTimeline, MTimePicker, MDatePicker]
 keywords: [resource timeline, schedule, shifts, bookings, roster, capacity, conflicts, lanes]
 sources:
-  - "pkg:src/components/MResourceTimeline.vue:1-110"
-  - "pkg:src/components/MResourceTimeline.vue:115-268"
-  - "pkg:src/components/MResourceTimeline.vue:270-443"
-  - "pkg:src/components/MResourceTimeline.vue:444-700"
-  - "pkg:src/components/MResourceTimeline.vue:702-887"
-  - "pkg:src/components/MResourceTimeline.vue:889-1055"
+  - "pkg:src/components/MResourceTimeline.vue:1-112"
+  - "pkg:src/components/MResourceTimeline.vue:117-270"
+  - "pkg:src/components/MResourceTimeline.vue:272-445"
+  - "pkg:src/components/MResourceTimeline.vue:446-702"
+  - "pkg:src/components/MResourceTimeline.vue:704-889"
+  - "pkg:src/components/MResourceTimeline.vue:891-1057"
   - "pkg:src/composables/useResourceTimeline.ts:1-76"
   - "pkg:src/__tests__/MResourceTimeline.test.ts:38-118"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:260-272"
-  - "lib@9f843a3:CHANGELOG.md:489"
-  - "docs@5c4de07:src/pages/components/gantt/MResourceTimeline.vue"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:892-904"
+  - "lib@cdd6293:CHANGELOG.md:1121"
+  - "docs@e5c48b9:src/pages/components/gantt/MResourceTimeline.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -31,14 +31,14 @@ verified:
 
 ## Summary
 
-`MResourceTimeline` displays one row per resource (people, loading docks, packing stations, tables, or machines) grouped under collapsible headers, with draggable and resizable bookings arranged into non-overlapping lanes and flagged when exceeding resource `capacity` (source: pkg:src/components/MResourceTimeline.vue:1-29; pkg:src/components/MResourceTimeline.vue:170-260).
+`MResourceTimeline` displays one row per resource (people, loading docks, packing stations, tables, or machines) grouped under collapsible headers, with draggable and resizable bookings arranged into non-overlapping lanes and flagged when exceeding resource `capacity` (source: pkg:src/components/MResourceTimeline.vue:1-30; pkg:src/components/MResourceTimeline.vue:172-262).
 
 ## Usage
 
 ### When to use
 
-- Shift planning, dock/gate booking calendars, packing station assignments, or table reservation timelines where multiple bookings belong to resources and overlaps must be stacked or prevented (source: pkg:src/components/MResourceTimeline.vue:3-13; docs@5c4de07:src/pages/components/gantt/MResourceTimeline.vue).
-- Interactive drag-to-create time ranges (`creatable` emitting `create`), cross-resource reassignment, and `workHours` / `calendar` shading (source: pkg:src/components/MResourceTimeline.vue:60-70).
+- Shift planning, dock/gate booking calendars, packing station assignments, or table reservation timelines where multiple bookings belong to resources and overlaps must be stacked or prevented (source: pkg:src/components/MResourceTimeline.vue:4-14; docs@e5c48b9:src/pages/components/gantt/MResourceTimeline.vue).
+- Interactive drag-to-create time ranges (`creatable` emitting `create`), cross-resource reassignment, and `workHours` / `calendar` shading (source: pkg:src/components/MResourceTimeline.vue:62-72).
 
 ### When not to use
 
@@ -47,34 +47,34 @@ verified:
 
 ## Anatomy and variants
 
-- **Root layout**: `<div class="m3-resource-timeline flex flex-col overflow-hidden rounded-md bg-surface text-on-surface">` with `#default` (`{ timeline }`) above a synchronized scroller (source: pkg:src/components/MResourceTimeline.vue:890-900).
-- **Resource column**: sticky left column (`listWidth`, default `220` px, `0` hides it, resizable via a splitter handle) containing collapsible group headers (`group` slot) and resource rows (`resource` slot receiving `{ resource, events, hours }` with total booked hours) (source: pkg:src/components/MResourceTimeline.vue:902-963).
-- **Timeline grid and booking blocks**: synchronized time header and off-time background (shading non-working days and hours outside `workHours`), plus positioned booking blocks (`#event` slot receiving `{ event, resource, selected, conflict }`) with a colored leading accent bar, resize handles (`start`/`end`), and (in the default content, when the block is wider than 72 px) a warning icon when conflicting (source: pkg:src/components/MResourceTimeline.vue:966-1048).
-- **Empty state**: `#empty` slot centered in the visible timeline when `resources` is empty (source: pkg:src/components/MResourceTimeline.vue:1044-1048).
+- **Root layout**: `<div class="m3-resource-timeline flex flex-col overflow-hidden rounded-md bg-surface text-on-surface">` with `#default` (`{ timeline }`) above a synchronized scroller (source: pkg:src/components/MResourceTimeline.vue:892-902).
+- **Resource column**: sticky left column (`listWidth`, default `220` px, `0` hides it, resizable via a splitter handle) containing collapsible group headers (`group` slot) and resource rows (`resource` slot receiving `{ resource, events, hours }` with total booked hours) (source: pkg:src/components/MResourceTimeline.vue:904-965).
+- **Timeline grid and booking blocks**: synchronized time header and off-time background (shading non-working days and hours outside `workHours`), plus positioned booking blocks (`#event` slot receiving `{ event, resource, selected, conflict }`) with a colored leading accent bar, resize handles (`start`/`end`), and (in the default content, when the block is wider than 72 px) a warning icon when conflicting (source: pkg:src/components/MResourceTimeline.vue:968-1050).
+- **Empty state**: `#empty` slot centered in the visible timeline when `resources` is empty (source: pkg:src/components/MResourceTimeline.vue:1046-1050).
 
 ## Behavior
 
-- **Lanes and conflicts**: overlapping bookings on the same resource automatically stack into separate vertical lanes (`laneHeight`, expanding the row beyond `rowHeight`), and any booking participating in a sweep exceeding `resource.capacity` (default `1`) is added to `conflicts` and outlined in `error` (source: pkg:src/components/MResourceTimeline.vue:186-242; pkg:src/__tests__/MResourceTimeline.test.ts:39-46).
-- **Drag, resize, and `overlap="prevent"`**: dragging a booking moves it along time (snapped to `snap` minutes, default 15 when `pxPerDay >= 192`, or whole days for date-only bookings) and across resource rows; when `overlap="prevent"`, dropping onto a conflicting span cancels the move and emits `conflict` (source: pkg:src/components/MResourceTimeline.vue:439-442; pkg:src/components/MResourceTimeline.vue:563-658; pkg:src/__tests__/MResourceTimeline.test.ts:48-70).
-- **Creating and panning**: with `creatable`, dragging across empty time (or 350ms long-press on touch) draws a dashed preview and emits `create` with `{ resourceId, start, end }`; clicking empty time emits `slot-click`; dragging on `readonly` or `draggable: false` bookings pans the timeline with a grabbing cursor (source: pkg:src/components/MResourceTimeline.vue:456-551; pkg:src/components/MResourceTimeline.vue:614-628; pkg:src/__tests__/MResourceTimeline.test.ts:72-117).
-- **Undo/redo and spring transitions**: tracks up to 100 edits (`undo`, `redo`, Ctrl/Cmd + Z / Y) and animates non-dragged booking layout shifts (such as lane changes) via springs unless reduced motion is preferred (source: pkg:src/components/MResourceTimeline.vue:120-149; pkg:src/components/MResourceTimeline.vue:337-388).
+- **Lanes and conflicts**: overlapping bookings on the same resource automatically stack into separate vertical lanes (`laneHeight`, expanding the row beyond `rowHeight`), and any booking participating in a sweep exceeding `resource.capacity` (default `1`) is added to `conflicts` and outlined in `error` (source: pkg:src/components/MResourceTimeline.vue:188-244; pkg:src/__tests__/MResourceTimeline.test.ts:39-46).
+- **Drag, resize, and `overlap="prevent"`**: dragging a booking moves it along time (snapped to `snap` minutes, default 15 when `pxPerDay >= 192`, or whole days for date-only bookings) and across resource rows; when `overlap="prevent"`, dropping onto a conflicting span cancels the move and emits `conflict` (source: pkg:src/components/MResourceTimeline.vue:441-444; pkg:src/components/MResourceTimeline.vue:565-660; pkg:src/__tests__/MResourceTimeline.test.ts:48-70).
+- **Creating and panning**: with `creatable`, dragging across empty time (or 350ms long-press on touch) draws a dashed preview and emits `create` with `{ resourceId, start, end }`; clicking empty time emits `slot-click`; dragging on `readonly` or `draggable: false` bookings pans the timeline with a grabbing cursor (source: pkg:src/components/MResourceTimeline.vue:458-553; pkg:src/components/MResourceTimeline.vue:616-630; pkg:src/__tests__/MResourceTimeline.test.ts:72-117).
+- **Undo/redo and spring transitions**: tracks up to 100 edits (`undo`, `redo`, Ctrl/Cmd + Z / Y) and animates non-dragged booking layout shifts (such as lane changes) via springs unless reduced motion is preferred (source: pkg:src/components/MResourceTimeline.vue:122-151; pkg:src/components/MResourceTimeline.vue:339-390).
 
 ## Styling
 
-- Set an explicit height (for example `h-[460px]`) on `<MResourceTimeline>` so the internal scroller constrains height and row/event virtualization works (inferred from source: pkg:src/components/MResourceTimeline.vue:890-900).
-- Booking tones (`primary`, `secondary`, `tertiary`, `error`, `success`, `neutral`) resolve from `event.color` first, falling back to `resource.color`, then `primary` (source: pkg:src/components/MResourceTimeline.vue:800-809).
-- **Height contract**: same as `MGantt`: the root is `m3-resource-timeline flex flex-col overflow-hidden rounded-md` with a `min-h-0 flex-1` scroller; without a height on the root it grows to its content and never scrolls vertically, so give it `h-[460px]` (or `flex-1 min-h-0` in a sized flex parent) for the sticky header and vertical scroll. The default slot receives `{ timeline }` and renders above the scroller (the place for controls) (source: pkg:src/components/MResourceTimeline.vue:890-892).
+- Set an explicit height (for example `h-[460px]`) on `<MResourceTimeline>` so the internal scroller constrains height and row/event virtualization works (inferred from source: pkg:src/components/MResourceTimeline.vue:892-902).
+- Booking tones (`primary`, `secondary`, `tertiary`, `error`, `success`, `neutral`) resolve from `event.color` first, falling back to `resource.color`, then `primary` (source: pkg:src/components/MResourceTimeline.vue:802-811).
+- **Height contract**: same as `MGantt`: the root is `m3-resource-timeline flex flex-col overflow-hidden rounded-md` with a `min-h-0 flex-1` scroller; without a height on the root it grows to its content and never scrolls vertically, so give it `h-[460px]` (or `flex-1 min-h-0` in a sized flex parent) for the sticky header and vertical scroll. The default slot receives `{ timeline }` and renders above the scroller (the place for controls) (source: pkg:src/components/MResourceTimeline.vue:892-894).
 
 ## Accessibility
 
-- Resource rows use `role="list"` / `role="listitem"`; group toggle buttons expose `aria-expanded`; each booking block is `role="button"` with `tabindex="0"`, `aria-pressed`, and a descriptive `aria-label` combining title, resource name, and time range (source: pkg:src/components/MResourceTimeline.vue:914-935; pkg:src/components/MResourceTimeline.vue:1001-1005).
-- Keyboard controls on a focused booking: Left/Right move by one snap step, Shift + Left/Right resize end, Up/Down move to the adjacent resource row, Enter emits `event-dblclick`, Delete/Backspace removes (respecting `beforeDelete`), and Ctrl/Cmd + Z / Y undoes/redoes (source: pkg:src/components/MResourceTimeline.vue:743-782; pkg:src/__tests__/MResourceTimeline.test.ts:84-94).
+- Resource rows use `role="list"` / `role="listitem"`; group toggle buttons expose `aria-expanded`; each booking block is `role="button"` with `tabindex="0"`, `aria-pressed`, and a descriptive `aria-label` combining title, resource name, and time range (source: pkg:src/components/MResourceTimeline.vue:916-937; pkg:src/components/MResourceTimeline.vue:1003-1007).
+- Keyboard controls on a focused booking: Left/Right move by one snap step, Shift + Left/Right resize end, Up/Down move to the adjacent resource row, Enter emits `event-dblclick`, Delete/Backspace removes (respecting `beforeDelete`), and Ctrl/Cmd + Z / Y undoes/redoes (source: pkg:src/components/MResourceTimeline.vue:745-784; pkg:src/__tests__/MResourceTimeline.test.ts:84-94).
 
 ## SSR / Nuxt
 
-- Marked `ssr: caveats`: `extent` and the current-time line default to `Date.now()` when `start` / `now` are omitted, and initial horizontal scroll runs on mount (source: pkg:src/components/MResourceTimeline.vue:273; pkg:src/components/MResourceTimeline.vue:870-878).
-- Auto-imported in Nuxt as `<MResourceTimeline>` from `@m3ui-vue/m3ui-vue/gantt` with no external peer dependencies (source: nuxt:dist/module.mjs:58-63).
-- No `<ClientOnly>` is required: browser-only work (non-passive `touchmove` listener and the initial `scrollLeft` jump to `start`, today or the first event) is in `onMounted`, so the server HTML starts at scroll 0; pass `start` (and `now`) explicitly so server and client agree on the extent and the now line across time zones (source: pkg:src/components/MResourceTimeline.vue:870-878; pkg:src/components/MResourceTimeline.vue:273).
+- Marked `ssr: caveats`: `extent` and the current-time line default to `Date.now()` when `start` / `now` are omitted, and initial horizontal scroll runs on mount (source: pkg:src/components/MResourceTimeline.vue:275; pkg:src/components/MResourceTimeline.vue:872-880).
+- Auto-imported in Nuxt as `<MResourceTimeline>` from `@m3ui-vue/m3ui-vue/gantt` with no external peer dependencies (source: nuxt:dist/module.mjs:71-76).
+- No `<ClientOnly>` is required: browser-only work (non-passive `touchmove` listener and the initial `scrollLeft` jump to `start`, today or the first event) is in `onMounted`, so the server HTML starts at scroll 0; pass `start` (and `now`) explicitly so server and client agree on the extent and the now line across time zones (source: pkg:src/components/MResourceTimeline.vue:872-880; pkg:src/components/MResourceTimeline.vue:275).
 
 ## Examples
 
@@ -184,11 +184,11 @@ const conflictMsg = ref('')
 
 ## Pitfalls
 
-- When `creatable` is enabled and `readonly` is false, dragging on empty timeline space starts a new booking instead of panning; users pan via scrollbars, wheel, or dragging non-draggable bookings (source: pkg:src/components/MResourceTimeline.vue:462-476; pkg:src/components/MResourceTimeline.vue:968).
-- Pass explicit `start` and `now` props in SSR/test setups; omitting both uses `Date.now()`, which can produce different initial scroll extents between server and client (source: pkg:src/components/MResourceTimeline.vue:273).
-- When `overlap="prevent"`, dropping a booking onto an occupied resource only prevents the drop and emits `conflict`; if initial `events` already violate `capacity`, those conflicts still appear in `conflicts` and render with an error outline (source: pkg:src/components/MResourceTimeline.vue:215-222; pkg:src/components/MResourceTimeline.vue:647-654).
+- When `creatable` is enabled and `readonly` is false, dragging on empty timeline space starts a new booking instead of panning; users pan via scrollbars, wheel, or dragging non-draggable bookings (source: pkg:src/components/MResourceTimeline.vue:464-478; pkg:src/components/MResourceTimeline.vue:970).
+- Pass explicit `start` and `now` props in SSR/test setups; omitting both uses `Date.now()`, which can produce different initial scroll extents between server and client (source: pkg:src/components/MResourceTimeline.vue:275).
+- When `overlap="prevent"`, dropping a booking onto an occupied resource only prevents the drop and emits `conflict`; if initial `events` already violate `capacity`, those conflicts still appear in `conflicts` and render with an error outline (source: pkg:src/components/MResourceTimeline.vue:217-224; pkg:src/components/MResourceTimeline.vue:649-656).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/gantt/MResourceTimeline.vue; site: https://m3ui.dev/components/gantt/mresourcetimeline.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/gantt/MResourceTimeline.vue; site: https://m3ui.dev/components/gantt/mresourcetimeline.
 - Example apps that use it: `shifts` (https://m3ui.dev/examples).

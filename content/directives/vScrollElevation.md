@@ -8,18 +8,18 @@ related: [MAppBar, MAppLayout, vReveal, useScrollReveal]
 keywords: [scroll elevation, scrolled app bar, top app bar on scroll, sticky header, scrolled container color, data-scrolled, header shadow on scroll, v-scroll-elevation]
 sources:
   - "pkg:src/directives/vScrollElevation.ts:1-116"
-  - "pkg:src/plugin.ts:158"
+  - "pkg:src/plugin.ts:226"
   - "pkg:src/__tests__/vScrollElevation.test.ts:25-89"
-  - "nuxt:dist/runtime/plugin.js:40"
-  - "lib@9f843a3:CHANGELOG.md:550"
-  - "docs@5c4de07:src/pages/directives/v-scroll-elevation.vue"
+  - "nuxt:dist/runtime/plugin.js:44"
+  - "lib@cdd6293:CHANGELOG.md:1182"
+  - "docs@e5c48b9:src/pages/directives/v-scroll-elevation.vue"
   - "https://m3.material.io/components/top-app-bar/overview"
 verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ---
 
 ## Summary
 
-`v-scroll-elevation` marks your own header or toolbar while the content under it has scrolled, as M3's top app bar does: it takes the scrolled container colour (`surface-container`) and a `data-scrolled` attribute for your own styles (source: pkg:src/directives/vScrollElevation.ts:80-87). Added in 1.2.0 (source: lib@9f843a3:CHANGELOG.md:550).
+`v-scroll-elevation` marks your own header or toolbar while the content under it has scrolled, as M3's top app bar does: it takes the scrolled container colour (`surface-container`) and a `data-scrolled` attribute for your own styles (source: pkg:src/directives/vScrollElevation.ts:80-87). Added in 1.2.0 (source: lib@cdd6293:CHANGELOG.md:1182).
 
 ## Usage
 
@@ -61,7 +61,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 
 - Works in `mounted` only; the server renders the unscrolled header (source: pkg:src/directives/vScrollElevation.ts:89-100).
 - With no `target` key the window is used only when `window` exists (source: pkg:src/directives/vScrollElevation.ts:44-45).
-- Registered globally by the Nuxt module's plugin; no import (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:158).
+- Registered globally by the Nuxt module's plugin; no import (source: nuxt:dist/runtime/plugin.js:44; pkg:src/plugin.ts:226).
 
 ## Examples
 
@@ -142,12 +142,12 @@ const scrolled = ref(false)
 
 ## Pitfalls
 
-- M3 changes only the colour on scroll (no shadow); add a shadow yourself through `data-scrolled:` if your design wants it (source: docs@5c4de07:src/pages/directives/v-scroll-elevation.vue).
+- M3 changes only the colour on scroll (no shadow); add a shadow yourself through `data-scrolled:` if your design wants it (source: docs@e5c48b9:src/pages/directives/v-scroll-elevation.vue).
 - The inline colour wins over the element's own `bg-*`; a transparent header becomes opaque while scrolled unless `color: false` (source: pkg:src/directives/vScrollElevation.ts:58-59).
 - Pass the scrolling element, not the header, as `target`; with the default it follows the window, so a header over an `overflow-y-auto` container never changes (inferred from source: pkg:src/directives/vScrollElevation.ts:44-46; pkg:src/directives/vScrollElevation.ts:94-96).
 - A selector that matches nothing at mount means no following until a later update re-resolves it (source: pkg:src/directives/vScrollElevation.ts:44-50; pkg:src/directives/vScrollElevation.ts:101-108).
-- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@5c4de07:src/pages/directives/v-scroll-elevation.vue).
+- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@e5c48b9:src/pages/directives/v-scroll-elevation.vue).
 
 ## Demo
 
-https://m3ui.dev/directives/v-scroll-elevation (source: docs@5c4de07:src/pages/directives/v-scroll-elevation.vue)
+https://m3ui.dev/directives/v-scroll-elevation (source: docs@e5c48b9:src/pages/directives/v-scroll-elevation.vue)

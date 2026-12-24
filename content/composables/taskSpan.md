@@ -14,8 +14,8 @@ sources:
   - "pkg:src/components/MResourceTimeline.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:492"
-  - "docs@5c4de07:src/pages/components/gantt/MGantt.vue"
+  - "lib@cdd6293:CHANGELOG.md:1124"
+  - "docs@e5c48b9:src/pages/components/gantt/MGantt.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "source-read" }
 ---
@@ -26,7 +26,7 @@ Turns a task's `start`/`end`/`type` into `{ start, end, dateOnly }`, with times 
 
 ## Usage
 
-- Use it for your own arithmetic on tasks: durations, overlap tests, positioning something over the timeline. It is the normalisation `MGantt` itself uses for bars and `MResourceTimeline` for bookings (source: pkg:src/components/MGantt.vue:265-275; pkg:src/components/MResourceTimeline.vue:170-178).
+- Use it for your own arithmetic on tasks: durations, overlap tests, positioning something over the timeline. It is the normalisation `MGantt` itself uses for bars and `MResourceTimeline` for bookings (source: pkg:src/components/MGantt.vue:267-277; pkg:src/components/MResourceTimeline.vue:172-180).
 - The argument is `Pick<GanttTask, 'start' | 'end' | 'type'>`, so a booking `{ start, end }` works too (source: pkg:src/composables/ganttSchedule.ts:88).
 
 ## Returns
@@ -40,7 +40,7 @@ Turns a task's `start`/`end`/`type` into `{ start, end, dateOnly }`, with times 
 ## Lifecycle and SSR
 
 - Pure. Results depend on the runtime time zone, because dates are read as local times (source: pkg:src/composables/_ganttTime.ts:17-31).
-- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:68-71).
+- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:81-84).
 
 ## Behavior
 
@@ -145,4 +145,4 @@ const days = computed(() => {
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list).

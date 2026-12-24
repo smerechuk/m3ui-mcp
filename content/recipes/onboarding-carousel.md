@@ -7,14 +7,14 @@ composables: []
 guidelines: [accessibility, motion]
 keywords: [onboarding, intro, welcome screens, walkthrough, first run, tutorial slides, page indicator, dots, skip, get started, carousel]
 sources:
-  - "pkg:src/components/MCarousel.vue:8"
-  - "pkg:src/components/MCarousel.vue:84-87"
-  - "pkg:src/components/MCarousel.vue:155"
-  - "pkg:src/components/MCarousel.vue:330-335"
-  - "pkg:src/components/MCarousel.vue:539-544"
-  - "pkg:src/components/MCarousel.vue:221-222"
-  - "pkg:src/components/MCarousel.vue:500-501"
-  - "pkg:src/index.ts:111"
+  - "pkg:src/components/MCarousel.vue:10"
+  - "pkg:src/components/MCarousel.vue:90-93"
+  - "pkg:src/components/MCarousel.vue:161"
+  - "pkg:src/components/MCarousel.vue:343-349"
+  - "pkg:src/components/MCarousel.vue:565-570"
+  - "pkg:src/components/MCarousel.vue:227-228"
+  - "pkg:src/components/MCarousel.vue:526-527"
+  - "pkg:src/index.ts:143"
 verified:
   by: "R3"
   at: "2026-12-04"
@@ -29,8 +29,8 @@ Do not use it to explain the interface piece by piece (point at the real control
 
 ## Components
 
-- `MCarousel` with `variant="full-screen"`: one item fills the carousel, swiping or the arrow keys move to the next and it snaps one item at a time. `v-model` is the current index: it follows the user's swipes, and setting it scrolls to that item with the carousel's spring (source: pkg:src/components/MCarousel.vue:8; pkg:src/components/MCarousel.vue:330-335; pkg:src/components/MCarousel.vue:539-544).
-- The `#item` slot (`{ item, index }`) draws each slide; `label` names the carousel for screen readers (source: pkg:src/components/MCarousel.vue:84-87).
+- `MCarousel` with `variant="full-screen"`: one item fills the carousel, swiping or the arrow keys move to the next and it snaps one item at a time. `v-model` is the current index: it follows the user's swipes, and setting it scrolls to that item with the carousel's spring (source: pkg:src/components/MCarousel.vue:10; pkg:src/components/MCarousel.vue:343-349; pkg:src/components/MCarousel.vue:565-570).
+- The `#item` slot (`{ item, index }`) draws each slide; `label` names the carousel for screen readers (source: pkg:src/components/MCarousel.vue:90-93).
 - The library has no page-indicator (dots) component: draw the dots as buttons, as below. `MSimpleCarousel` has dots but is built for images, with arrows that appear on hover.
 - `MButton` for "Skip" (text) and "Next" / "Get started" (filled), `MIcon` for the picture.
 
@@ -114,7 +114,7 @@ Remember that onboarding was seen (a cookie or your storage) and skip it on the 
 
 ## Phone
 
-Give the carousel the free height with `class="min-h-0 flex-1"` inside a `h-dvh` column: a full-screen carousel has no default height (only the other variants default to 205 px), so without it the slides collapse (source: pkg:src/components/MCarousel.vue:155). The dots are small, so each sits in a 24 px button; the "Next" button is the main target, full width at the bottom, above the gesture bar (`env(safe-area-inset-bottom)`).
+Give the carousel the free height with `class="min-h-0 flex-1"` inside a `h-dvh` column: a full-screen carousel has no default height (only the other variants default to 205 px), so without it the slides collapse (source: pkg:src/components/MCarousel.vue:161). The dots are small, so each sits in a 24 px button; the "Next" button is the main target, full width at the bottom, above the gesture bar (`env(safe-area-inset-bottom)`).
 
 ## Wide window
 
@@ -123,7 +123,7 @@ On a tablet or desktop show the same content in a dialog or a centered card of a
 ## Pitfalls
 
 - The dots are your own buttons: give each an accessible name and mark the current one (`aria-current="step"`), and keep the touch target at least 24 px even if the dot is 8 px.
-- `v-model` drives the carousel in both directions; do not also keep a separate index that you set from `update:modelValue`, or the two fight during the spring animation (source: pkg:src/components/MCarousel.vue:539-544).
-- Every slide's box is clipped by the carousel with rounded corners (`--radius-xl`) as it scrolls (source: pkg:src/components/MCarousel.vue:221-222); fill the whole `#item` slot with your own background (`h-full bg-surface`) so the slide does not look like a card.
+- `v-model` drives the carousel in both directions; do not also keep a separate index that you set from `update:modelValue`, or the two fight during the spring animation (source: pkg:src/components/MCarousel.vue:565-570).
+- Every slide's box is clipped by the carousel with rounded corners (`--radius-xl`) as it scrolls (source: pkg:src/components/MCarousel.vue:227-228); fill the whole `#item` slot with your own background (`h-full bg-surface`) so the slide does not look like a card.
 - Do not put inputs or long text in a slide: swiping is the carousel's gesture, so horizontal scrolling inside a slide fights it.
 - The carousel moves with its own spring and does not check `prefers-reduced-motion`: keep the slides themselves still, with no extra animation of your own.

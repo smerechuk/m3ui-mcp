@@ -10,20 +10,20 @@ nuxt: { autoImport: true, name: MMenuBar }
 related: [MMenu, MMenuItem, MMenuDivider, MWindow, MToolbar, MTopAppBar, MHotkeys]
 keywords: [menu bar, menubar, desktop menu, file edit view, application menu, electron, title bar menus, keyboard menus]
 sources:
-  - "pkg:src/components/MMenuBar.vue:1-189"
-  - "pkg:src/components/_MMenuBarItems.vue:1-43"
+  - "pkg:src/components/MMenuBar.vue:1-172"
+  - "pkg:src/components/_MMenuBarItems.vue:1-14"
   - "pkg:src/__tests__/MMenuBar.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "nuxtrepo@3a11195:CHANGELOG.md:11"
-  - "lib@9f843a3:CHANGELOG.md:22"
-  - "docs@5c4de07:src/pages/components/navigation/MMenuBar.vue"
+  - "nuxtrepo@792a350:CHANGELOG.md:32"
+  - "lib@cdd6293:CHANGELOG.md:654"
+  - "docs@e5c48b9:src/pages/components/navigation/MMenuBar.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MMenuBar` is a desktop menu bar (File, Edit, View…): a row of menu titles that open M3 menus built from `MMenu`. Once one menu is open, hovering another title opens that one instead; ←/→ move between menus, ↑/↓ and Enter work inside a menu, Escape closes it. Items are data, with icons, shortcut hints, checks, selection, dividers, submenus and `onSelect`. M3 has no menu bar, so this is not a spec component (source: pkg:src/components/MMenuBar.vue:37-45; lib@9f843a3:CHANGELOG.md:22). It fits a title bar (it is what the title bar of the separate `@m3ui-vue/electron` package renders for its `menus`), the actions slot of an `MWindow` or a toolbar (source: pkg:src/components/MMenuBar.vue:42).
+`MMenuBar` is a desktop menu bar (File, Edit, View…): a row of menu titles that open M3 menus built from `MMenu`. Once one menu is open, hovering another title opens that one instead; ←/→ move between menus, ↑/↓ and Enter work inside a menu, Escape closes it. Items are data, with icons, shortcut hints, checks, selection, dividers, submenus and `onSelect`. M3 has no menu bar, so this is not a spec component (source: pkg:src/components/MMenuBar.vue:17-25; lib@cdd6293:CHANGELOG.md:654). It fits a title bar (it is what the title bar of the separate `@m3ui-vue/electron` package renders for its `menus`), the actions slot of an `MWindow` or a toolbar (source: pkg:src/components/MMenuBar.vue:22).
 
 ## Usage
 
@@ -38,33 +38,33 @@ verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 
 ## Anatomy and variants
 
-- `menus: MenuBarMenu[]`: `label`, `items`, optional `icon` (an icon button whose accessible name is `label`, for a ☰ menu) and `disabled` (source: pkg:src/components/MMenuBar.vue:26-33).
-- `MenuBarItem`: `label`, `icon`, `shortcut` (a hint only), `disabled`, `danger`, `checked` (on/off look), `selected` (one of several), `children` (a submenu), `divider`, `onSelect` and `id` (yours, to tell items apart in `select`) (source: pkg:src/components/MMenuBar.vue:2-24).
-- Each item is an `MMenuItem`, a submenu an `MMenuItem` with its children slot, a divider an `MMenuDivider` (source: pkg:src/components/_MMenuBarItems.vue:17-43).
-- `height`: title height in px (default 32) (source: pkg:src/components/MMenuBar.vue:56-57; pkg:src/components/MMenuBar.vue:167).
+- `menus: MenuBarMenu[]`: `label`, `items`, optional `icon` (an icon button whose accessible name is `label`, for a ☰ menu) and `disabled` (source: pkg:src/components/MMenuBar.vue:6-13).
+- `MenuBarItem`: `label`, `icon`, `shortcut` (a hint only), `disabled`, `danger`, `checked` (on/off look), `selected` (one of several), `children` (a submenu), `divider`, `onSelect` and `id` (yours, to tell items apart in `select`) (source: pkg:src/components/MMenuBar.vue:2-4).
+- Each item is an `MMenuItem`, a submenu an `MMenuItem` with its children slot, a divider an `MMenuDivider` (source: pkg:src/components/_MMenuBarItems.vue:12-14).
+- `height`: title height in px (default 32) (source: pkg:src/components/MMenuBar.vue:36-37; pkg:src/components/MMenuBar.vue:150).
 
 ## Behavior
 
-- Choosing an item calls its `onSelect`, emits `select(item, menuIndex)` and puts the focus back on the menu's title (source: pkg:src/components/_MMenuBarItems.vue:11-14; pkg:src/components/MMenuBar.vue:136-140).
-- The menus share one sibling group, so opening one closes the other; with one open, pointing at another title opens it (source: pkg:src/components/MMenuBar.vue:72-100).
-- Keys on a title: ←/→ to the next enabled title, ↓ opens the menu, Home/End to the first and last. With a menu open, ←/→ move to the neighbouring menu, except on an item that opens a submenu (→) or inside a submenu (←). Arrow directions follow RTL (source: pkg:src/components/MMenuBar.vue:102-134).
-- `checked` and `selected` are only looks: flip them yourself in `onSelect` (or on `select`), and keep `menus` reactive (a `computed`) so the menu shows the new state (source: pkg:src/components/MMenuBar.vue:12-15).
-- `shortcut` is only shown: bind the keys yourself, for example with `MHotkeys` (source: pkg:src/components/MMenuBar.vue:7-8).
+- Choosing an item calls its `onSelect`, emits `select(item, menuIndex)` and puts the focus back on the menu's title (source: pkg:src/components/_MMenuBarItems.vue:9; pkg:src/components/MMenuBar.vue:118-122).
+- The menus share one sibling group, so opening one closes the other; with one open, pointing at another title opens it (source: pkg:src/components/MMenuBar.vue:54-82).
+- Keys on a title: ←/→ to the next enabled title, ↓ opens the menu, Home/End to the first and last. With a menu open, ←/→ move to the neighbouring menu, except on an item that opens a submenu (→) or inside a submenu (←). Arrow directions follow RTL (source: pkg:src/components/MMenuBar.vue:84-116).
+- `checked` and `selected` are only looks: flip them yourself in `onSelect` (or on `select`), and keep `menus` reactive (a `computed`) so the menu shows the new state (source: pkg:src/components/MMenuBar.vue:4).
+- `shortcut` is only shown: bind the keys yourself, for example with `MHotkeys` (source: pkg:src/components/MMenuBar.vue:4).
 
 ## Styling
 
-- Titles are pill buttons in `label-large`: `on-surface-variant` at rest, a state layer on hover, `secondary-container` while their menu is open (source: pkg:src/components/MMenuBar.vue:165-167).
-- The root is a flex row with a 2 px gap; place it inside your own bar (source: pkg:src/components/MMenuBar.vue:181-188).
+- Titles are pill buttons in `label-large`: `on-surface-variant` at rest, a state layer on hover, `secondary-container` while their menu is open (source: pkg:src/components/MMenuBar.vue:148-150).
+- The root is a flex row with a 2 px gap; place it inside your own bar (source: pkg:src/components/MMenuBar.vue:164-171).
 
 ## Accessibility
 
-- The root is `role="menubar"` named by `label` or the locale's `menuBarLabel`; each title is a `role="menuitem"` button with `aria-haspopup="menu"` and `aria-expanded`. Only one title is in the tab order (roving `tabindex`) (source: pkg:src/components/MMenuBar.vue:147-163).
-- An icon-only menu gets `label` as its `aria-label` and tooltip (source: pkg:src/components/MMenuBar.vue:163-164).
+- The root is `role="menubar"` named by `label` or the locale's `menuBarLabel`; each title is a `role="menuitem"` button with `aria-haspopup="menu"` and `aria-expanded`. Only one title is in the tab order (roving `tabindex`) (source: pkg:src/components/MMenuBar.vue:129-146).
+- An icon-only menu gets `label` as its `aria-label` and tooltip (source: pkg:src/components/MMenuBar.vue:146-147).
 
 ## SSR / Nuxt
 
-- Renders on the server; the document key listener is added in `onMounted` (source: pkg:src/components/MMenuBar.vue:142-143). Not part of the library's SSR test.
-- Auto-imported in Nuxt as `<MMenuBar>` (since `@m3ui-vue/nuxt` 0.8.2) (source: nuxtrepo@3a11195:CHANGELOG.md:11).
+- Renders on the server; the document key listener is added in `onMounted` (source: pkg:src/components/MMenuBar.vue:124-125). Not part of the library's SSR test.
+- Auto-imported in Nuxt as `<MMenuBar>` (since `@m3ui-vue/nuxt` 0.8.2) (source: nuxtrepo@792a350:CHANGELOG.md:32).
 
 ## Examples
 
@@ -151,10 +151,10 @@ const menus: MenuBarMenu[] = [
 
 ## Pitfalls
 
-- A plain array of menus with `checked: wrap.value` is computed once: the check never changes. Build `menus` in a `computed` (source: pkg:src/components/MMenuBar.vue:12-15).
-- Shortcut hints do nothing by themselves (source: pkg:src/components/MMenuBar.vue:7-8).
-- `select` fires for submenu items too, with the index of the top menu; tell items apart by `id`, not by label (source: pkg:src/components/_MMenuBarItems.vue:27; pkg:src/components/MMenuBar.vue:22-23).
+- A plain array of menus with `checked: wrap.value` is computed once: the check never changes. Build `menus` in a `computed` (source: pkg:src/components/MMenuBar.vue:4).
+- Shortcut hints do nothing by themselves (source: pkg:src/components/MMenuBar.vue:4).
+- `select` fires for submenu items too, with the index of the top menu; tell items apart by `id`, not by label (source: pkg:src/components/_MMenuBarItems.vue:13; pkg:src/components/MMenuBar.vue:4).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/navigation/MMenuBar.vue and https://m3ui.dev/components/navigation/mmenubar ; the Electron pages show it inside the `@m3ui-vue/electron` title bar (see the `electron-desktop-app` recipe).
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/navigation/MMenuBar.vue and https://m3ui.dev/components/navigation/mmenubar ; the Electron pages show it inside the `@m3ui-vue/electron` title bar (see the `electron-desktop-app` recipe).

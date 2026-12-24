@@ -68,14 +68,14 @@ sources:
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs"
   - "pkg:src/composables/motion.ts:1-31"
-  - "pkg:src/composables/_useSpring.ts:1-84"
-  - "pkg:src/composables/_springAnimation.ts:20-74"
-  - "pkg:src/components/MTransition.vue:45-49"
+  - "pkg:src/composables/_useSpring.ts:1-108"
+  - "pkg:src/composables/_springAnimation.ts:20-85"
+  - "pkg:src/components/MTransition.vue:46-50"
   - "pkg:src/composables/useScrollReveal.ts:51-60"
-  - "pkg:src/components/MToolbar.vue:129"
-  - "pkg:src/components/MAnimatedNumber.vue:182"
+  - "pkg:src/components/MToolbar.vue:192"
+  - "pkg:src/components/MAnimatedNumber.vue:180"
   - "pkg:src/__tests__/motion.test.ts"
-  - "pkg:src/index.ts:48-49"
+  - "pkg:src/index.ts:68-69"
   - "pkg:src/components/MShape.vue"
   - "pkg:src/plugin.ts"
   - "pkg:src/components/MNavigationDrawer.vue"
@@ -91,7 +91,7 @@ Spatial specs animate position, orientation, size and shape and overshoot; effec
 without overshoot (source: https://m3.material.io/blog/m3-expressive-motion-theming). Each comes as default, fast and
 slow (source: https://m3.material.io/styles/motion/overview/how-it-works). M3UI exports the values from Compose's
 tokens as `motionSprings` (source: pkg:src/composables/motion.ts:9-31) and a public `useSpring` (source:
-pkg:src/index.ts:48-49).
+pkg:src/index.ts:68-69).
 
 ## Principles
 
@@ -117,19 +117,19 @@ The values (source: pkg:src/composables/motion.ts:14-31):
 
 Since 1.11.0 the scheme is an app option: `createM3UI({ motionScheme: 'expressive' })` or the Nuxt module's
 `motionScheme` sets `data-m3-motion-scheme` on `<html>`, and the library's springs read it through getters when an
-animation starts (source: pkg:src/plugin.ts:113-118; pkg:src/composables/_useSpring.ts:10-23). Components that follow it
-include the navigation drawer, sheets and menus (source: pkg:src/components/MNavigationDrawer.vue:350) and
+animation starts (source: pkg:src/plugin.ts:134-139; pkg:src/composables/_useSpring.ts:10-25). Components that follow it
+include the navigation drawer, sheets and menus (source: pkg:src/components/MNavigationDrawer.vue:425) and
 `MAnimatedNumber` (slow spatial of the scheme unless its `spring` prop is set; source:
-pkg:src/components/MAnimatedNumber.vue:182). `MToolbar` (Expressive fast spatial) and `MShape` (Expressive default
-spatial) keep their own (source: pkg:src/components/MToolbar.vue:129; pkg:src/components/MShape.vue:58-66). For your
+pkg:src/components/MAnimatedNumber.vue:180). `MToolbar` (Expressive fast spatial) and `MShape` (Expressive default
+spatial) keep their own (source: pkg:src/components/MToolbar.vue:192; pkg:src/components/MShape.vue:61-69). For your
 own animations use `motionSprings[getMotionScheme()]` (source: pkg:src/composables/motion.ts:39-43).
 
 ### springs-in-js
 
 `useSpring` semi-implicit Euler, 4ms substeps, settles when within 0.05 of target; call it in `setup` (it uses
-`watch` and `onMounted`) (source: pkg:src/composables/_useSpring.ts:25-84). It does not read
-`prefers-reduced-motion` (inferred from source: pkg:src/composables/_useSpring.ts:25-84). For finite, compositor-run animation sample the spring and
-use Web Animations, as the library does internally (source: pkg:src/composables/_springAnimation.ts:20-74); that helper
+`watch` and `onMounted`) (source: pkg:src/composables/_useSpring.ts:43-108). It does not read
+`prefers-reduced-motion` (inferred from source: pkg:src/composables/_useSpring.ts:43-108). For finite, compositor-run animation sample the spring and
+use Web Animations, as the library does internally (source: pkg:src/composables/_springAnimation.ts:20-85); that helper
 is not exported.
 
 ### tween-fallback
@@ -138,7 +138,7 @@ See motion for the CSS tokens.
 
 ### animate-transform-not-layout
 
-Views in `MTransition` play sampled springs as Web Animations (source: pkg:src/components/MTransition.vue:45-49).
+Views in `MTransition` play sampled springs as Web Animations (source: pkg:src/components/MTransition.vue:46-50).
 
 ## In M3UI
 

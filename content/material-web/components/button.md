@@ -26,8 +26,8 @@ sources:
   - "material-web@875a8b6:labs/gb/components/button/button.ts"
   - "material-web@875a8b6:labs/gb/components/button/button-element.ts"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MButton.vue:16-222"
-  - "pkg:src/components/MToggleButton.vue:179-180"
+  - "pkg:src/components/MButton.vue:57-303"
+  - "pkg:src/components/MToggleButton.vue:164-165"
   - "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-button-*.scss"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
@@ -94,28 +94,28 @@ Stable buttons are form-associated custom elements and form submitters: `type` d
 `MButton` (`variant: filled | tonal | outlined | text | elevated`, default `filled`; `size: xs | sm | md | lg | xl`,
 default `sm`; `shape: rounded | squared`; `color: primary | error | <CSS color>`; `icon` + `iconPos`; `loading`;
 `to` for Vue Router; `type: button | submit | reset`, default **`button`**) (source: pkg:dist/api.json;
-pkg:src/components/MButton.vue:16-73). Toggle buttons: `MToggleButton` (`v-model:checked`, `role="button"` with
-`aria-pressed`, source: pkg:src/components/MToggleButton.vue:179-180).
+pkg:src/components/MButton.vue:57-134). Toggle buttons: `MToggleButton` (`v-model:checked`, `role="button"` with
+`aria-pressed`, source: pkg:src/components/MToggleButton.vue:164-165).
 
 ## Differences
 
 | Topic | Material Web | M3UI |
 |---|---|---|
 | Variant selection | one element per variant | `variant` prop |
-| Sizes | stable: 40dp only; gb: xs–xl | `size` xs–xl with the same heights, padding, icon sizes and label typescale (pkg:src/components/MButton.vue:151-157) |
-| Icon–label gap at xs | 8px (`_md-comp-button-xsmall.scss`) | `gap-1` = 4px (pkg:src/components/MButton.vue:152) |
+| Sizes | stable: 40dp only; gb: xs–xl | `size` xs–xl with the same heights, padding, icon sizes and label typescale (pkg:src/components/MButton.vue:217-223) |
+| Icon–label gap at xs | 8px (`_md-comp-button-xsmall.scss`) | `gap-1` = 4px (pkg:src/components/MButton.vue:218) |
 | Square shape | gb `square` | `shape="squared"`: 12 / 12 / 16 / 28 / 28px, matching the square tokens |
 | Pressed shape morph | gb: pressed-container-shape per size | not in MButton (inferred from source: pkg:src/components/MButton.vue); MToggleButton and MIconButton morph |
 | Toggle | gb `selected` / `aria-pressed` | separate `MToggleButton` |
-| Default `type` | `submit` (form-associated) | `button` (pkg:src/components/MButton.vue:66): a plain MButton inside `<form>` does **not** submit unless `type="submit"` |
+| Default `type` | `submit` (form-associated) | `button` (pkg:src/components/MButton.vue:126): a plain MButton inside `<form>` does **not** submit unless `type="submit"` |
 | `name` / `value` / `form` | yes | no props (api.json) |
-| Links | `href`, `target`, `download` | only `to` (RouterLink); no `href` prop (pkg:src/components/MButton.vue:75) |
+| Links | `href`, `target`, `download` | only `to` (RouterLink); no `href` prop (pkg:src/components/MButton.vue:136) |
 | Soft-disabled | `soft-disabled` (focusable, `aria-disabled`) | none: `disabled` sets native `disabled` (also while `loading`) |
 | Loading state | none | `loading` (spinner, disabled) |
-| Touch target | 48px invisible target | none beyond the visual height: `sm` is 40px tall (inferred from source: pkg:src/components/MButton.vue:203-221) |
-| Focus indicator | `md-focus-ring` (3px secondary, animated) | no focus classes in MButton: the browser's default outline (inferred from source: pkg:src/components/MButton.vue:106-118) |
-| Pressed state layer | 0.12 (v0_192) / 0.1 (latest) | 0.12 (`enabled:active:before:opacity-[0.12]`, pkg:src/components/MButton.vue:118) |
-| Outlined outline colour | v0_192 `outline`, latest `outline-variant` | `outline-variant` (pkg:src/components/MButton.vue:191) |
+| Touch target | 48px invisible target | none beyond the visual height: `sm` is 40px tall (inferred from source: pkg:src/components/MButton.vue:273-302) |
+| Focus indicator | `md-focus-ring` (3px secondary, animated) | no focus classes in MButton: the browser's default outline (inferred from source: pkg:src/components/MButton.vue:170-184) |
+| Pressed state layer | 0.12 (v0_192) / 0.1 (latest) | 0.12 (`enabled:active:before:opacity-[0.12]`, pkg:src/components/MButton.vue:184) |
+| Outlined outline colour | v0_192 `outline`, latest `outline-variant` | `outline-variant` (pkg:src/components/MButton.vue:268) |
 | Error colour | no `color` attribute (theme `--md-sys-color-primary` per element) | `color="error"` |
 
 ## Practical notes

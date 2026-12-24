@@ -91,7 +91,15 @@ export interface ComponentRecord {
   } | null
   sources: SourceRef[] | null
   verified: Verified | null
+  /** Card written against an older library: lines marked `[version?]` and the changelog since. */
+  review?: ReviewNotes
   curated: boolean
+}
+
+export interface ReviewNotes {
+  version: string
+  unreviewed: number
+  changes: string[]
 }
 
 export interface ValueRecord {
@@ -113,6 +121,8 @@ export interface ValueRecord {
   demo: { page: string | null; site: string | null; llmsMd: string | null } | null
   sources: SourceRef[] | null
   verified: Verified | null
+  /** Card written against an older library: lines marked `[version?]` and the changelog since. */
+  review?: ReviewNotes
   curated: boolean
 }
 

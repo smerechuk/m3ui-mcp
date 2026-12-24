@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MEmojiSelector.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -35,13 +35,13 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Static; same on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:337; nuxt:dist/module.mjs:67-71).
+Static; same on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:533; nuxt:dist/module.mjs:80-84).
 
 ## Behavior
 
 - Five tones only; "default yellow" is represented by tone 0, not by an array entry (source: pkg:src/data/emojis.ts:29-34).
 - Used on its own the modifier renders as a coloured square; its effect is only on a toneable emoji it follows (inferred from source: pkg:src/data/emojis.ts:36-38).
-- `MEmojiSelector` shows a hand with the chosen tone on its tone button and in its tone picker, via `withSkinTone('✋', tone)` (source: pkg:src/components/MEmojiSelector.vue:504; pkg:src/components/MEmojiSelector.vue:535).
+- `MEmojiSelector` shows a hand with the chosen tone on its tone button and in its tone picker, via `withSkinTone('✋', tone)` (source: pkg:src/components/MEmojiSelector.vue:544; pkg:src/components/MEmojiSelector.vue:575).
 
 ## Examples
 
@@ -102,10 +102,10 @@ export function toneOf(emoji: string): number {
 ## Pitfalls
 
 - Off-by-one: the array is zero-based, tone numbers start at 1 (source: pkg:src/data/emojis.ts:33-34).
-- The library's own tone labels (`emojiSkinTone`, `emojiSkinTones`) are in `M3Locale`; use them instead of your own where you can (source: lib@9f843a3:CHANGELOG.md:811).
+- The library's own tone labels (`emojiSkinTone`, `emojiSkinTones`) are in `M3Locale`; use them instead of your own where you can (source: lib@cdd6293:CHANGELOG.md:1443).
 - Do not append a modifier by hand to an emoji: use `withSkinTone`, which also removes a variation selector (source: pkg:src/data/emojis.ts:36-38).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:80-84).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MEmojiSelector.vue (the component the helper belongs to). Exported with the skin-tone feature in 0.9.0 (source: lib@9f843a3:CHANGELOG.md:811).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MEmojiSelector.vue (the component the helper belongs to). Exported with the skin-tone feature in 0.9.0 (source: lib@cdd6293:CHANGELOG.md:1443).

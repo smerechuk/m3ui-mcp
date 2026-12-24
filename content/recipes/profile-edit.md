@@ -13,7 +13,7 @@ sources:
   - "pkg:src/components/MImageCropper.vue:386-390"
   - "pkg:src/components/MImageCropper.vue:437"
   - "pkg:src/components/MForm.vue:2-37"
-  - "pkg:src/components/MTextField.vue:250-287"
+  - "pkg:src/components/MTextField.vue:318-359"
 verified:
   by: "update-1.11.0"
   at: "2026-12-04"
@@ -155,5 +155,5 @@ The same narrow column (`max-w-lg`), optionally with a side navigation of accoun
 - A picture from another origin can be cropped for export only if its server allows CORS; a picked `File` always works (source: pkg:src/components/MImageCropper.vue:2-14).
 - Revoke object URLs you create (`URL.revokeObjectURL`) when you replace or unmount them, or every new photo stays in memory.
 - Clear the file input's value after reading it, or choosing the same file again does not fire `change`.
-- `MTextField` is a text field: an `accept` attribute now reaches its `<input>` but does nothing on a text input. A file picker is a native `<input type="file">` or `MFileUpload` (source: pkg:src/components/MTextField.vue:250-287).
+- `MTextField` is a text field: an `accept` attribute now reaches its `<input>` but does nothing on a text input. A file picker is a native `<input type="file">` or `MFileUpload` (source: pkg:src/components/MTextField.vue:318-359).
 - Leaving the page with `dirty` true loses the edits silently; ask with an `MConfirmDialog` from your router's leave guard, and with `beforeunload` for closing the tab.

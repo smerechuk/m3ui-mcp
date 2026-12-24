@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MLoadingOverlay.vue"
   - "pkg:src/components/MSpinner.vue"
   - "pkg:src/components/MDialog.vue"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/overlays/MLoadingOverlay.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/overlays/MLoadingOverlay.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -49,13 +49,13 @@ A spinner with optional text that either covers a block of content (the `#conten
 
 - `visible` is required and controls the overlay. There is no model and no events (source: pkg:src/components/MLoadingOverlay.vue:14-17).
 - The component does not disable the covered content: the overlay layer catches pointer events, but keyboard focus can still reach controls under it (inferred from source: pkg:src/components/MLoadingOverlay.vue:59-63).
-- Attributes (`class`, `style`, `id`, `data-*`, `aria-*`) go to the root: in fullscreen mode to the overlay layer itself; in inline mode to the wrapper (`inheritAttrs: false` with attribute fallthrough bound by hand) (source: pkg:src/components/MLoadingOverlay.vue:12; pkg:src/components/MLoadingOverlay.vue:39; pkg:src/components/MLoadingOverlay.vue:50; lib@9f843a3:CHANGELOG.md:831).
+- Attributes (`class`, `style`, `id`, `data-*`, `aria-*`) go to the root: in fullscreen mode to the overlay layer itself; in inline mode to the wrapper (`inheritAttrs: false` with attribute fallthrough bound by hand) (source: pkg:src/components/MLoadingOverlay.vue:12; pkg:src/components/MLoadingOverlay.vue:39; pkg:src/components/MLoadingOverlay.vue:50; lib@cdd6293:CHANGELOG.md:1463).
 - In fullscreen mode there is no Escape handling, scroll lock or focus trap (inferred from source: pkg:src/components/MLoadingOverlay.vue:28-48).
 
 ## Styling
 
 - Roles: `surface` at 80% opacity with `backdrop-blur-sm`, spinner `text-primary`, text `text-on-surface-variant` (source: pkg:src/components/MLoadingOverlay.vue:41-44).
-- Fullscreen sits at `z-300`, above `MDialog` (`z-50`) and the sheets (`z-200`); the inline layer is only `z-10`, and its `relative` wrapper has no z-index of its own, so it does not form a separate stacking context: a sticky or positioned element of yours above `z-10` can paint over the inline overlay (source: pkg:src/components/MLoadingOverlay.vue:40; pkg:src/components/MLoadingOverlay.vue:50; pkg:src/components/MLoadingOverlay.vue:61; pkg:src/components/MDialog.vue:165).
+- Fullscreen sits at `z-300`, above `MDialog` (`z-50`) and the sheets (`z-200`); the inline layer is only `z-10`, and its `relative` wrapper has no z-index of its own, so it does not form a separate stacking context: a sticky or positioned element of yours above `z-10` can paint over the inline overlay (source: pkg:src/components/MLoadingOverlay.vue:40; pkg:src/components/MLoadingOverlay.vue:50; pkg:src/components/MLoadingOverlay.vue:61; pkg:src/components/MDialog.vue:252).
 - Change the size with `spinnerSize`; the inline wrapper takes your `class` (for height and radius) (source: pkg:src/components/MLoadingOverlay.vue:23-25; pkg:src/components/MLoadingOverlay.vue:50).
 
 ## Accessibility
@@ -177,5 +177,5 @@ const { status } = await useFetch('/api/orders')
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/overlays/MLoadingOverlay.vue; site: https://m3ui.dev/components/overlays/mloadingoverlay.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/overlays/MLoadingOverlay.vue; site: https://m3ui.dev/components/overlays/mloadingoverlay.
 - No example app uses it (checked `src/examples`).

@@ -16,16 +16,16 @@ sources:
   - "pkg:src/composables/useMap.ts:58-80"
   - "pkg:src/composables/useMapLayers.ts:103-110"
   - "pkg:src/composables/mapAdapters.ts:128-136"
-  - "pkg:src/composables/useLocale.ts:262"
+  - "pkg:src/composables/useLocale.ts:400"
   - "pkg:src/__tests__/MMapLayers.test.ts:179-190"
   - "pkg:src/__tests__/MMapLayers.test.ts:192-228"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:556"
-  - "lib@9f843a3:CHANGELOG.md:674"
-  - "docs@5c4de07:src/pages/components/map/MMapBaseLayers.vue"
-  - "docs@5c4de07:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:16"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:1188"
+  - "lib@cdd6293:CHANGELOG.md:1306"
+  - "docs@e5c48b9:src/pages/components/map/MMapBaseLayers.vue"
+  - "docs@e5c48b9:src/examples/registry.ts:153"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -75,7 +75,7 @@ verified:
 ## SSR / Nuxt
 
 - Safe inside `<MMap>` (deferred until client mount) and outside `<MMap>` with the `map` prop, where `baseLayers` starts empty on the server and renders only the "No base layer" button (if `none` is `true`) until the client map loads (source: pkg:src/components/MMapBaseLayers.vue:28; pkg:src/components/MMapBaseLayers.vue:37-63; pkg:src/composables/useMap.ts:58-80).
-- Nuxt auto-imports `<MMapBaseLayers>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
+- Nuxt auto-imports `<MMapBaseLayers>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:16; nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -195,5 +195,5 @@ const adapter = orvianAdapter()
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/map/MMapBaseLayers.vue and https://m3ui.dev/components/map/mmapbaselayers
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/map/MMapBaseLayers.vue and https://m3ui.dev/components/map/mmapbaselayers
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

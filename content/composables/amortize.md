@@ -13,21 +13,21 @@ sources:
   - "pkg:src/__tests__/mortgage.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/advanced/MMortgageCalculator.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/advanced/MMortgageCalculator.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
 ## Summary
 
-`amortize({ principal, rate, years, system?, periodsPerYear? })` builds the payment schedule of a loan: for each period the payment, the part that repays the principal, the interest and the balance left, plus the first and last payment and the totals. It is the maths under `MMortgageCalculator`, usable on its own (source: pkg:src/composables/mortgage.ts:1-70; pkg:src/components/MMortgageCalculator.vue:72-75).
+`amortize({ principal, rate, years, system?, periodsPerYear? })` builds the payment schedule of a loan: for each period the payment, the part that repays the principal, the interest and the balance left, plus the first and last payment and the totals. It is the maths under `MMortgageCalculator`, usable on its own (source: pkg:src/composables/mortgage.ts:1-70; pkg:src/components/MMortgageCalculator.vue:73-76).
 
 ## Usage
 
 - Pass the amount borrowed, the **nominal yearly** rate in percent (`6.5`, not `0.065`) and the term in years. The default is monthly payments (`periodsPerYear: 12`) (source: pkg:src/composables/mortgage.ts:12-26).
 - `system: 'french'` (default) gives the same payment every period (an annuity); `'german'` repays the same principal every period, so payments start higher and fall (source: pkg:src/composables/mortgage.ts:19-23).
 - Use the result for a table, a chart, or a summary (`firstPayment`, `totalInterest`, `totalPaid`). For a ready-made screen use `MMortgageCalculator` (source: pkg:src/composables/mortgage.ts:28-34).
-- It is a plain calculation: no fees, no variable rates, no insurance, no overpayments. `MMortgageCalculator` adds monthly `extras` on top of the loan payment outside this function (source: pkg:src/components/MMortgageCalculator.vue:43-44; pkg:src/components/MMortgageCalculator.vue:77-78).
+- It is a plain calculation: no fees, no variable rates, no insurance, no overpayments. `MMortgageCalculator` adds monthly `extras` on top of the loan payment outside this function (source: pkg:src/components/MMortgageCalculator.vue:43-44; pkg:src/components/MMortgageCalculator.vue:78-79).
 
 ## Returns
 
@@ -35,7 +35,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous, no browser APIs, safe on the server. A 30-year monthly loan builds 360 rows (cheap), but wrap it in `computed` so it is not rebuilt on every render. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/__tests__/mortgage.test.ts:5-8; pkg:src/index.ts:238; nuxt:dist/module.mjs:67-71).
+Pure and synchronous, no browser APIs, safe on the server. A 30-year monthly loan builds 360 rows (cheap), but wrap it in `computed` so it is not rebuilt on every render. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/__tests__/mortgage.test.ts:5-8; pkg:src/index.ts:381; nuxt:dist/module.mjs:80-84).
 
 ## Behavior
 
@@ -138,9 +138,9 @@ For an instalment plan or lease breakdown in a billing or admin panel, `amortize
 - Floating terms: `years: 1.5` with `periodsPerYear: 12` gives 18 payments, but `years: 0.04` rounds to 0 payments and returns an empty schedule (source: pkg:src/composables/mortgage.ts:43; pkg:src/composables/mortgage.ts:46).
 - No input checks: a negative rate or `NaN` produces odd results rather than an error (inferred from source: pkg:src/composables/mortgage.ts:42-62).
 - The result's `payments` is an array of 360 objects for a 30-year loan; slice or fold it before rendering if the table must stay short (source: pkg:src/__tests__/mortgage.test.ts:5-8).
-- `MMortgageCalculator` folds payments by year assuming 12 per year; if you pass `periodsPerYear` other than 12 to `amortize`, fold by `periodsPerYear` yourself (source: pkg:src/components/MMortgageCalculator.vue:80-90).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
+- `MMortgageCalculator` folds payments by year assuming 12 per year; if you pass `periodsPerYear` other than 12 to `amortize`, fold by `periodsPerYear` yourself (source: pkg:src/components/MMortgageCalculator.vue:81-91).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:80-84).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/advanced/MMortgageCalculator.vue (the component the function belongs to). Added in 1.4.0 (source: lib@9f843a3:CHANGELOG.md:325).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/advanced/MMortgageCalculator.vue (the component the function belongs to). Added in 1.4.0 (source: lib@cdd6293:CHANGELOG.md:957).

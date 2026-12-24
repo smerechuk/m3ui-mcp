@@ -13,32 +13,32 @@ nuxt: { autoImport: true, name: MFabMenu }
 related: [MFab, MSplitButton, MMenu, MBottomAppBar]
 keywords: [fab menu, floating menu, floating action menu, expandable fab, quick actions, menu of actions, create menu]
 sources:
-  - "pkg:src/components/MFabMenu.vue:12-20"
-  - "pkg:src/components/MFabMenu.vue:22-63"
-  - "pkg:src/components/MFabMenu.vue:65-97"
-  - "pkg:src/components/MFabMenu.vue:100-141"
-  - "pkg:src/components/MFabMenu.vue:143-194"
-  - "pkg:src/components/MFab.vue:277-280"
-  - "pkg:src/components/MFab.vue:326-346"
-  - "pkg:src/components/MFab.vue:367-377"
-  - "pkg:src/components/MFab.vue:442-449"
-  - "pkg:src/components/MIcon.vue:47-54"
+  - "pkg:src/components/MFabMenu.vue:18-26"
+  - "pkg:src/components/MFabMenu.vue:28-94"
+  - "pkg:src/components/MFabMenu.vue:106-197"
+  - "pkg:src/components/MFabMenu.vue:214-268"
+  - "pkg:src/components/MFabMenu.vue:268"
+  - "pkg:src/components/MFab.vue:516-521"
+  - "pkg:src/components/MFab.vue:593-647"
+  - "pkg:src/components/MFab.vue:686-703"
+  - "pkg:src/components/MFab.vue:772-782"
+  - "pkg:src/components/MIcon.vue:50-58"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:1059"
-  - "lib@9f843a3:CHANGELOG.md:1097"
-  - "lib@9f843a3:CHANGELOG.md:1098"
-  - "lib@9f843a3:CHANGELOG.md:1100"
-  - "lib@9f843a3:CHANGELOG.md:1101"
+  - "lib@cdd6293:CHANGELOG.md:1691"
+  - "lib@cdd6293:CHANGELOG.md:1729"
+  - "lib@cdd6293:CHANGELOG.md:1730"
+  - "lib@cdd6293:CHANGELOG.md:1732"
+  - "lib@cdd6293:CHANGELOG.md:1733"
   - "https://m3.material.io/components/fab-menu/overview"
   - "https://m3.material.io/components/floating-action-button/guidelines"
-  - "docs@5c4de07:src/pages/components/buttons/MFabMenu.vue"
+  - "docs@e5c48b9:src/pages/components/buttons/MFabMenu.vue"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MFabMenu` is the M3 Expressive FAB menu: a FAB that opens a list of labelled icon pills, revealed one by one from the item nearest the FAB. It is a thin wrapper over `MFab`'s `content` slot, so opening, closing, the 45-degree icon turn, outside click and scroll-away are inherited from `MFab` (source: pkg:src/components/MFabMenu.vue:1-8; pkg:src/components/MFabMenu.vue:100-141; lib@9f843a3:CHANGELOG.md:1097).
+`MFabMenu` is the M3 Expressive FAB menu: a FAB that opens a list of labelled icon pills, revealed one by one from the item nearest the FAB. It is a thin wrapper over `MFab`'s `content` slot, so opening, closing, the 45-degree icon turn, outside click and scroll-away are inherited from `MFab` (source: pkg:src/components/MFabMenu.vue:1-11; pkg:src/components/MFabMenu.vue:214-268; lib@cdd6293:CHANGELOG.md:1729).
 
 ## Usage
 
@@ -55,39 +55,39 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Anatomy and variants
 
-- Trigger: a regular `MFab` (props `icon`, `label`, `color`, `size`, `disabled`); with `label` it is an extended FAB, otherwise icon-only (source: pkg:src/components/MFabMenu.vue:101-112; pkg:src/components/MFabMenu.vue:22-52).
-- Rows: pill buttons (icon + label) in a column, shadow level 3, background from the menu's `color` roles (`primary` default, `secondary`, `tertiary`, `surface`); an item's own `color` overrides it for that row (source: pkg:src/components/MFabMenu.vue:12-20; pkg:src/components/MFabMenu.vue:69-74; pkg:src/components/MFabMenu.vue:121-137; lib@9f843a3:CHANGELOG.md:1098).
-- `size` (trigger): `small`, `regular` (default), `large`; there is no `medium` here. `itemSize` (rows, independent): `small` (18px icon, label-medium), `regular` (20px, label-large), `large` (default, 24px, title-medium, 56px tall) (source: pkg:src/components/MFabMenu.vue:79-84; lib@9f843a3:CHANGELOG.md:1100).
-- `direction`: `up` (default, items stack upward, nearest first) or `down`; `align`: `end` (default, right edges aligned) or `start` (source: pkg:src/components/MFabMenu.vue:39-45; pkg:src/components/MFabMenu.vue:119).
-- Item (`FabMenuItem`): `icon`, `label` (both required), `to`, onClick, `disabled`, `color` (source: pkg:src/components/MFabMenu.vue:12-20).
+- Trigger: a regular `MFab` (props `icon`, `label`, `color`, `size`, `disabled`); with `label` it is an extended FAB, otherwise icon-only (source: pkg:src/components/MFabMenu.vue:215-235; pkg:src/components/MFabMenu.vue:28-79).
+- Rows: pill buttons (icon + label) in a column, shadow level 3, background from the menu's `color` roles (`primary` default, `secondary`, `tertiary`, `surface`); an item's own `color` overrides it for that row (source: pkg:src/components/MFabMenu.vue:18-26; pkg:src/components/MFabMenu.vue:110-115; pkg:src/components/MFabMenu.vue:242-261; lib@cdd6293:CHANGELOG.md:1730).
+- `size` (trigger): `small`, `regular` (default), `large`; there is no `medium` here. `itemSize` (rows, independent): `small` (18px icon, label-medium), `regular` (20px, label-large), `large` (default, 24px, title-medium, 56px tall) (source: pkg:src/components/MFabMenu.vue:119-124; lib@cdd6293:CHANGELOG.md:1732).
+- `direction`: `up` (default, items stack upward, nearest first) or `down`; `align`: `end` (default, right edges aligned) or `start` (source: pkg:src/components/MFabMenu.vue:55-61; pkg:src/components/MFabMenu.vue:240).
+- Item (`FabMenuItem`): `icon`, `label` (both required), `to`, onClick, `disabled`, `color` (source: pkg:src/components/MFabMenu.vue:18-26).
 
 ## Behavior
 
-- Clicking the trigger opens the list and turns its icon 45 degrees (a plus becomes a cross), because the menu is `MFab`'s `content` slot. Use a symmetric icon such as `add` (source: pkg:src/components/MFabMenu.vue:24-28; pkg:src/components/MFab.vue:382-387).
-- Rows appear with a 35ms stagger starting at the row nearest the FAB, each with a wipe of its content and a fade; closing fades all rows together (source: pkg:src/components/MFabMenu.vue:86-91; pkg:src/components/MFabMenu.vue:143-166).
-- Choosing a row runs `close()` (unless `persistent`) and then its onClick; disabled rows do nothing; a row with `to` is a `RouterLink` (source: pkg:src/components/MFabMenu.vue:93-97; pkg:src/components/MFabMenu.vue:121-132).
-- Row actions run on `click` (unlike `MFab`'s own `items` speed dial, which runs on `pointerdown`) (source: pkg:src/components/MFabMenu.vue:131; pkg:src/components/MFab.vue:423).
-- `scrim` is on by default and dims the page behind the open menu; `persistent` keeps it open after a row or outside click (source: pkg:src/components/MFabMenu.vue:46-49; pkg:src/components/MFabMenu.vue:59-60; pkg:src/components/MFab.vue:340-346).
-- Closing triggers inherited from `MFab`: outside click, **any scroll** (also with `persistent`) and the FAB leaving the viewport. No Escape key handling (source: pkg:src/components/MFab.vue:277-280; pkg:src/components/MFab.vue:340-358).
-- Under `prefers-reduced-motion: reduce` the row transitions are switched off (source: pkg:src/components/MFabMenu.vue:180-186).
+- Clicking the trigger opens the list and turns its icon 45 degrees (a plus becomes a cross), because the menu is `MFab`'s `content` slot. Use a symmetric icon such as `add` (source: pkg:src/components/MFabMenu.vue:36-39; pkg:src/components/MFab.vue:711-716).
+- Rows appear with a 35ms stagger starting at the row nearest the FAB, each with a wipe of its content and a fade; closing fades all rows together (source: pkg:src/components/MFabMenu.vue:126-131; pkg:src/components/MFabMenu.vue:268).
+- Choosing a row runs `close()` (unless `persistent`) and then its onClick; disabled rows do nothing; a row with `to` is a `RouterLink` (source: pkg:src/components/MFabMenu.vue:193-197; pkg:src/components/MFabMenu.vue:242-256).
+- Row actions run on `click` (unlike `MFab`'s own `items` speed dial, which runs on `pointerdown`) (source: pkg:src/components/MFabMenu.vue:254; pkg:src/components/MFab.vue:753).
+- `scrim` is on by default and dims the page behind the open menu; `persistent` keeps it open after a row or outside click (source: pkg:src/components/MFabMenu.vue:62-70; pkg:src/components/MFabMenu.vue:88-90; pkg:src/components/MFab.vue:641-647).
+- Closing triggers inherited from `MFab`: outside click, **any scroll** (also with `persistent`) and the FAB leaving the viewport. No Escape key handling (source: pkg:src/components/MFab.vue:516-521; pkg:src/components/MFab.vue:641-664).
+- Under `prefers-reduced-motion: reduce` the row transitions are switched off (source: pkg:src/components/MFabMenu.vue:268).
 
 ## Styling
 
-- Choose look with `color`, `size`, `itemSize`; row radius and elevation are fixed (`rounded-full`, shadow level 3) (source: pkg:src/components/MFabMenu.vue:127; lib@9f843a3:CHANGELOG.md:1059).
-- Attributes go to the inner `MFab`, whose wrapper div receives them (`class`, `id`, `data-*`). Place the menu with a parent element rather than a position utility on the component (inferred from source: pkg:src/components/MFab.vue:23; pkg:src/components/MFab.vue:368).
-- The list is teleported to `body` with a fixed position computed from the trigger when it opens (source: pkg:src/components/MFab.vue:283-313; pkg:src/components/MFab.vue:399-451).
+- Choose look with `color`, `size`, `itemSize`; row radius and elevation are fixed (`rounded-full`, shadow level 3) (source: pkg:src/components/MFabMenu.vue:249; lib@cdd6293:CHANGELOG.md:1691).
+- Attributes go to the inner `MFab`, whose wrapper div receives them (`class`, `id`, `data-*`). Place the menu with a parent element rather than a position utility on the component (inferred from source: pkg:src/components/MFab.vue:32; pkg:src/components/MFab.vue:687).
+- The list is teleported to `body` with a fixed position computed from the trigger when it opens (source: pkg:src/components/MFab.vue:524-571; pkg:src/components/MFab.vue:729-784).
 
 ## Accessibility
 
-- Rows are native buttons with visible text, so they have accessible names (the icon is decorative) (source: pkg:src/components/MFabMenu.vue:121-136; pkg:src/components/MIcon.vue:47-54).
-- The trigger has no accessible name when icon-only (no `aria-label` is set from the menu) and no `aria-expanded` or `aria-haspopup`. Pass `label` to make it an extended FAB with visible text when accessibility matters (inferred from source: pkg:src/components/MFab.vue:367-377).
-- No focus movement into the list on open, no Escape key and no arrow-key navigation: rows are reached with Tab, and because the list is teleported to the end of `body` it comes after the page content in tab order (inferred from source: pkg:src/components/MFab.vue:326-364; pkg:src/components/MFab.vue:399-451).
-- The `large` row is 56px tall and meets the 48dp touch target; `small` rows do not (source: pkg:src/components/MFabMenu.vue:76-84).
+- Rows are native buttons with visible text, so they have accessible names (the icon is decorative) (source: pkg:src/components/MFabMenu.vue:242-260; pkg:src/components/MIcon.vue:50-58).
+- The trigger has no accessible name when icon-only (no `aria-label` is set from the menu) and no `aria-expanded` or `aria-haspopup`. Pass `label` to make it an extended FAB with visible text when accessibility matters (inferred from source: pkg:src/components/MFab.vue:686-703).
+- No focus movement into the list on open, no Escape key and no arrow-key navigation: rows are reached with Tab, and because the list is teleported to the end of `body` it comes after the page content in tab order (inferred from source: pkg:src/components/MFab.vue:593-674; pkg:src/components/MFab.vue:729-784).
+- The `large` row is 56px tall and meets the 48dp touch target; `small` rows do not (source: pkg:src/components/MFabMenu.vue:117-124).
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MFabMenu>`. The list exists only while open, so the server renders just the trigger inline; the `MFab` it wraps has no `items`, so none of the always-rendered speed-dial nodes of a plain `MFab` exist here (source: pkg:src/components/MFab.vue:97-99; pkg:src/components/MFab.vue:399-401; pkg:src/components/MFab.vue:442-449; pkg:src/components/MFabMenu.vue:100-140).
-- **Hydration**: no `Date`, `Math.random`, `window` or `navigator` in setup or render, and the FAB's document listeners, scroll listener and `IntersectionObserver` start in `onMounted`. The list and the scrim are v-if="open" inside `<Teleport to="body">`; Nuxt documents SSR teleports only for the #teleports target (other targets expect `<ClientOnly>`), so if a hydration warning ever names the teleport, wrap the menu in `<ClientOnly>` (source: pkg:src/components/MFab.vue:348-359; pkg:src/components/MFab.vue:434-450; https://nuxt.com/docs/4.x/api/components/teleports).
+- Auto-imported as `<MFabMenu>`. The list exists only while open, so the server renders just the trigger inline; the `MFab` it wraps has no `items`, so none of the always-rendered speed-dial nodes of a plain `MFab` exist here (source: pkg:src/components/MFab.vue:155-157; pkg:src/components/MFab.vue:729-731; pkg:src/components/MFab.vue:772-782; pkg:src/components/MFabMenu.vue:214-267).
+- **Hydration**: no `Date`, `Math.random`, `window` or `navigator` in setup or render, and the FAB's document listeners, scroll listener and `IntersectionObserver` start in `onMounted`. The list and the scrim are v-if="open" inside `<Teleport to="body">`; Nuxt documents SSR teleports only for the #teleports target (other targets expect `<ClientOnly>`), so if a hydration warning ever names the teleport, wrap the menu in `<ClientOnly>` (source: pkg:src/components/MFab.vue:654-669; pkg:src/components/MFab.vue:764-783; https://nuxt.com/docs/4.x/api/components/teleports).
 
 ## Examples
 
@@ -196,19 +196,19 @@ const items = [
 
 ## Pitfalls
 
-- The trigger icon is rotated 45 degrees when open: with an asymmetric icon (a pencil, for example) it looks wrong. Use `add` or another symmetric icon (source: pkg:src/components/MFabMenu.vue:24-28).
-- `items` is a plain array prop: if a row's `disabled`, label or color depends on state, build the array in a `computed` rather than mutating a static array (inferred from source: pkg:src/components/MFabMenu.vue:121-132).
-- Any scroll closes the menu, even with `persistent`. A scrolling page behind the open menu closes it immediately (source: pkg:src/components/MFab.vue:277-280).
-- `size` has no `medium` and there is no `expanded`/collapse behavior in `MFabMenu`; for those use `MFab` directly (source: pkg:src/components/MFabMenu.vue:35-36; pkg:dist/api.json).
-- `direction` is `up` or `down` only; `left`, `right` and `radial` belong to `MFab`'s speed dial (source: pkg:src/components/MFabMenu.vue:40).
-- Rows have no `value` or event; every action is an onClick callback or a `to` (source: pkg:src/components/MFabMenu.vue:12-20).
+- The trigger icon is rotated 45 degrees when open: with an asymmetric icon (a pencil, for example) it looks wrong. Use `add` or another symmetric icon (source: pkg:src/components/MFabMenu.vue:36-39).
+- `items` is a plain array prop: if a row's `disabled`, label or color depends on state, build the array in a `computed` rather than mutating a static array (inferred from source: pkg:src/components/MFabMenu.vue:242-256).
+- Any scroll closes the menu, even with `persistent`. A scrolling page behind the open menu closes it immediately (source: pkg:src/components/MFab.vue:516-521).
+- `size` has no `medium` and there is no `expanded`/collapse behavior in `MFabMenu`; for those use `MFab` directly (source: pkg:src/components/MFabMenu.vue:51-52; pkg:dist/api.json).
+- `direction` is `up` or `down` only; `left`, `right` and `radial` belong to `MFab`'s speed dial (source: pkg:src/components/MFabMenu.vue:56).
+- Rows have no `value` or event; every action is an onClick callback or a `to` (source: pkg:src/components/MFabMenu.vue:18-26).
 
-- Row labels are `whitespace-nowrap` with no truncation and the list has no `max-width`; it is anchored by `right` (align `end`) or `left` (align `start`) from the trigger's rect, so a long translated label near the opposite viewport edge can run off-screen (inferred from source: pkg:src/components/MFabMenu.vue:133; pkg:src/components/MFab.vue:289-301).
-- The scrim (when `scrim`, the default) sits at `z-index: 999` and the list at `1000`, both fixed and above an `MDialog` (`z-50`), so a menu opened from inside a dialog shows over it (source: pkg:src/components/MFab.vue:289; pkg:src/components/MFab.vue:435).
-- The list is a `div` of plain buttons: no `role="menu"`, no `aria-expanded` on the trigger and no focus handling; each row closes the menu with `close()` before its `onClick` runs, so a row that navigates programmatically does it after the close (source: pkg:src/components/MFabMenu.vue:93-97; pkg:src/components/MFabMenu.vue:113-138).
-- Items are keyed by index (`:key="i"`): reordering or filtering `items` while the menu is open re-uses row elements and replays no enter animation for moved rows (source: pkg:src/components/MFabMenu.vue:121-124).
+- Row labels are `whitespace-nowrap` with no truncation and the list has no `max-width`; it is anchored by `right` (align `end`) or `left` (align `start`) from the trigger's rect, so a long translated label near the opposite viewport edge can run off-screen (inferred from source: pkg:src/components/MFabMenu.vue:257; pkg:src/components/MFab.vue:538-556).
+- The scrim (when `scrim`, the default) sits at `z-index: 999` and the list at `1000`, both fixed and above an `MDialog` (`z-50`), so a menu opened from inside a dialog shows over it (source: pkg:src/components/MFab.vue:538; pkg:src/components/MFab.vue:765).
+- The list is a `div` of plain buttons: no `role="menu"`, no `aria-expanded` on the trigger and no focus handling; each row closes the menu with `close()` before its `onClick` runs, so a row that navigates programmatically does it after the close (source: pkg:src/components/MFabMenu.vue:193-197; pkg:src/components/MFabMenu.vue:236-262).
+- Items are keyed by index (`:key="i"`): reordering or filtering `items` while the menu is open re-uses row elements and replays no enter animation for moved rows (source: pkg:src/components/MFabMenu.vue:242-245).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/buttons/MFabMenu.vue and https://m3ui.dev/components/buttons/mfabmenu
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/buttons/MFabMenu.vue and https://m3ui.dev/components/buttons/mfabmenu
 - Used by the example app travel: https://m3ui.dev/examples

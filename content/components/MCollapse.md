@@ -118,5 +118,5 @@ const open = ref(false)
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/feedback/MCollapse.vue and https://m3ui.dev/components/feedback/mcollapse
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/feedback/MCollapse.vue and https://m3ui.dev/components/feedback/mcollapse
 - Used by example apps: clock (https://m3ui.dev/examples).

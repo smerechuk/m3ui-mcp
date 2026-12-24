@@ -11,11 +11,11 @@ related: [MTitle, MSubtitle, MSection, MTypewriter]
 keywords: [text, typography, type scale, display, headline, title, body, label, truncate, line clamp, semantic tag]
 sources:
   - "pkg:src/components/MText.vue:1-141"
-  - "pkg:src/styles/theme.css:165-215"
-  - "pkg:src/__tests__/ssr.test.ts:65-77"
+  - "pkg:src/styles/theme.css:172-239"
+  - "pkg:src/__tests__/ssr.test.ts:105-117"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:1516"
-  - "docs@5c4de07:src/pages/components/layout/MText.vue"
+  - "lib@cdd6293:CHANGELOG.md:2148"
+  - "docs@e5c48b9:src/pages/components/layout/MText.vue"
   - "https://m3.material.io/styles/typography/overview"
   - "pkg:src/index.ts"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
@@ -47,7 +47,7 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
   - `title-large`, `title-medium`, `title-small` → `p` (source: pkg:src/components/MText.vue:49-51).
   - `body-large`, `body-medium`, `body-small` → `p` (source: pkg:src/components/MText.vue:52-54).
   - `label-large`, `label-medium`, `label-small` → `span` (source: pkg:src/components/MText.vue:55-57).
-  - Since 1.11.0 each has an M3 Expressive `-emphasized` twin (`headline-small-emphasized`, `label-large-emphasized`…): same size and tracking, heavier weight, and the same default tag as its base variant. `TextVariant` is an exported type (source: pkg:src/components/MText.vue:10-21; pkg:src/components/MText.vue:77-92; pkg:src/components/MText.vue:125; pkg:src/index.ts:404; lib@9f843a3:CHANGELOG.md:61).
+  - Since 1.11.0 each has an M3 Expressive `-emphasized` twin (`headline-small-emphasized`, `label-large-emphasized`…): same size and tracking, heavier weight, and the same default tag as its base variant. `TextVariant` is an exported type (source: pkg:src/components/MText.vue:10-21; pkg:src/components/MText.vue:77-92; pkg:src/components/MText.vue:125; pkg:src/index.ts:626; lib@cdd6293:CHANGELOG.md:693).
 - `tag`: explicit HTML tag string overriding the auto-selected tag (source: pkg:src/components/MText.vue:27; pkg:src/components/MText.vue:125).
 - `color`: `'inherit'` (default), `'on-surface'`, `'on-surface-variant'`, `'primary'`, `'secondary'`, `'tertiary'`, `'error'` (source: pkg:src/components/MText.vue:29; pkg:src/components/MText.vue:39; pkg:src/components/MText.vue:94-102).
 - `align`: `'left'` (default, maps to `''`), `'center'` (`text-center`), `'right'` (`text-end`, a logical alignment: it sits on the left in a right-to-left page) (source: pkg:src/components/MText.vue:31; pkg:src/components/MText.vue:39; pkg:src/components/MText.vue:110-114).
@@ -61,7 +61,7 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 
 ## Styling
 
-- Typography sizes and line-heights come from the M3 theme tokens (`--text-display-large` through `--text-label-small`) in `theme.css` (source: pkg:src/styles/theme.css:165-215; pkg:src/components/MText.vue:60-92).
+- Typography sizes and line-heights come from the M3 theme tokens (`--text-display-large` through `--text-label-small`) in `theme.css` (source: pkg:src/styles/theme.css:172-239; pkg:src/components/MText.vue:60-92).
 - `color` defaults to `'inherit'`, so `MText` adopts its container's text color (such as `text-on-primary-container` inside a tinted box) unless explicitly overridden (source: pkg:src/components/MText.vue:39; pkg:src/components/MText.vue:101).
 - For emphasis prefer an `-emphasized` variant (the type scale's own heavier style, `text-<variant>-emphasized`) over `weight`, which only overrides the font weight (source: pkg:src/components/MText.vue:60-92; pkg:src/components/MText.vue:104-108). `MTitle` and `MSubtitle` use the base variants only.
 
@@ -73,7 +73,7 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MText>` in Nuxt. Renders pure HTML elements and Tailwind classes with no DOM or `window` usage; identical on server and client (source: pkg:src/components/MText.vue:125-140; pkg:src/__tests__/ssr.test.ts:65-77).
+- Auto-imported as `<MText>` in Nuxt. Renders pure HTML elements and Tailwind classes with no DOM or `window` usage; identical on server and client (source: pkg:src/components/MText.vue:125-140; pkg:src/__tests__/ssr.test.ts:105-117).
 
 ## Examples
 
@@ -166,4 +166,4 @@ const samples: {
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MText.vue and https://m3ui.dev/components/layout/mtext
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MText.vue and https://m3ui.dev/components/layout/mtext

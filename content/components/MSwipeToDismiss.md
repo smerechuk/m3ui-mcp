@@ -11,12 +11,12 @@ related: [vSwipe, MList, MListItem, MCard, MSnackbar]
 keywords: [swipe to dismiss, swipe action, gesture, archive, delete, list row]
 sources:
   - "pkg:src/components/MSwipeToDismiss.vue:1-247"
-  - "pkg:src/components/MListItem.vue:305-309"
+  - "pkg:src/components/MListItem.vue:395-399"
   - "pkg:src/composables/_useSegmentRuns.ts:1-26"
   - "pkg:src/__tests__/MSwipeToDismiss.test.ts:15-104"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:770"
-  - "docs@5c4de07:src/pages/components/utility/MSwipeToDismiss.vue"
+  - "lib@cdd6293:CHANGELOG.md:1402"
+  - "docs@e5c48b9:src/pages/components/utility/MSwipeToDismiss.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -226,10 +226,10 @@ const status = ref<'settled' | 'start-to-end' | 'end-to-start'>('settled')
 - "Controlled" means an `onUpdate:modelValue` listener is present on the component (`v-model` or `@update:model-value`). With only `:model-value="x"` it behaves uncontrolled: it keeps its own settled state and does not snap back when your handler refuses the change (source: pkg:src/components/MSwipeToDismiss.vue:44-45; pkg:src/components/MSwipeToDismiss.vue:99).
 - The swipe starts from a `pointerdown` anywhere in the row, including on buttons and inputs inside `#default`, and works with a mouse too; after a completed drag one click is swallowed through a flag that is cleared only by the next `click`. When the browser sends no click after a touch drag (it usually does not), that flag stays set and the next real tap on the row after `reset()` is swallowed once; keep controls outside the row's drag area or accept the first tap being lost (inferred from source: pkg:src/components/MSwipeToDismiss.vue:116-129; pkg:src/components/MSwipeToDismiss.vue:155-162; pkg:src/components/MSwipeToDismiss.vue:204-210).
 - The root is `overflow-hidden` with `touch-pan-y`; a focus ring or shadow on the row that extends past the root's box is clipped (source: pkg:src/components/MSwipeToDismiss.vue:239-245).
-- Inside `MList` the wrapper's root `<div>` sits between the `<ul>` and each `MListItem` (`<li role="listitem">`): an HTML validator flags `ul > div > li`, but `MList` and `MListItem` set `role="list"` / `role="listitem"` explicitly, so screen readers still get a list (the `<div>` has no role). Do not use `segmented` there: its runs count only direct children with `role="listitem"`, so every wrapped row is cut off; use `dividers` or no separators (inferred from source: pkg:src/components/MListItem.vue:305-309; pkg:src/composables/_useSegmentRuns.ts:1-26).
+- Inside `MList` the wrapper's root `<div>` sits between the `<ul>` and each `MListItem` (`<li role="listitem">`): an HTML validator flags `ul > div > li`, but `MList` and `MListItem` set `role="list"` / `role="listitem"` explicitly, so screen readers still get a list (the `<div>` has no role). Do not use `segmented` there: its runs count only direct children with `role="listitem"`, so every wrapped row is cut off; use `dividers` or no separators (inferred from source: pkg:src/components/MListItem.vue:395-399; pkg:src/composables/_useSegmentRuns.ts:1-26).
 - `MSwipeToDismiss` does **not** remove the item from your list or collapse its height automatically; remove the item or reset `v-model` in `@dismiss` (source: pkg:src/components/MSwipeToDismiss.vue:5-6).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/utility/MSwipeToDismiss.vue; site: https://m3ui.dev/components/utility/mswipetodismiss.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/utility/MSwipeToDismiss.vue; site: https://m3ui.dev/components/utility/mswipetodismiss.
 - Used by example apps: `flick`, `mail`, `recipes` (https://m3ui.dev/examples).

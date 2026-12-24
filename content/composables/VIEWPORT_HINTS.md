@@ -14,30 +14,30 @@ sources:
   - "nuxt:dist/module.d.mts"
   - "nuxt:dist/module.mjs"
   - "nuxt:README.md"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/NuxtPage.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/NuxtPage.vue"
   - "https://m3ui.dev/getting-started/nuxt.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
 
 ## Summary
 
-The string `'Sec-CH-Viewport-Width, Sec-CH-Viewport-Height'`: the HTTP client hints that carry the browser window's size (Chromium), meant as the value of the `Accept-CH` and `Critical-CH` response headers (source: pkg:src/composables/viewportHints.ts:12-17; pkg:src/__tests__/viewportHints.test.ts:38-40).
+The string `'Sec-CH-Viewport-Width, Sec-CH-Viewport-Height'`: the HTTP client hints that carry the browser window's size (Chromium), meant as the value of the `Accept-CH` and `Critical-CH` response headers (source: pkg:src/composables/viewportHints.ts:14-19; pkg:src/__tests__/viewportHints.test.ts:38-40).
 
 ## Usage
 
-- Set it as `Accept-CH` and `Critical-CH` on the HTML response so Chromium sends the window's size with the next request, and the server (through `viewportFromHeaders`) can render the adaptive layouts at the exact size on a first visit too (source: pkg:src/composables/viewportHints.ts:59-64; nuxt:README.md:167-170).
-- With `Critical-CH`, Chromium repeats the very first request once to send the hints; later requests carry them after `Accept-CH` alone (source: pkg:src/composables/viewportHints.ts:14-16).
-- In Nuxt set `m3ui: { cookies: true, viewportHints: true }` instead: the module sets `Accept-CH`, `Critical-CH` and a `Vary` header with this exact value, only when `cookies` and `viewportHints` are both on and headers were not yet sent (source: nuxt:dist/runtime/plugin.js:20-28; nuxt:dist/module.d.mts:51-56).
+- Set it as `Accept-CH` and `Critical-CH` on the HTML response so Chromium sends the window's size with the next request, and the server (through `viewportFromHeaders`) can render the adaptive layouts at the exact size on a first visit too (source: pkg:src/composables/viewportHints.ts:61-66; nuxt:README.md:186-191).
+- With `Critical-CH`, Chromium repeats the very first request once to send the hints; later requests carry them after `Accept-CH` alone (source: pkg:src/composables/viewportHints.ts:16-18).
+- In Nuxt set `m3ui: { cookies: true, viewportHints: true }` instead: the module sets `Accept-CH`, `Critical-CH` and a `Vary` header with this exact value, only when `cookies` and `viewportHints` are both on and headers were not yet sent (source: nuxt:dist/runtime/plugin.js:22-30; nuxt:dist/module.d.mts:58-63).
 
 ## Returns
 
-A constant `string`; there is nothing to call (source: pkg:src/composables/viewportHints.ts:17).
+A constant `string`; there is nothing to call (source: pkg:src/composables/viewportHints.ts:19).
 
 ## Behavior
 
-- Not a list: it is already formatted as a comma-separated header value (source: pkg:src/composables/viewportHints.ts:17).
-- Hints reach the server only in Chromium-based browsers; others ignore the headers and the server falls back to the device guess of `viewportFromHeaders` (source: pkg:src/composables/viewportHints.ts:12-13; pkg:src/composables/viewportHints.ts:80).
+- Not a list: it is already formatted as a comma-separated header value (source: pkg:src/composables/viewportHints.ts:19).
+- Hints reach the server only in Chromium-based browsers; others ignore the headers and the server falls back to the device guess of `viewportFromHeaders` (source: pkg:src/composables/viewportHints.ts:14-15; pkg:src/composables/viewportHints.ts:82).
 
 ## Examples
 
@@ -62,7 +62,7 @@ export function addViewportHints(headers: Headers): void {
 }
 ```
 
-The Nuxt module sends the same three headers (source: nuxt:dist/runtime/plugin.js:23-26).
+The Nuxt module sends the same three headers (source: nuxt:dist/runtime/plugin.js:25-28).
 
 ### Advanced: hints plus the server-side read
 
@@ -95,12 +95,12 @@ const { width, widthClass } = useM3WindowSizeClass()
 
 ## Pitfalls
 
-- It sets no header by itself; passing it to nothing does nothing (source: pkg:src/composables/viewportHints.ts:17).
-- `Critical-CH` costs one repeated request on the first visit, which is why the Nuxt option `viewportHints` defaults to `false` (source: nuxt:README.md:110; nuxt:dist/module.mjs:30).
-- Forgetting `Vary` can let a shared cache serve one device's rendered layout to another (inferred from source: nuxt:dist/runtime/plugin.js:25-26).
-- In Nuxt the option works only together with `cookies` (source: nuxt:dist/runtime/plugin.js:20).
+- It sets no header by itself; passing it to nothing does nothing (source: pkg:src/composables/viewportHints.ts:19).
+- `Critical-CH` costs one repeated request on the first visit, which is why the Nuxt option `viewportHints` defaults to `false` (source: nuxt:README.md:128; nuxt:dist/module.mjs:42).
+- Forgetting `Vary` can let a shared cache serve one device's rendered layout to another (inferred from source: nuxt:dist/runtime/plugin.js:27-28).
+- In Nuxt the option works only together with `cookies` (source: nuxt:dist/runtime/plugin.js:22).
 
 ## Demo
 
 - Docs: https://m3ui.dev/getting-started/nuxt.md
-- Source: docs@5c4de07:src/pages/NuxtPage.vue
+- Source: docs@e5c48b9:src/pages/NuxtPage.vue

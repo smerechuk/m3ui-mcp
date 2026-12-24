@@ -15,9 +15,9 @@ sources:
   - "pkg:src/__tests__/MResourceTimeline.test.ts"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:491"
-  - "docs@5c4de07:src/pages/composables/useGantt.vue"
-  - "docs@5c4de07:src/pages/components/gantt/MResourceTimeline.vue"
+  - "lib@cdd6293:CHANGELOG.md:1123"
+  - "docs@e5c48b9:src/pages/composables/useGantt.vue"
+  - "docs@e5c48b9:src/pages/components/gantt/MResourceTimeline.vue"
   - "https://m3ui.dev/composables/usegantt.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -28,36 +28,36 @@ Injects the enclosing `<MResourceTimeline>`'s state and controls (`ResourceTimel
 
 ## Usage
 
-- Use it for panels inside the timeline: a conflicts strip, a "jump to the next clash" button, a quick-add form, an undo bar. The same context is available as the default slot prop `{ timeline }` and through the template ref (source: pkg:src/components/MResourceTimeline.vue:891; pkg:src/components/MResourceTimeline.vue:851; pkg:src/components/MResourceTimeline.vue:886).
-- The component that renders `<MResourceTimeline>` itself cannot call it (it is the provider's parent); use the template ref there, which exposes the same members with refs unwrapped (source: pkg:src/components/MResourceTimeline.vue:851; docs@5c4de07:src/pages/composables/useGantt.vue:43-45).
-- It is the resource counterpart of `useGantt`, documented on the same page upstream (source: docs@5c4de07:src/pages/composables/useGantt.vue:74-75).
+- Use it for panels inside the timeline: a conflicts strip, a "jump to the next clash" button, a quick-add form, an undo bar. The same context is available as the default slot prop `{ timeline }` and through the template ref (source: pkg:src/components/MResourceTimeline.vue:893; pkg:src/components/MResourceTimeline.vue:853; pkg:src/components/MResourceTimeline.vue:888).
+- The component that renders `<MResourceTimeline>` itself cannot call it (it is the provider's parent); use the template ref there, which exposes the same members with refs unwrapped (source: pkg:src/components/MResourceTimeline.vue:853; docs@e5c48b9:src/pages/composables/useGantt.vue:44-46).
+- It is the resource counterpart of `useGantt`, documented on the same page upstream (source: docs@e5c48b9:src/pages/composables/useGantt.vue:106-107).
 - The context has bookings, not resources: the list of rows is the `resources` prop you already hold (source: pkg:src/composables/useResourceTimeline.ts:43-67).
 
 ## Returns
 
 Grouped; the exact signature is generated from the library.
 
-- State (computed refs): `events` (as drawn, with the live preview while a booking is dragged), `selection`, `conflicts` (a `Set` of event ids), `scale`, `canUndo`, `canRedo`; `pxPerDay` as a readonly ref (source: pkg:src/components/MResourceTimeline.vue:119; pkg:src/components/MResourceTimeline.vue:823-835).
-- View: `zoomIn`, `zoomOut`, `setScale`, `scrollToDate`, `scrollToEvent` (source: pkg:src/components/MResourceTimeline.vue:836-838).
-- Editing, each an undoable step: `addEvents`, `updateEvent` (partial or function), `removeEvents`; plus `undo`, `redo` and `setSelection` (selection itself is not in the history) (source: pkg:src/components/MResourceTimeline.vue:127-140; pkg:src/components/MResourceTimeline.vue:156-160; pkg:src/components/MResourceTimeline.vue:724-737).
-- Geometry: `dateAt(clientX)` returns the time under a page x as a local datetime, snapped to the timeline's snap step; `resourceAt(clientY)` returns the resource row under a page y (source: pkg:src/components/MResourceTimeline.vue:842-849).
+- State (computed refs): `events` (as drawn, with the live preview while a booking is dragged), `selection`, `conflicts` (a `Set` of event ids), `scale`, `canUndo`, `canRedo`; `pxPerDay` as a readonly ref (source: pkg:src/components/MResourceTimeline.vue:121; pkg:src/components/MResourceTimeline.vue:825-837).
+- View: `zoomIn`, `zoomOut`, `setScale`, `scrollToDate`, `scrollToEvent` (source: pkg:src/components/MResourceTimeline.vue:838-840).
+- Editing, each an undoable step: `addEvents`, `updateEvent` (partial or function), `removeEvents`; plus `undo`, `redo` and `setSelection` (selection itself is not in the history) (source: pkg:src/components/MResourceTimeline.vue:129-142; pkg:src/components/MResourceTimeline.vue:158-162; pkg:src/components/MResourceTimeline.vue:726-739).
+- Geometry: `dateAt(clientX)` returns the time under a page x as a local datetime, snapped to the timeline's snap step; `resourceAt(clientY)` returns the resource row under a page y (source: pkg:src/components/MResourceTimeline.vue:844-851).
 
 ## Lifecycle and SSR
 
 - A plain `inject`: call it synchronously in a descendant's `setup`, before any `await` (source: pkg:src/composables/useResourceTimeline.ts:72-76).
-- Nothing to dispose; the timeline owns the state and an undo history of up to 100 steps (source: pkg:src/components/MResourceTimeline.vue:127-131).
-- `dateAt` and `resourceAt` read the pointer position against the DOM and make sense only in the browser (inferred from source: pkg:src/components/MResourceTimeline.vue:842-849).
-- Hydration: the today line uses `Date.now()` taken in setup unless you pass the `now` prop (a fixed string gives stable markup, `:now="null"` hides the line), and the start of the view falls back to `Date.now()` without `start` or `now`. Time labels go through `Intl.DateTimeFormat` with the chart's language, so the server and the browser must agree on the time zone for a datetime without a zone to print the same (source: pkg:src/composables/_useTimeAxis.ts:50-55; pkg:src/components/MResourceTimeline.vue:273; pkg:src/components/MResourceTimeline.vue:289; pkg:src/components/MResourceTimeline.vue:718) (inferred: the mismatch itself was not run).
-- Cleanup belongs to the component: its `touchmove` listener, window pointer listeners, spring frame and the axis interval and `ResizeObserver` are removed on unmount; the context itself holds nothing (source: pkg:src/components/MResourceTimeline.vue:879-884; pkg:src/composables/_useTimeAxis.ts:219-224).
-- Nuxt: auto-imported as `useM3ResourceTimeline` (source: nuxt:dist/module.mjs:68-71).
+- Nothing to dispose; the timeline owns the state and an undo history of up to 100 steps (source: pkg:src/components/MResourceTimeline.vue:129-133).
+- `dateAt` and `resourceAt` read the pointer position against the DOM and make sense only in the browser (inferred from source: pkg:src/components/MResourceTimeline.vue:844-851).
+- Hydration: the today line uses `Date.now()` taken in setup unless you pass the `now` prop (a fixed string gives stable markup, `:now="null"` hides the line), and the start of the view falls back to `Date.now()` without `start` or `now`. Time labels go through `Intl.DateTimeFormat` with the chart's language, so the server and the browser must agree on the time zone for a datetime without a zone to print the same (source: pkg:src/composables/_useTimeAxis.ts:50-55; pkg:src/components/MResourceTimeline.vue:275; pkg:src/components/MResourceTimeline.vue:291; pkg:src/components/MResourceTimeline.vue:720) (inferred: the mismatch itself was not run).
+- Cleanup belongs to the component: its `touchmove` listener, window pointer listeners, spring frame and the axis interval and `ResizeObserver` are removed on unmount; the context itself holds nothing (source: pkg:src/components/MResourceTimeline.vue:881-886; pkg:src/composables/_useTimeAxis.ts:219-224).
+- Nuxt: auto-imported as `useM3ResourceTimeline` (source: nuxt:dist/module.mjs:81-84).
 
 ## Behavior
 
-- `conflicts` holds every booking in a resource's row that is running together with more than that resource's `capacity` (default 1); a sweep over start times, so all the overlapping bookings are flagged, not only the later one (source: pkg:src/components/MResourceTimeline.vue:203-222). Test: two overlapping bookings of a resource with capacity 1 are flagged, those of a capacity 2 resource are not (source: pkg:src/__tests__/MResourceTimeline.test.ts:39-46).
-- A date-only booking `end` is the last day, inclusive; a datetime `end` is the moment it ends, as in `taskSpan` (source: pkg:src/composables/useResourceTimeline.ts:11-12; pkg:src/components/MResourceTimeline.vue:172-178).
-- `addEvents` and `updateEvent` commit directly. The `overlap="prevent"` refusal belongs to drags and keys, so the API can create a conflict that the user could not (inferred from source: pkg:src/components/MResourceTimeline.vue:596; pkg:src/components/MResourceTimeline.vue:724-729).
-- `removeEvents` skips bookings with `deletable: false`, asks `beforeDelete` first and is `async` at runtime although typed `void` (source: pkg:src/components/MResourceTimeline.vue:730-737).
-- `scrollToEvent(id)` unfolds the group that hides the booking's resource, then scrolls to it (source: pkg:src/components/MResourceTimeline.vue:783-790).
+- `conflicts` holds every booking in a resource's row that is running together with more than that resource's `capacity` (default 1); a sweep over start times, so all the overlapping bookings are flagged, not only the later one (source: pkg:src/components/MResourceTimeline.vue:205-224). Test: two overlapping bookings of a resource with capacity 1 are flagged, those of a capacity 2 resource are not (source: pkg:src/__tests__/MResourceTimeline.test.ts:39-46).
+- A date-only booking `end` is the last day, inclusive; a datetime `end` is the moment it ends, as in `taskSpan` (source: pkg:src/composables/useResourceTimeline.ts:11-12; pkg:src/components/MResourceTimeline.vue:174-180).
+- `addEvents` and `updateEvent` commit directly. The `overlap="prevent"` refusal belongs to drags and keys, so the API can create a conflict that the user could not (inferred from source: pkg:src/components/MResourceTimeline.vue:598; pkg:src/components/MResourceTimeline.vue:726-731).
+- `removeEvents` skips bookings with `deletable: false`, asks `beforeDelete` first and is `async` at runtime although typed `void` (source: pkg:src/components/MResourceTimeline.vue:732-739).
+- `scrollToEvent(id)` unfolds the group that hides the booking's resource, then scrolls to it (source: pkg:src/components/MResourceTimeline.vue:785-792).
 
 ## Examples
 
@@ -201,13 +201,13 @@ const count = computed(() => timeline.conflicts.value.size)
 ## Pitfalls
 
 - Not usable in the component that renders `<MResourceTimeline>`, nor after an `await` in `setup`; it throws. Use a child, `v-slot="{ timeline }"` or the template ref (source: pkg:src/composables/useResourceTimeline.ts:72-76).
-- `conflicts` flags nothing for bookings with an unparsable `start` (they are left out of the layout) (source: pkg:src/components/MResourceTimeline.vue:170-178).
-- `events` is the live preview during a drag; persist from `update:events`, not from this field (source: pkg:src/components/MResourceTimeline.vue:119).
-- There is no `fit` or `resources` member in this context; zooming to everything is `MGanttControls`' button, which uses a separate injection (source: pkg:src/composables/useResourceTimeline.ts:43-67; pkg:src/components/MResourceTimeline.vue:852-883).
-- `dateAt` returns a datetime (`YYYY-MM-DDTHH:mm`), while `useGantt().dateAt` returns a whole day; a date-only booking needs the first 10 characters (source: pkg:src/components/MResourceTimeline.vue:842-845; pkg:src/components/MGantt.vue:615-619).
-- `addEvents` does not generate ids and does not check for duplicates or for `overlap="prevent"` (inferred from source: pkg:src/components/MResourceTimeline.vue:724-726).
+- `conflicts` flags nothing for bookings with an unparsable `start` (they are left out of the layout) (source: pkg:src/components/MResourceTimeline.vue:172-180).
+- `events` is the live preview during a drag; persist from `update:events`, not from this field (source: pkg:src/components/MResourceTimeline.vue:121).
+- There is no `fit` or `resources` member in this context; zooming to everything is `MGanttControls`' button, which uses a separate injection (source: pkg:src/composables/useResourceTimeline.ts:43-67; pkg:src/components/MResourceTimeline.vue:854-885).
+- `dateAt` returns a datetime (`YYYY-MM-DDTHH:mm`), while `useGantt().dateAt` returns a whole day; a date-only booking needs the first 10 characters (source: pkg:src/components/MResourceTimeline.vue:844-847; pkg:src/components/MGantt.vue:617-621).
+- `addEvents` does not generate ids and does not check for duplicates or for `overlap="prevent"` (inferred from source: pkg:src/components/MResourceTimeline.vue:726-728).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useGantt.vue (the `useResourceTimeline()` table) ; site: https://m3ui.dev/composables/usegantt.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/composables/useGantt.vue (the `useResourceTimeline()` table) ; site: https://m3ui.dev/composables/usegantt.
 - Component page: https://m3ui.dev/components/gantt/mresourcetimeline. The `shifts` example app uses `MResourceTimeline` (https://m3ui.dev/examples/shifts).

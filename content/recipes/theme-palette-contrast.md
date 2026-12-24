@@ -12,16 +12,16 @@ sources:
   - "https://m3.material.io/foundations/designing/color-contrast"
   - "pkg:src/composables/useTheme.ts:6-81"
   - "pkg:src/composables/_themeTransition.ts:45-51"
-  - "pkg:src/composables/useColorPalette.ts:105-136"
-  - "pkg:src/composables/useColorPalette.ts:217-242"
-  - "pkg:src/composables/useColorPalette.ts:269-319"
-  - "pkg:src/plugin.ts:41-71"
-  - "pkg:src/components/MSegmentedButton.vue:53-83"
-  - "pkg:src/components/MColorPicker.vue:200"
-  - "pkg:package.json:100-101"
-  - "nuxt:dist/module.d.mts:24-60"
-  - "nuxt:dist/runtime/plugin.js:20-35"
-  - "nuxt:dist/runtime/plugin.js:44-51"
+  - "pkg:src/composables/useColorPalette.ts:109-140"
+  - "pkg:src/composables/useColorPalette.ts:221-246"
+  - "pkg:src/composables/useColorPalette.ts:280-331"
+  - "pkg:src/plugin.ts:51-92"
+  - "pkg:src/components/MSegmentedButton.vue:58-88"
+  - "pkg:src/components/MColorPicker.vue:127"
+  - "pkg:package.json:108-109"
+  - "nuxt:dist/module.d.mts:24-67"
+  - "nuxt:dist/runtime/plugin.js:22-39"
+  - "nuxt:dist/runtime/plugin.js:53-60"
 verified:
   by: "B8"
   at: "2026-11-27"
@@ -37,15 +37,15 @@ Do not build it for a single on/off dark mode toggle in a top bar (`useTheme().c
 ## Components
 
 - `useTheme()` (Nuxt: `useM3Theme()`): `theme` (`'light' | 'dark' | 'system'`) and `cycle()`. It toggles the `dark` class on `<html>` and stores the choice in localStorage and a cookie (source: pkg:src/composables/useTheme.ts:23-32; pkg:src/composables/useTheme.ts:59-65).
-- `useColorPalette()` (Nuxt: `useM3ColorPalette()`): `palette`, `palettes` (a list of `{ id, label, seed }`), `set(id)`, `setSeed(hex, options?)`, `seed`, `contrast`, `activeContrast`, `setContrast(level)`, `persistPalette`, `setPersistPalette(on)` (source: pkg:src/composables/useColorPalette.ts:269-319).
-- `MSegmentedButton`: three to four options of one choice; used for the theme and for the contrast level (source: pkg:src/components/MSegmentedButton.vue:53-83).
-- `MColorPicker`: the brand color field; it emits on every move of the pointer while picking (source: pkg:src/components/MColorPicker.vue:200).
+- `useColorPalette()` (Nuxt: `useM3ColorPalette()`): `palette`, `palettes` (a list of `{ id, label, seed }`), `set(id)`, `setSeed(hex, options?)`, `seed`, `contrast`, `activeContrast`, `setContrast(level)`, `persistPalette`, `setPersistPalette(on)` (source: pkg:src/composables/useColorPalette.ts:280-331).
+- `MSegmentedButton`: three to four options of one choice; used for the theme and for the contrast level (source: pkg:src/components/MSegmentedButton.vue:58-88).
+- `MColorPicker`: the brand color field; it emits on every move of the pointer while picking (source: pkg:src/components/MColorPicker.vue:127).
 - `seedFromImage(file)`: a seed color from a logo, browser only. `useDebounce`: so a picker does not regenerate a scheme per pixel.
-- Module options in `nuxt.config.ts` (`m3ui`): `cookies` and `themeScript` (both default `true`), `palette`, `contrast`, `themeColor`, `persistPalette` (source: nuxt:dist/module.d.mts:24-60; pkg:src/plugin.ts:41-71).
+- Module options in `nuxt.config.ts` (`m3ui`): `cookies` and `themeScript` (both default `true`), `palette`, `contrast`, `themeColor`, `persistPalette` (source: nuxt:dist/module.d.mts:24-67; pkg:src/plugin.ts:51-92).
 
 ## M3 guideline
 
-M3 colors come from roles that exist in a light and a dark scheme and in three contrast levels (standard, medium, high), so a screen built from roles needs no per-theme styling. Dynamic color derives the whole scheme from one source color; the user's own choice of contrast level must be respected, and "system" is a valid default (source: https://m3.material.io/styles/color/system/how-the-system-works; https://m3.material.io/styles/color/dynamic-color/overview; https://m3.material.io/foundations/designing/color-contrast). M3UI implements all three: `.dark` on `<html>`, `data-contrast` on `<html>`, `data-palette` for named palettes, and a generated stylesheet for a seed (source: pkg:src/composables/useColorPalette.ts:133-148; pkg:src/composables/useColorPalette.ts:228-236).
+M3 colors come from roles that exist in a light and a dark scheme and in three contrast levels (standard, medium, high), so a screen built from roles needs no per-theme styling. Dynamic color derives the whole scheme from one source color; the user's own choice of contrast level must be respected, and "system" is a valid default (source: https://m3.material.io/styles/color/system/how-the-system-works; https://m3.material.io/styles/color/dynamic-color/overview; https://m3.material.io/foundations/designing/color-contrast). M3UI implements all three: `.dark` on `<html>`, `data-contrast` on `<html>`, `data-palette` for named palettes, and a generated stylesheet for a seed (source: pkg:src/composables/useColorPalette.ts:137-152; pkg:src/composables/useColorPalette.ts:232-240).
 
 ## Code
 
@@ -257,12 +257,12 @@ The same page in a column of `max-w-2xl`, six swatches per row. Next to the form
 
 ## Pitfalls
 
-- The library stores its choices in `localStorage` and cookies automatically (theme, palette, seed, contrast); do not duplicate those values in a separate app store. A shared workspace or account brand color belongs in your backend database and is applied at startup with `setSeed` after `setPersistPalette(false)`, as in the third example (source: pkg:src/composables/useColorPalette.ts:290-293).
-- Medium and high contrast of a built-in palette do nothing until `@m3ui-vue/m3ui-vue/palettes-contrast` is in your CSS; a seed palette is regenerated at the level instead (source: pkg:src/composables/useColorPalette.ts:105-136; pkg:package.json:100-101).
+- The library stores its choices in `localStorage` and cookies automatically (theme, palette, seed, contrast); do not duplicate those values in a separate app store. A shared workspace or account brand color belongs in your backend database and is applied at startup with `setSeed` after `setPersistPalette(false)`, as in the third example (source: pkg:src/composables/useColorPalette.ts:302-305).
+- Medium and high contrast of a built-in palette do nothing until `@m3ui-vue/m3ui-vue/palettes-contrast` is in your CSS; a seed palette is regenerated at the level instead (source: pkg:src/composables/useColorPalette.ts:109-140; pkg:package.json:108-109).
 - A seed cannot be generated before the first paint: on the first visit the baseline palette shows until the app loads, later visits use the cached CSS (see `themeInitScript`). Prefer a named palette for the first screen of a new device, or accept one flash.
 - `setSeed` is asynchronous and the last request wins; calling it for every pointer move queues many generations. Debounce it (`useM3Debounce` fixes `ms` at creation, so create it once in `setup`).
-- `set(id)` after `setSeed` switches back to the named palette, while `seed` keeps the last seed so the picker can offer it again (source: pkg:src/composables/useColorPalette.ts:281-288).
-- `contrast` can be `'system'`; use `activeContrast` for the level in effect. On the server `system` is read as standard, because the server cannot know the OS preference (source: pkg:src/composables/useColorPalette.ts:304-314).
+- `set(id)` after `setSeed` switches back to the named palette, while `seed` keeps the last seed so the picker can offer it again (source: pkg:src/composables/useColorPalette.ts:293-300).
+- `contrast` can be `'system'`; use `activeContrast` for the level in effect. On the server `system` is read as standard, because the server cannot know the OS preference (source: pkg:src/composables/useColorPalette.ts:316-326).
 - `MSegmentedButton` emits the option value typed by its generic; cast in the handler as in the examples or type the options.
 - A palette swatch drawn with `:style` from `item.seed` is dynamic data, whereas UI styling throughout templates should use M3 semantic color tokens rather than hard-coded HEX literals.
-- `themeColor` is off by default and, when set, the library owns the `theme-color` meta tag (source: pkg:src/plugin.ts:61-68).
+- `themeColor` is off by default and, when set, the library owns the `theme-color` meta tag (source: pkg:src/plugin.ts:82-89).

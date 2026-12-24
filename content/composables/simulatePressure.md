@@ -10,25 +10,25 @@ keywords: [pressure, simulate pressure, speed, mouse, finger, touch, ink width, 
 sources:
   - "pkg:src/composables/drawGeometry.ts:88-98"
   - "pkg:src/composables/drawGeometry.ts:55-61"
-  - "pkg:src/components/MDrawCanvas.vue:229-236"
+  - "pkg:src/components/MDrawCanvas.vue:232-239"
   - "pkg:src/draw.ts:6-24"
-  - "lib@9f843a3:CHANGELOG.md:495"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "lib@cdd6293:CHANGELOG.md:1127"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
 
 ## Summary
 
-Makes up a pressure value (0.2-1) for every point from how fast the pointer moved: slow is heavy, fast is light. It gives a mouse or a finger the varying line width a stylus produces natively; the canvas uses it when there is no real pressure (source: pkg:src/composables/drawGeometry.ts:88-98; pkg:src/components/MDrawCanvas.vue:231-234).
+Makes up a pressure value (0.2-1) for every point from how fast the pointer moved: slow is heavy, fast is light. It gives a mouse or a finger the varying line width a stylus produces natively; the canvas uses it when there is no real pressure (source: pkg:src/composables/drawGeometry.ts:88-98; pkg:src/components/MDrawCanvas.vue:234-237).
 
 ## Usage
 
-- Use it when you record strokes without a pen (mouse, touch) and want the same look as `MDrawCanvas`: run it **before** `smoothPoints` and then draw with `strokePath` (source: pkg:src/components/MDrawCanvas.vue:231-236).
+- Use it when you record strokes without a pen (mouse, touch) and want the same look as `MDrawCanvas`: run it **before** `smoothPoints` and then draw with `strokePath` (source: pkg:src/components/MDrawCanvas.vue:234-239).
 - Arguments: `points: DrawPoint[]` and the pen `size`. The size sets what counts as "fast": a step of `2 * size` units or more between two samples is full speed (source: pkg:src/composables/drawGeometry.ts:94).
-- It only matters for pens that thin with pressure. In `PENS`, `pen` thins by 0.6 and `brush` by 0.85, while `marker` and `highlighter` do not thin at all, so the canvas skips the call for them (source: pkg:src/composables/drawGeometry.ts:55-61; pkg:src/components/MDrawCanvas.vue:234).
-- With a real stylus (and the canvas `pressure` prop on, the default) the canvas keeps the hardware pressure and does not call it (source: pkg:src/components/MDrawCanvas.vue:229; pkg:src/components/MDrawCanvas.vue:234).
+- It only matters for pens that thin with pressure. In `PENS`, `pen` thins by 0.6 and `brush` by 0.85, while `marker` and `highlighter` do not thin at all, so the canvas skips the call for them (source: pkg:src/composables/drawGeometry.ts:55-61; pkg:src/components/MDrawCanvas.vue:237).
+- With a real stylus (and the canvas `pressure` prop on, the default) the canvas keeps the hardware pressure and does not call it (source: pkg:src/components/MDrawCanvas.vue:232; pkg:src/components/MDrawCanvas.vue:237).
 
 ## Returns
 
@@ -36,7 +36,7 @@ A new array of the same length with `[x, y, pressure]`. Input pressure is ignore
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM: usable on the server and in tests. Not auto-imported in Nuxt (only `use*` names are): import it from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM: usable on the server and in tests. Not auto-imported in Nuxt (only `use*` names are): import it from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -137,4 +137,4 @@ function end() {
 
 ## Demo
 
-- No page of its own: see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The canvas' pen behaviour is described in https://m3ui.dev/components/draw/mdrawcanvas.md (source: lib@9f843a3:CHANGELOG.md:495).
+- No page of its own: see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The canvas' pen behaviour is described in https://m3ui.dev/components/draw/mdrawcanvas.md (source: lib@cdd6293:CHANGELOG.md:1127).

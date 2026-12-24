@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/MOrderBook.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/advanced/MOrderBook.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/advanced/MOrderBook.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -25,7 +25,7 @@ verified:
 
 ## Summary
 
-`MOrderBook` displays a live exchange order book of `bids` and `asks` with cumulative depth bars, running totals, configurable price-bucket grouping (`step`), last-price direction indicator, spread calculation, change-flash animations, and clickable price levels (source: pkg:src/components/MOrderBook.vue:8-15; lib@9f843a3:CHANGELOG.md:322).
+`MOrderBook` displays a live exchange order book of `bids` and `asks` with cumulative depth bars, running totals, configurable price-bucket grouping (`step`), last-price direction indicator, spread calculation, change-flash animations, and clickable price levels (source: pkg:src/components/MOrderBook.vue:8-15; lib@cdd6293:CHANGELOG.md:954).
 
 ## Usage
 
@@ -41,40 +41,40 @@ verified:
 
 ## Anatomy and variants
 
-- `layout`: `'stacked'` (default) shows `Price | Size | Total` columns with asks ordered worst-to-best above the `#middle` bar and bids best-to-worst below; `'split'` puts the `#middle` bar at the top and places two-column bids (`Size | Price`) and asks (`Price | Size`) side by side (source: pkg:src/components/MOrderBook.vue:39; pkg:src/components/MOrderBook.vue:50; pkg:src/components/MOrderBook.vue:140; pkg:src/components/MOrderBook.vue:149-259).
+- `layout`: `'stacked'` (default) shows `Price | Size | Total` columns with asks ordered worst-to-best above the `#middle` bar and bids best-to-worst below; `'split'` puts the `#middle` bar at the top and places two-column bids (`Size | Price`) and asks (`Price | Size`) side by side (source: pkg:src/components/MOrderBook.vue:39; pkg:src/components/MOrderBook.vue:50; pkg:src/components/MOrderBook.vue:141; pkg:src/components/MOrderBook.vue:150-260).
 - `bids` / `asks` (required): arrays of `OrderBookLevel` tuples (`[price, size]`) in any input order (source: pkg:src/components/MOrderBook.vue:3; pkg:src/components/MOrderBook.vue:25-27).
 - `levels`: maximum rows rendered per side (default `10`) (source: pkg:src/components/MOrderBook.vue:29; pkg:src/components/MOrderBook.vue:48; pkg:src/components/MOrderBook.vue:85).
 - `step`: optional bucket size; bids round down (`Math.floor`) and asks round up (`Math.ceil`), summing sizes per bucket (source: pkg:src/components/MOrderBook.vue:31; pkg:src/components/MOrderBook.vue:68-84; pkg:src/__tests__/MOrderBook.test.ts:28-34).
 - `decimals` / `sizeDecimals`: price decimal places (defaults to decimals of `step`, or `2`) and size decimal places (default `4`) (source: pkg:src/components/MOrderBook.vue:33-35; pkg:src/components/MOrderBook.vue:49; pkg:src/components/MOrderBook.vue:59-66).
-- `lastPrice`: optional number displayed in the middle row with an `arrow_upward` or `arrow_downward` `MIcon` reflecting its last change (source: pkg:src/components/MOrderBook.vue:37; pkg:src/components/MOrderBook.vue:103-110; pkg:src/components/MOrderBook.vue:173-180).
-- `flash`: boolean (default `true`); briefly highlights rows whose size changed (source: pkg:src/components/MOrderBook.vue:41; pkg:src/components/MOrderBook.vue:51; pkg:src/components/MOrderBook.vue:120-134).
+- `lastPrice`: optional number displayed in the middle row with an `arrow_upward` or `arrow_downward` `MIcon` reflecting its last change (source: pkg:src/components/MOrderBook.vue:37; pkg:src/components/MOrderBook.vue:104-111; pkg:src/components/MOrderBook.vue:174-181).
+- `flash`: boolean (default `true`); briefly highlights rows whose size changed (source: pkg:src/components/MOrderBook.vue:41; pkg:src/components/MOrderBook.vue:51; pkg:src/components/MOrderBook.vue:121-135).
 - `bidColor` / `askColor`: CSS colors for bids and asks, defaulting to `'var(--color-success)'` and `'var(--color-error)'` (source: pkg:src/components/MOrderBook.vue:43-45; pkg:src/components/MOrderBook.vue:52-53).
-- `#middle` slot: replaces the middle row with scoped `{ lastPrice, direction, spread, spreadPercent }` (source: pkg:src/components/MOrderBook.vue:13; pkg:src/components/MOrderBook.vue:172; pkg:src/components/MOrderBook.vue:205).
+- `#middle` slot: replaces the middle row with scoped `{ lastPrice, direction, spread, spreadPercent }` (source: pkg:src/components/MOrderBook.vue:13; pkg:src/components/MOrderBook.vue:173; pkg:src/components/MOrderBook.vue:206).
 
 ## Behavior
 
 - Levels with `size <= 0` are filtered out; bids sort descending and asks sort ascending before slicing to `levels` and computing cumulative `total` (source: pkg:src/components/MOrderBook.vue:78-88).
-- Depth bar width on each row equals `row.total` divided by the larger cumulative total across both visible sides (`100%` max) (source: pkg:src/components/MOrderBook.vue:93; pkg:src/components/MOrderBook.vue:164; pkg:src/components/MOrderBook.vue:195; pkg:src/components/MOrderBook.vue:233; pkg:src/components/MOrderBook.vue:252).
-- Spread is computed between the best visible bid and best visible ask (`bestAsk - bestBid` and percentage relative to mid-price) (source: pkg:src/components/MOrderBook.vue:95-101).
-- Watching the computed bid and ask rows, any level whose aggregated `size` differs from the previous render triggers a 700ms `.m3-ob-flash` overlay keyed by an incrementing counter so repeated updates restart the animation (source: pkg:src/components/MOrderBook.vue:116-137; pkg:src/__tests__/MOrderBook.test.ts:42-51).
-- Clicking any row emits `select` with `{ price, size, side }` (source: pkg:src/components/MOrderBook.vue:142-144; pkg:src/__tests__/MOrderBook.test.ts:61-65).
-- Headers (`bookPrice`, `bookSize`, `bookTotal`, `bookSpread`) and `Intl.NumberFormat` locale come from `useLocale()` (source: pkg:src/components/MOrderBook.vue:18-20; pkg:src/components/MOrderBook.vue:112-114; pkg:src/components/MOrderBook.vue:151-153; pkg:src/components/MOrderBook.vue:182; pkg:src/composables/useLocale.ts:1234-1237).
+- Depth bar width on each row equals `row.total` divided by the larger cumulative total across both visible sides (`100%` max) (source: pkg:src/components/MOrderBook.vue:93; pkg:src/components/MOrderBook.vue:165; pkg:src/components/MOrderBook.vue:196; pkg:src/components/MOrderBook.vue:234; pkg:src/components/MOrderBook.vue:253).
+- Spread is computed between the best visible bid and best visible ask (`bestAsk - bestBid` and percentage relative to mid-price) (source: pkg:src/components/MOrderBook.vue:96-102).
+- Watching the computed bid and ask rows, any level whose aggregated `size` differs from the previous render triggers a 700ms `.m3-ob-flash` overlay keyed by an incrementing counter so repeated updates restart the animation (source: pkg:src/components/MOrderBook.vue:117-138; pkg:src/__tests__/MOrderBook.test.ts:42-51).
+- Clicking any row emits `select` with `{ price, size, side }` (source: pkg:src/components/MOrderBook.vue:143-145; pkg:src/__tests__/MOrderBook.test.ts:61-65).
+- Headers (`bookPrice`, `bookSize`, `bookTotal`, `bookSpread`) and `Intl.NumberFormat` locale come from `useLocale()` (source: pkg:src/components/MOrderBook.vue:18-20; pkg:src/components/MOrderBook.vue:113-115; pkg:src/components/MOrderBook.vue:152-154; pkg:src/components/MOrderBook.vue:183; pkg:src/composables/useLocale.ts:2292-2295).
 
 ## Styling
 
-- Root uses `text-body-medium tabular-nums text-on-surface`; column headers and spread text use `text-label-medium text-on-surface-variant`; borders use `border-outline-variant` (source: pkg:src/components/MOrderBook.vue:148-184).
-- Depth bars render at `0.14` opacity with a `200ms ease` width transition; row hover applies 8% `on-surface` tint (source: pkg:src/components/MOrderBook.vue:264-278).
-- Both `.m3-ob-flash` animation and `.m3-ob-depth` transition are disabled under `@media (prefers-reduced-motion: reduce)` (source: pkg:src/components/MOrderBook.vue:283-286).
+- Root uses `text-body-medium tabular-nums text-on-surface`; column headers and spread text use `text-label-medium text-on-surface-variant`; borders use `border-outline-variant` (source: pkg:src/components/MOrderBook.vue:149-185).
+- Depth bars render at `0.14` opacity with a `200ms ease` width transition; row hover applies 8% `on-surface` tint (source: pkg:src/components/MOrderBook.vue:265-279).
+- Both `.m3-ob-flash` animation and `.m3-ob-depth` transition are disabled under `@media (prefers-reduced-motion: reduce)` (source: pkg:src/components/MOrderBook.vue:284-287).
 
 ## Accessibility
 
-- Every price level renders as a native `<button type="button">` with `.m3-ob-row:focus-visible` outline (`2px solid var(--color-secondary)`), supporting keyboard focus and Enter/Space activation (source: pkg:src/components/MOrderBook.vue:156-162; pkg:src/components/MOrderBook.vue:279-282).
-- `lastPrice` direction icons (`arrow_upward`, `arrow_downward`) use `MIcon` without a text label, so direction is conveyed visually by icon and color only (inferred from source: pkg:src/components/MOrderBook.vue:176-180).
+- Every price level renders as a native `<button type="button">` with `.m3-ob-row:focus-visible` outline (`2px solid var(--color-secondary)`), supporting keyboard focus and Enter/Space activation (source: pkg:src/components/MOrderBook.vue:157-163; pkg:src/components/MOrderBook.vue:280-283).
+- `lastPrice` direction icons (`arrow_upward`, `arrow_downward`) use `MIcon` without a text label, so direction is conveyed visually by icon and color only (inferred from source: pkg:src/components/MOrderBook.vue:177-181).
 
 ## SSR / Nuxt
 
-- Safe for SSR: renders full HTML markup on the server; flash timers and watchers only trigger on reactive updates after mount (source: pkg:src/components/MOrderBook.vue:120-137; pkg:src/__tests__/ssr.test.ts:36; pkg:src/__tests__/ssr.test.ts:65-77).
-- Nuxt: auto-imported as `<MOrderBook>` with no optional peer dependencies (source: nuxt:dist/module.mjs:58-63).
+- Safe for SSR: renders full HTML markup on the server; flash timers and watchers only trigger on reactive updates after mount (source: pkg:src/components/MOrderBook.vue:121-138; pkg:src/__tests__/ssr.test.ts:56; pkg:src/__tests__/ssr.test.ts:105-117).
+- Nuxt: auto-imported as `<MOrderBook>` with no optional peer dependencies (source: nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -191,15 +191,15 @@ const asks = [[100.5, 1.8], [101.0, 5.2]] as [number, number][]
 
 ## Pitfalls
 
-- In `layout="split"`, the running `Total` column is omitted from the table even though depth bar widths still reflect cumulative `total` (source: pkg:src/components/MOrderBook.vue:164; pkg:src/components/MOrderBook.vue:221-257).
-- **The spread percentage is not localized**: the spread value uses the locale's `Intl.NumberFormat`, but the percentage is `percent.toFixed(3)` (always a dot decimal separator), so a German UI shows `1.234` next to `1,25` (source: pkg:src/components/MOrderBook.vue:112-114; pkg:src/components/MOrderBook.vue:182; pkg:src/components/MOrderBook.vue:215).
-- **Levels are merged by price before display**: duplicate prices in `bids`/`asks` are summed (also after `step` bucketing), levels with `size <= 0` disappear, and input order does not matter, so the Vue keys (`a<price>`/`b<price>`) are unique; keep `price` numeric, since `step` rounding uses floating point nudged by `1e-9` (source: pkg:src/components/MOrderBook.vue:68-88; pkg:src/components/MOrderBook.vue:158; pkg:src/components/MOrderBook.vue:189).
-- **Every row is a `<button>` (a Tab stop) with no accessible name beyond its text**: with `levels: 10` there are up to 20 tab stops; the rows have no `aria-label` and the depth bars are decorative spans. Set `flash` to `false` for reduced animation noise (the flash CSS is already disabled under `prefers-reduced-motion`) (source: pkg:src/components/MOrderBook.vue:156-169; pkg:src/components/MOrderBook.vue:283-286).
-- **Colors default to the theme's `success` and `error` roles** (`var(--color-success)` / `var(--color-error)`); pass any CSS color for `bidColor`/`askColor`, and the same colors tint both the price text and the depth bar (opacity 0.14) (source: pkg:src/components/MOrderBook.vue:52-53; pkg:src/components/MOrderBook.vue:264-266).
-- `lastPrice` displays no directional arrow on initial mount; the arrow only appears after `lastPrice` changes to a different value (source: pkg:src/components/MOrderBook.vue:103-110).
+- In `layout="split"`, the running `Total` column is omitted from the table even though depth bar widths still reflect cumulative `total` (source: pkg:src/components/MOrderBook.vue:165; pkg:src/components/MOrderBook.vue:222-258).
+- **The spread percentage is not localized**: the spread value uses the locale's `Intl.NumberFormat`, but the percentage is `percent.toFixed(3)` (always a dot decimal separator), so a German UI shows `1.234` next to `1,25` (source: pkg:src/components/MOrderBook.vue:113-115; pkg:src/components/MOrderBook.vue:183; pkg:src/components/MOrderBook.vue:216).
+- **Levels are merged by price before display**: duplicate prices in `bids`/`asks` are summed (also after `step` bucketing), levels with `size <= 0` disappear, and input order does not matter, so the Vue keys (`a<price>`/`b<price>`) are unique; keep `price` numeric, since `step` rounding uses floating point nudged by `1e-9` (source: pkg:src/components/MOrderBook.vue:68-88; pkg:src/components/MOrderBook.vue:159; pkg:src/components/MOrderBook.vue:190).
+- **Every row is a `<button>` (a Tab stop) with no accessible name beyond its text**: with `levels: 10` there are up to 20 tab stops; the rows have no `aria-label` and the depth bars are decorative spans. Set `flash` to `false` for reduced animation noise (the flash CSS is already disabled under `prefers-reduced-motion`) (source: pkg:src/components/MOrderBook.vue:157-170; pkg:src/components/MOrderBook.vue:284-287).
+- **Colors default to the theme's `success` and `error` roles** (`var(--color-success)` / `var(--color-error)`); pass any CSS color for `bidColor`/`askColor`, and the same colors tint both the price text and the depth bar (opacity 0.14) (source: pkg:src/components/MOrderBook.vue:52-53; pkg:src/components/MOrderBook.vue:265-267).
+- `lastPrice` displays no directional arrow on initial mount; the arrow only appears after `lastPrice` changes to a different value (source: pkg:src/components/MOrderBook.vue:104-111).
 - `decimals` infers precision from `String(props.step).split('.')[1]` when `decimals` is omitted, which returns `0` for scientific-notation numbers below `1e-6` such as `1e-7` (and includes `'e-7'` in the length for `1.5e-7`); pass `decimals` explicitly for sub-`1e-6` tick sizes (inferred from source: pkg:src/components/MOrderBook.vue:59-66).
-- Because `step` rounds bids down and asks up, a large `step` relative to the bid-ask spread can show identical prices on both sides with a `0` spread (inferred from source: pkg:src/components/MOrderBook.vue:68-101).
+- Because `step` rounds bids down and asks up, a large `step` relative to the bid-ask spread can show identical prices on both sides with a `0` spread (inferred from source: pkg:src/components/MOrderBook.vue:68-102).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/advanced/MOrderBook.vue and https://m3ui.dev/components/advanced/morderbook
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/advanced/MOrderBook.vue and https://m3ui.dev/components/advanced/morderbook

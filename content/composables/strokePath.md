@@ -12,11 +12,11 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:55-61"
   - "pkg:src/composables/drawGeometry.ts:100-156"
   - "pkg:src/composables/drawGeometry.ts:344-348"
-  - "pkg:src/components/MDrawCanvas.vue:593-600"
+  - "pkg:src/components/MDrawCanvas.vue:594-601"
   - "pkg:src/__tests__/drawGeometry.test.ts:10-13"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -37,7 +37,7 @@ A path string; `''` for no points (source: pkg:src/composables/drawGeometry.ts:1
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM: safe on the server and in tests. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM: safe on the server and in tests. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -46,7 +46,7 @@ Pure, no Vue, no DOM: safe on the server and in tests. Not auto-imported in Nuxt
 - A single point, or points all within 0.5 units of the first, becomes a circle with the largest radius (a dot) built from two arcs (source: pkg:src/composables/drawGeometry.ts:122-126; pkg:src/__tests__/drawGeometry.test.ts:10-13).
 - Otherwise the outline is built from a left and a right offset of the points (normal from the neighbouring points), each side as quadratic curves through midpoints, joined by two round-cap arcs: the path matches `M...A...A...Z` (source: pkg:src/composables/drawGeometry.ts:127-155; pkg:src/__tests__/drawGeometry.test.ts:11).
 - Numbers are rounded to 2 decimals, so paths stay short and deterministic (source: pkg:src/composables/drawGeometry.ts:63).
-- The canvas caches the result per item object in a `WeakMap`; if you mutate an item in place, create a new object so the cache (and your own memoisation) is invalidated (source: pkg:src/components/MDrawCanvas.vue:593-600).
+- The canvas caches the result per item object in a `WeakMap`; if you mutate an item in place, create a new object so the cache (and your own memoisation) is invalidated (source: pkg:src/components/MDrawCanvas.vue:594-601).
 
 ## Examples
 
@@ -154,4 +154,4 @@ const d = strokePath({ points: [[5, 5, 1], [60, 30, 1]], size: 6, pen: 'marker' 
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@9f843a3:CHANGELOG.md:497).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@cdd6293:CHANGELOG.md:1129).

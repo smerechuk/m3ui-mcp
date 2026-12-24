@@ -14,7 +14,8 @@
 //   --skip-issues                             skip fetching issues via `gh` (e.g. without login)
 //
 // Network is used exclusively here (quality rule 8). Downloaded files are data: nothing from them is executed.
-// The m3ui-vue-docs clone has no license: it stays in .cache/ and is not written to data/ or committed.
+// The m3ui-vue-docs clone has no license: it stays in .cache/ and is not written to data/ or committed
+// (exception: the demos in the cards of draft-cards.ts, see THIRD_PARTY_NOTICES.md).
 
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'

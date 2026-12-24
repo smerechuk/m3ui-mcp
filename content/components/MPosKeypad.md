@@ -10,12 +10,12 @@ nuxt: { autoImport: true, name: MPosKeypad }
 related: [MPinInput, MNumberField, MTextField, MButton]
 keywords: [keypad, numpad, number pad, pos, point of sale, quantity, amount, pin, cash register, touch keypad, kiosk]
 sources:
-  - "pkg:src/components/MPosKeypad.vue:1-407"
+  - "pkg:src/components/MPosKeypad.vue:1-408"
   - "pkg:src/__tests__/MPosKeypad.test.ts:23-116"
-  - "pkg:src/composables/useLocale.ts:531-534"
+  - "pkg:src/composables/useLocale.ts:709-712"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:311"
-  - "docs@5c4de07:src/pages/components/inputs/MPosKeypad.vue"
+  - "lib@cdd6293:CHANGELOG.md:943"
+  - "docs@e5c48b9:src/pages/components/inputs/MPosKeypad.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -43,64 +43,64 @@ decimal string.
 ## Anatomy and variants
 
 - **Modes** (`mode`): `amount` (default; decimals, money formatting), `integer` (whole numbers, no decimals) and `pin` (digits shown as dots,
-  leading zeros kept) (source: pkg:src/components/MPosKeypad.vue:90; pkg:src/components/MPosKeypad.vue:319-326).
+  leading zeros kept) (source: pkg:src/components/MPosKeypad.vue:91; pkg:src/components/MPosKeypad.vue:320-327).
 - **Keys**: a 3x4 grid `1`-`9`, then `.` (amount with decimals), `00` (cash-register entry) or `C` (clear, integer and pin), then `0` and a delete key
-  (source: pkg:src/components/MPosKeypad.vue:101-107; pkg:src/components/MPosKeypad.vue:350-376).
+  (source: pkg:src/components/MPosKeypad.vue:102-108; pkg:src/components/MPosKeypad.vue:351-377).
 - **Entry** (`entry`): `free` (default, with a decimal point) or `shift` (cash register: digits push in from the right, `1`,`2`,`5` gives 1.25, a `00` key replaces the point)
-  (source: pkg:src/components/MPosKeypad.vue:91; pkg:src/components/MPosKeypad.vue:120-134; pkg:src/__tests__/MPosKeypad.test.ts:30-39).
+  (source: pkg:src/components/MPosKeypad.vue:92; pkg:src/components/MPosKeypad.vue:121-135; pkg:src/__tests__/MPosKeypad.test.ts:30-39).
 - **Display**: the formatted value (`text-display-medium`) or, in pin mode, dots; the `#display` slot replaces it. `hideDisplay` removes the whole display region, so it also drops
-  the `#display` slot and the due/change line (source: pkg:src/components/MPosKeypad.vue:317-336).
-- **Currency**: `currency` is an ISO 4217 code and formats the display and the chips as money in the app locale (source: pkg:src/components/MPosKeypad.vue:171-193; pkg:src/__tests__/MPosKeypad.test.ts:40-44).
+  the `#display` slot and the due/change line (source: pkg:src/components/MPosKeypad.vue:318-337).
+- **Currency**: `currency` is an ISO 4217 code and formats the display and the chips as money in the app locale (source: pkg:src/components/MPosKeypad.vue:172-194; pkg:src/__tests__/MPosKeypad.test.ts:40-44).
 - **Quick amounts**: `quickAmounts` shows chips above the keys; `quickMode` is `set` (default, replaces the value) or `add` (adds to it, chips show `+`)
-  (source: pkg:src/components/MPosKeypad.vue:226-232; pkg:src/components/MPosKeypad.vue:338-348; pkg:src/__tests__/MPosKeypad.test.ts:72-80).
+  (source: pkg:src/components/MPosKeypad.vue:227-233; pkg:src/components/MPosKeypad.vue:339-349; pkg:src/__tests__/MPosKeypad.test.ts:72-80).
 - **Due and change**: with `due` it shows "Remaining: x" or "Change: x" under the value (not in pin mode)
-  (source: pkg:src/components/MPosKeypad.vue:205-212; pkg:src/__tests__/MPosKeypad.test.ts:55-61).
+  (source: pkg:src/components/MPosKeypad.vue:206-213; pkg:src/__tests__/MPosKeypad.test.ts:55-61).
 - **Action button**: `actionLabel` (and optional `actionIcon`) shows a full-width `MButton`; the `#action` slot replaces it
-  (source: pkg:src/components/MPosKeypad.vue:378-387).
+  (source: pkg:src/components/MPosKeypad.vue:379-388).
 
 ## Behavior
 
 - **v-model** is a string: `"12.50"` for amounts and the digits themselves for a PIN; it is `""` when empty. `update:modelValue` fires on every accepted key
-  (source: pkg:src/components/MPosKeypad.vue:158-167).
+  (source: pkg:src/components/MPosKeypad.vue:159-168).
 - **Free entry rules**: no leading zeros (`0` then `1` gives `1`), one decimal point, at most `decimals` fractional digits, `.` on an empty value gives `0.`
-  (source: pkg:src/components/MPosKeypad.vue:126-156; pkg:src/__tests__/MPosKeypad.test.ts:24-29).
+  (source: pkg:src/components/MPosKeypad.vue:127-157; pkg:src/__tests__/MPosKeypad.test.ts:24-29).
 - **Limits**: a key that would push the value over `max`, or the digit count over `maxLength`, is ignored (the `@key` event still fires); delete and clear always work
-  (source: pkg:src/components/MPosKeypad.vue:113-117; pkg:src/components/MPosKeypad.vue:158-167; pkg:src/__tests__/MPosKeypad.test.ts:45-54).
-- **PIN auto-submit**: in `pin` mode with `maxLength`, reaching that length emits `submit` on its own (source: pkg:src/components/MPosKeypad.vue:166; pkg:src/__tests__/MPosKeypad.test.ts:45-54).
-- **`@key`** fires on every key press with `'0'`-`'9'`, `'00'`, `'.'`, `'backspace'` or `'clear'`, before limits are applied (source: pkg:src/components/MPosKeypad.vue:158-161).
-- **Delete**: a tap removes one digit; holding it for 500 ms clears everything and the following click is swallowed (source: pkg:src/components/MPosKeypad.vue:234-257; pkg:src/__tests__/MPosKeypad.test.ts:81-92).
+  (source: pkg:src/components/MPosKeypad.vue:114-118; pkg:src/components/MPosKeypad.vue:159-168; pkg:src/__tests__/MPosKeypad.test.ts:45-54).
+- **PIN auto-submit**: in `pin` mode with `maxLength`, reaching that length emits `submit` on its own (source: pkg:src/components/MPosKeypad.vue:167; pkg:src/__tests__/MPosKeypad.test.ts:45-54).
+- **`@key`** fires on every key press with `'0'`-`'9'`, `'00'`, `'.'`, `'backspace'` or `'clear'`, before limits are applied (source: pkg:src/components/MPosKeypad.vue:159-162).
+- **Delete**: a tap removes one digit; holding it for 500 ms clears everything and the following click is swallowed (source: pkg:src/components/MPosKeypad.vue:235-258; pkg:src/__tests__/MPosKeypad.test.ts:81-92).
 - **Submit**: the action button or Enter emits `submit` with the value. The button is disabled while the value is empty or below `due`, unless you set `actionDisabled`
-  (source: pkg:src/components/MPosKeypad.vue:214-224; pkg:src/__tests__/MPosKeypad.test.ts:62-71).
+  (source: pkg:src/components/MPosKeypad.vue:215-225; pkg:src/__tests__/MPosKeypad.test.ts:62-71).
 - **Physical keyboard**: with `keyboard="focus"` (default) the root is focusable (`tabindex` 0) and accepts digits, `.` or `,`, Backspace, Escape and Delete (clear) and Enter (submit);
-  `global` listens on the window but never steals keys from inputs, textareas, selects or editable elements; `none` turns it off (source: pkg:src/components/MPosKeypad.vue:263-296; pkg:src/__tests__/MPosKeypad.test.ts:93-116).
-- **Haptics**: `haptics` calls the vibration API with 8 ms per key where supported (source: pkg:src/components/MPosKeypad.vue:161).
-- **Disabled** ignores keys, chips and the keyboard, and removes the root from the tab order (source: pkg:src/components/MPosKeypad.vue:159; pkg:src/components/MPosKeypad.vue:314).
+  `global` listens on the window but never steals keys from inputs, textareas, selects or editable elements; `none` turns it off (source: pkg:src/components/MPosKeypad.vue:264-297; pkg:src/__tests__/MPosKeypad.test.ts:93-116).
+- **Haptics**: `haptics` calls the vibration API with 8 ms per key where supported (source: pkg:src/components/MPosKeypad.vue:162).
+- **Disabled** ignores keys, chips and the keyboard, and removes the root from the tab order (source: pkg:src/components/MPosKeypad.vue:160; pkg:src/components/MPosKeypad.vue:315).
 
 ## Styling
 
 - Keys are 64px high with `surface-container-highest` fill (delete and clear use `secondary-container`), a large corner radius that shrinks on press, and a ripple
-  (source: pkg:src/components/MPosKeypad.vue:361-364; pkg:src/components/MPosKeypad.vue:391-406).
-- The layout is a flex column with `gap-3`; width follows the parent, so constrain it (for example `max-w-xs`) for a phone-sized pad (source: pkg:src/components/MPosKeypad.vue:313).
+  (source: pkg:src/components/MPosKeypad.vue:362-365; pkg:src/components/MPosKeypad.vue:392-407).
+- The layout is a flex column with `gap-3`; width follows the parent, so constrain it (for example `max-w-xs`) for a phone-sized pad (source: pkg:src/components/MPosKeypad.vue:314).
 - Use the `#display` slot alone for a custom readout (a large quantity with the item name), rather than restyling the default one. Do not add `hideDisplay`: it removes the region the slot
-  renders in, so the slot would show nothing; use it only when the value is shown elsewhere (source: pkg:src/components/MPosKeypad.vue:317-332).
-- The keypad focus outline (3px `secondary`) is a global rule on `.m3-pos-keypad`; it is unscoped CSS (source: pkg:src/components/MPosKeypad.vue:402-406).
+  renders in, so the slot would show nothing; use it only when the value is shown elsewhere (source: pkg:src/components/MPosKeypad.vue:318-333).
+- The keypad focus outline (3px `secondary`) is a global rule on `.m3-pos-keypad`; it is unscoped CSS (source: pkg:src/components/MPosKeypad.vue:403-407).
 
 ## Accessibility
 
-- The display region is `aria-live="polite"`, so the formatted value and the due/change line are announced as they change (source: pkg:src/components/MPosKeypad.vue:317).
-- Keys are native buttons with `tabindex="-1"`: they are not in the Tab order; keyboard users focus the keypad root and type (source: pkg:src/components/MPosKeypad.vue:314; pkg:src/components/MPosKeypad.vue:356).
+- The display region is `aria-live="polite"`, so the formatted value and the due/change line are announced as they change (source: pkg:src/components/MPosKeypad.vue:318).
+- Keys are native buttons with `tabindex="-1"`: they are not in the Tab order; keyboard users focus the keypad root and type (source: pkg:src/components/MPosKeypad.vue:315; pkg:src/components/MPosKeypad.vue:357).
   Screen reader users who explore by touch can still activate each key.
 - Delete and clear have `aria-label` from the locale keys `keypadDelete` ("Delete") and `keypadClear` ("Clear"); the due line uses `keypadRemaining` and `keypadChange`; the money and decimal
-  separator follow `lang` of the locale (source: pkg:src/composables/useLocale.ts:531-534; pkg:src/composables/useLocale.ts:1709-1712; pkg:src/components/MPosKeypad.vue:171-193; pkg:src/components/MPosKeypad.vue:358-359).
+  separator follow `lang` of the locale (source: pkg:src/composables/useLocale.ts:709-712; pkg:src/composables/useLocale.ts:2834-2837; pkg:src/components/MPosKeypad.vue:172-194; pkg:src/components/MPosKeypad.vue:359-360).
 - Digit keys have no label beyond their text. The root has no role or name; wrap it in a labelled group (`role="group"` with `aria-label`) that says what is being entered
-  (inferred from source: pkg:src/components/MPosKeypad.vue:311-316).
-- Touch: keys are 64px high, in a grid of three columns (source: pkg:src/components/MPosKeypad.vue:350-361).
+  (inferred from source: pkg:src/components/MPosKeypad.vue:312-317).
+- Touch: keys are 64px high, in a grid of three columns (source: pkg:src/components/MPosKeypad.vue:351-362).
 
 ## SSR / Nuxt
 
-- Pure render from the props; the global key listener and vibration are only attached on the client (source: pkg:src/components/MPosKeypad.vue:287-300).
+- Pure render from the props; the global key listener and vibration are only attached on the client (source: pkg:src/components/MPosKeypad.vue:288-301).
 - Number formatting uses `Intl` with the locale `lang` (default `en`); set a locale such as German so the display uses `12,50` and the right currency format. Server and client must use the same
-  locale to avoid a hydration mismatch (source: pkg:src/components/MPosKeypad.vue:171-193; pkg:src/composables/useLocale.ts:1028).
+  locale to avoid a hydration mismatch (source: pkg:src/components/MPosKeypad.vue:172-194; pkg:src/composables/useLocale.ts:1968).
 - Nuxt: auto-registered as `<MPosKeypad>`.
 
 ## Examples
@@ -235,26 +235,26 @@ function submit(value: string) {
 
 - Enter and the global keyboard submit even when no action button is shown: the disabled check in `submit` is skipped unless `actionLabel` or `actionDisabled` is set,
   so a due amount not yet covered, or an empty value, can still emit `submit` from the keyboard. Validate in your handler
-  (inferred from source: pkg:src/components/MPosKeypad.vue:221-224).
-- The model is a string. Convert with `Number(value)` and treat `''` as no value; `"0"` and `"0."` are possible intermediate values (source: pkg:src/components/MPosKeypad.vue:126-156).
-- `mode="integer"` ignores `decimals` and `entry`; the bottom-left key becomes `C` (clear) (source: pkg:src/components/MPosKeypad.vue:90-91; pkg:src/components/MPosKeypad.vue:101-105).
-- `max` is not applied in pin mode; use `maxLength` instead (source: pkg:src/components/MPosKeypad.vue:113-117).
-- In pin mode the model holds the real PIN, only the display hides it; do not log it, and clear it after `submit` (source: pkg:src/components/MPosKeypad.vue:196; pkg:src/components/MPosKeypad.vue:319-326).
-- `keyboard="global"` binds a window listener for as long as the keypad is mounted; two global keypads on one page both react to the same keys. Keep one (source: pkg:src/components/MPosKeypad.vue:279-296).
-- A quick amount in `set` mode replaces what was typed and is capped to `max`; in `add` mode it adds (source: pkg:src/components/MPosKeypad.vue:226-232).
+  (inferred from source: pkg:src/components/MPosKeypad.vue:222-225).
+- The model is a string. Convert with `Number(value)` and treat `''` as no value; `"0"` and `"0."` are possible intermediate values (source: pkg:src/components/MPosKeypad.vue:127-157).
+- `mode="integer"` ignores `decimals` and `entry`; the bottom-left key becomes `C` (clear) (source: pkg:src/components/MPosKeypad.vue:91-92; pkg:src/components/MPosKeypad.vue:102-106).
+- `max` is not applied in pin mode; use `maxLength` instead (source: pkg:src/components/MPosKeypad.vue:114-118).
+- In pin mode the model holds the real PIN, only the display hides it; do not log it, and clear it after `submit` (source: pkg:src/components/MPosKeypad.vue:197; pkg:src/components/MPosKeypad.vue:320-327).
+- `keyboard="global"` binds a window listener for as long as the keypad is mounted; two global keypads on one page both react to the same keys. Keep one (source: pkg:src/components/MPosKeypad.vue:280-297).
+- A quick amount in `set` mode replaces what was typed and is capped to `max`; in `add` mode it adds (source: pkg:src/components/MPosKeypad.vue:227-233).
 - The English default strings (`Delete`, `Clear`, `Change`, `Remaining`) and `lang` need a translated `M3Locale`; otherwise the keypad shows English labels and `12.50` formatting
-  (source: pkg:src/composables/useLocale.ts:1709-1712; pkg:src/composables/useLocale.ts:1028).
-- Unscoped global CSS: the `.m3-pos-key` and `.m3-pos-keypad` rules apply to anything with those classes (source: pkg:src/components/MPosKeypad.vue:391-406).
+  (source: pkg:src/composables/useLocale.ts:2834-2837; pkg:src/composables/useLocale.ts:1968).
+- Unscoped global CSS: the `.m3-pos-key` and `.m3-pos-keypad` rules apply to anything with those classes (source: pkg:src/components/MPosKeypad.vue:392-407).
 
-- **Hydration**: checked, no risk. Setup and render use no `Date`, `Math.random`, `window` or `navigator`; `navigator.vibrate` runs only inside a key press, and the window listener is added in `onMounted`. The only input to the markup is `Intl.NumberFormat(locale.lang)`, so give the server and the client the same locale (source: pkg:src/components/MPosKeypad.vue:161; pkg:src/components/MPosKeypad.vue:171-193; pkg:src/components/MPosKeypad.vue:287-292).
-- In `pin` mode the display is only coloured dots: the `aria-label` (`"2/4"`) sits on a plain `div` without a role, and the live region contains no text, so a screen reader is not told that digits were entered; announce progress yourself (inferred from source: pkg:src/components/MPosKeypad.vue:317-326).
-- `hideDisplay` also removes the `aria-live` region, so nothing announces the value or the due/change line (source: pkg:src/components/MPosKeypad.vue:317).
-- Clicking a key focuses that button (they have `tabindex="-1"` but stay clickable), and from there Enter or Space presses it through the button's own click; the root's Enter handler (submit) ignores events coming from a `button` (source: pkg:src/components/MPosKeypad.vue:272-273; pkg:src/components/MPosKeypad.vue:356).
-- `decimals` of `0` in `amount` mode behaves like `integer` for the keys (no `.` key, bottom-left becomes `C`) but keeps money formatting (source: pkg:src/components/MPosKeypad.vue:90-105).
-- The `disabled` check on `actionLabel`'s button also guards Enter and `#action`'s `submit()`; without `actionLabel` and `actionDisabled` Enter always emits (source: pkg:src/components/MPosKeypad.vue:214-224).
+- **Hydration**: checked, no risk. Setup and render use no `Date`, `Math.random`, `window` or `navigator`; `navigator.vibrate` runs only inside a key press, and the window listener is added in `onMounted`. The only input to the markup is `Intl.NumberFormat(locale.lang)`, so give the server and the client the same locale (source: pkg:src/components/MPosKeypad.vue:162; pkg:src/components/MPosKeypad.vue:172-194; pkg:src/components/MPosKeypad.vue:288-293).
+- In `pin` mode the display is only coloured dots: the `aria-label` (`"2/4"`) sits on a plain `div` without a role, and the live region contains no text, so a screen reader is not told that digits were entered; announce progress yourself (inferred from source: pkg:src/components/MPosKeypad.vue:318-327).
+- `hideDisplay` also removes the `aria-live` region, so nothing announces the value or the due/change line (source: pkg:src/components/MPosKeypad.vue:318).
+- Clicking a key focuses that button (they have `tabindex="-1"` but stay clickable), and from there Enter or Space presses it through the button's own click; the root's Enter handler (submit) ignores events coming from a `button` (source: pkg:src/components/MPosKeypad.vue:273-274; pkg:src/components/MPosKeypad.vue:357).
+- `decimals` of `0` in `amount` mode behaves like `integer` for the keys (no `.` key, bottom-left becomes `C`) but keeps money formatting (source: pkg:src/components/MPosKeypad.vue:91-106).
+- The `disabled` check on `actionLabel`'s button also guards Enter and `#action`'s `submit()`; without `actionLabel` and `actionDisabled` Enter always emits (source: pkg:src/components/MPosKeypad.vue:215-225).
 
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mposkeypad
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MPosKeypad.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MPosKeypad.vue
 - No example app in the docs registry uses it.

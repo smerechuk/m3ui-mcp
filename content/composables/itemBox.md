@@ -10,12 +10,12 @@ keywords: [bounding box, bounds, item bounds, selection box, rectangle, stroke b
 sources:
   - "pkg:src/composables/drawGeometry.ts:50"
   - "pkg:src/composables/drawGeometry.ts:206-229"
-  - "pkg:src/components/MDrawCanvas.vue:192-204"
-  - "pkg:src/components/MDrawCanvas.vue:515-520"
+  - "pkg:src/components/MDrawCanvas.vue:191-203"
+  - "pkg:src/components/MDrawCanvas.vue:516-521"
   - "pkg:src/__tests__/drawGeometry.test.ts:39-44"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -25,7 +25,7 @@ The bounds of one drawing item as `{ x, y, width, height }` (`DrawBox`): points 
 
 ## Usage
 
-- Use it for selection frames, "fit to content", export areas, thumbnails and culling. The canvas uses it for `fitView` on an infinite canvas and for the selection frame (source: pkg:src/components/MDrawCanvas.vue:192-204; pkg:src/components/MDrawCanvas.vue:515-520).
+- Use it for selection frames, "fit to content", export areas, thumbnails and culling. The canvas uses it for `fitView` on an infinite canvas and for the selection frame (source: pkg:src/components/MDrawCanvas.vue:191-203; pkg:src/components/MDrawCanvas.vue:516-521).
 - For several items combine boxes with `unionBox(items.map(itemBox))` (source: pkg:src/composables/drawGeometry.ts:230-237).
 - Text is delegated to `textBox`, so it is an estimate, not a measurement (source: pkg:src/composables/drawGeometry.ts:215).
 
@@ -35,7 +35,7 @@ A `DrawBox`: `x` and `y` of the top-left corner, `width` and `height`, in drawin
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -44,7 +44,7 @@ Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from
 - Text: `textBox`, whose size comes from the character count (source: pkg:src/composables/drawGeometry.ts:208-211).
 - A scaled stroke has a bigger `size`, so the padding grows with it: the test moves a 4-wide line from 0-10 by `dx: 5` and scales it x2, which gives `size` 8 and a box starting at `x = 1` (5 minus 4) (source: pkg:src/__tests__/drawGeometry.test.ts:39-44).
 - A stroke with no points has non-finite results (min/max of an empty list are `Infinity`/`-Infinity`); guard against empty strokes (inferred from source: pkg:src/composables/drawGeometry.ts:217-228).
-- Does not take layer visibility or page offset into account: in `mode="pages"` coordinates are relative to the item's page; add the page offset yourself (source: pkg:src/composables/drawGeometry.ts:10-15; pkg:src/components/MDrawCanvas.vue:515-520).
+- Does not take layer visibility or page offset into account: in `mode="pages"` coordinates are relative to the item's page; add the page offset yourself (source: pkg:src/composables/drawGeometry.ts:10-15; pkg:src/components/MDrawCanvas.vue:516-521).
 
 ## Examples
 
@@ -141,4 +141,4 @@ const box = computed(() => itemBox(note))
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@9f843a3:CHANGELOG.md:497).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@cdd6293:CHANGELOG.md:1129).

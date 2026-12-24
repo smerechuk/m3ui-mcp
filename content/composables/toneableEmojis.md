@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MEmojiSelector.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -25,8 +25,8 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Usage
 
-- `toneableEmojis.has(emoji)` before showing a tone control, a small corner mark (as `MEmojiSelector` does) or building variants (source: pkg:src/components/MEmojiSelector.vue:280; pkg:src/components/MEmojiSelector.vue:476).
-- Iterate it to build a table of all toned variants, as `MEmojiSelector` does to map a toned emoji back to its base (source: pkg:src/components/MEmojiSelector.vue:111-114).
+- `toneableEmojis.has(emoji)` before showing a tone control, a small corner mark (as `MEmojiSelector` does) or building variants (source: pkg:src/components/MEmojiSelector.vue:314; pkg:src/components/MEmojiSelector.vue:516).
+- Iterate it to build a table of all toned variants, as `MEmojiSelector` does to map a toned emoji back to its base (source: pkg:src/components/MEmojiSelector.vue:113-116).
 - Read-only: do not `add` or `delete`; `withSkinTone` reads the same set.
 
 ## Returns
@@ -35,13 +35,13 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Static, built when the module loads; identical on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:337; nuxt:dist/module.mjs:67-71).
+Static, built when the module loads; identical on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:533; nuxt:dist/module.mjs:80-84).
 
 ## Behavior
 
 - Membership is by exact string: `'👍'` is in, `'👍🏽'` is not (source: pkg:src/data/emojis.ts:26-35).
 - Only emoji where five one-tone variants exist are members: `👫` and `🤝` are in, but a couple with a heart `👩‍❤️‍👨`, families `👨‍👩‍👧` and hair variants such as `👨‍🦰` are not (checked by running the data; source: pkg:src/data/emojis.ts:26).
-- `MEmojiSelector` converts a toned recent emoji back to its base with a map built from this set (source: pkg:src/components/MEmojiSelector.vue:111-114).
+- `MEmojiSelector` converts a toned recent emoji back to its base with a map built from this set (source: pkg:src/components/MEmojiSelector.vue:113-116).
 
 ## Examples
 
@@ -98,10 +98,10 @@ export const baseOf = (emoji: string) => baseOfToned.get(emoji) ?? emoji
 ## Pitfalls
 
 - A toned emoji is not a member; look up its base (see the reverse map above).
-- 280 members times five tones is 1400 variants: build lookups once, not per render (inferred from source: pkg:src/components/MEmojiSelector.vue:111-114).
+- 280 members times five tones is 1400 variants: build lookups once, not per render (inferred from source: pkg:src/components/MEmojiSelector.vue:113-116).
 - A member can still render without a tone on a very old system that lacks modifier glyphs.
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:80-84).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MEmojiSelector.vue (the component the helper belongs to). Exported with the skin-tone feature in 0.9.0 (source: lib@9f843a3:CHANGELOG.md:811).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MEmojiSelector.vue (the component the helper belongs to). Exported with the skin-tone feature in 0.9.0 (source: lib@cdd6293:CHANGELOG.md:1443).

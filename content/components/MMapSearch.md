@@ -14,15 +14,15 @@ sources:
   - "pkg:src/components/MMapSearch.vue:1-154"
   - "pkg:src/composables/mapSearch.ts:1-56"
   - "pkg:src/composables/useMap.ts:98-121"
-  - "pkg:src/composables/useLocale.ts:270"
+  - "pkg:src/composables/useLocale.ts:408"
   - "pkg:src/__tests__/MMapTools.test.ts:198-234"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:678"
-  - "docs@5c4de07:src/pages/components/map/MMapSearch.vue"
-  - "docs@5c4de07:src/examples/orvian/OrvianExample.vue:79"
-  - "docs@5c4de07:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:16"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:1310"
+  - "docs@e5c48b9:src/pages/components/map/MMapSearch.vue"
+  - "docs@e5c48b9:src/examples/orvian/OrvianExample.vue:79"
+  - "docs@e5c48b9:src/examples/registry.ts:153"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -48,7 +48,7 @@ verified:
 ## Anatomy and variants
 
 - Corner container: `<MMapControl :position="position" :group="false">` wrapping an `<MCard variant="elevated" class="w-80 max-w-[calc(100vw-5rem)] overflow-hidden">` (default `position: 'top-left'`) (source: pkg:src/components/MMapSearch.vue:29; pkg:src/components/MMapSearch.vue:39; pkg:src/components/MMapSearch.vue:116-117).
-- Search bar form (`role="search"`): leading `search` `MIcon`, `<input type="search" enterkeyhint="search">` with localized `placeholder ?? t.mapSearchPlaces` (`"Search places"`), and trailing `MSpinner` (while `loading`) or clear `MIconButton` (`t.clearSearch`) when `query` is non-empty (source: pkg:src/components/MMapSearch.vue:118-132; pkg:src/composables/useLocale.ts:270).
+- Search bar form (`role="search"`): leading `search` `MIcon`, `<input type="search" enterkeyhint="search">` with localized `placeholder ?? t.mapSearchPlaces` (`"Search places"`), and trailing `MSpinner` (while `loading`) or clear `MIconButton` (`t.clearSearch`) when `query` is non-empty (source: pkg:src/components/MMapSearch.vue:118-132; pkg:src/composables/useLocale.ts:408).
 - Results dropdown: appears beneath a `border-outline-variant` divider when `open && searched && !loading`, rendering a scrollable `MList` (`max-h-72 overflow-y-auto`) of clickable `MListItem` rows with Material Symbols icons chosen from the result's `type` (for example `city` gives `location_city`, `road` gives `road`, `park` gives `park`, `restaurant` gives `restaurant`; any other or missing type gives `location_on`), or a `search_off` empty state (`t.noResults`) (source: pkg:src/components/MMapSearch.vue:133-149).
 - Result pin (`marker`, default `true`): renders an `<MMapMarker :lng-lat="picked.lngLat" />` once a result is selected until cleared (source: pkg:src/components/MMapSearch.vue:34-35; pkg:src/components/MMapSearch.vue:152).
 
@@ -72,7 +72,7 @@ verified:
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapSearch` calls `useMap()` without arguments, which throws outside `<MMap>`, while inside `<MMap>` it never mounts on the server because `<MMap>` gates its slot on a v-if over the map instance (source: pkg:src/components/MMapSearch.vue:45; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapSearch>` when `maplibre-gl` is installed; helper functions like `nominatimProvider()` are not `use*` composables so they must still be imported explicitly from `@m3ui-vue/m3ui-vue/map` when customized (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-71).
+- Nuxt auto-imports `<MMapSearch>` when `maplibre-gl` is installed; helper functions like `nominatimProvider()` are not `use*` composables so they must still be imported explicitly from `@m3ui-vue/m3ui-vue/map` when customized (source: nuxt:dist/module.mjs:16; nuxt:dist/module.mjs:71-84).
 
 ## Examples
 
@@ -191,5 +191,5 @@ const deProvider = nominatimProvider({ countryCodes: ['de'], language: 'de' })
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/map/MMapSearch.vue and https://m3ui.dev/components/map/mmapsearch
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/map/MMapSearch.vue and https://m3ui.dev/components/map/mmapsearch
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

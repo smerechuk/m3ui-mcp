@@ -15,15 +15,15 @@ sources:
   - "pkg:src/components/MMapFilter.vue:1-83"
   - "pkg:src/composables/useMapFilter.ts:1-46"
   - "pkg:src/composables/useMap.ts:58-80"
-  - "pkg:src/components/MChip.vue:1-123"
+  - "pkg:src/components/MChip.vue:1-125"
   - "pkg:src/__tests__/MMapLayers.test.ts:192-228"
   - "pkg:src/__tests__/MMapTools.test.ts:185-196"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:556"
-  - "lib@9f843a3:CHANGELOG.md:677"
-  - "docs@5c4de07:src/pages/components/map/MMapFilter.vue"
+  - "nuxt:dist/module.mjs:16"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:1188"
+  - "lib@cdd6293:CHANGELOG.md:1309"
+  - "docs@e5c48b9:src/pages/components/map/MMapFilter.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -72,7 +72,7 @@ verified:
 ## SSR / Nuxt
 
 - Safe inside `<MMap>` (deferred until client `map` mount) and outside `<MMap>` with `:map="mapRef"`: when `values` is provided, chips render on the server; when `values` is omitted, `valuesOf()` returns `[]` on the server until the map loads and emits `idle` in the browser (source: pkg:src/components/MMapFilter.vue:34-35; pkg:src/components/MMapFilter.vue:50-58; pkg:src/composables/useMapFilter.ts:32-35).
-- Nuxt auto-imports `<MMapFilter>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
+- Nuxt auto-imports `<MMapFilter>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:16; nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -200,4 +200,4 @@ const selected = ref<(string | number)[]>(['dock'])
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/map/MMapFilter.vue and https://m3ui.dev/components/map/mmapfilter
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/map/MMapFilter.vue and https://m3ui.dev/components/map/mmapfilter

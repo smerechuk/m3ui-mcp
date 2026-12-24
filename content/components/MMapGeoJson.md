@@ -18,14 +18,14 @@ sources:
   - "pkg:src/components/MMap.vue:41-45"
   - "pkg:src/components/MMap.vue:361-372"
   - "pkg:src/composables/useMap.ts:98-121"
-  - "pkg:src/composables/useThemeTokens.ts:59-108"
+  - "pkg:src/composables/useThemeTokens.ts:63-116"
   - "pkg:src/__tests__/MMap.test.ts:246-292"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:566"
-  - "lib@9f843a3:CHANGELOG.md:673"
-  - "docs@5c4de07:src/pages/components/map/MMapGeoJson.vue"
+  - "nuxt:dist/module.mjs:16"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:1198"
+  - "lib@cdd6293:CHANGELOG.md:1305"
+  - "docs@e5c48b9:src/pages/components/map/MMapGeoJson.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -61,7 +61,7 @@ verified:
 
 - On `onReady`, adds the GeoJSON source (if absent) and layers, binding `click`, `mouseenter`, and `mouseleave` listeners to every layer ID (source: pkg:src/components/MMapGeoJson.vue:87-112).
 - Updating `data` calls `source.setData(data)` directly; updating `layers` (deep-compared via `JSON.stringify`) or `before` removes and re-adds the component's layers while keeping the source (source: pkg:src/components/MMapGeoJson.vue:115-118).
-- Theme reactivity: `useThemeTokens(['primary', 'surface'])` resolves the active CSS color tokens for the default layers and triggers `addLayers()` whenever the palette, contrast, or light/dark theme changes (source: pkg:src/components/MMapGeoJson.vue:46; pkg:src/components/MMapGeoJson.vue:51-63; pkg:src/components/MMapGeoJson.vue:117; pkg:src/composables/useThemeTokens.ts:59-108).
+- Theme reactivity: `useThemeTokens(['primary', 'surface'])` resolves the active CSS color tokens for the default layers and triggers `addLayers()` whenever the palette, contrast, or light/dark theme changes (source: pkg:src/components/MMapGeoJson.vue:46; pkg:src/components/MMapGeoJson.vue:51-63; pkg:src/components/MMapGeoJson.vue:117; pkg:src/composables/useThemeTokens.ts:63-116).
 - Style changes: watches `styleVersion` and calls `add()` on `style.load`, re-creating missing sources/layers if `MMap` dropped them (e.g. when `MMap` is told not to keep layers), or leaving them intact when `MMap` carried them over (source: pkg:src/components/MMapGeoJson.vue:99-114; pkg:src/composables/_mapStyle.ts:8-10; pkg:src/__tests__/MMap.test.ts:282-287).
 - `interactive`: shows a `pointer` cursor on `mouseenter` and resets it on `mouseleave` across its layers; `click` emits the `MapLayerMouseEvent` containing `features` (source: pkg:src/components/MMapGeoJson.vue:35; pkg:src/components/MMapGeoJson.vue:72-74; pkg:src/__tests__/MMap.test.ts:278-281).
 - Cleanup: `onBeforeUnmount` unregisters all layer listeners, removes each layer, and removes the source (source: pkg:src/components/MMapGeoJson.vue:120-125; pkg:src/__tests__/MMap.test.ts:288-290).
@@ -80,7 +80,7 @@ verified:
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapGeoJson` calls `useMap()`, which throws outside `<MMap>`, while inside `<MMap>` it never executes during SSR because `<MMap>` waits for client `map` readiness before mounting its default slot (source: pkg:src/components/MMapGeoJson.vue:45; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapGeoJson>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
+- Nuxt auto-imports `<MMapGeoJson>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:16; nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -255,4 +255,4 @@ const geojsonUrl = '/api/warehouse-zones.geojson'
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/map/MMapGeoJson.vue and https://m3ui.dev/components/map/mmapgeojson
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/map/MMapGeoJson.vue and https://m3ui.dev/components/map/mmapgeojson

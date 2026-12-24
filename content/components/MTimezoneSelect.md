@@ -11,7 +11,7 @@ related: [MCountrySelect, MDatePicker, MAutocomplete]
 keywords: [timezone, time zone, iana, utc, offset, picker, select, utc offset]
 sources:
   - "pkg:dist/api.json"
-  - "pkg:src/components/MTimezoneSelect.vue:58-106"
+  - "pkg:src/components/MTimezoneSelect.vue:59-107"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -49,8 +49,8 @@ Offsets shown are today's — they move with daylight saving time.
 
 ## SSR / Nuxt
 
-- `options` is a `computed` that calls `new Date()` and `Intl.supportedValuesOf('timeZone')` during render, and the closed field shows the selected zone's label ("UTC+01:00 · Berlin") in the server HTML. Server and browser can differ in time zone data (zone names, offsets near a DST change), so the label can mismatch on hydration; use `<ClientOnly>` if you see it. `detect` runs in `onMounted` only, so the server HTML never contains a detected zone (source: pkg:src/components/MTimezoneSelect.vue:58-106).
-- It is a thin wrapper over `MAutocomplete` (with the `schedule` leading icon): layout, keyboard and docked/modal behavior are those of `MAutocomplete`; `blur` has no payload; `required`, `rules`, `validateOn`, `name`, `error`, `errorLabel` are forwarded (source: pkg:src/components/MTimezoneSelect.vue:109-129).
+- `options` is a `computed` that calls `new Date()` and `Intl.supportedValuesOf('timeZone')` during render, and the closed field shows the selected zone's label ("UTC+01:00 · Berlin") in the server HTML. Server and browser can differ in time zone data (zone names, offsets near a DST change), so the label can mismatch on hydration; use `<ClientOnly>` if you see it. `detect` runs in `onMounted` only, so the server HTML never contains a detected zone (source: pkg:src/components/MTimezoneSelect.vue:59-107).
+- It is a thin wrapper over `MAutocomplete` (with the `schedule` leading icon): layout, keyboard and docked/modal behavior are those of `MAutocomplete`; `blur` has no payload; `required`, `rules`, `validateOn`, `name`, `error`, `errorLabel` are forwarded (source: pkg:src/components/MTimezoneSelect.vue:110-131).
 
 ## Examples
 
@@ -110,4 +110,4 @@ const timezone = ref('UTC')
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MTimezoneSelect.vue and https://m3ui.dev/components/inputs/mtimezoneselect
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MTimezoneSelect.vue and https://m3ui.dev/components/inputs/mtimezoneselect

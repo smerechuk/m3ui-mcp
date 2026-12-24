@@ -94,11 +94,11 @@ sources:
   - "https://m3.material.io/styles/shape/corner-radius-scale"
   - "https://m3.material.io/styles/shape/overview-principles"
   - "https://m3.material.io/blog/building-with-m3-expressive"
-  - "pkg:src/styles/theme.css:95-105"
-  - "pkg:src/components/MButton.vue:152-170"
-  - "pkg:src/components/MButtonGroup.vue:124-146"
-  - "pkg:src/components/MShape.vue:23"
-  - "pkg:src/components/MCard.vue:135"
+  - "pkg:src/styles/theme.css:102-112"
+  - "pkg:src/components/MButton.vue:218-236"
+  - "pkg:src/components/MButtonGroup.vue:383-413"
+  - "pkg:src/components/MShape.vue:25"
+  - "pkg:src/components/MCard.vue:240"
   - "pkg:src/components/MSkeleton.vue:23"
   - "pkg:src/__tests__/MShape.test.ts"
 verified:
@@ -114,22 +114,22 @@ extra-large-increased (32dp) and extra-extra-large (48dp), and "full" became a t
 (source: https://m3.material.io/styles/shape/corner-radius-scale; https://m3.material.io/styles/shape/overview-principles).
 Expressive also added **35 abstract shapes** that can morph into each other (see shape-morph). M3UI defines the scale
 as `--radius-*` variables (Tailwind `rounded-*`), deliberately avoiding Tailwind's own `2xl`/`3xl` names
-(source: pkg:src/styles/theme.css:95-105), and the shapes as `MShape` (source: pkg:src/components/MShape.vue:23).
+(source: pkg:src/styles/theme.css:102-112), and the shapes as `MShape` (source: pkg:src/components/MShape.vue:25).
 
 ## Principles
 
 ### radius-scale
 
 Use the named steps; M3UI's mapping is xs 4, sm 8, md 12, lg 16, lg-increased 20, xl 28, xl-increased 32, xxl 48
-(source: pkg:src/styles/theme.css:95-105). Note the naming shift: M3 "medium" = `rounded-md`, M3 "extra large" =
+(source: pkg:src/styles/theme.css:102-112). Note the naming shift: M3 "medium" = `rounded-md`, M3 "extra large" =
 `rounded-xl`, M3 "extra extra large" = `rounded-xxl`.
 
 ### size-scales-roundness
 
 Roundness grows with component size (source: https://m3.material.io/styles/shape/corner-radius-scale). `MButton`
 squared shape follows each tier's token: 12px for xs/sm, 16px md, 28px lg/xl; rounded is a pill everywhere
-(source: pkg:src/components/MButton.vue:152-170). `MCard` uses `rounded-md` (12px)
-(source: pkg:src/components/MCard.vue:135).
+(source: pkg:src/components/MButton.vue:218-236). `MCard` uses `rounded-md` (12px)
+(source: pkg:src/components/MCard.vue:240).
 
 ### full-is-full
 
@@ -140,13 +140,13 @@ Pills use the `full` token (source: https://m3.material.io/styles/shape/overview
 
 Abstract shapes add emphasis and decoration; use them thoughtfully (source:
 https://m3.material.io/styles/shape/overview-principles). `MShape` clips its slot content into one of 35 named shapes,
-or fills the shape with `fill` when empty (source: pkg:src/components/MShape.vue:23; pkg:src/__tests__/MShape.test.ts).
+or fills the shape with `fill` when empty (source: pkg:src/components/MShape.vue:25; pkg:src/__tests__/MShape.test.ts).
 
 ### asymmetric-corners
 
 Corners can be set individually (source: https://m3.material.io/styles/shape/corner-radius-scale). The connected
 `MButtonGroup` keeps outer corners full and inner ones at 8dp, 4dp while pressed
-(source: pkg:src/components/MButtonGroup.vue:124-146).
+(source: pkg:src/components/MButtonGroup.vue:383-413).
 
 ### smaller-looks-less-important
 
@@ -169,7 +169,7 @@ The Expressive tactics warn that small shapes can make essential actions look le
 ## Pitfalls
 
 - Tailwind's default `rounded-2xl` (16px) and `rounded-3xl` (24px) still exist and are not M3 steps; M3UI kept them
-  unchanged (source: pkg:src/styles/theme.css:101-102).
+  unchanged (source: pkg:src/styles/theme.css:108-109).
 - `MShape` with `bg-*` on the element does not color the shape; use `fill` (SVG fill) for an empty decorative shape.
 - Squared `MButton` is a resting shape; the press squish of M3 Expressive buttons is not implemented on `MButton`
   (see shape-morph).

@@ -12,8 +12,8 @@ sources:
   - "pkg:src/__tests__/adaptiveLayouts.test.ts"
   - "nuxt:dist/module.mjs"
   - "pkg:src/composables/useDevice.ts"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/composables/useWindowSizeClass.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/composables/useWindowSizeClass.vue"
   - "https://m3ui.dev/composables/usewindowsizeclass.md"
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
@@ -25,7 +25,7 @@ Pure function: maps a width in px to the Material 3 width size class `'compact' 
 
 ## Usage
 
-- Use it where there is no component or no reactivity: server code, a test, a width you already measured (a `ResizeObserver` entry, a stored `m3-viewport` cookie) (source: docs@5c4de07:src/pages/composables/useWindowSizeClass.vue:40-46).
+- Use it where there is no component or no reactivity: server code, a test, a width you already measured (a `ResizeObserver` entry, a stored `m3-viewport` cookie) (source: docs@e5c48b9:src/pages/composables/useWindowSizeClass.vue:41-47).
 - Inside a component prefer `useWindowSizeClass()`, which keeps the class reactive and handles resize, element sizes and hydration (see that card).
 - The input is in CSS px (the library treats them as dp). There is no unit handling: pass a number (source: pkg:src/composables/useWindowSizeClass.ts:5-9).
 
@@ -113,10 +113,10 @@ const preview = widthSizeClass(768)
 
 - It classifies a number you give it; it does not read the window. For the live window use `useWindowSizeClass()` (source: pkg:src/composables/useWindowSizeClass.ts:43-50).
 - Width classes only: height has its own function with different bounds (`heightSizeClass`) (source: pkg:src/composables/useWindowSizeClass.ts:21-25).
-- Not auto-imported in Nuxt: the module registers only names matching `use` plus a capital (source: nuxt:dist/module.mjs:66-71).
+- Not auto-imported in Nuxt: the module registers only names matching `use` plus a capital (source: nuxt:dist/module.mjs:79-84).
 - The 768 px of `useDevice` is not a window size class boundary: `widthSizeClass(767)` is `medium`, while `useDevice().isMobile` is true there (source: pkg:src/composables/useDevice.ts:5; pkg:src/composables/useWindowSizeClass.ts:13-19).
 
 ## Demo
 
 - Docs: https://m3ui.dev/composables/usewindowsizeclass.md
-- Source: docs@5c4de07:src/pages/composables/useWindowSizeClass.vue
+- Source: docs@e5c48b9:src/pages/composables/useWindowSizeClass.vue

@@ -17,7 +17,7 @@ sources:
   - "pkg:src/__tests__/MSpinner.test.ts"
   - "pkg:dist/api.json"
   - "pkg:src/components/MSnackbar.vue"
-  - "docs@5c4de07:src/pages/components/feedback/MSpinner.vue"
+  - "docs@e5c48b9:src/pages/components/feedback/MSpinner.vue"
   - "https://m3.material.io/components/progress-indicators/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -57,7 +57,7 @@ A small, indeterminate loading ring that takes the current text colour: a plain 
 
 - Control size with `size` (px), not with width classes (the inline style sets width and height) (source: pkg:src/components/MSpinner.vue:71).
 - Colour through `text-primary`, `text-on-surface-variant`, etc. on the spinner (`class` falls through to the root `span`) or inherit from the parent text colour (inferred from source: pkg:src/components/MSpinner.vue:69-70).
-- Used inside other components at fixed sizes, for example 24px in a toast (source: pkg:src/components/MSnackbar.vue:114).
+- Used inside other components at fixed sizes, for example 24px in a toast (source: pkg:src/components/MSnackbar.vue:132).
 
 ## Accessibility
 
@@ -146,5 +146,5 @@ defineProps<{ syncing: boolean }>()
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/feedback/MSpinner.vue; site: https://m3ui.dev/components/feedback/mspinner.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/feedback/MSpinner.vue; site: https://m3ui.dev/components/feedback/mspinner.
 - No example application uses it directly.

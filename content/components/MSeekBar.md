@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MSeekBar.vue:1-594"
   - "pkg:src/__tests__/MSeekBar.test.ts:23-165"
   - "pkg:dist/api.json"
-  - "pkg:src/composables/useLocale.ts:81-84"
-  - "lib@9f843a3:CHANGELOG.md:646"
-  - "docs@5c4de07:src/pages/components/inputs/MSeekBar.vue"
+  - "pkg:src/composables/useLocale.ts:111-114"
+  - "lib@cdd6293:CHANGELOG.md:1278"
+  - "docs@e5c48b9:src/pages/components/inputs/MSeekBar.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -95,7 +95,7 @@ total (or remaining) time and a time preview under the pointer; it keeps moving 
 - The end-time button is labelled with the locale keys `seekBarShowRemaining` and `seekBarShowDuration` (source: pkg:src/components/MSeekBar.vue:579-584).
 - Focusable (`tabindex` 0) unless disabled or without a duration, when it drops to -1 and sets `aria-disabled` (source: pkg:src/components/MSeekBar.vue:502; pkg:src/components/MSeekBar.vue:508).
 - Provide translated strings through your `M3Locale` (`seekBar`, `seekBarValue`, `seekBarShowRemaining`, `seekBarShowDuration`); the default is English
-  (source: pkg:src/composables/useLocale.ts:81-84; pkg:src/composables/useLocale.ts:722).
+  (source: pkg:src/composables/useLocale.ts:111-114; pkg:src/composables/useLocale.ts:934).
 - Touch: the hit height is 32, 40 or 46px by size; `touch-pan-y` keeps vertical page scrolling working (source: pkg:src/components/MSeekBar.vue:96-101; pkg:src/components/MSeekBar.vue:509).
 
 ## SSR / Nuxt
@@ -233,5 +233,5 @@ defineProps<{ duration: number }>()
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mseekbar
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MSeekBar.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MSeekBar.vue
 - Used by example apps: music and flick (player seek bars).

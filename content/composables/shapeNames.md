@@ -16,8 +16,8 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
   - "pkg:src/__tests__/MShape.test.ts"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/layout/MShape.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/layout/MShape.vue"
   - "https://m3ui.dev/components/layout/mshape.md"
   - "https://m3.material.io/styles/shape/overview-principles"
   - "pkg:dist/index.d.ts"
@@ -26,12 +26,12 @@ verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "source-re
 
 ## Summary
 
-The array of the 35 shape names `MShape` accepts (`'Circle'`, `'Cookie9Sided'`, `'Heart'`, ...), re-exported from the `shape-morph` dependency: the Material 3 Expressive shape set (source: pkg:src/components/MShape.vue:1-3; pkg:src/components/MShape.vue:6-8; pkg:src/index.ts:268).
+The array of the 35 shape names `MShape` accepts (`'Circle'`, `'Cookie9Sided'`, `'Heart'`, ...), re-exported from the `shape-morph` dependency: the Material 3 Expressive shape set (source: pkg:src/components/MShape.vue:1-3; pkg:src/components/MShape.vue:6-8; pkg:src/index.ts:426).
 
 ## Usage
 
-- Use it to build a shape picker, to pick a shape by index or by hash, or to type your own mapping, instead of copying the names (source: docs@5c4de07:src/pages/components/layout/MShape.vue:23).
-- The same names are valid for `useConfetti`'s `shapes`, `v-sparkle`'s `shapes` and a firework burst's `shape`, so a list built from it works there too (source: pkg:src/composables/useConfetti.ts:12; pkg:src/directives/vSparkle.ts:17-18; lib@9f843a3:CHANGELOG.md:617).
+- Use it to build a shape picker, to pick a shape by index or by hash, or to type your own mapping, instead of copying the names (source: docs@e5c48b9:src/pages/components/layout/MShape.vue:24).
+- The same names are valid for `useConfetti`'s `shapes`, `v-sparkle`'s `shapes` and a firework burst's `shape`, so a list built from it works there too (source: pkg:src/composables/useConfetti.ts:13; pkg:src/directives/vSparkle.ts:18-19; lib@cdd6293:CHANGELOG.md:1249).
 - M3 principle behind it: the expanded shape family and morphing between shapes (https://m3.material.io/styles/shape/overview-principles). M3UI implements it as `MShape`; app-wide corner radii are a separate scale (`rounded-*` tokens), see `get_guideline` for shape.
 
 ### Names
@@ -40,13 +40,13 @@ The array of the 35 shape names `MShape` accepts (`'Circle'`, `'Cookie9Sided'`, 
 
 ## Returns
 
-A constant array of string literals. The element type is the union accepted by `MShape`'s `shape` prop. The package exports that union as the type `ShapeName` (`import type { ShapeName } from '@m3ui-vue/m3ui-vue'`; it is a re-export, so it is not listed in `api.json` `types`); `(typeof shapeNames)[number]` is the same type (source: pkg:src/index.ts:269; pkg:dist/index.d.ts:245; pkg:src/components/MShape.vue:15; pkg:src/components/MShape.vue:20-23).
+A constant array of string literals. The element type is the union accepted by `MShape`'s `shape` prop. The package exports that union as the type `ShapeName` (`import type { ShapeName } from '@m3ui-vue/m3ui-vue'`; it is a re-export, so it is not listed in `api.json` `types`); `(typeof shapeNames)[number]` is the same type (source: pkg:src/index.ts:427; pkg:dist/index.d.ts:375; pkg:src/components/MShape.vue:17; pkg:src/components/MShape.vue:22-25).
 
 ## Behavior
 
 - It is the same array `shape-morph` exports; nothing is added or filtered by M3UI (source: pkg:src/components/MShape.vue:1-3).
-- `shape-morph` is a hard runtime dependency (`^0.4.0`) of the main entry, a small port of androidx `graphics-shapes` (source: pkg:package.json:293; lib@9f843a3:CHANGELOG.md:991).
-- Changing `MShape`'s `shape` between two names spring-morphs between them; the list order has no meaning for morphing (source: pkg:src/components/MShape.vue:72-93).
+- `shape-morph` is a hard runtime dependency (`^0.4.0`) of the main entry, a small port of androidx `graphics-shapes` (source: pkg:package.json:341; lib@cdd6293:CHANGELOG.md:1623).
+- Changing `MShape`'s `shape` between two names spring-morphs between them; the list order has no meaning for morphing (source: pkg:src/components/MShape.vue:75-97).
 
 ## Examples
 
@@ -123,7 +123,7 @@ const total = shapeNames.length
 </template>
 ```
 
-`MShape` is auto-imported in Nuxt (every component is); `shapeNames` is a constant and is not (source: nuxt:dist/module.mjs:66-71).
+`MShape` is auto-imported in Nuxt (every component is); `shapeNames` is a constant and is not (source: nuxt:dist/module.mjs:79-84).
 
 ### Scenario: a distinct marker per picking zone
 
@@ -150,13 +150,13 @@ defineProps<{ zones: { code: string; shape: Name }[] }>()
 
 ## Pitfalls
 
-- An unknown name is a type error, and what `MShape` does at runtime with one is not documented. Validate names that come from data (for example a stored setting) against the array first (inferred from source: pkg:src/components/MShape.vue:20-23; pkg:src/components/MShape.vue:53).
+- An unknown name is a type error, and what `MShape` does at runtime with one is not documented. Validate names that come from data (for example a stored setting) against the array first (inferred from source: pkg:src/components/MShape.vue:22-25; pkg:src/components/MShape.vue:55).
 - Do not rely on array order or index for stored data: a library update can add shapes. Store the name (inferred from source: pkg:src/components/MShape.vue:1-3).
-- `MShape` takes its colour from `fill` or `currentColor`, so use a `text-*` class; a `bg-*` class has no effect on it (source: pkg:src/components/MShape.vue:24-29).
-- Shape alone should not carry meaning for accessibility; keep a text label next to it (inferred from source: pkg:src/components/MShape.vue:20-23).
-- Import it from `@m3ui-vue/m3ui-vue`; there is no separate entry (source: pkg:src/index.ts:268-269).
+- `MShape` takes its colour from `fill` or `currentColor`, so use a `text-*` class; a `bg-*` class has no effect on it (source: pkg:src/components/MShape.vue:26-31).
+- Shape alone should not carry meaning for accessibility; keep a text label next to it (inferred from source: pkg:src/components/MShape.vue:22-25).
+- Import it from `@m3ui-vue/m3ui-vue`; there is no separate entry (source: pkg:src/index.ts:426-427).
 
 ## Demo
 
 - Docs: https://m3ui.dev/components/layout/mshape.md
-- Source: docs@5c4de07:src/pages/components/layout/MShape.vue
+- Source: docs@e5c48b9:src/pages/components/layout/MShape.vue

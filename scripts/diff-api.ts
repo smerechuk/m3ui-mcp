@@ -20,15 +20,15 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import {
-  defaultPaths, parseArgs, readJson, exists, cmp, sortBy, uniqSorted, computeTypeUsage, valueKind, toPosix, TOOL_ROOT, exposedType, fillMissingSignatures
-} from './build-index.ts'
+  defaultPaths, parseArgs, readJson, exists, cmp, sortBy, uniqSorted, computeTypeUsage, valueKind, toPosix, TOOL_ROOT, exposedType, fillMissingSignatures, normalizeApi } from './build-index.ts'
 
 // ─── Unified API model ───────────────────────────────────────────────────────────────────────────
 
 const byName = (list: any[]): Map<string, any> => new Map(list.map((x: any) => [x.name, x]))
 
 /** Model from api.json; exposed types are normalized like build-index does (pkgDir: source of the instance-ref declarations). */
-export function modelFromApi(api: any, pkgDir: string = defaultPaths().pkg): any {
+export function modelFromApi(raw: any, pkgDir: string = defaultPaths().pkg): any {
+  const api = normalizeApi(structuredClone(raw), pkgDir)
   // A copy: build-index fills the same signatures, and the caller's api object stays as it was read
   const values = (api.values ?? []).map((v: any) => ({ ...v }))
   fillMissingSignatures(values, pkgDir)

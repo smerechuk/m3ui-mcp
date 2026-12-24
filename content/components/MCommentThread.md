@@ -17,14 +17,14 @@ sources:
   - "pkg:src/__tests__/backlogComponents.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:113"
-  - "docs@5c4de07:src/pages/components/data-display/MCommentThread.vue"
+  - "lib@cdd6293:CHANGELOG.md:745"
+  - "docs@e5c48b9:src/pages/components/data-display/MCommentThread.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MCommentThread` renders a comment section: comments with nested replies along a thread line, a box for a new comment, Reply, emoji reactions (`MReactions`) and, on your own comments, Edit and Delete. It does not change your data: it emits what the user did and you update `comments`. It is not an M3 spec component. (source: pkg:src/components/MCommentThread.vue:2-14; lib@9f843a3:CHANGELOG.md:113)
+`MCommentThread` renders a comment section: comments with nested replies along a thread line, a box for a new comment, Reply, emoji reactions (`MReactions`) and, on your own comments, Edit and Delete. It does not change your data: it emits what the user did and you update `comments`. It is not an M3 spec component. (source: pkg:src/components/MCommentThread.vue:2-14; lib@cdd6293:CHANGELOG.md:745)
 
 ## Usage
 
@@ -55,8 +55,8 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Accessibility
 
-- **Texts come from locale keys** `commentPlaceholder`, `commentReplyTo` (`{name}`), `commentReply`, `commentEdit`, `commentDelete`, `commentSave`, `commentSend`, `commentEdited`, `commentActions`, `commentShowReply`, `commentShowReplies` (`{count}`) and `commentHideReplies`, so they follow the app's language. (source: pkg:src/composables/useLocale.ts:369-383; pkg:src/composables/useLocale.ts:1312-1323)
-- **Reactions** inside comments come from `MReactions`, with the labels `reactionAdd` and `reactionCount`. (source: pkg:src/composables/useLocale.ts:384-386; pkg:src/composables/useLocale.ts:1324-1325)
+- **Texts come from locale keys** `commentPlaceholder`, `commentReplyTo` (`{name}`), `commentReply`, `commentEdit`, `commentDelete`, `commentSave`, `commentSend`, `commentEdited`, `commentActions`, `commentShowReply`, `commentShowReplies` (`{count}`) and `commentHideReplies`, so they follow the app's language. (source: pkg:src/composables/useLocale.ts:545-559; pkg:src/composables/useLocale.ts:2389-2400)
+- **Reactions** inside comments come from `MReactions`, with the labels `reactionAdd` and `reactionCount`. (source: pkg:src/composables/useLocale.ts:560-562; pkg:src/composables/useLocale.ts:2401-2402)
 
 ## SSR / Nuxt
 
@@ -175,4 +175,4 @@ function onReact(comment: CommentItem, reactions: Reaction[]) {
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MCommentThread.vue and https://m3ui.dev/components/data-display/mcommentthread
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MCommentThread.vue and https://m3ui.dev/components/data-display/mcommentthread

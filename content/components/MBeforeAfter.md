@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/MBeforeAfter.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:324"
-  - "docs@5c4de07:src/pages/components/data-display/MBeforeAfter.vue"
+  - "lib@cdd6293:CHANGELOG.md:956"
+  - "docs@e5c48b9:src/pages/components/data-display/MBeforeAfter.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MBeforeAfter` stacks two images (or arbitrary `#before` / `#after` slot content) and clips the "before" layer at a draggable split percentage (`0`–`100`), supporting horizontal or vertical orientation, optional mouse-hover tracking, and keyboard slider controls (source: pkg:src/components/MBeforeAfter.vue:2-15; lib@9f843a3:CHANGELOG.md:324).
+`MBeforeAfter` stacks two images (or arbitrary `#before` / `#after` slot content) and clips the "before" layer at a draggable split percentage (`0`–`100`), supporting horizontal or vertical orientation, optional mouse-hover tracking, and keyboard slider controls (source: pkg:src/components/MBeforeAfter.vue:2-15; lib@cdd6293:CHANGELOG.md:956).
 
 ## Usage
 
@@ -62,7 +62,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Accessibility
 
-- **ARIA slider**: the handle element exposes `role="slider"`, `aria-label` from `locale.compareSlider` (`"Comparison position"`), `aria-orientation` (`horizontal` | `vertical`), `aria-valuemin="0"`, `aria-valuemax="100"`, `aria-valuenow` (rounded integer), `aria-disabled` when disabled, and `tabindex="0"` when enabled (source: pkg:src/components/MBeforeAfter.vue:199-208; pkg:src/composables/useLocale.ts:1184).
+- **ARIA slider**: the handle element exposes `role="slider"`, `aria-label` from `locale.compareSlider` (`"Comparison position"`), `aria-orientation` (`horizontal` | `vertical`), `aria-valuemin="0"`, `aria-valuemax="100"`, `aria-valuenow` (rounded integer), `aria-disabled` when disabled, and `tabindex="0"` when enabled (source: pkg:src/components/MBeforeAfter.vue:199-208; pkg:src/composables/useLocale.ts:2164).
 - **Focus ring**: `.m3-before-after__handle:focus-visible > *` draws a 3px `var(--color-secondary)` outline with `2px` offset around the grip (source: pkg:src/components/MBeforeAfter.vue:233-236).
 - **Image alt text**: provide `beforeAlt` and `afterAlt` for informative images; otherwise they fall back to the label strings (source: pkg:src/components/MBeforeAfter.vue:165; pkg:src/components/MBeforeAfter.vue:172).
 
@@ -168,5 +168,5 @@ const split = ref(45)
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MBeforeAfter.vue and https://m3ui.dev/components/data-display/mbeforeafter
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MBeforeAfter.vue and https://m3ui.dev/components/data-display/mbeforeafter
 - Used by example apps: none listed in the docs examples.

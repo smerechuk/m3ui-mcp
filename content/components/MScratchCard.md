@@ -11,17 +11,17 @@ related: [MSpinWheel, MSlotMachine, MCard, useConfetti]
 keywords: [scratch card, scratch off, reveal, lottery ticket, coupon reveal, promo code, prize, game]
 sources:
   - "pkg:src/components/MScratchCard.vue:1-242"
-  - "pkg:src/__tests__/games.test.ts:230-244"
+  - "pkg:src/__tests__/games.test.ts:231-245"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:38"
-  - "docs@5c4de07:src/pages/components/games/MScratchCard.vue"
+  - "lib@cdd6293:CHANGELOG.md:670"
+  - "docs@e5c48b9:src/pages/components/games/MScratchCard.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MScratchCard` is a scratch-off: the default slot's content sits under a cover that a finger or the mouse scratches away. Once `threshold` of it is gone the rest dissolves and `revealed` fires. The cover is a color (an M3 role by default) with a hint, an image, or both. Keyboard and screen-reader users get a reveal button instead of scratching (source: pkg:src/components/MScratchCard.vue:2-12; lib@9f843a3:CHANGELOG.md:38). Not an M3 component.
+`MScratchCard` is a scratch-off: the default slot's content sits under a cover that a finger or the mouse scratches away. Once `threshold` of it is gone the rest dissolves and `revealed` fires. The cover is a color (an M3 role by default) with a hint, an image, or both. Keyboard and screen-reader users get a reveal button instead of scratching (source: pkg:src/components/MScratchCard.vue:2-12; lib@cdd6293:CHANGELOG.md:670). Not an M3 component.
 
 ## Usage
 
@@ -144,4 +144,4 @@ function again() {
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/games/MScratchCard.vue and https://m3ui.dev/components/games/mscratchcard ; the `casino` example has scratch tickets.
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/games/MScratchCard.vue and https://m3ui.dev/components/games/mscratchcard ; the `casino` example has scratch tickets.

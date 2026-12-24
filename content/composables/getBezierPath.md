@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/flowLayout.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/flow/MFlow.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/flow/MFlow.vue"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/useFlow.ts"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
@@ -23,14 +23,14 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 
 ## Summary
 
-`getBezierPath(params)` returns an SVG cubic-curve path between two points that leaves the source and arrives at the target square to the sides of their nodes, together with the label position and the end angles. It is the shape of the default `bezier` edge of `MFlow` and the one to call in a `#edge-<type>` slot of your own (source: pkg:src/composables/flowPaths.ts:61-78; pkg:src/components/MFlow.vue:642-647).
+`getBezierPath(params)` returns an SVG cubic-curve path between two points that leaves the source and arrives at the target square to the sides of their nodes, together with the label position and the end angles. It is the shape of the default `bezier` edge of `MFlow` and the one to call in a `#edge-<type>` slot of your own (source: pkg:src/composables/flowPaths.ts:61-78; pkg:src/components/MFlow.vue:636).
 
 ## Usage
 
 - Use it when you draw edges yourself (a `#edge-<type>` slot, an exported SVG, a connector between two DOM elements that are not an `MFlow`). In the plain `MFlow` the default edge already is this curve; you only set `type`, `color`, `width` on the edge (source: pkg:src/composables/useFlow.ts:73-91).
 - Pass the two ends in flow coordinates and the side of each node they come from (`sourcePosition` default `'bottom'`, `targetPosition` default `'top'`). For a horizontal flow pass `'right'` and `'left'` (source: pkg:src/composables/flowPaths.ts:8-17).
 - `curvature` (default `0.25`) matters only when the target lies **behind** the source's side; then the control points reach out further so the curve loops around (source: pkg:src/composables/flowPaths.ts:47-51; pkg:src/composables/flowPaths.ts:61-66).
-- Other shapes with the same parameters: `getSmoothStepPath` (rounded right angles), `getStepPath` (sharp), `getStraightPath`. Inside `MFlow` the shape is chosen by the edge's `type` or, for a slot edge, by `pathType` (source: pkg:src/components/MFlow.vue:642-653).
+- Other shapes with the same parameters: `getSmoothStepPath` (rounded right angles), `getStepPath` (sharp), `getStraightPath`. Inside `MFlow` the shape is chosen by the edge's `type` or, for a slot edge, by `pathType` (source: pkg:src/components/MFlow.vue:636-641).
 - Import from `@m3ui-vue/m3ui-vue/flow`.
 
 ## Returns
@@ -49,7 +49,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function, no Vue, no DOM, no state: safe on the server and in workers (source: pkg:src/composables/flowPaths.ts:1-3).
-- Nuxt: not auto-imported (only `use*` values are). Import it from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:69-71).
+- Nuxt: not auto-imported (only `use*` values are). Import it from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:82-84).
 
 ## Behavior
 
@@ -57,7 +57,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 - Test: from `(0,0)` leaving `right` to `(200,100)` arriving at `left` gives `M0,0 C100,0 100,100 200,100`, label `(100, 50)`, `targetAngle` 0 (source: pkg:src/__tests__/flowLayout.test.ts:81-87).
 - With the defaults (`bottom` to `top`) the same ends give `M0,0 C0,50 200,50 200,100` and both angles π/2 (verified by running the function: inferred from source: pkg:src/composables/flowPaths.ts:64-77).
 - With the target behind the source (`sourceX 200` to `targetX 0`, `right` to `left`) and `curvature: 0.5` the control points go to about `x = 376.78` and `x = -176.78`: a loop that grows with the square root of the distance (inferred from source: pkg:src/composables/flowPaths.ts:49-51).
-- `MFlow` draws its arrowheads from `targetAngle` with `arrowPath(..., 9, closed)`, backed off by the handle's inset (source: pkg:src/components/_MFlowEdge.vue:80-90).
+- `MFlow` draws its arrowheads from `targetAngle` with `arrowPath(..., 9, closed)`, backed off by the handle's inset (source: pkg:src/components/_MFlowEdge.vue:81-91).
 
 ## Examples
 
@@ -172,9 +172,9 @@ const d = getBezierPath({ sourceX: 0, sourceY: 0, targetX: 120, targetY: 80 }).p
 - Defaults are `bottom` to `top`; for a left-to-right layout forgetting `sourcePosition: 'right'` and `targetPosition: 'left'` draws a vertical S curve (source: pkg:src/composables/flowPaths.ts:64-65).
 - Coordinates are **flow coordinates** (the same space as `node.position`), not page pixels; inside an `MFlow` slot use the `sourceX`... props the slot gives you (source: pkg:src/composables/flowPaths.ts:1-3; pkg:src/components/MFlow.vue:42).
 - `curvature` has no visible effect when the target is in front of the source: the control points then are at half the distance (source: pkg:src/composables/flowPaths.ts:49-51).
-- In a `#edge-<type>` slot the edge's hit area follows `pathType` (default `bezier`), not whatever you draw; set `pathType` to match your shape or clicks will miss the line (source: pkg:src/composables/useFlow.ts:75-79; lib@9f843a3:CHANGELOG.md:485).
-- Edges that touch a `circle` node are drawn center to center (a `straight` unless the edge has a type) and do not go through this function's side logic (source: pkg:src/components/MFlow.vue:660-686).
+- In a `#edge-<type>` slot the edge's hit area follows `pathType` (default `bezier`), not whatever you draw; set `pathType` to match your shape or clicks will miss the line (source: pkg:src/composables/useFlow.ts:75-79; lib@cdd6293:CHANGELOG.md:1117).
+- Edges that touch a `circle` node are drawn center to center (a `straight` unless the edge has a type) and do not go through this function's side logic (source: pkg:src/components/MFlow.vue:648-674).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/flow/MFlow.vue (edge types); site: https://m3ui.dev/components/flow/mflow. The function itself is listed in https://m3ui.dev/llms-full.txt.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/flow/MFlow.vue (edge types); site: https://m3ui.dev/components/flow/mflow. The function itself is listed in https://m3ui.dev/llms-full.txt.

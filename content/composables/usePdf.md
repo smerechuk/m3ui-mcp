@@ -13,9 +13,8 @@ sources:
   - "pkg:src/__tests__/usePdf.test.ts"
   - "pkg:src/pdf.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/composables/usePdf.vue"
-  - "docs@5c4de07:src/examples/files/components/Thumb.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/composables/usePdf.vue"
   - "https://m3ui.dev/composables/usepdf.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -50,7 +49,7 @@ Loads a PDF with pdf.js (from a URL, bytes or a `File` / `Blob`) and exposes loa
 - It watches `src` immediately; a new source cancels the old load (a generation counter), destroys the old loading task, revokes thumbnail URLs and clears pages, outline and metadata; `null` clears everything (source: pkg:src/composables/usePdf.ts:171-189; pkg:src/composables/usePdf.ts:425; pkg:src/__tests__/usePdf.test.ts:78-93).
 - Cleanup via `onScopeDispose` when there is a current effect scope (component setup or `effectScope`): it bumps the generation and resets (source: pkg:src/composables/usePdf.ts:427-432).
 - Hydration: the `src` watcher is immediate, so on the client `load()` already sets `loading = true` during `setup` (before the first `await`), while on the server it stays `false` and `doc` is `null`. A template that renders a spinner or skeleton from `loading` therefore differs between the server HTML and the first client render: show it only after mount (a `mounted` flag) or inside `<ClientOnly>` (source: pkg:src/composables/usePdf.ts:187-196; pkg:src/composables/usePdf.ts:425).
-- Nuxt: auto-imported as `useM3Pdf`, only when `pdfjs-dist` can be resolved (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:66-71).
+- Nuxt: auto-imported as `useM3Pdf`, only when `pdfjs-dist` can be resolved (source: nuxt:dist/module.mjs:8-19; nuxt:dist/module.mjs:79-84).
 
 ## Behavior
 
@@ -203,5 +202,5 @@ const pdf = useM3Pdf(() => props.src)
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/usePdf.vue ; site: https://m3ui.dev/composables/usepdf.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/composables/usePdf.vue ; site: https://m3ui.dev/composables/usepdf.
 - Example app `files` renders a PDF's first page as a thumbnail with this composable: https://m3ui.dev/examples/files.

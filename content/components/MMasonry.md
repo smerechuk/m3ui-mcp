@@ -10,34 +10,34 @@ nuxt: { autoImport: true, name: MMasonry }
 related: [MGrid, MFlex, MCard, MInfiniteScroll, MAspectRatio]
 keywords: [masonry, pinterest layout, columns, waterfall, variable height, resize observer, responsive columns]
 sources:
-  - "pkg:src/components/MMasonry.vue:1-98"
+  - "pkg:src/components/MMasonry.vue:1-110"
   - "pkg:src/components/MGrid.vue:14-20"
-  - "pkg:src/__tests__/ssr.test.ts:65-77"
+  - "pkg:src/__tests__/ssr.test.ts:105-117"
   - "pkg:dist/api.json"
-  - "docs@5c4de07:src/pages/components/layout/MMasonry.vue"
-  - "docs@5c4de07:src/examples/feed/views/ExploreView.vue:74-98"
+  - "docs@e5c48b9:src/pages/components/layout/MMasonry.vue"
+  - "docs@e5c48b9:src/examples/feed/views/ExploreView.vue:74-98"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 
 ## Summary
 
-`MMasonry` arranges direct child elements into columns by placing each next child into the shortest column using absolute positioning, recalculating on container resize (`ResizeObserver`), window resize, prop changes and default-slot updates (source: pkg:src/components/MMasonry.vue:1-98).
+`MMasonry` arranges direct child elements into columns by placing each next child into the shortest column using absolute positioning, recalculating on container resize (`ResizeObserver`), window resize, prop changes and default-slot updates (source: pkg:src/components/MMasonry.vue:1-110).
 
 ## Usage
 
 ### When to use
 
-- Photo walls, product or note cards with differing heights where standard CSS Grid rows would leave large blank vertical gaps (inferred from source: pkg:src/components/MMasonry.vue:2-6; docs@5c4de07:src/examples/feed/views/ExploreView.vue:74-98).
-- Feeds combined with `MInfiniteScroll`, because watching the default slot automatically lays out newly appended items (source: pkg:src/components/MMasonry.vue:91).
+- Photo walls, product or note cards with differing heights where standard CSS Grid rows would leave large blank vertical gaps (inferred from source: pkg:src/components/MMasonry.vue:2-6; docs@e5c48b9:src/examples/feed/views/ExploreView.vue:74-98).
+- Feeds combined with `MInfiniteScroll`, because watching the default slot automatically lays out newly appended items (source: pkg:src/components/MMasonry.vue:103).
 
 ### When not to use
 
 - Uniform-height cards or rows that must align horizontally across columns: use `MGrid`.
-- Server-rendered above-the-fold sections that cannot tolerate a post-hydration layout jump: `MMasonry` positions items only after mounting on the client (source: pkg:src/components/MMasonry.vue:78-83).
+- Server-rendered above-the-fold sections that cannot tolerate a post-hydration layout jump: `MMasonry` positions items only after mounting on the client (source: pkg:src/components/MMasonry.vue:89-94).
 
 ## Anatomy and variants
 
-- Root element: `<div ref="containerRef" class="relative w-full">` wrapping the `default` slot (source: pkg:src/components/MMasonry.vue:95-97).
+- Root element: `<div ref="containerRef" class="relative w-full">` wrapping the `default` slot (source: pkg:src/components/MMasonry.vue:107-109).
 - `cols`: default column count (`number`, default `2`) (source: pkg:src/components/MMasonry.vue:13; pkg:src/components/MMasonry.vue:23).
 - `smCols`, `mdCols`, `lgCols`: optional column counts applied when `window.innerWidth` is at least `640`px, `768`px and `1024`px respectively (source: pkg:src/components/MMasonry.vue:14-19; pkg:src/components/MMasonry.vue:38-44).
 - `gap`: `none` (0px), `xs` (4px), `sm` (8px), `md` (16px, default), `lg` (24px), `xl` (32px) (source: pkg:src/components/MMasonry.vue:21-33).
@@ -45,8 +45,8 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ## Behavior
 
 - Column selection: `getActiveCols()` reads `window.innerWidth` and checks `lgCols` (>=1024), `mdCols` (>=768), `smCols` (>=640), falling back to `cols` (source: pkg:src/components/MMasonry.vue:38-44).
-- Positioning pass (`layout()`): divides `(container.clientWidth - gap * (cols - 1)) / cols` to get the column width, initializes column heights to zeros, places each element of `container.children` into the shortest column, writes inline `position: absolute`, `left`, `top`, `width`, reads `child.offsetHeight` to advance that column's height, and sets the container's inline `height` to the tallest column minus the gap (source: pkg:src/components/MMasonry.vue:48-74).
-- Re-layout triggers: on mount (after Vue's next tick), `ResizeObserver` on the root container, `window` `resize` listener, prop watcher (`cols`, `smCols`, `mdCols`, `lgCols`, `gap`) and `slots.default?.()` watcher with `flush: 'post'` (source: pkg:src/components/MMasonry.vue:78-91).
+- Positioning pass (`layout()`): divides `(container.clientWidth - gap * (cols - 1)) / cols` to get the column width, initializes column heights to zeros, places each element of `container.children` into the shortest column, writes inline `position: absolute`, `left`, `top`, `width`, reads `child.offsetHeight` to advance that column's height, and sets the container's inline `height` to the tallest column minus the gap (source: pkg:src/components/MMasonry.vue:48-75).
+- Re-layout triggers: on mount (after Vue's next tick), `ResizeObserver` on the root container, `window` `resize` listener, prop watcher (`cols`, `smCols`, `mdCols`, `lgCols`, `gap`) and `slots.default?.()` watcher with `flush: 'post'` (source: pkg:src/components/MMasonry.vue:89-103).
 
 ## Styling
 
@@ -57,12 +57,12 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ## Accessibility
 
 - Visual column placement diverges from DOM order when item heights differ, so keyboard Tab order follows the slot source order while visual top-to-bottom reading moves across shortest columns (inferred from source: pkg:src/components/MMasonry.vue:60-71).
-- Root container is a plain `<div>` with no ARIA role (source: pkg:src/components/MMasonry.vue:95-97).
+- Root container is a plain `<div>` with no ARIA role (source: pkg:src/components/MMasonry.vue:107-109).
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MMasonry>` in Nuxt. It renders without error on the server because `window` and `ResizeObserver` are accessed only on mount and inside `layout()` (source: pkg:src/components/MMasonry.vue:38-88; pkg:src/__tests__/ssr.test.ts:65-77).
-- **Caveat**: server HTML has no `position: absolute`, `width` or container `height`; items initially render as normal stacked block elements and jump into masonry columns after client hydration and the post-mount layout pass (inferred from source: pkg:src/components/MMasonry.vue:65-79).
+- Auto-imported as `<MMasonry>` in Nuxt. It renders without error on the server because `window` and `ResizeObserver` are accessed only on mount and inside `layout()` (source: pkg:src/components/MMasonry.vue:38-100; pkg:src/__tests__/ssr.test.ts:105-117).
+- **Caveat**: server HTML has no `position: absolute`, `width` or container `height`; items initially render as normal stacked block elements and jump into masonry columns after client hydration and the post-mount layout pass (inferred from source: pkg:src/components/MMasonry.vue:65-90).
 
 ## Examples
 
@@ -168,10 +168,10 @@ function addNote() {
 
 - Breakpoint props are named `smCols`, `mdCols` and `lgCols` (and there is no extra-large `xl` column prop), whereas `MGrid` uses `sm`, `md`, `lg` and `xl` (source: pkg:src/components/MMasonry.vue:14-19; pkg:src/components/MGrid.vue:14-20).
 - `getActiveCols()` checks `window.innerWidth` rather than the container's own width, even though column pixel widths are calculated from `container.clientWidth` (source: pkg:src/components/MMasonry.vue:38-44; pkg:src/components/MMasonry.vue:57).
-- `ResizeObserver` observes only the root container, not individual children: if an image loads late or a child expands after mount without changing slot VNodes, cards overlap until a container resize or slot change triggers `layout()` (inferred from source: pkg:src/components/MMasonry.vue:80-91).
+- `ResizeObserver` observes only the root container, not individual children: if an image loads late or a child expands after mount without changing slot VNodes, cards overlap until a container resize or slot change triggers `layout()` (inferred from source: pkg:src/components/MMasonry.vue:91-103).
 - When `MMasonry` has no children, subtracting the gap from `0` sets a negative `style.height` (such as `-16px`), and passing `cols <= 0` breaks the math because `Math.max()` on an empty height array returns `-Infinity` (inferred from source: pkg:src/components/MMasonry.vue:58; pkg:src/components/MMasonry.vue:73).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MMasonry.vue and https://m3ui.dev/components/layout/mmasonry
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MMasonry.vue and https://m3ui.dev/components/layout/mmasonry
 - Used by example apps: `feed` (`ExploreView.vue`, `ProfileView.vue`) (https://m3ui.dev/examples).

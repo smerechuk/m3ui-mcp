@@ -17,11 +17,11 @@ sources:
   - "pkg:src/composables/useMap.ts:98-121"
   - "pkg:src/__tests__/MMap.test.ts:220-244"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:664"
-  - "lib@9f843a3:CHANGELOG.md:673"
-  - "docs@5c4de07:src/pages/components/map/MMapPopup.vue"
+  - "nuxt:dist/module.mjs:16"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:1296"
+  - "lib@cdd6293:CHANGELOG.md:1305"
+  - "docs@e5c48b9:src/pages/components/map/MMapPopup.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -49,7 +49,7 @@ verified:
 
 - Portal wrapper: renders `<div class="hidden">` containing an inner `<div ref="content" v-bind="$attrs">` (`inheritAttrs: false`) whose DOM element is moved into MapLibre's popup container via `popup.setDOMContent()` (source: pkg:src/components/MMapPopup.vue:15; pkg:src/components/MMapPopup.vue:66; pkg:src/components/MMapPopup.vue:97-102).
 - `open` (default `true`): `v-model:open` controls visibility; `closeButton` (default `true`) shows the top-right dismiss button; `closeOnClick` (default `true`) closes the popup when clicking the map canvas (source: pkg:src/components/MMapPopup.vue:21-26; pkg:src/components/MMapPopup.vue:37).
-- Positioning: `anchor` lets MapLibre auto-pick the side with room by default; `offset` defaults to `undefined` (tip touches `lngLat`) and accepts a number, `[x, y]`, or MapLibre's per-side `Offset` map; `maxWidth` defaults to `'320px'` (source: pkg:src/components/MMapPopup.vue:27-37; pkg:src/__tests__/MMap.test.ts:233-234; lib@9f843a3:CHANGELOG.md:664).
+- Positioning: `anchor` lets MapLibre auto-pick the side with room by default; `offset` defaults to `undefined` (tip touches `lngLat`) and accepts a number, `[x, y]`, or MapLibre's per-side `Offset` map; `maxWidth` defaults to `'320px'` (source: pkg:src/components/MMapPopup.vue:27-37; pkg:src/__tests__/MMap.test.ts:233-234; lib@cdd6293:CHANGELOG.md:1296).
 
 ## Behavior
 
@@ -72,7 +72,7 @@ verified:
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapPopup` calls `useMap()`, which throws outside `<MMap>`, while inside `<MMap>` it never mounts during SSR because `<MMap>` renders its default slot only after `map` loads on the client (source: pkg:src/components/MMapPopup.vue:43; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapPopup>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
+- Nuxt auto-imports `<MMapPopup>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:16; nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -210,4 +210,4 @@ const open = ref(true)
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/map/MMapPopup.vue and https://m3ui.dev/components/map/mmappopup
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/map/MMapPopup.vue and https://m3ui.dev/components/map/mmappopup

@@ -11,11 +11,11 @@ related: [MTopAppBar, MAppBarWithSearch, MBottomAppBar, MToolbar, MIconButton]
 keywords: [app bar, header bar, simple header, title bar, slot bar, generic bar, top bar]
 sources:
   - "pkg:src/components/MAppBar.vue:1-58"
-  - "pkg:src/components/MIconButton.vue:17-33"
-  - "pkg:src/components/MTopAppBar.vue:234"
+  - "pkg:src/components/MIconButton.vue:24-40"
+  - "pkg:src/components/MTopAppBar.vue:480"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:1054"
-  - "docs@5c4de07:src/pages/components/navigation/MAppBar.vue"
+  - "lib@cdd6293:CHANGELOG.md:1686"
+  - "docs@e5c48b9:src/pages/components/navigation/MAppBar.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -53,7 +53,7 @@ has no scroll behaviour, no title typography and no navigation button of its own
 
 - Purely presentational: no state, no events, no two-way binding, no scroll handling (inferred from source: pkg:src/components/MAppBar.vue:10-58).
 - The default slot content is not styled as a title: put your own `text-title-large` element in it (the demo does the
-  same: docs@5c4de07:src/pages/components/navigation/MAppBar.vue).
+  same: docs@e5c48b9:src/pages/components/navigation/MAppBar.vue).
 - `class`, `style` and other attributes fall through to the root `<div>` (single root; inferred from source: pkg:src/components/MAppBar.vue:30).
 
 ## Styling
@@ -61,13 +61,13 @@ has no scroll behaviour, no title typography and no navigation button of its own
 - Colours, height and shadow come only from the props above; the bar is `w-full`. To change them from outside use a
   class on the component (it lands on the root) rather than copying the markup.
 - With a coloured bar the icon buttons in the slots keep their own colour (the default `MIconButton` tone is
-  `on-surface-variant`, source: lib@9f843a3:CHANGELOG.md:1054): set `MIconButton.contentColor` (an M3 role such as `on-primary`, or any CSS
-  colour) on the button (source: pkg:src/components/MIconButton.vue:29-32; pkg:src/components/MIconButton.vue:78-82).
+  `on-surface-variant`, source: lib@cdd6293:CHANGELOG.md:1686): set `MIconButton.contentColor` (an M3 role such as `on-primary`, or any CSS
+  colour) on the button (source: pkg:src/components/MIconButton.vue:36-39; pkg:src/components/MIconButton.vue:113-117).
 
 ## Accessibility
 
 - No landmark and no heading: wrap it in `<header>` yourself when it is the page banner, and give icon-only buttons a
-  `label` (it is optional in `MIconButton` but is the button's only accessible name, source: pkg:src/components/MIconButton.vue:17-18; pkg:src/components/MIconButton.vue:256). The bar does not add any ARIA (searched the template: no `role` or `aria-` attribute).
+  `label` (it is optional in `MIconButton` but is the button's only accessible name, source: pkg:src/components/MIconButton.vue:24-25; pkg:src/components/MIconButton.vue:329). The bar does not add any ARIA (searched the template: no `role` or `aria-` attribute).
 - Contrast: `primary`, `secondary` and `tertiary` pair the role with `on-<role>` text, which the theme guarantees; any
   text you add in another colour is yours to check.
 
@@ -167,11 +167,11 @@ const open = defineModel<boolean>('open', { default: false })
   default 64px (inferred from source: pkg:src/components/MAppBar.vue:40).
 - Coloured variants do not recolour slot content; see Styling.
 - For a real top-of-screen bar that reacts to scrolling, switching to `MTopAppBar` later changes the root to `<header>`
-  and the title to an `<h1>`; re-check your CSS selectors (source: pkg:src/components/MTopAppBar.vue:234).
+  and the title to an `<h1>`; re-check your CSS selectors (source: pkg:src/components/MTopAppBar.vue:480).
 - The default slot box is `flex flex-1 items-center overflow-hidden` with no `truncate`: a long title is clipped without an ellipsis unless you put `truncate` on your own element (a flex child needs `min-w-0` too). The bar is not sticky or fixed: root is a plain `w-full` div, so add `sticky top-0 z-10` yourself; `dense` makes the inner row `h-12`, otherwise `h-16` (source: pkg:src/components/MAppBar.vue:30-50).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/navigation/MAppBar.vue
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/navigation/MAppBar.vue
 - Site: https://m3ui.dev/components/navigation/mappbar (Markdown: https://m3ui.dev/components/navigation/mappbar.md)
 - Not used by any of the 24 example apps (inferred from a search of `src/examples` at docs@5c4de07).

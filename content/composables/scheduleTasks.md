@@ -14,9 +14,9 @@ sources:
   - "pkg:src/components/MGantt.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:492"
-  - "docs@5c4de07:src/pages/components/gantt/MGantt.vue"
-  - "docs@5c4de07:src/examples/roadmap/useProject.ts"
+  - "lib@cdd6293:CHANGELOG.md:1124"
+  - "docs@e5c48b9:src/pages/components/gantt/MGantt.vue"
+  - "docs@e5c48b9:src/examples/roadmap/useProject.ts"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -27,8 +27,8 @@ Pure function that moves tasks so that every dependency holds, keeping each task
 
 ## Usage
 
-- Use it to plan outside the chart (server job, import clean-up, "recalculate" button) or to preview what `<MGantt schedule="auto">` would do; the chart calls the same function in push mode after a drag, resize, link or `updateTask` (source: pkg:src/components/MGantt.vue:569; pkg:src/components/MGantt.vue:589-592; pkg:src/components/MGantt.vue:839).
-- Inside a chart, `useGantt().schedule(options)` runs it once over the chart's tasks with the chart's `calendar` and records an undoable step; `options` override that calendar (source: pkg:src/components/MGantt.vue:612-614).
+- Use it to plan outside the chart (server job, import clean-up, "recalculate" button) or to preview what `<MGantt schedule="auto">` would do; the chart calls the same function in push mode after a drag, resize, link or `updateTask` (source: pkg:src/components/MGantt.vue:571; pkg:src/components/MGantt.vue:591-594; pkg:src/components/MGantt.vue:841).
+- Inside a chart, `useGantt().schedule(options)` runs it once over the chart's tasks with the chart's `calendar` and records an undoable step; `options` override that calendar (source: pkg:src/components/MGantt.vue:614-616).
 - Tasks are immutable input: changed tasks come back as new objects, untouched ones keep their identity, and the generic keeps your own task type (`T extends GanttTask`) (source: pkg:src/composables/ganttSchedule.ts:238; pkg:src/composables/ganttSchedule.ts:307-313).
 - It only fixes dates. There are no constraint dates, deadlines or resource levelling (inferred from source: pkg:src/composables/ganttSchedule.ts:238-315).
 
@@ -36,7 +36,7 @@ Pure function that moves tasks so that every dependency holds, keeping each task
 
 - No Vue, DOM or timers: safe on the server and outside components (source: pkg:src/composables/ganttSchedule.ts:1-4).
 - Dates are read and written in local time (`YYYY-MM-DD` as local midnight), so the result depends on the runtime's time zone for datetimes (source: pkg:src/composables/_ganttTime.ts:17-31; pkg:src/composables/_ganttTime.ts:35-42).
-- Not auto-imported in Nuxt (the module only imports `use*` names); import it from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:68-71).
+- Not auto-imported in Nuxt (the module only imports `use*` names); import it from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:81-84).
 
 ## Behavior
 
@@ -187,9 +187,9 @@ const planned = computed(() => scheduleTasks(props.tasks, { calendar: calendar.v
 - `'asap'` pulls back every task that has a predecessor, including ones you placed later on purpose; use `'push'` to keep them (source: pkg:src/composables/ganttSchedule.ts:292).
 - With a calendar, a date-only task that covers no working days (for example a Saturday-Sunday task) is moved to the next working day and treated as zero-length by the tasks after it, but the returned strings read as a one-day task (`start` equal to `end`, because an inclusive date-only end cannot express zero days) (checked by running; source: pkg:src/composables/ganttSchedule.ts:297-299; pkg:src/composables/ganttSchedule.ts:101-105).
 - A date-only task's `end` is the last day, inclusive, so "ends on 6 March" followed by an `FS` successor starts on the 7th (source: pkg:src/composables/ganttSchedule.ts:20-21; pkg:src/composables/ganttSchedule.ts:87-95).
-- In the chart, only `updateTask`, `link`, drags and keyboard moves (Alt + arrows) re-run it under `schedule="auto"`; `addTasks` and `removeTasks` commit as they are, so run `schedule()` yourself after adding tasks that have dependencies (source: pkg:src/components/MGantt.vue:569; pkg:src/components/MGantt.vue:577-587; pkg:src/components/MGantt.vue:589-592; pkg:src/components/MGantt.vue:839; pkg:src/components/MGantt.vue:1153).
+- In the chart, only `updateTask`, `link`, drags and keyboard moves (Alt + arrows) re-run it under `schedule="auto"`; `addTasks` and `removeTasks` commit as they are, so run `schedule()` yourself after adding tasks that have dependencies (source: pkg:src/components/MGantt.vue:571; pkg:src/components/MGantt.vue:579-589; pkg:src/components/MGantt.vue:591-594; pkg:src/components/MGantt.vue:841; pkg:src/components/MGantt.vue:1155).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list and the auto scheduling demo).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list and the auto scheduling demo).
 - Example apps that use it: `roadmap` (https://m3ui.dev/examples/roadmap).

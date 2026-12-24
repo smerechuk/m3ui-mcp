@@ -9,13 +9,13 @@ related: [itemSvg, sortByLayer, unionBox, itemBox, svgToPng, MDrawCanvas, useDra
 keywords: [export svg, drawing to svg, svg document, thumbnail, page export, background, padding, hidden layers, serialize drawing, save drawing, download, print]
 sources:
   - "pkg:src/composables/drawGeometry.ts:360-388"
-  - "pkg:src/components/MDrawCanvas.vue:621-634"
+  - "pkg:src/components/MDrawCanvas.vue:619-632"
   - "pkg:src/__tests__/drawGeometry.test.ts:50-57"
-  - "lib@9f843a3:CHANGELOG.md:495"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "docs@5c4de07:src/examples/sketchbook/SketchbookExample.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "lib@cdd6293:CHANGELOG.md:1127"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "docs@e5c48b9:src/examples/sketchbook/SketchbookExample.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -26,8 +26,8 @@ Turns a drawing (`DrawItem[]`) into a standalone SVG document, optionally one pa
 ## Usage
 
 - Signature: `toDrawSvg(items, opts: DrawSvgOptions = {}): string`. Options: `box`, `padding` (16), `background`, `page`, `hiddenLayers`, `layers`, `fontFamily` (source: pkg:src/composables/drawGeometry.ts:360-373; pkg:src/composables/drawGeometry.ts:383).
-- On a canvas screen prefer `exportSvg()` from `useDrawing()` or the template ref: it fills these options from the canvas (paper colour, hidden layers, layer order, page size, computed font) (source: pkg:src/components/MDrawCanvas.vue:621-634).
-- Use `toDrawSvg` directly for thumbnails in a list, for server-side export of saved JSON, and for tests. The sketchbook example uses it for document thumbnails (source: docs@5c4de07:src/examples/sketchbook/SketchbookExample.vue:7).
+- On a canvas screen prefer `exportSvg()` from `useDrawing()` or the template ref: it fills these options from the canvas (paper colour, hidden layers, layer order, page size, computed font) (source: pkg:src/components/MDrawCanvas.vue:619-632).
+- Use `toDrawSvg` directly for thumbnails in a list, for server-side export of saved JSON, and for tests. The sketchbook example uses it for document thumbnails (source: docs@e5c48b9:src/examples/sketchbook/SketchbookExample.vue:7).
 - For a PNG pass the result to `svgToPng`.
 - Option details:
   - `box`: the exact area to export, used **as is** (no padding added); default is the union of the items' boxes plus `padding`.
@@ -42,7 +42,7 @@ A string `<svg xmlns=... viewBox="x y w h" width=... height=...>...</svg>`. `wid
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM, deterministic: safe on the server, in API routes and in tests. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM, deterministic: safe on the server, in API routes and in tests. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -159,4 +159,4 @@ const svg = computed(() => toDrawSvg(JSON.parse(props.json) as DrawItem[], { pad
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas ; the `sketchbook` example uses it for thumbnails (https://m3ui.dev/examples/sketchbook). Added in 1.3.0 (source: lib@9f843a3:CHANGELOG.md:497).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas ; the `sketchbook` example uses it for thumbnails (https://m3ui.dev/examples/sketchbook). Added in 1.3.0 (source: lib@cdd6293:CHANGELOG.md:1129).

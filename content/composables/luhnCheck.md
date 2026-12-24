@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/MCreditCardInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/inputs/MCreditCardInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -34,7 +34,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous; safe on the server and in the browser. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:205; nuxt:dist/module.mjs:67-71).
+Pure and synchronous; safe on the server and in the browser. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:323; nuxt:dist/module.mjs:80-84).
 
 ## Behavior
 
@@ -100,8 +100,8 @@ const valid = computed(() => /^\d{15}$/.test(props.code) && luhnCheck(props.code
 - `true` does not mean a real card or the right length: `luhnCheck('0')` is `true`. Combine it with the network's lengths (`isValidCardNumber`) (inferred from source: pkg:src/composables/cardBrand.ts:56-71).
 - UnionPay and Naranja numbers do not follow Luhn in the library's table (`luhn: false`): a failed `luhnCheck` is not an error for them (source: pkg:src/composables/cardBrand.ts:31; pkg:src/composables/cardBrand.ts:39).
 - Passing a number with letters silently drops them (`'4242a4242'` is treated as `42424242`) (source: pkg:src/composables/cardBrand.ts:56-57).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:80-84).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@9f843a3:CHANGELOG.md:320).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@cdd6293:CHANGELOG.md:952).

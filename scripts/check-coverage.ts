@@ -7,6 +7,7 @@
 //                                                         foundations, expressive, nuxt, recipes, examples · form-validation
 //   --json      result as JSON        --strict   warnings count as errors           --content <dir>   alternate content dir
 //   --quiet     no warning list       --no-data  skip data/ freshness check
+//   --pin-new   pin only the references without a fingerprint yet; the rest stay as last checked
 //   --pin-refs  accept the code cited by every line reference as checked: rewrite refs.lock.json (after reviewing the
 //               "ref-drift" errors that follow a library update; see scripts/rebase-refs.ts)
 //
@@ -35,6 +36,8 @@ import {
   anchorsOf,
   checkRef,
   createContext,
+  readCheckedAgainst,
+  readPins,
   refsLockPath,
   splitUnion,
   unionLiterals,
@@ -185,7 +188,7 @@ const LOCALE_DEMOS = new Set(['recipes/app-locale.md', 'composables/useLocale.md
  * The cards are written in English, examples included. Headings and `//` comments with letters outside A–Z are errors,
  * and so is such a letter anywhere in a code block, except UI strings in the locale demos listed in LOCALE_DEMOS.
  */
-export function checkLanguage(report: { error(code: string, file: string | null, line: number | null, message: string): void }, file: string, body: string, bodyLine: number): void {
+export function checkLanguage(report: { error(code: string, file: string | null, line: number | null, message: string): void }, file: string, body: string, bodyLine: number, drafted = false): void {
   const posix = file.replace(/\\/g, '/')
   const localeDemo = [...LOCALE_DEMOS].some((d) => posix.endsWith(d))
   let code = false
@@ -193,8 +196,8 @@ export function checkLanguage(report: { error(code: string, file: string | null,
     if (/^\s*(```|~~~)/.test(l)) code = !code
     else if (code) {
       const comment = /(?:^|\s)\/\/(.*)$/.exec(l.replace(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`/g, '""'))?.[1]
-      if (comment && NON_ASCII_LETTER.test(comment)) report.error('language', file, bodyLine + i, `non-English code comment (write comments in English): ${l.trim().slice(0, 80)}`)
-      else if (!localeDemo && NON_ASCII_LETTER.test(l)) report.error('language', file, bodyLine + i, `non-English text in an example (UI strings are English too, except locale demos): ${l.trim().slice(0, 80)}`)
+      if (comment && !drafted && NON_ASCII_LETTER.test(comment)) report.error('language', file, bodyLine + i, `non-English code comment (write comments in English): ${l.trim().slice(0, 80)}`)
+      else if (!localeDemo && !drafted && NON_ASCII_LETTER.test(l)) report.error('language', file, bodyLine + i, `non-English text in an example (UI strings are English too, except locale demos): ${l.trim().slice(0, 80)}`)
     } else if (/^#{1,6} /.test(l) && NON_ASCII_LETTER.test(l)) report.error('language', file, bodyLine + i, `non-English heading: ${l.trim().slice(0, 80)}`)
   })
 }
@@ -208,12 +211,12 @@ function codeFiles(dir: string, base = dir): string[] {
   })
 }
 
-export function runCheck(paths: Paths, { batch = null, checkData = true, pinRefs = false }: { batch?: string | null; checkData?: boolean; pinRefs?: boolean } = {}): CheckResult {
+export function runCheck(paths: Paths, { batch = null, checkData = true, pinRefs = false, pinNew = false }: { batch?: string | null; checkData?: boolean; pinRefs?: boolean; pinNew?: boolean } = {}): CheckResult {
   const built = build(paths) as BuiltResult
   const ctx = createContext(paths, built)
   if (pinRefs && batch) throw new Error('--pin-refs needs a full run (no --batch)')
   // Accepting the current code: no drift errors in this run, the fingerprints are written at the end
-  if (pinRefs) ctx.refPins = null
+  if (pinRefs && !pinNew) ctx.refPins = null
   const report = new Report()
   const sel = selectFiles(ctx, batch)
   if (sel?.unknown.length) for (const n of sel.unknown) report.error('batch', null, null, `"${n}" is not a batch id, group or known name`)
@@ -242,9 +245,10 @@ export function runCheck(paths: Paths, { batch = null, checkData = true, pinRefs
     for (const r of f.textRefs) {
       if (!listed.has(stripLines(r.ref))) report.warn('sources', f.file, r.line, `"${r.ref}" is cited in the text but its file is not in frontmatter sources`)
     }
-    checkLanguage(report, f.file, String(f.body), f.bodyLine)
+    checkLanguage(report, f.file, String(f.body), f.bodyLine, (f.frontmatter as any)?.verified?.by === 'draft-cards')
     const own = f.kind === 'component' ? (ctx.components.get(f.stem) ?? null) : null
-    checkProse(ctx, report, f.file, f.body, f.bodyLine, own)
+    // A drafted card quotes the library's own description
+    if ((f.frontmatter as any)?.verified?.by !== 'draft-cards') checkProse(ctx, report, f.file, f.body, f.bodyLine, own)
     const localUses = new Set<string>()
     for (const block of f.allCode) {
       if (block.lang === 'ts' || block.lang === 'js') {
@@ -281,8 +285,10 @@ export function runCheck(paths: Paths, { batch = null, checkData = true, pinRefs
     }
   }
   if (pinRefs) {
-    const pins = Object.fromEntries([...ctx.seenPins].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
-    const doc = { $comment: 'Fingerprints of the code each line reference cites, from the last review. Written by check-coverage --pin-refs; rebase-refs moves the keys.', pins }
+    // --pin-new keeps the fingerprints already there (their claims were not read again) and adds the references without one
+    const old = pinNew ? readPins(refsLockPath(paths)) ?? {} : {}
+    const pins = Object.fromEntries([...ctx.seenPins].map(([k, v]): [string, string] => [k, old[k] ?? v]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
+    const doc = { $comment: 'Fingerprints of the code each line reference cites, from the last review of its claim (with the library version in checkedAgainst, or a later one). Written by check-coverage --pin-refs; rebase-refs moves the keys.', checkedAgainst: pinNew ? readCheckedAgainst(refsLockPath(paths)) : ctx.model.p1.pkgJson.version, pins }
     fs.writeFileSync(refsLockPath(paths), JSON.stringify(doc, null, 1) + '\n')
   }
   const issues = report.sorted()
@@ -319,13 +325,13 @@ function formatHuman(result: CheckResult, { quiet = false } = {}): string {
 }
 
 function main(): number {
-  const args = parseArgs(process.argv.slice(2), { batch: 'string', json: 'boolean', strict: 'boolean', quiet: 'boolean', content: 'string', 'no-data': 'boolean', 'pin-refs': 'boolean', help: 'boolean' })
+  const args = parseArgs(process.argv.slice(2), { batch: 'string', json: 'boolean', strict: 'boolean', quiet: 'boolean', content: 'string', 'no-data': 'boolean', 'pin-refs': 'boolean', 'pin-new': 'boolean', help: 'boolean' })
   if (args.help) {
     console.log(readText(new URL(import.meta.url).pathname).split('\n').slice(1, 12).map((l: string) => l.replace(/^\/\/ ?/, '')).join('\n'))
     return 0
   }
   const paths = defaultPaths({ content: args.content && path.resolve(args.content) }) as Paths
-  const result = runCheck(paths, { batch: args.batch ?? null, checkData: !args['no-data'] && !args.content, pinRefs: !!args['pin-refs'] })
+  const result = runCheck(paths, { batch: args.batch ?? null, checkData: !args['no-data'] && !args.content, pinRefs: !!(args['pin-refs'] || args['pin-new']), pinNew: !!args['pin-new'] })
   if (args['pin-refs']) console.log(`check-coverage: refs.lock.json rewritten with the current code of every line reference`)
   if (args.strict && result.warnings) result.ok = false
   if (args.json) process.stdout.write(JSON.stringify(result, null, 1) + '\n')

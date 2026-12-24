@@ -11,8 +11,8 @@ sources:
   - "pkg:src/composables/useDevice.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:src/composables/useWindowSizeClass.ts"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/composables/useDevice.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/composables/useDevice.vue"
   - "https://m3ui.dev/composables/usedevice.md"
   - "nuxt:dist/runtime/plugin.js"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
@@ -20,12 +20,12 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 
 ## Summary
 
-Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is below 768 px, backed by a single `resize` listener however many components call it. Since 1.11.0 it is right from the first render in the browser, and on the server it follows the viewport given to `createM3UI({ initialState })` (the Nuxt module's viewport cookie) (source: pkg:src/composables/useDevice.ts:5-48; lib@9f843a3:CHANGELOG.md:74).
+Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is below 768 px, backed by a single `resize` listener however many components call it. Since 1.11.0 it is right from the first render in the browser, and on the server it follows the viewport given to `createM3UI({ initialState })` (the Nuxt module's viewport cookie) (source: pkg:src/composables/useDevice.ts:5-48; lib@cdd6293:CHANGELOG.md:706).
 
 ## Usage
 
-- A quick "is this a phone-width window" flag. It is a width test, not device detection: a desktop browser in a narrow window is `isMobile` too (source: pkg:src/composables/useDevice.ts:11; docs@5c4de07:src/pages/composables/useDevice.vue:25-26).
-- The breakpoint is fixed at 768 px and cannot be configured (source: pkg:src/composables/useDevice.ts:5; docs@5c4de07:src/pages/composables/useDevice.vue:61-63).
+- A quick "is this a phone-width window" flag. It is a width test, not device detection: a desktop browser in a narrow window is `isMobile` too (source: pkg:src/composables/useDevice.ts:11; docs@e5c48b9:src/pages/composables/useDevice.vue:26-27).
+- The breakpoint is fixed at 768 px and cannot be configured (source: pkg:src/composables/useDevice.ts:5; docs@e5c48b9:src/pages/composables/useDevice.vue:71-73).
 - For layouts that follow Material 3 (compact below 600, medium below 840, ...), prefer `useWindowSizeClass()`: it has real M3 classes, a height axis, element-size mode and server rendering with a known viewport. `useDevice` has none of those and does not match M3's 600 px compact boundary (source: pkg:src/composables/useWindowSizeClass.ts:13-19; pkg:src/composables/useDevice.ts:5).
 
 ## Returns
@@ -36,7 +36,7 @@ Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is b
 
 - In the browser the ref is set from `window.innerWidth` when the module loads, so the first render already has the right value; the first active caller re-reads it in `onMounted` and one `resize` listener keeps it current (source: pkg:src/composables/useDevice.ts:7-12; pkg:src/composables/useDevice.ts:26-32).
 - Callers are counted: the listener is removed in `onUnmounted` of the last one. A caller that mounts afterwards attaches it again and reads the width afresh (source: pkg:src/composables/useDevice.ts:27-38).
-- On the server `isMobile` is `width < 768` of `initialState().viewport` when `createM3UI({ initialState: { viewport } })` gives one (the Nuxt module does it from its viewport cookie or client hints), else `false` (the desktop markup) (source: pkg:src/composables/useDevice.ts:15-24; pkg:src/composables/useDevice.ts:41; pkg:src/__tests__/ssr.test.ts:186-196; pkg:src/__tests__/ssr.test.ts:202-212).
+- On the server `isMobile` is `width < 768` of `initialState().viewport` when `createM3UI({ initialState: { viewport } })` gives one (the Nuxt module does it from its viewport cookie or client hints), else `false` (the desktop markup) (source: pkg:src/composables/useDevice.ts:15-24; pkg:src/composables/useDevice.ts:41; pkg:src/__tests__/ssr.test.ts:272-282; pkg:src/__tests__/ssr.test.ts:288-298).
 - During hydration it keeps the server's answer until the component is mounted, so the markup matches, then follows the window (source: pkg:src/composables/useDevice.ts:42-47).
 - Call it in `setup` (it registers `onMounted` and `onUnmounted`) (source: pkg:src/composables/useDevice.ts:26-39).
 
@@ -118,7 +118,7 @@ const { isMobile } = useM3Device()
 </template>
 ```
 
-No `ClientOnly` is needed: the module's viewport cookie (on by default) lets the server render the right branch, and hydration keeps it until mounted. Only the very first visit, before the cookie exists, renders the wide branch (source: pkg:src/composables/useDevice.ts:20-47; nuxt:dist/runtime/plugin.js:15-19).
+No `ClientOnly` is needed: the module's viewport cookie (on by default) lets the server render the right branch, and hydration keeps it until mounted. Only the very first visit, before the cookie exists, renders the wide branch (source: pkg:src/composables/useDevice.ts:20-47; nuxt:dist/runtime/plugin.js:17-21).
 
 ### Scenario: a hint only on narrow windows
 
@@ -147,4 +147,4 @@ Use it for non-structural touches like this; for the layout itself use `useWindo
 ## Demo
 
 - Docs: https://m3ui.dev/composables/usedevice.md
-- Source: docs@5c4de07:src/pages/composables/useDevice.vue
+- Source: docs@e5c48b9:src/pages/composables/useDevice.vue

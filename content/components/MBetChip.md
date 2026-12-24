@@ -13,17 +13,17 @@ sources:
   - "pkg:src/components/MBetChip.vue:1-121"
   - "pkg:src/composables/_gameMotion.ts:83-91"
   - "pkg:src/components/MRouletteTable.vue:212-219"
-  - "pkg:src/__tests__/games.test.ts:263-271"
+  - "pkg:src/__tests__/games.test.ts:264-272"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:40"
-  - "docs@5c4de07:src/pages/components/games/MBetChip.vue"
+  - "lib@cdd6293:CHANGELOG.md:672"
+  - "docs@e5c48b9:src/pages/components/games/MBetChip.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MBetChip` is a casino chip with its value, colored by denomination (1 white, 5 red, 25 green, 100 black, 500 purple, 1000 orange, 5000 gray-blue) or by `color`. `stack` draws a pile; `selected` lifts it with a primary ring, for a chip rack where the player picks the value to bet. Clickable chips are buttons (source: pkg:src/components/MBetChip.vue:2-8; lib@9f843a3:CHANGELOG.md:40). `MRouletteTable` uses it for the chips on the layout (source: pkg:src/components/MRouletteTable.vue:212-219). Not an M3 component, and not the M3 chip: for filters and tags use `MChip`.
+`MBetChip` is a casino chip with its value, colored by denomination (1 white, 5 red, 25 green, 100 black, 500 purple, 1000 orange, 5000 gray-blue) or by `color`. `stack` draws a pile; `selected` lifts it with a primary ring, for a chip rack where the player picks the value to bet. Clickable chips are buttons (source: pkg:src/components/MBetChip.vue:2-8; lib@cdd6293:CHANGELOG.md:672). `MRouletteTable` uses it for the chips on the layout (source: pkg:src/components/MRouletteTable.vue:212-219). Not an M3 component, and not the M3 chip: for filters and tags use `MChip`.
 
 ## Usage
 
@@ -128,4 +128,4 @@ import { MBetChip } from '@m3ui-vue/m3ui-vue'
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/games/MBetChip.vue and https://m3ui.dev/components/games/mbetchip ; the `casino` example uses it for its chip rack.
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/games/MBetChip.vue and https://m3ui.dev/components/games/mbetchip ; the `casino` example uses it for its chip rack.

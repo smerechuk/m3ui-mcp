@@ -1,6 +1,6 @@
 {
   "name": "m3ui-mcp",
-  "version": "0.5.3",
+  "version": "0.6.0",
   "private": false,
   "description": "Local stdio MCP server with a curated, verified knowledge base for @m3ui-vue/m3ui-vue (Vue 3), @m3ui-vue/nuxt, and Material Design 3 / M3 Expressive",
   "license": "MIT",
@@ -60,8 +60,8 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@m3ui-vue/m3ui-vue": "^1.13.1",
-    "@m3ui-vue/nuxt": "^0.8.2",
+    "@m3ui-vue/m3ui-vue": "^2.4.0",
+    "@m3ui-vue/nuxt": "^0.11.0",
     "@types/node": "24.19.4",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "10.16.0",

@@ -14,14 +14,14 @@ sources:
   - "pkg:src/__tests__/MEmojiSelector.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ---
 
 ## Summary
 
-`allEmojis` is one flat array with every emoji of `emojiCategories`, in category order. It is the default pool of `randomEmoji` and of `MEmojiButton` (source: pkg:src/data/emojis.ts:41-46; pkg:src/components/MEmojiButton.vue:36-40).
+`allEmojis` is one flat array with every emoji of `emojiCategories`, in category order. It is the default pool of `randomEmoji` and of `MEmojiButton` (source: pkg:src/data/emojis.ts:41-46; pkg:src/components/MEmojiButton.vue:38-42).
 
 ## Usage
 
@@ -35,7 +35,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 
 ## Lifecycle and SSR
 
-Static, built once at import time; identical on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:337; nuxt:dist/module.mjs:67-71).
+Static, built once at import time; identical on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:533; nuxt:dist/module.mjs:80-84).
 
 ## Behavior
 
@@ -103,8 +103,8 @@ const emoji = computed(() => {
 - A big array: do not render all of it at once in a plain list (inferred from source: pkg:src/data/emojis.ts:41).
 - Modifier-toned forms are missing: `allEmojis.includes('👍🏽')` is `false`; use `toneableEmojis` and `withSkinTone` (source: pkg:src/data/emojis.ts:26-39).
 - The array is created at import: tree-shaking cannot drop the emoji data if you import it, and it is a substantial part of a bundle that uses it (inferred from source: pkg:src/data/emojis.ts:12-24).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:80-84).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MEmojiSelector.vue (the component the data belongs to).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MEmojiSelector.vue (the component the data belongs to).

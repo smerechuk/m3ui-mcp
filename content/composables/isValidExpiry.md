@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/MCreditCardInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/inputs/MCreditCardInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -34,14 +34,14 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous apart from reading `new Date()` when `now` is omitted, so on the server and in the browser it uses the local time zone of where it runs; during SSR that can differ from the user's, which matters only in the first and last hours of a month (inferred from source: pkg:src/composables/cardBrand.ts:94; pkg:src/composables/cardBrand.ts:100-101). Not auto-imported in Nuxt (source: pkg:src/index.ts:205; nuxt:dist/module.mjs:67-71).
+Pure and synchronous apart from reading `new Date()` when `now` is omitted, so on the server and in the browser it uses the local time zone of where it runs; during SSR that can differ from the user's, which matters only in the first and last hours of a month (inferred from source: pkg:src/composables/cardBrand.ts:94; pkg:src/composables/cardBrand.ts:100-101). Not auto-imported in Nuxt (source: pkg:src/index.ts:323; nuxt:dist/module.mjs:80-84).
 
 ## Behavior
 
 - With "now" 17 Nov 2026: `'11/26'` is valid (current month), `'10/26'` is not, `'13/27'` is not (month 13), `'1/27'` is not (source: pkg:src/__tests__/MCreditCardInput.test.ts:33-39).
 - A year more than 20 years ahead is rejected as a typo (source: pkg:src/composables/cardBrand.ts:102).
 - Years are always 2000-based; `'12/99'` is read as 2099 and rejected as too far ahead (source: pkg:src/composables/cardBrand.ts:98; pkg:src/composables/cardBrand.ts:102).
-- `MCreditCardInput` also uses it to move focus to the security code once the expiry is 5 characters and valid (only while its `autoAdvance` prop is on) (source: pkg:src/components/MCreditCardInput.vue:160).
+- `MCreditCardInput` also uses it to move focus to the security code once the expiry is 5 characters and valid (only while its `autoAdvance` prop is on) (source: pkg:src/components/MCreditCardInput.vue:162).
 
 ## Examples
 
@@ -109,8 +109,8 @@ export function expiryError(expiry: string, now: Date = new Date()): string | nu
 - Only the strict `MM/YY` shape passes; reformat first (source: pkg:src/composables/cardBrand.ts:95).
 - `now` is compared by calendar month; the day is ignored, so on the last day of a month an expiring card is still valid, and on the first day of the next month it is not (source: pkg:src/composables/cardBrand.ts:99-103).
 - Two-digit years assume the 2000s; the helper is not meant for dates after 2099 (source: pkg:src/composables/cardBrand.ts:98).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:80-84).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@9f843a3:CHANGELOG.md:320).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@cdd6293:CHANGELOG.md:952).

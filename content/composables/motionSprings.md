@@ -10,12 +10,12 @@ related: [useSpring, useScrollReveal, useContainerTransform, MShape]
 keywords: [motion tokens, spring, springs, easing, duration, cubic-bezier, emphasized, spatial, effects, tween]
 sources:
   - "pkg:src/composables/motion.ts"
-  - "pkg:src/styles/theme.css:101-156"
+  - "pkg:src/styles/theme.css:108-163"
   - "pkg:src/__tests__/motion.test.ts"
   - "pkg:src/index.ts"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/MotionPage.vue"
-  - "docs@5c4de07:src/pages/composables/useSpring.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/MotionPage.vue"
+  - "docs@e5c48b9:src/pages/composables/useSpring.vue"
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs"
   - "https://m3ui.dev/composables/usespring.md"
@@ -26,12 +26,12 @@ verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-r
 
 ## Summary
 
-Material 3's motion tokens as JavaScript values: `motionSprings` (spring specs `{ dampingRatio, stiffness }` of the Standard and Expressive motion schemes), `motionEasings` (cubic-bezier control points), `motionDurations` (milliseconds) and `cubicBezier(x1, y1, x2, y2)` (a curve as a function of progress). The easings and durations also exist as CSS variables; the springs only make sense in JavaScript, with `useSpring` or your own loop (source: pkg:src/composables/motion.ts:1-4; pkg:src/composables/motion.ts:14-100; lib@9f843a3:CHANGELOG.md:730).
+Material 3's motion tokens as JavaScript values: `motionSprings` (spring specs `{ dampingRatio, stiffness }` of the Standard and Expressive motion schemes), `motionEasings` (cubic-bezier control points), `motionDurations` (milliseconds) and `cubicBezier(x1, y1, x2, y2)` (a curve as a function of progress). The easings and durations also exist as CSS variables; the springs only make sense in JavaScript, with `useSpring` or your own loop (source: pkg:src/composables/motion.ts:1-4; pkg:src/composables/motion.ts:14-100; lib@cdd6293:CHANGELOG.md:1362).
 
 ## Usage
 
 - This file covers four exports: `motionSprings`, `motionEasings`, `motionDurations`, `cubicBezier`. None is auto-imported in Nuxt (only `use*` composables are): import them from `@m3ui-vue/m3ui-vue`.
-- In templates and CSS prefer the CSS side: Tailwind utilities `ease-emphasized`, `ease-standard-decelerate`, … and `duration-(--duration-medium-2)` (or `var(--duration-medium-2)` in your own CSS) (source: pkg:src/styles/theme.css:106-156).
+- In templates and CSS prefer the CSS side: Tailwind utilities `ease-emphasized`, `ease-standard-decelerate`, … and `duration-(--duration-medium-2)` (or `var(--duration-medium-2)` in your own CSS) (source: pkg:src/styles/theme.css:113-163).
 - In JavaScript: pick a spring for `useSpring` or for your own physics, or run a time-based tween with `cubicBezier` and a duration.
 - M3's rule: spatial springs move things (position, size, shape) and may overshoot; effects springs change colour and opacity and never overshoot; Standard is calm and the default, Expressive bounces for lively moments (https://m3.material.io/styles/motion/overview/how-it-works; source: pkg:src/composables/motion.ts:9-13).
 
@@ -60,11 +60,11 @@ Material 3's motion tokens as JavaScript values: `motionSprings` (spring specs `
 
 ## Behavior
 
-- CSS variables mirror the JS values: `--ease-emphasized` … `--ease-legacy-accelerate` and `--duration-short-1` … `--duration-extra-long-4`; the library's tests check that both sides agree. `linear` has no `--ease-*` variable (Tailwind's own `ease-linear` exists) (source: pkg:src/styles/theme.css:132-156; pkg:src/__tests__/motion.test.ts:25-36).
+- CSS variables mirror the JS values: `--ease-emphasized` … `--ease-legacy-accelerate` and `--duration-short-1` … `--duration-extra-long-4`; the library's tests check that both sides agree. `linear` has no `--ease-*` variable (Tailwind's own `ease-linear` exists) (source: pkg:src/styles/theme.css:139-163; pkg:src/__tests__/motion.test.ts:25-36).
 - `emphasized` is front-loaded: at the middle of the duration the output is already above 0.85 (source: pkg:src/__tests__/motion.test.ts:8-17).
 - `cubicBezier` solves `x(u) = t` with up to 8 Newton steps and returns `y(u)`; it assumes `x1` and `x2` between 0 and 1, as the M3 curves do (inferred from source: pkg:src/composables/motion.ts:90-98).
 - Effects springs are identical in both schemes; only the spatial ones change (source: pkg:src/composables/motion.ts:19-21; pkg:src/composables/motion.ts:27-29).
-- Library components take their springs from the app's motion scheme since 1.11.0: `createM3UI({ motionScheme: 'expressive' })` switches them all, Standard is the default (the internal shorthands `FAST_SPATIAL`, `DEFAULT_SPATIAL` and the effects ones are read when each animation starts). The odd exception such as `MToolbar` always uses `motionSprings.expressive.fastSpatial` (source: pkg:src/__tests__/motion.test.ts:19-23; pkg:src/components/MToolbar.vue:129; pkg:src/composables/motion.ts:39-46) (inferred from source: pkg:src/composables/_useSpring.ts:10-17).
+- Library components take their springs from the app's motion scheme since 1.11.0: `createM3UI({ motionScheme: 'expressive' })` switches them all, Standard is the default (the internal shorthands `FAST_SPATIAL`, `DEFAULT_SPATIAL` and the effects ones are read when each animation starts). The odd exception such as `MToolbar` always uses `motionSprings.expressive.fastSpatial` (source: pkg:src/__tests__/motion.test.ts:19-23; pkg:src/components/MToolbar.vue:192; pkg:src/composables/motion.ts:39-46) (inferred from source: pkg:src/composables/_useSpring.ts:10-17).
 
 ## Examples
 
@@ -192,4 +192,4 @@ export const appMotion = {
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/MotionPage.vue and .../src/pages/composables/useSpring.vue ; site: https://m3ui.dev/composables/usespring. Introduced in 1.0.0 (source: lib@9f843a3:CHANGELOG.md:730).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/MotionPage.vue and .../src/pages/composables/useSpring.vue ; site: https://m3ui.dev/composables/usespring. Introduced in 1.0.0 (source: lib@cdd6293:CHANGELOG.md:1362).

@@ -10,12 +10,12 @@ nuxt: { autoImport: true, name: MPdfSigner }
 related: [MPdfViewer, MSignaturePad]
 keywords: [pdf, sign, signature, esign, e-signature, fill pdf, pdf fields, digital signature, signing flow, pdf signer]
 sources:
-  - "lib@9f843a3:CHANGELOG.md:17"
+  - "lib@cdd6293:CHANGELOG.md:649"
   - "pkg:dist/api.json"
   - "pkg:src/components/MPdfSigner.vue:1-433"
   - "pkg:src/composables/pdfSign.ts:1-141"
   - "pkg:src/pdf-sign.ts:1-5"
-  - "nuxt:dist/module.mjs:1-130"
+  - "nuxt:dist/module.mjs:1-164"
 verified:
   by: "update-1.13.0"
   at: "2026-12-05"
@@ -52,7 +52,7 @@ Exposed: `save(options?)` → `Promise<Uint8Array>` — the signed PDF; `next()`
 
 ## SSR / Nuxt
 
-- No `<ClientOnly>` required for correctness: pdf.js loads lazily through `MPdfViewer` (nothing on the server), the signature pad and canvas work happen in event handlers, and `pdf-lib` is a dynamic `import()` inside `signPdf`, so it is fetched only when `save()` is called. A missing `pdf-lib` therefore surfaces only at save time; in Nuxt the `/pdf-sign` components are registered only when `pdf-lib` resolves, while `pdfjs-dist` is not checked (source: pkg:src/composables/pdfSign.ts:105-108; pkg:src/components/MPdfSigner.vue:310-317; nuxt:dist/module.mjs:16-17; nuxt:dist/module.mjs:53-58).
+- No `<ClientOnly>` required for correctness: pdf.js loads lazily through `MPdfViewer` (nothing on the server), the signature pad and canvas work happen in event handlers, and `pdf-lib` is a dynamic `import()` inside `signPdf`, so it is fetched only when `save()` is called. A missing `pdf-lib` therefore surfaces only at save time; in Nuxt the `/pdf-sign` components are registered only when `pdf-lib` resolves, while `pdfjs-dist` is not checked (source: pkg:src/composables/pdfSign.ts:105-108; pkg:src/components/MPdfSigner.vue:310-317; nuxt:dist/module.mjs:17-18; nuxt:dist/module.mjs:66-71).
 - Set the pdf.js worker once with `setPdfWorker()` from `@m3ui-vue/m3ui-vue/pdf` in a client plugin, or pass `worker-src` (forwarded to the inner viewer); Nuxt's `mapWorker` option does not cover pdf.js (source: pkg:src/components/MPdfSigner.vue:48-49; pkg:src/components/MPdfSigner.vue:313).
 
 ## Examples
@@ -139,8 +139,8 @@ function onComplete() {
 - In `mode="prepare"`, the sender places fields; store `fields` and load them for each signer later with `mode="sign"`.
 - The `/pdf-sign` entry exports `MPdfSigner`, `signPdf`, `shownToUser` and `fieldMissing`. `fieldMissing(field)` takes ONE `PdfSignField` and is true when that field is required (by default `signature` and `initials` are) and has no `value`; `shownToUser(rect, box, rotate)` is a geometry helper (maps a fraction rect into the rotated page box), not a per-signer filter. There is no `isComplete` export: read the exposed `complete` boolean (source: pkg:src/composables/pdfSign.ts:26; pkg:src/composables/pdfSign.ts:35; pkg:src/pdf-sign.ts:1-3; pkg:src/components/MPdfSigner.vue:282-291).
 - **Field coordinates are fractions of the page**: `x`, `y`, `width` and `height` are 0-1 fractions, so fields stay aligned when the view is zoomed or rotated; fields of another `signer` are shown dimmed (`opacity-40`) and are not activatable (source: pkg:src/components/MPdfSigner.vue:36-41; pkg:src/components/MPdfSigner.vue:325-331).
-- Date fields are filled with today's date formatted for the app's locale (`locale.lang`) with `dateFormat` (parts and style); before 1.13.1 the browser's language was used. A date field that already has a `value` is not refilled, so set it yourself for another format (source: pkg:src/components/MPdfSigner.vue:102-104; pkg:src/components/MPdfSigner.vue:108; lib@9f843a3:CHANGELOG.md:17).
+- Date fields are filled with today's date formatted for the app's locale (`locale.lang`) with `dateFormat` (parts and style); before 1.13.1 the browser's language was used. A date field that already has a `value` is not refilled, so set it yourself for another format (source: pkg:src/components/MPdfSigner.vue:102-104; pkg:src/components/MPdfSigner.vue:108; lib@cdd6293:CHANGELOG.md:649).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/pdf/MPdfSigner.vue and https://m3ui.dev/components/pdf/mpdfsigner
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/pdf/MPdfSigner.vue and https://m3ui.dev/components/pdf/mpdfsigner

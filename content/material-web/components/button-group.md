@@ -17,7 +17,7 @@ sources:
   - "material-web@875a8b6:labs/README.md:3-6"
   - "https://m3.material.io/components/button-groups"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MButtonGroup.vue:200-240"
+  - "pkg:src/components/MButtonGroup.vue:477-582"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -49,7 +49,7 @@ material-web@875a8b6:labs/README.md:3-6).
 - `MButtonGroup`: `v-model`, `options` (`ButtonGroupOption[]`), `variant` (`standard` | `connected`), `size` (`xs`, `sm`
   default, `md`, `lg`, `xl`), `multiSelect`, `selectionRequired`, `color` (`primary` | `secondary` | `tertiary`),
   `rippleColor` (source: pkg:dist/api.json).
-- Root `role="group"`; each option is a button with `aria-pressed` (source: pkg:src/components/MButtonGroup.vue:218-232).
+- Root `role="group"`; each option is a button with `aria-pressed` (source: pkg:src/components/MButtonGroup.vue:502-521).
 - `MSegmentedButton` is the classic outlined version; `MSplitButton` joins a main action with a menu toggle.
 
 ## Differences

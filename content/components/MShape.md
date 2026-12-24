@@ -10,22 +10,22 @@ nuxt: { autoImport: true, name: MShape }
 related: [shapeNames, MAspectRatio, MAvatar, MIcon, MLoadingIndicator, useConfetti, vSparkle, useSpring]
 keywords: [shape, expressive shape, shape morph, clip path, cookie shape, flower, heart, burst, avatar shape, decorative shape]
 sources:
-  - "pkg:src/components/MShape.vue:1-127"
-  - "pkg:src/__tests__/MShape.test.ts:5-56"
-  - "pkg:src/index.ts:268-269"
+  - "pkg:src/components/MShape.vue:1-131"
+  - "pkg:src/__tests__/MShape.test.ts:5-83"
+  - "pkg:src/index.ts:426-427"
   - "pkg:dist/api.json"
-  - "pkg:package.json:292-294"
-  - "lib@9f843a3:CHANGELOG.md:991"
-  - "lib@9f843a3:CHANGELOG.md:638-639"
-  - "docs@5c4de07:src/pages/components/layout/MShape.vue"
-  - "docs@5c4de07:src/examples/registry.ts"
+  - "pkg:package.json:340-342"
+  - "lib@cdd6293:CHANGELOG.md:1623"
+  - "lib@cdd6293:CHANGELOG.md:1270-1271"
+  - "docs@e5c48b9:src/pages/components/layout/MShape.vue"
+  - "docs@e5c48b9:src/examples/registry.ts"
   - "https://m3.material.io/styles/shape/shape-morph"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-Clips its content, or draws a solid filled shape when it has none, into one of Material 3's 35 named expressive shapes. Changing `shape` spring-morphs the outline instead of snapping (source: pkg:src/components/MShape.vue:6-10; lib@9f843a3:CHANGELOG.md:991).
+Clips its content, or draws a solid filled shape when it has none, into one of Material 3's 35 named expressive shapes. Changing `shape` spring-morphs the outline instead of snapping (source: pkg:src/components/MShape.vue:6-10; lib@cdd6293:CHANGELOG.md:1623).
 
 ## Usage
 
@@ -39,49 +39,49 @@ Clips its content, or draws a solid filled shape when it has none, into one of M
 
 - Ordinary rounded corners: corner-radius tokens (`rounded-*`) and the `shape` props of buttons and cards (see `foundations/shape`). A clip path is heavier and clips shadows and focus rings.
 - A circular avatar: `MAvatar`.
-- Clipping that must keep a hover shadow or an outline visible; the clip cuts everything outside the outline (inferred from source: pkg:src/components/MShape.vue:109).
+- Clipping that must keep a hover shadow or an outline visible; the clip cuts everything outside the outline (inferred from source: pkg:src/components/MShape.vue:113).
 - Dense task or operational screens: a decorative shape adds visual noise; reserve it for empty, onboarding, and result states.
 
 ## Anatomy and variants
 
-- Root: `span.m3-shape` with `position: relative; display: inline-block` defined in `@layer base`, so any class you pass (`absolute`, `block`, `inset-0`) wins (source: pkg:src/components/MShape.vue:99-100; pkg:src/components/MShape.vue:118-126; pkg:src/__tests__/MShape.test.ts:37-45).
-- It has no default size: size it with `class` or `style` (`class="h-16 w-16"`) (source: pkg:src/components/MShape.vue:17-19).
-- A hidden `<svg width="0" height="0" class="absolute">` holds a clip path in object-bounding-box units, so the clip scales with the rendered size; its id is `m3-shape-<useId()>`, unique per instance (source: pkg:src/components/MShape.vue:46-47; pkg:src/components/MShape.vue:101-107; pkg:src/__tests__/MShape.test.ts:30-35).
-- Two modes (source: pkg:src/components/MShape.vue:109-114; pkg:src/__tests__/MShape.test.ts:6-28):
+- Root: `span.m3-shape` with `position: relative; display: inline-block` defined in `@layer base`, so any class you pass (`absolute`, `block`, `inset-0`) wins (source: pkg:src/components/MShape.vue:103-104; pkg:src/components/MShape.vue:122-130; pkg:src/__tests__/MShape.test.ts:37-45).
+- It has no default size: size it with `class` or `style` (`class="h-16 w-16"`) (source: pkg:src/components/MShape.vue:19-21).
+- A hidden `<svg width="0" height="0" class="absolute">` holds a clip path in object-bounding-box units, so the clip scales with the rendered size; its id is `m3-shape-<useId()>`, unique per instance (source: pkg:src/components/MShape.vue:48-49; pkg:src/components/MShape.vue:105-111; pkg:src/__tests__/MShape.test.ts:30-35).
+- Two modes (source: pkg:src/components/MShape.vue:113-118; pkg:src/__tests__/MShape.test.ts:6-28):
   - Default slot given: a `div.h-full.w-full` with `clip-path: url(#id)` clips the slot content.
   - No slot: an `svg` with a `0 0 100 100` view box draws the shape filled with `fill` (default `currentColor`).
-- `shape` is required and is one of the 35 names: Circle, Square, Slanted, Arch, Fan, Arrow, SemiCircle, Oval, Pill, Triangle, Diamond, ClamShell, Pentagon, Gem, Sunny, VerySunny, Cookie4Sided, Cookie6Sided, Cookie7Sided, Cookie9Sided, Cookie12Sided, Ghostish, Clover4Leaf, Clover8Leaf, Burst, SoftBurst, Boom, SoftBoom, Flower, Puffy, PuffyDiamond, PixelCircle, PixelTriangle, Bun, Heart (source: pkg:dist/api.json). The same names are exported at run time as `shapeNames`, and the type as `ShapeName` (source: pkg:src/index.ts:268-269).
+- `shape` is required and is one of the 35 names: Circle, Square, Slanted, Arch, Fan, Arrow, SemiCircle, Oval, Pill, Triangle, Diamond, ClamShell, Pentagon, Gem, Sunny, VerySunny, Cookie4Sided, Cookie6Sided, Cookie7Sided, Cookie9Sided, Cookie12Sided, Ghostish, Clover4Leaf, Clover8Leaf, Burst, SoftBurst, Boom, SoftBoom, Flower, Puffy, PuffyDiamond, PixelCircle, PixelTriangle, Bun, Heart (source: pkg:dist/api.json). The same names are exported at run time as `shapeNames`, and the type as `ShapeName` (source: pkg:src/index.ts:426-427).
 
 ## Behavior
 
-- Morphing: when `shape` changes, an `AnimatedMorph` runs between the previously requested shape and the new one; the path is updated on every frame. With `animate=false` the new path is applied at once (source: pkg:src/components/MShape.vue:72-94).
-- Interrupted morph: a change during a running morph disposes it and starts a new one from the previously requested shape (`settledShape` is assigned the new target as soon as the morph starts, although the comment in the source calls it the last settled one), not from the outline currently on screen. A rapid sequence of changes therefore snaps the outline to the previous target before it morphs on (source: pkg:src/components/MShape.vue:72-94).
-- Spring: M3 Expressive's DefaultSpatial (damping ratio 0.8, stiffness 380), converted to the morph library's damping coefficient (about 31.2). `speed` multiplies stiffness by speed squared and damping by speed, which time-scales the spring without changing its character; `1` is the default (source: pkg:src/components/MShape.vue:58-70).
-- `speed` is read when a morph starts; changing it while a morph runs affects the next one (inferred from source: pkg:src/components/MShape.vue:68-70; pkg:src/components/MShape.vue:83-85).
-- The first `shape` is drawn without animation; there is no entry animation (source: pkg:src/components/MShape.vue:53; pkg:src/components/MShape.vue:73).
-- `prefers-reduced-motion` is not checked: set `animate` to `false` yourself for users who prefer reduced motion (inferred from source: pkg:src/components/MShape.vue:72-94).
-- Cleanup: the morph is disposed on a new change and on unmount (source: pkg:src/components/MShape.vue:74; pkg:src/components/MShape.vue:96).
-- Resolution: the path is built at size 100 and scaled down in the clip, so large shapes stay smooth, also while morphing (source: pkg:src/components/MShape.vue:48-52; lib@9f843a3:CHANGELOG.md:639; pkg:src/__tests__/MShape.test.ts:47-55).
+- Morphing: when `shape` changes, an `AnimatedMorph` runs between the previously requested shape and the new one; the path is updated on every frame. With `animate=false` the new path is applied at once (source: pkg:src/components/MShape.vue:75-98).
+- Interrupted morph: a change during a running morph disposes it and starts a new one from the previously requested shape (`settledShape` is assigned the new target as soon as the morph starts, although the comment in the source calls it the last settled one), not from the outline currently on screen. A rapid sequence of changes therefore snaps the outline to the previous target before it morphs on (source: pkg:src/components/MShape.vue:75-98).
+- Spring: M3 Expressive's DefaultSpatial (damping ratio 0.8, stiffness 380), converted to the morph library's damping coefficient (about 31.2). `speed` multiplies stiffness by speed squared and damping by speed, which time-scales the spring without changing its character; `1` is the default (source: pkg:src/components/MShape.vue:61-73).
+- `speed` is read when a morph starts; changing it while a morph runs affects the next one (inferred from source: pkg:src/components/MShape.vue:71-73; pkg:src/components/MShape.vue:87-89).
+- The first `shape` is drawn without animation; there is no entry animation (source: pkg:src/components/MShape.vue:55; pkg:src/components/MShape.vue:76).
+- `prefers-reduced-motion` is not checked: set `animate` to `false` yourself for users who prefer reduced motion (inferred from source: pkg:src/components/MShape.vue:75-98).
+- Cleanup: the morph is disposed on a new change and on unmount (source: pkg:src/components/MShape.vue:78; pkg:src/components/MShape.vue:100).
+- Resolution: the path is built at size 100 and scaled down in the clip, so large shapes stay smooth, also while morphing (source: pkg:src/components/MShape.vue:50-54; lib@cdd6293:CHANGELOG.md:1271; pkg:src/__tests__/MShape.test.ts:47-55).
 
 ## Styling
 
-- Solid shape colour: the `fill` prop (any SVG colour) or a `text-*` class, because the default is `currentColor`. A `bg-*` class on the component has no effect on the drawn shape: it would colour the box, not the outline (source: pkg:src/components/MShape.vue:24-29).
-- A solid shape with a token colour: `class="h-24 w-24 text-tertiary-container"` or `fill="var(--color-primary-container)"` (inferred from source: pkg:src/components/MShape.vue:24-29; pkg:src/components/MShape.vue:113).
+- Solid shape colour: the `fill` prop (any SVG colour) or a `text-*` class, because the default is `currentColor`. A `bg-*` class on the component has no effect on the drawn shape: it would colour the box, not the outline (source: pkg:src/components/MShape.vue:26-31).
+- A solid shape with a token colour: `class="h-24 w-24 text-tertiary-container"` or `fill="var(--color-primary-container)"` (inferred from source: pkg:src/components/MShape.vue:26-31; pkg:src/components/MShape.vue:117).
 - With a slot, the colour comes from the content (an image, or a block with `bg-primary-container` filling the box).
-- Layering a shape behind an icon: `class="absolute inset-0"` on the shape in a `relative` wrapper (source: pkg:src/__tests__/MShape.test.ts:37-45; lib@9f843a3:CHANGELOG.md:638).
-- Do not rely on borders, shadows or outlines of the content: the clip removes everything outside the outline (inferred from source: pkg:src/components/MShape.vue:109).
+- Layering a shape behind an icon: `class="absolute inset-0"` on the shape in a `relative` wrapper (source: pkg:src/__tests__/MShape.test.ts:37-45; lib@cdd6293:CHANGELOG.md:1270).
+- Do not rely on borders, shadows or outlines of the content: the clip removes everything outside the outline (inferred from source: pkg:src/components/MShape.vue:113).
 
 ## Accessibility
 
-- Purely visual: no role, label or focus. The filled `svg` has no title, so treat it as decoration; the content you clip keeps its own semantics (images need `alt`) (inferred from source: pkg:src/components/MShape.vue:99-115).
-- Pointer events on content clipped away still do not hit the clipped parts; keep interactive controls well inside the outline, and give them the usual 48px targets (inferred from source: pkg:src/components/MShape.vue:109).
+- Purely visual: no role, label or focus. The filled `svg` has no title, so treat it as decoration; the content you clip keeps its own semantics (images need `alt`) (inferred from source: pkg:src/components/MShape.vue:103-119).
+- Pointer events on content clipped away still do not hit the clipped parts; keep interactive controls well inside the outline, and give them the usual 48px targets (inferred from source: pkg:src/components/MShape.vue:113).
 - The morph is not suppressed for reduced motion (see Behavior).
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MShape>`; `shapeNames` and the type `ShapeName` are not auto-imported components: import them from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:268-269).
-- Renders on the server: the initial path is computed synchronously in setup and the clip id comes from `useId`, which is stable between server and client. The morph runs only on the client (source: pkg:src/components/MShape.vue:46-53; pkg:src/components/MShape.vue:72).
-- The library depends on `shape-morph` (a normal dependency of the main entry, not an optional peer), about 50 KB (source: pkg:package.json:292-294; lib@9f843a3:CHANGELOG.md:991).
+- Auto-imported as `<MShape>`; `shapeNames` and the type `ShapeName` are not auto-imported components: import them from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:426-427).
+- Renders on the server: the initial path is computed synchronously in setup and the clip id comes from `useId`, which is stable between server and client. The morph runs only on the client (source: pkg:src/components/MShape.vue:48-55; pkg:src/components/MShape.vue:75).
+- The library depends on `shape-morph` (a normal dependency of the main entry, not an optional peer), about 50 KB (source: pkg:package.json:340-342; lib@cdd6293:CHANGELOG.md:1623).
 
 ## Examples
 
@@ -185,17 +185,17 @@ const options = shapeNames.map((s) => ({ label: s, value: s }))
 
 ## Pitfalls
 
-- `bg-*` classes colour the box, not the shape: use `fill` or `text-*` for solid shapes (source: pkg:src/components/MShape.vue:24-29).
-- No default size: an `MShape` without `h-*`/`w-*` collapses to nothing (source: pkg:src/components/MShape.vue:17-19).
-- A conflict between your layout classes and the root's defaults is resolved in your favour since 1.1.1 (defaults live in `@layer base`); older versions let `relative` win over `absolute` (source: lib@9f843a3:CHANGELOG.md:638).
+- `bg-*` classes colour the box, not the shape: use `fill` or `text-*` for solid shapes (source: pkg:src/components/MShape.vue:26-31).
+- No default size: an `MShape` without `h-*`/`w-*` collapses to nothing (source: pkg:src/components/MShape.vue:19-21).
+- A conflict between your layout classes and the root's defaults is resolved in your favour since 1.1.1 (defaults live in `@layer base`); older versions let `relative` win over `absolute` (source: lib@cdd6293:CHANGELOG.md:1270).
 - The shape names are case-sensitive PascalCase strings (`'Cookie9Sided'`), and `shape` has no default (source: pkg:dist/api.json).
-- A rapid sequence of `shape` changes restarts each morph from the previous target, so the outline can visibly jump (see Behavior) (source: pkg:src/components/MShape.vue:72-94).
-- The component takes its size from the box you give it: the clipped slot wrapper and the filled `svg` are both `h-full w-full` of the `inline-block` root, so a percentage height only resolves when the root has a definite height (`h-*`, or a flex/grid parent that stretches it) (source: pkg:src/components/MShape.vue:109-114; pkg:src/components/MShape.vue:121-126).
+- A rapid sequence of `shape` changes restarts each morph from the previous target, so the outline can visibly jump (see Behavior) (source: pkg:src/components/MShape.vue:75-98).
+- The component takes its size from the box you give it: the clipped slot wrapper and the filled `svg` are both `h-full w-full` of the `inline-block` root, so a percentage height only resolves when the root has a definite height (`h-*`, or a flex/grid parent that stretches it) (source: pkg:src/components/MShape.vue:113-118; pkg:src/components/MShape.vue:125-130).
 - Shadows, outlines and focus rings of clipped content are cut off (see Styling).
 - The morph does not follow `prefers-reduced-motion` (see Behavior).
-- Because the clip id is generated with `useId`, copying rendered HTML between apps with fixed ids is not a use case; keep using the component (inferred from source: pkg:src/components/MShape.vue:46).
+- Because the clip id is generated with `useId`, copying rendered HTML between apps with fixed ids is not a use case; keep using the component (inferred from source: pkg:src/components/MShape.vue:48).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MShape.vue; site: https://m3ui.dev/components/layout/mshape.
-- Example apps that use it: `desktop`, `recipes` (source: docs@5c4de07:src/examples/registry.ts:27; docs@5c4de07:src/examples/registry.ts:135).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MShape.vue; site: https://m3ui.dev/components/layout/mshape.
+- Example apps that use it: `desktop`, `recipes` (source: docs@e5c48b9:src/examples/registry.ts:27; docs@e5c48b9:src/examples/registry.ts:162).

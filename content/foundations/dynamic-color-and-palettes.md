@@ -91,16 +91,16 @@ sources:
   - "https://m3.material.io/styles/color/dynamic/user-generated-source"
   - "https://m3.material.io/styles/color/advanced/define-new-colors"
   - "https://m3.material.io/styles/color/static/baseline"
-  - "pkg:src/composables/dynamicColor.ts:6-149"
-  - "pkg:src/composables/useColorPalette.ts:7-80"
-  - "pkg:src/composables/useColorPalette.ts:269-320"
-  - "pkg:src/plugin.ts:28-68"
-  - "pkg:src/components/MScheme.vue:47-61"
+  - "pkg:src/composables/dynamicColor.ts:6-209"
+  - "pkg:src/composables/useColorPalette.ts:8-81"
+  - "pkg:src/composables/useColorPalette.ts:280-332"
+  - "pkg:src/plugin.ts:38-89"
+  - "pkg:src/components/MScheme.vue:53-67"
   - "pkg:src/__tests__/dynamicColor.test.ts"
   - "pkg:src/__tests__/MScheme.test.ts"
   - "pkg:src/__tests__/useColorPalette.test.ts"
-  - "pkg:src/styles/palettes.css:1-60"
-  - "pkg:README.md:385-442"
+  - "pkg:src/styles/palettes.css:1-74"
+  - "pkg:README.md:411-468"
   - "pkg:src/composables/themeInitScript.ts"
 verified:
   by: "A3"
@@ -114,8 +114,8 @@ Dynamic color turns one **source color** into a full scheme (all roles, light an
 with Material Color Utilities (source: https://m3.material.io/styles/color/system/how-the-system-works). M3UI has three
 ways to get a scheme: a built-in **palette** (40 in `palettes.css`, applied by `data-palette` on `<html>`), a **seed**
 color generated at runtime (`generateScheme`, `useColorPalette().setSeed`, `createM3UI({ seed })`), and **MScheme**,
-which gives one subtree its own scheme from a seed, an image or a palette (source: pkg:src/composables/dynamicColor.ts:6-149;
-pkg:src/composables/useColorPalette.ts:269-320; pkg:src/components/MScheme.vue:47-61).
+which gives one subtree its own scheme from a seed, an image or a palette (source: pkg:src/composables/dynamicColor.ts:6-209;
+pkg:src/composables/useColorPalette.ts:280-332; pkg:src/components/MScheme.vue:53-67).
 
 ## Principles
 
@@ -123,7 +123,7 @@ pkg:src/composables/useColorPalette.ts:269-320; pkg:src/components/MScheme.vue:4
 
 The algorithm guarantees role pairs keep their contrast; editing one role by hand breaks that guarantee
 (source: https://m3.material.io/styles/color/system/how-the-system-works). `generateScheme(seed, options)` sets
-the roles in `schemeRoles` and, since 1.11.0, the `success*` and `warning*` roles harmonized with the seed (source: pkg:src/composables/dynamicColor.ts:34-99). The MCU package is loaded with
+the roles in `schemeRoles` and, since 1.11.0, the `success*` and `warning*` roles harmonized with the seed (source: pkg:src/composables/dynamicColor.ts:40-111). The MCU package is loaded with
 a dynamic import, so apps that never use a seed do not download it (source: pkg:src/composables/dynamicColor.ts:1-5).
 
 ### choose-source-type
@@ -131,13 +131,13 @@ a dynamic import, so apps that never use a seed do not download it (source: pkg:
 Three sources: wallpaper (user-generated), in-app content (content-based) or hand-picked (brand)
 (source: https://m3.material.io/styles/color/dynamic/choosing-a-source). On the web there is no wallpaper; M3UI
 covers content-based color with `seedFromImage` / `seedFromPixels` and hand-picked color with palettes or a hex seed
-(source: pkg:src/composables/dynamicColor.ts:110-149).
+(source: pkg:src/composables/dynamicColor.ts:170-209).
 
 ### content-color-locally
 
 Content color is best on elements next to the image (a player, a product page)
 (source: https://m3.material.io/styles/color/dynamic/choosing-a-source). `MScheme` scopes the scheme to its own
-element, so the rest of the app keeps its theme (source: pkg:src/components/MScheme.vue:47-61;
+element, so the rest of the app keeps its theme (source: pkg:src/components/MScheme.vue:53-67;
 pkg:src/__tests__/MScheme.test.ts).
 
 ### scheme-variants
@@ -151,20 +151,20 @@ closest to the input, which matters for a recognizable brand color.
 
 Static colors (formerly custom colors) do not follow the dynamic scheme
 (source: https://m3.material.io/styles/color/advanced/define-new-colors). `success*` is outside `schemeRoles`
-and stays as themed (source: pkg:src/composables/dynamicColor.ts:34). M3UI does not harmonize static colors to primary.
+and stays as themed (source: pkg:src/composables/dynamicColor.ts:40). M3UI does not harmonize static colors to primary.
 
 ### named-palettes-and-custom
 
 A curated set of palettes is the safe option when free choice would break brand
 (source: https://m3.material.io/styles/color/static/baseline). Custom palettes go through `customPalettes`; an entry
-without its own `[data-palette]` CSS is generated from its `seed` (source: pkg:src/plugin.ts:28-68;
-pkg:src/composables/useColorPalette.ts:7-20).
+without its own `[data-palette]` CSS is generated from its `seed` (source: pkg:src/plugin.ts:38-89;
+pkg:src/composables/useColorPalette.ts:8-21).
 
 ### theme-color-meta
 
 Android extends the scheme to system UI (source: https://m3.material.io/styles/color/dynamic/user-generated-source).
 On the web the closest equivalent is `<meta name="theme-color">`, which `themeColor` keeps in sync
-(source: pkg:src/plugin.ts:59-68).
+(source: pkg:src/plugin.ts:69-89).
 
 ## In M3UI
 
@@ -174,9 +174,9 @@ On the web the closest equivalent is `<meta name="theme-color">`, which `themeCo
   `contrast`, `setContrast()`, `persistPalette`.
 - Subtree: `<MScheme seed="#…">`, `<MScheme image="…">`, `<MScheme palette="teal">`, with `variant` and `contrast`.
 - CSS order: `tailwindcss` → `@m3ui-vue/m3ui-vue/theme` → `/palettes` → (`/palettes-contrast`) → `/styles`
-  (source: pkg:README.md:90-102; pkg:README.md:385-396). The Nuxt module adds `styles` itself (`css: true`).
+  (source: pkg:README.md:111-123; pkg:README.md:411-422). The Nuxt module adds `styles` itself (`css: true`).
 - Persistence: the library stores palette/seed/contrast in localStorage (and cookies with `cookies: true`), keyed
-  with `storagePrefix` (source: pkg:src/composables/useColorPalette.ts:76-100).
+  with `storagePrefix` (source: pkg:src/composables/useColorPalette.ts:77-101).
 
 ## Application guide
 
@@ -190,9 +190,9 @@ On the web the closest equivalent is `<meta name="theme-color">`, which `themeCo
 ## Pitfalls
 
 - A `seed` default cannot be generated before first paint: the first visit shows the baseline until the app loads;
-  later visits use the cached CSS (source: pkg:src/composables/themeInitScript.ts:27).
-- `palette` and `seed` both set: `palette` wins (source: pkg:src/plugin.ts:45-53).
+  later visits use the cached CSS (source: pkg:src/composables/themeInitScript.ts:42).
+- `palette` and `seed` both set: `palette` wins (source: pkg:src/plugin.ts:55-63).
 - Medium/high contrast for built-in palettes needs `@m3ui-vue/m3ui-vue/palettes-contrast` (~27 KB gzipped); seed
-  palettes are regenerated instead (source: pkg:README.md:385-396).
+  palettes are regenerated instead (source: pkg:README.md:411-422).
 - `seedFromImage` with a cross-origin image without CORS cannot read the canvas.
 - The library manages its own `localStorage`/cookie persistence when enabled; avoid mirroring palette state into a second custom store unless syncing to a backend profile.

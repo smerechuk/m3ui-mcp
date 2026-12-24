@@ -12,10 +12,10 @@ keywords: [section, header, title, subtitle, actions, divider, page section, set
 sources:
   - "pkg:src/components/MSection.vue:1-78"
   - "pkg:src/components/MText.vue:10-15"
-  - "pkg:src/__tests__/ssr.test.ts:65-77"
+  - "pkg:src/__tests__/ssr.test.ts:105-117"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:1516"
-  - "docs@5c4de07:src/pages/components/layout/MSection.vue"
+  - "lib@cdd6293:CHANGELOG.md:2148"
+  - "docs@e5c48b9:src/pages/components/layout/MSection.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -63,7 +63,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MSection>` in Nuxt. Pure static markup and Tailwind classes with no browser APIs; renders identically on server and client (source: pkg:src/components/MSection.vue:60-77; pkg:src/__tests__/ssr.test.ts:65-77).
+- Auto-imported as `<MSection>` in Nuxt. Pure static markup and Tailwind classes with no browser APIs; renders identically on server and client (source: pkg:src/components/MSection.vue:60-77; pkg:src/__tests__/ssr.test.ts:105-117).
 
 ## Examples
 
@@ -166,4 +166,4 @@ import { MSection, MText, MButton, MGrid, MBox } from '@m3ui-vue/m3ui-vue'
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MSection.vue and https://m3ui.dev/components/layout/msection
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MSection.vue and https://m3ui.dev/components/layout/msection

@@ -17,9 +17,9 @@ sources:
   - "pkg:dist/api.json"
   - "pkg:src/composables/useLocale.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:980"
-  - "docs@5c4de07:src/pages/components/data-display/MTree.vue"
-  - "docs@5c4de07:src/examples/registry.ts"
+  - "lib@cdd6293:CHANGELOG.md:1612"
+  - "docs@e5c48b9:src/pages/components/data-display/MTree.vue"
+  - "docs@e5c48b9:src/examples/registry.ts"
   - "pkg:src/styles/theme.css:6-11"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -33,7 +33,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ### When to use
 
 - A hierarchy of a few dozen to a few hundred nodes: warehouse zones and shelves, product categories, folders, an organisation chart as a list.
-- A filter that selects a branch: with `checkable`, checking a parent checks all its leaves and shows a `checked/total` count (source: pkg:src/components/_MTreeNode.vue:137-143; pkg:src/components/MTree.vue:121-132).
+- A filter that selects a branch: with `checkable`, checking a parent checks all its leaves and shows a `checked/total` count (source: pkg:src/components/_MTreeNode.vue:137-143; pkg:src/components/MTree.vue:122-133).
 - Navigation inside a panel where the user opens and closes levels.
 
 ### When not to use
@@ -46,32 +46,32 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Anatomy and variants
 
-- Data model `TreeNode`: `id` (string or number, unique), `label`, optional `icon` (Material Symbol), `children`, `disabled`, plus any extra keys you need (source: pkg:src/components/MTree.vue:18-25).
+- Data model `TreeNode`: `id` (string or number, unique), `label`, optional `icon` (Material Symbol), `children`, `disabled`, plus any extra keys you need (source: pkg:src/components/MTree.vue:19-26).
 - Per row: indent spacer with a chevron button (only for nodes with children), optional checkbox, 16 px icon, label, a `checked/total` count on branches in checkable mode, then room for trailing content (source: pkg:src/components/_MTreeNode.vue:80-147).
 - Children sit in a block with `ms-3`, a start-side `outline-variant` line (`border-s`) and `ps-2` (logical properties, so the guide line and indent flip in RTL, and the chevron rotates with `m3-rtl:-rotate-90`); each level indents by that block (source: pkg:src/components/_MTreeNode.vue:156-159).
 - Selected row: `bg-primary/10`, label `text-primary font-medium`, icon `text-primary`; hover `on-surface` at 4%; a disabled node is dimmed (opacity 38%) with `cursor-not-allowed` (source: pkg:src/components/_MTreeNode.vue:82-92; pkg:src/components/_MTreeNode.vue:124-133).
-- Empty state: when `nodes` is empty, an `account_tree` icon with `emptyText`, else the locale string `noItems` ("No items" in English) (source: pkg:src/components/MTree.vue:172-175; pkg:src/composables/useLocale.ts:764).
-- Two scoped slots forward through the recursion in the source and demo: one replacing a node's label and one adding trailing content, both with `{ node }`. They are not in `api.json` (see Pitfalls) (source: pkg:src/components/_MTreeNode.vue:134; pkg:src/components/_MTreeNode.vue:146; docs@5c4de07:src/pages/components/data-display/MTree.vue:44-47).
+- Empty state: when `nodes` is empty, an `account_tree` icon with `emptyText`, else the locale string `noItems` ("No items" in English) (source: pkg:src/components/MTree.vue:177-180; pkg:src/composables/useLocale.ts:995).
+- Two scoped slots forward through the recursion in the source and demo: one replacing a node's label and one adding trailing content, both with `{ node }`. They are not in `api.json` (see Pitfalls) (source: pkg:src/components/_MTreeNode.vue:134; pkg:src/components/_MTreeNode.vue:146; docs@e5c48b9:src/pages/components/data-display/MTree.vue:45-48).
 
 ## Behavior
 
 - **Row click** selects the node and, if it has children, toggles its expansion. A click on the chevron only toggles expansion and does not select (source: pkg:src/components/_MTreeNode.vue:24-34).
-- **Selection** is controlled: `MTree` emits `update:selected` with the node id, or `null` when the clicked node is already selected, and then `node-click` with the node. Without `v-model:selected` nothing looks selected (source: pkg:src/components/MTree.vue:110-115).
-- **Checking** is controlled too. The tree works on leaf ids: checking a node adds all its leaf ids, unchecking removes the node's whole subtree (including stale branch ids), and `update:checked` emits the full new array. A branch checkbox is checked when all its leaves are, indeterminate when some are (source: pkg:src/components/MTree.vue:117-132; pkg:src/components/_MTreeNode.vue:18-22).
-- A disabled node ignores clicks, chevron and checkbox, but its descendants are not disabled automatically, and a check on an enabled ancestor also checks disabled leaves below it (inferred from source: pkg:src/components/_MTreeNode.vue:24-39; pkg:src/components/MTree.vue:121-131).
-- **Initial expansion** comes from `defaultExpanded` (`'all'`, `'none'` or an array of ids), read once when the tree is created; changing the prop later does not expand anything (source: pkg:src/components/MTree.vue:93-99). Use the exposed `expandAll()` and `collapseAll()` through a template ref afterwards (source: pkg:src/components/MTree.vue:148-153).
+- **Selection** is controlled: `MTree` emits `update:selected` with the node id, or `null` when the clicked node is already selected, and then `node-click` with the node. Without `v-model:selected` nothing looks selected (source: pkg:src/components/MTree.vue:111-116).
+- **Checking** is controlled too. The tree works on leaf ids: checking a node adds all its leaf ids, unchecking removes the node's whole subtree (including stale branch ids), and `update:checked` emits the full new array. A branch checkbox is checked when all its leaves are, indeterminate when some are (source: pkg:src/components/MTree.vue:118-133; pkg:src/components/_MTreeNode.vue:18-22).
+- A disabled node ignores clicks, chevron and checkbox, but its descendants are not disabled automatically, and a check on an enabled ancestor also checks disabled leaves below it (inferred from source: pkg:src/components/_MTreeNode.vue:24-39; pkg:src/components/MTree.vue:122-132).
+- **Initial expansion** comes from `defaultExpanded` (`'all'`, `'none'` or an array of ids), read once when the tree is created; changing the prop later does not expand anything (source: pkg:src/components/MTree.vue:94-100). Use the exposed `expandAll()` and `collapseAll()` through a template ref afterwards (source: pkg:src/components/MTree.vue:149-154).
 - **Animation**: expanding and collapsing animates height and opacity with JS transition hooks (200 ms in, 180 ms out) (source: pkg:src/components/_MTreeNode.vue:41-74).
 - Expanded state is internal to the tree: it is not a v-model and is lost when the component is recreated.
 
 ## Styling
 
-- Colours use roles (`primary`, `on-surface`, `outline-variant`); no props change them. Selection uses a translucent `primary` wash, which differs from the `secondary-container` selection used by `MListItem` (source: pkg:src/components/_MTreeNode.vue:86-88; pkg:src/components/MListItem.vue:222-224).
-- `class` goes to the root `div role="tree"`, which is a plain flex column; set width or height there, and make the container scroll with `overflow-y-auto` (inferred from source: pkg:src/components/MTree.vue:157).
+- Colours use roles (`primary`, `on-surface`, `outline-variant`); no props change them. Selection uses a translucent `primary` wash, which differs from the `secondary-container` selection used by `MListItem` (source: pkg:src/components/_MTreeNode.vue:86-88; pkg:src/components/MListItem.vue:279-281).
+- `class` goes to the root `div role="tree"`, which is a plain flex column; set width or height there, and make the container scroll with `overflow-y-auto` (inferred from source: pkg:src/components/MTree.vue:162).
 - Typography is `text-body-medium` for labels and `text-label-small` for counts; there is no density option (source: pkg:src/components/_MTreeNode.vue:131; pkg:src/components/_MTreeNode.vue:140).
 
 ## Accessibility
 
-- Container `role="tree"`; each node `role="treeitem"` with `aria-selected`, and `aria-expanded` only on nodes that have children (source: pkg:src/components/MTree.vue:157; pkg:src/components/_MTreeNode.vue:78).
+- Container `role="tree"`; each node `role="treeitem"` with `aria-selected`, and `aria-expanded` only on nodes that have children (source: pkg:src/components/MTree.vue:162; pkg:src/components/_MTreeNode.vue:78).
 - Not implemented from the WAI-ARIA tree pattern (inferred from source: pkg:src/components/_MTreeNode.vue:78-147): rows have no `tabindex` and no key handlers, so leaves cannot be reached with the keyboard; only chevron buttons and checkboxes take focus. There is no arrow-key navigation, no `role="group"` around children and no `aria-multiselectable`. Do not rely on `MTree` as the only way to pick an item for keyboard users.
 - The chevron button is labelled from the locale (`expand` / `collapse`); provide a locale to avoid English labels in other languages (source: pkg:src/components/_MTreeNode.vue:98).
 - Selection and expansion state are exposed through ARIA; a checkbox's checked state is in the native `MCheckbox` (source: pkg:src/components/_MTreeNode.vue:112-117).
@@ -80,7 +80,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## SSR / Nuxt
 
 - Pure template; expanded nodes render on the server, and the height animation hooks run only on client updates (source: pkg:src/components/_MTreeNode.vue:41-74).
-- Auto-imported as `<MTree>`; the `TreeNode` interface is exported as a type from the main entry (`pkg:src/index.ts:363`) but is missing from `dist/api.json` `types`, so the examples below declare a structurally identical local type instead of importing it (source: nuxt:dist/module.mjs; pkg:src/index.ts:363; pkg:src/components/MTree.vue:18-25).
+- Auto-imported as `<MTree>`; the `TreeNode` interface is exported as a type from the main entry (`pkg:src/index.ts:574`) but is missing from `dist/api.json` `types`, so the examples below declare a structurally identical local type instead of importing it (source: nuxt:dist/module.mjs; pkg:src/index.ts:574; pkg:src/components/MTree.vue:19-26).
 
 ## Examples
 
@@ -199,15 +199,15 @@ Locations come from your reactive data source; clicking an already selected loca
 
 - `api.json` lists no slots for `MTree`, but the source forwards two scoped slots (label and trailing, each with `{ node }`) and the upstream demo documents them. Tools that read only `api.json` (including `check_template`) can flag them as unknown (source: pkg:src/components/_MTreeNode.vue:134; pkg:src/components/_MTreeNode.vue:146; pkg:dist/api.json).
 - Leaf rows are not focusable: keyboard-only users cannot select a leaf. Pair the tree with a text search or a list alternative where keyboard selection matters (inferred from source: pkg:src/components/_MTreeNode.vue:80-95).
-- Selection and checked values are controlled: omit `v-model:selected` / `v-model:checked` and the UI will not change (source: pkg:src/components/MTree.vue:110; pkg:src/components/MTree.vue:119-131).
-- `update:checked` contains only leaf ids; do not expect branch ids in the array (source: pkg:src/components/MTree.vue:121-131).
-- Duplicate ids share expansion, selection and check state; ids must be unique across the whole tree (inferred from source: pkg:src/components/MTree.vue:99-106).
-- `defaultExpanded` is not reactive: after replacing `nodes` with a new tree, call `expandAll()` yourself (source: pkg:src/components/MTree.vue:93-99).
-- Setting `selected` to an id that is inside a collapsed branch does not open the branch (inferred from source: pkg:src/components/MTree.vue:110).
-- The empty text defaulted to Spanish in earlier versions; it now comes from the locale (source: lib@9f843a3:CHANGELOG.md:980).
-- Before 1.10.2 the expanded chevron's rotation (`m3-rtl:-rotate-90`) followed the page's `lang`, not `dir`: Tailwind's lightningcss rewrote the `m3-rtl:` variant's `:dir(rtl)` into `:lang(ar)`, `:lang(he)`… checks, so a `dir="rtl"` page in another language was not mirrored. 1.10.2 matches the `dir` attribute; on an older version also set a right-to-left `lang` (source: pkg:src/styles/theme.css:6-11; lib@9f843a3:CHANGELOG.md:91; pkg:src/components/_MTreeNode.vue:102).
+- Selection and checked values are controlled: omit `v-model:selected` / `v-model:checked` and the UI will not change (source: pkg:src/components/MTree.vue:111; pkg:src/components/MTree.vue:120-132).
+- `update:checked` contains only leaf ids; do not expect branch ids in the array (source: pkg:src/components/MTree.vue:122-132).
+- Duplicate ids share expansion, selection and check state; ids must be unique across the whole tree (inferred from source: pkg:src/components/MTree.vue:100-107).
+- `defaultExpanded` is not reactive: after replacing `nodes` with a new tree, call `expandAll()` yourself (source: pkg:src/components/MTree.vue:94-100).
+- Setting `selected` to an id that is inside a collapsed branch does not open the branch (inferred from source: pkg:src/components/MTree.vue:111).
+- The empty text defaulted to Spanish in earlier versions; it now comes from the locale (source: lib@cdd6293:CHANGELOG.md:1612).
+- Before 1.10.2 the expanded chevron's rotation (`m3-rtl:-rotate-90`) followed the page's `lang`, not `dir`: Tailwind's lightningcss rewrote the `m3-rtl:` variant's `:dir(rtl)` into `:lang(ar)`, `:lang(he)`… checks, so a `dir="rtl"` page in another language was not mirrored. 1.10.2 matches the `dir` attribute; on an older version also set a right-to-left `lang` (source: pkg:src/styles/theme.css:6-11; lib@cdd6293:CHANGELOG.md:723; pkg:src/components/_MTreeNode.vue:102).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MTree.vue; site: https://m3ui.dev/components/data-display/mtree.
-- Example application using it: forge (file tree beside the code) (source: docs@5c4de07:src/examples/registry.ts).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MTree.vue; site: https://m3ui.dev/components/data-display/mtree.
+- Example application using it: forge (file tree beside the code) (source: docs@e5c48b9:src/examples/registry.ts).

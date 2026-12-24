@@ -20,21 +20,21 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 
 ## Summary
 
-`floorDecorName(kind, kinds, locale)` returns the display name of a floor plan decor kind: for the nine built-in kinds it is the translation from the app's locale, unless you renamed the kind; for kinds of your own it is their `label`, or the key when there is none. `MFloorPlanToolbar` and `MFloorPlanInspector` use it, and so can your own pickers and lists (source: pkg:src/composables/useFloorPlan.ts:72-77; pkg:src/components/MFloorPlanToolbar.vue:57-62; pkg:src/components/MFloorPlanInspector.vue:165).
+`floorDecorName(kind, kinds, locale)` returns the display name of a floor plan decor kind: for the nine built-in kinds it is the translation from the app's locale, unless you renamed the kind; for kinds of your own it is their `label`, or the key when there is none. `MFloorPlanToolbar` and `MFloorPlanInspector` use it, and so can your own pickers and lists (source: pkg:src/composables/useFloorPlan.ts:129-134; pkg:src/components/MFloorPlanToolbar.vue:55-60; pkg:src/components/MFloorPlanInspector.vue:327).
 
 ## Usage
 
 - Use it when you list or announce decor kinds yourself (a legend, an add menu, an accessible label) so the names follow the app language the same way the library's own controls do.
-- Arguments: the kind key (`'door'`), the map of kinds (`useFloorPlan().kinds.value`, which already merges built-ins and your `decorKinds`), and the locale object from `useLocale()` (source: pkg:src/composables/useFloorPlan.ts:73; pkg:src/composables/useLocale.ts:1965-1974).
+- Arguments: the kind key (`'door'`), the map of kinds (`useFloorPlan().kinds.value`, which already merges built-ins and your `decorKinds`), and the locale object from `useLocale()` (source: pkg:src/composables/useFloorPlan.ts:130; pkg:src/composables/useLocale.ts:3658-3667).
 - It is a plain function, not a composable: it does no injection, so it also works outside `MFloorPlan` as long as you pass the three arguments.
 
 ## Behavior
 
-- Built-in keys are `door`, `window`, `plant`, `column`, `restroom`, `kitchen`, `register`, `stairs`, `label`; each maps to an `M3Locale` key `floorDecor<Name>` (`floorDecorDoor`... `floorDecorLabel`) (source: pkg:src/composables/useFloorPlan.ts:67-70; pkg:src/composables/useLocale.ts:767-775).
-- A built-in key is translated when the kind has no `label`, or its `label` is still the default English one (`Door`, `Window`, `Plant`, `Column`, `Restroom`, `Kitchen`, `Register`, `Stairs`, `Label`). A custom label (for example `Entrance`) wins over the translation (source: pkg:src/composables/useFloorPlan.ts:71-76).
-- Any other key returns `kinds[kind].label`, and the raw key when the kind is unknown or has no label (source: pkg:src/composables/useFloorPlan.ts:76).
-- The English defaults live in `defaultLocale` (`Door`, `Window`, `Plant`, `Column`, `Restroom`, `Kitchen`, `Register`, `Stairs`, `Text`); note that the locale's name for `label` is `Text`, while the built-in kind's own label is `Label` (source: pkg:src/composables/useLocale.ts:1662-1670; pkg:src/components/MFloorPlan.vue:959-968).
-- Pure and synchronous; reading `locale` inside a template or computed keeps it reactive because `useLocale()` returns a reactive object (inferred from source: pkg:src/composables/useLocale.ts:1965-1974).
+- Built-in keys are `door`, `window`, `plant`, `column`, `restroom`, `kitchen`, `register`, `stairs`, `label`; each maps to an `M3Locale` key `floorDecor<Name>` (`floorDecorDoor`... `floorDecorLabel`) (source: pkg:src/composables/useFloorPlan.ts:124-127; pkg:src/composables/useLocale.ts:1005-1013).
+- A built-in key is translated when the kind has no `label`, or its `label` is still the default English one (`Door`, `Window`, `Plant`, `Column`, `Restroom`, `Kitchen`, `Register`, `Stairs`, `Label`). A custom label (for example `Entrance`) wins over the translation (source: pkg:src/composables/useFloorPlan.ts:128-133).
+- Any other key returns `kinds[kind].label`, and the raw key when the kind is unknown or has no label (source: pkg:src/composables/useFloorPlan.ts:133).
+- The English defaults live in `defaultLocale` (`Door`, `Window`, `Plant`, `Column`, `Restroom`, `Kitchen`, `Register`, `Stairs`, `Text`); note that the locale's name for `label` is `Text`, while the built-in kind's own label is `Label` (source: pkg:src/composables/useLocale.ts:2787-2795; pkg:src/components/MFloorPlan.vue:1411-1420).
+- Pure and synchronous; reading `locale` inside a template or computed keeps it reactive because `useLocale()` returns a reactive object (inferred from source: pkg:src/composables/useLocale.ts:3658-3667).
 
 ## Examples
 
@@ -108,15 +108,15 @@ const names = Object.keys(kinds).map((k) => floorDecorName(k, kinds, locale))
 
 ### Scenario: translated names for floor plan decor
 
-In an app in another language, `M3Locale` must define the nine `floorDecor*` keys, otherwise built-in kinds fall back to the English default; custom kinds with translated `label`s need no locale keys (source: pkg:src/composables/useLocale.ts:1965-1974; pkg:src/composables/useFloorPlan.ts:73-76).
+In an app in another language, `M3Locale` must define the nine `floorDecor*` keys, otherwise built-in kinds fall back to the English default; custom kinds with translated `label`s need no locale keys (source: pkg:src/composables/useLocale.ts:3658-3667; pkg:src/composables/useFloorPlan.ts:130-133).
 
 ## Pitfalls
 
-- The `kinds` argument must contain the kinds you name. Prefer the merged map (`useFloorPlan().kinds.value`); your own `decorKinds` object gives the same names, but an empty or partial map hides a rename of a built-in and its translation is used instead (inferred from source: pkg:src/composables/useFloorPlan.ts:74-75; pkg:src/components/MFloorPlan.vue:970-974).
-- Renaming a built-in to exactly its default English label (`Door`) keeps it translatable; there is no way to force an English name through `label` (source: pkg:src/composables/useFloorPlan.ts:71-75).
-- Not auto-imported in Nuxt (only `use[A-Z]` names are): import it from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:68-69).
-- The name for the `label` kind is the locale's `Text`, not `Label` (source: pkg:src/composables/useLocale.ts:1670).
+- The `kinds` argument must contain the kinds you name. Prefer the merged map (`useFloorPlan().kinds.value`); your own `decorKinds` object gives the same names, but an empty or partial map hides a rename of a built-in and its translation is used instead (inferred from source: pkg:src/composables/useFloorPlan.ts:131-132; pkg:src/components/MFloorPlan.vue:1422-1426).
+- Renaming a built-in to exactly its default English label (`Door`) keeps it translatable; there is no way to force an English name through `label` (source: pkg:src/composables/useFloorPlan.ts:128-132).
+- Not auto-imported in Nuxt (only `use[A-Z]` names are): import it from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:81-82).
+- The name for the `label` kind is the locale's `Text`, not `Label` (source: pkg:src/composables/useLocale.ts:2795).
 
 ## Demo
 
-- No dedicated demo page. It is used by the toolbar and inspector shown on https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/floorplan/MFloorPlanToolbar.vue.
+- No dedicated demo page. It is used by the toolbar and inspector shown on https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/floorplan/MFloorPlanToolbar.vue.

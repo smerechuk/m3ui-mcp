@@ -11,7 +11,7 @@ keywords: [filter, filter builder, createfilter, createrule, filterrows, matches
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/composables/filterBuilder.ts:89-96"
-  - "pkg:src/index.ts:146"
+  - "pkg:src/index.ts:227"
 verified:
   by: "B8"
   at: "2026-11-29"

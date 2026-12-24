@@ -10,15 +10,15 @@ nuxt: { autoImport: true, name: MCronField }
 related: [MTextField, MTimePicker, MNumberField, MChip, MForm, parseCron, isValidCron, describeCron, nextCronRuns]
 keywords: [cron, cron expression, schedule, recurring, scheduler, cron builder, cron editor]
 sources:
-  - "pkg:src/components/MCronField.vue:1-104"
-  - "pkg:src/components/MCronField.vue:106-199"
-  - "pkg:src/components/MCronField.vue:201-301"
-  - "pkg:src/composables/cron.ts:1-180"
+  - "pkg:src/components/MCronField.vue:1-105"
+  - "pkg:src/components/MCronField.vue:107-200"
+  - "pkg:src/components/MCronField.vue:202-317"
+  - "pkg:src/composables/cron.ts:1-188"
   - "pkg:src/__tests__/MCronField.test.ts:30-100"
-  - "pkg:src/__tests__/cron.test.ts:9-68"
+  - "pkg:src/__tests__/cron.test.ts:9-82"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:220"
-  - "docs@5c4de07:src/pages/components/inputs/MCronField.vue"
+  - "lib@cdd6293:CHANGELOG.md:852"
+  - "docs@e5c48b9:src/pages/components/inputs/MCronField.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -30,7 +30,7 @@ expression means ("At 09:00, Monday to Friday") and the next scheduled runs are 
 `v-model` (source: pkg:src/components/MCronField.vue:2-10).
 
 The parsing helpers are exported on their own: `parseCron`, `isValidCron`, `describeCron(expression, locale)` and
-`nextCronRuns(expression, count, from)` (source: pkg:src/composables/cron.ts:63-124; pkg:src/composables/cron.ts:145-180).
+`nextCronRuns(expression, count, from)` (source: pkg:src/composables/cron.ts:63-124; pkg:src/composables/cron.ts:147-188).
 
 ## Usage
 
@@ -47,15 +47,15 @@ The parsing helpers are exported on their own: `parseCron`, `isValidCron`, `desc
 ## Anatomy and variants
 
 - Root: `<div class="m3-cron-field flex flex-col gap-3">`; `class` and attributes fall through to it. It has no fixed width:
-  the parts stack in a column (source: pkg:src/components/MCronField.vue:202).
+  the parts stack in a column (source: pkg:src/components/MCronField.vue:203).
 - With `builder` (default true): a `role="group"` row of `MChip type="filter"` (Every N minutes, Hourly, Daily, Weekly,
   Monthly, Custom), then the controls of the picked schedule in a wrapping row (`MNumberField`s and an `MTimePicker`,
-  each `w-44`), and for Weekly a row of weekday chips, Monday first (source: pkg:src/components/MCronField.vue:181-190;
-  pkg:src/components/MCronField.vue:203-268).
+  each `w-44`), and for Weekly a row of weekday chips, Monday first (source: pkg:src/components/MCronField.vue:182-191;
+  pkg:src/components/MCronField.vue:204-283).
 - Always: the expression `MTextField` (class `m3-cron-field__input`, mono font on its `<input>`), the sentence with a
   `schedule` icon (`aria-live="polite"`, first letter upper-cased) and, when `nextRuns` > 0 and the expression is valid,
-  the list of next runs (source: pkg:src/components/MCronField.vue:270-292; pkg:src/components/MCronField.vue:296-301).
-- `builder` false leaves the text field, the sentence and the runs (source: pkg:src/components/MCronField.vue:203; pkg:src/__tests__/MCronField.test.ts:94-100).
+  the list of next runs (source: pkg:src/components/MCronField.vue:285-308; pkg:src/components/MCronField.vue:312-317).
+- `builder` false leaves the text field, the sentence and the runs (source: pkg:src/components/MCronField.vue:204; pkg:src/__tests__/MCronField.test.ts:94-100).
 
 ## Behavior
 
@@ -66,41 +66,41 @@ The parsing helpers are exported on their own: `parseCron`, `isValidCron`, `desc
   pkg:src/composables/cron.ts:23-25; pkg:src/composables/cron.ts:83-90).
 - **Only valid text is emitted.** The text field keeps what is typed; `update:modelValue` fires only when the text parses
   (trimmed), and the field shows the locale's "Invalid cron expression" error meanwhile. An external `modelValue` that
-  is not valid is ignored, so setting the model to `''` does not clear the text (source: pkg:src/components/MCronField.vue:87-96).
+  is not valid is ignored, so setting the model to `''` does not clear the text (source: pkg:src/components/MCronField.vue:88-97).
 - **Presets**: the active chip is derived from the expression (`minutes`, `hourly`, `daily`, `weekly`, `monthly`), anything
   else (a restricted month, ranges in the minute or hour field, an empty text) is `custom`. Picking a chip rewrites the
   expression with the current minute, hour, day or weekdays (defaults 09:00, every 15 minutes, Monday to Friday, day 1);
-  picking Custom keeps the expression (source: pkg:src/components/MCronField.vue:108-146).
+  picking Custom keeps the expression (source: pkg:src/components/MCronField.vue:109-147).
 - **Weekly** weekday chips keep at least one day: unticking the last one does nothing, and consecutive days are written as
-  a range (`1-5`) when there are three or more (source: pkg:src/components/MCronField.vue:163-179; pkg:src/__tests__/MCronField.test.ts:69-80).
+  a range (`1-5`) when there are three or more (source: pkg:src/components/MCronField.vue:164-180; pkg:src/__tests__/MCronField.test.ts:69-80).
 - **Controls**: "every N" accepts 1 to 59, minute 0 to 59, day 1 to 31; the time picker uses a one-minute step
-  (source: pkg:src/components/MCronField.vue:148-161; pkg:src/components/MCronField.vue:218-252).
+  (source: pkg:src/components/MCronField.vue:149-162; pkg:src/components/MCronField.vue:219-267).
 - **`nextRuns`** (default `3`): how many upcoming runs to list under the field; `0` hides the list. Times are in the
-  local time zone of the machine running the code (source: pkg:src/components/MCronField.vue:33; pkg:src/components/MCronField.vue:103-104;
+  local time zone of the machine running the code (source: pkg:src/components/MCronField.vue:34; pkg:src/components/MCronField.vue:104-105;
   pkg:src/composables/cron.ts:92-124). Impossible expressions (such as 31 February) list nothing after a four-year search
   (source: pkg:src/composables/cron.ts:100-101).
 - **Form**: `name`, `rules`, `validateOn`, `validateDebounce` and `required` work as on other fields and see the *last valid*
   expression, not the text being typed; `required` only blocks inside an `MForm` or next to `rules`. The inner fields do
   not register with the form (a null form context is provided to them). Exposed: `validate()` and `resetValidation()`;
-  events: `update:modelValue` and `blur` (focus left the whole field) (source: pkg:src/components/MCronField.vue:56-82;
-  pkg:src/components/MCronField.vue:193-198).
+  events: `update:modelValue` and `blur` (focus left the whole field) (source: pkg:src/components/MCronField.vue:57-83;
+  pkg:src/components/MCronField.vue:194-199).
 - **Error text** is the built-in invalid message while the typed text is invalid, otherwise the validation message or `error`
-  (source: pkg:src/components/MCronField.vue:91; pkg:src/components/MCronField.vue:275).
+  (source: pkg:src/components/MCronField.vue:92; pkg:src/components/MCronField.vue:291).
 
 ## Styling
 
 - `variant` (`filled` or `outlined`) applies to the text field and the number fields, not to the chips or the time picker
-  (source: pkg:src/components/MCronField.vue:224; pkg:src/components/MCronField.vue:241; pkg:src/components/MCronField.vue:273).
+  (source: pkg:src/components/MCronField.vue:225; pkg:src/components/MCronField.vue:244; pkg:src/components/MCronField.vue:288).
 - The expression uses `var(--font-mono)` on the `<input>` through a scoped deep selector; the label keeps the field font
-  (source: pkg:src/components/MCronField.vue:296-301).
+  (source: pkg:src/components/MCronField.vue:312-317).
 - The sentence is `text-body-medium text-on-surface`, the run list `text-body-small text-on-surface-variant`
-  (source: pkg:src/components/MCronField.vue:282-289).
+  (source: pkg:src/components/MCronField.vue:298-305).
 
 ## Accessibility
 
 - The chips row is a `role="group"` labelled with `label` (or the locale's "Cron expression"); the sentence is a polite
-  live region, so it is announced as the expression changes (source: pkg:src/components/MCronField.vue:204; pkg:src/components/MCronField.vue:282).
-- The text field is a normal `MTextField` with its own label, `aria-invalid` and error text (source: pkg:src/components/MCronField.vue:270-280).
+  live region, so it is announced as the expression changes (source: pkg:src/components/MCronField.vue:205; pkg:src/components/MCronField.vue:298).
+- The text field is a normal `MTextField` with its own label, `aria-invalid` and error text (source: pkg:src/components/MCronField.vue:285-296).
 
 ## SSR / Nuxt
 
@@ -108,9 +108,9 @@ Not hydration-safe by default. The "next runs" list is computed during render wi
 from `new Date()` and formats the times with `Intl.DateTimeFormat` in the runtime's time zone. The server renders the
 runs for the moment and zone of the server (often UTC), and the browser computes different ones, so the `<li>` texts
 mismatch at hydration (and a prerendered page shows stale runs). Choose one of: `:next-runs="0"`, render the field inside
-`<ClientOnly>`, or set the time zone of the server to the users' (source: pkg:src/components/MCronField.vue:103-104;
+`<ClientOnly>`, or set the time zone of the server to the users' (source: pkg:src/components/MCronField.vue:104-105;
 pkg:src/composables/cron.ts:93-99). The sentence from `describeCron` and the builder controls are deterministic (they
-format fixed dates), so they hydrate fine (source: pkg:src/composables/cron.ts:152-154; pkg:src/components/MCronField.vue:191).
+format fixed dates), so they hydrate fine (source: pkg:src/composables/cron.ts:154-159; pkg:src/components/MCronField.vue:192).
 Auto-imported as `<MCronField>`.
 
 ## Examples
@@ -166,23 +166,23 @@ const cron = ref('')
 ## Pitfalls
 
 - The next-runs list makes SSR output differ from the client (time and time zone): use `:next-runs="0"` or `<ClientOnly>`
-  in Nuxt (source: pkg:src/components/MCronField.vue:103-104; pkg:src/composables/cron.ts:93).
+  in Nuxt (source: pkg:src/components/MCronField.vue:104-105; pkg:src/composables/cron.ts:93).
 - Clearing the text does not clear the model: an empty or invalid text is not emitted, so `v-model` keeps the last valid
-  expression, and rules and `required` see that old value. Check the text yourself if "empty" must be possible (source: pkg:src/components/MCronField.vue:93-96).
+  expression, and rules and `required` see that old value. Check the text yourself if "empty" must be possible (source: pkg:src/components/MCronField.vue:94-97).
 - A new empty field (`modelValue` of `''`) starts on the Custom chip with no sentence; the first chip click writes an
-  expression with default values (source: pkg:src/components/MCronField.vue:111-113; pkg:src/components/MCronField.vue:129-135).
+  expression with default values (source: pkg:src/components/MCronField.vue:112-114; pkg:src/components/MCronField.vue:130-136).
 - `disabled` inside a disabled `MForm` disables the chips and the controls (`isDisabled`), but the expression text field and
-  the weekday chips read only the component's own `disabled` prop (source: pkg:src/components/MCronField.vue:75; pkg:src/components/MCronField.vue:262;
-  pkg:src/components/MCronField.vue:274).
+  the weekday chips read only the component's own `disabled` prop (source: pkg:src/components/MCronField.vue:76; pkg:src/components/MCronField.vue:277;
+  pkg:src/components/MCronField.vue:290).
 - Cron times are in the local time zone of the process that evaluates them; the field has no time zone prop, so show the
   zone yourself and run the real schedule in the zone your scheduler uses (source: pkg:src/composables/cron.ts:92).
 - A macro such as @daily stays as written until a control is used; the preset controls then write the expanded five-field form
-  (source: pkg:src/composables/cron.ts:66; pkg:src/components/MCronField.vue:97-100).
+  (source: pkg:src/composables/cron.ts:66; pkg:src/components/MCronField.vue:98-101).
 - Use `parseCron`, `isValidCron`, `describeCron` and `nextCronRuns` on the server or for display-only use cases (pure
   functions, no component needed) (source: pkg:src/composables/cron.ts:63-81).
-- The sentence is in the app's locale (`useLocale().lang`) (source: pkg:src/components/MCronField.vue:84-85; pkg:src/components/MCronField.vue:102).
+- The sentence is in the app's locale (`useLocale().lang`) (source: pkg:src/components/MCronField.vue:85-86; pkg:src/components/MCronField.vue:103).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MCronField.vue and https://m3ui.dev/components/inputs/mcronfield
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MCronField.vue and https://m3ui.dev/components/inputs/mcronfield
 - Used by example apps: none in the registry.

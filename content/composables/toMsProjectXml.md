@@ -13,9 +13,9 @@ sources:
   - "pkg:src/__tests__/ganttFormats.test.ts"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:492"
-  - "docs@5c4de07:src/pages/components/gantt/MGantt.vue"
-  - "docs@5c4de07:src/examples/roadmap/RoadmapExample.vue"
+  - "lib@cdd6293:CHANGELOG.md:1124"
+  - "docs@e5c48b9:src/pages/components/gantt/MGantt.vue"
+  - "docs@e5c48b9:src/examples/roadmap/RoadmapExample.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -33,7 +33,7 @@ Writes tasks as a Microsoft Project XML (MSPDI) string: outline levels for summa
 ## Lifecycle and SSR
 
 - Pure string building with no DOM, safe on the server (source: pkg:src/composables/ganttFormats.ts:1-4).
-- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:68-71).
+- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:81-84).
 
 ## Behavior
 
@@ -136,5 +136,5 @@ const xml = computed(() => toMsProjectXml(tasks.value, { name: 'Plan' }))
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Import and Export demo).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Import and Export demo).
 - Example apps that use it: `roadmap` (https://m3ui.dev/examples/roadmap).

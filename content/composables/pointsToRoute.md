@@ -14,7 +14,7 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
+  - "lib@cdd6293:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
@@ -29,7 +29,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 - `sourcePosition` (default `'bottom'`) decides whether the first leg is horizontal (`left` / `right`) or vertical. Pass the side the edge really leaves from, or the axes come out swapped (source: pkg:src/composables/flowPaths.ts:206-209).
 - `targetPosition` is optional. With it, a last corner that only exists to arrive square to the target's side is **not** kept, because `routePoints` rebuilds it as the nodes move. Without it the last corner is kept (source: pkg:src/composables/flowPaths.ts:220-221).
 - The input is cleaned first (repeated and collinear points removed), so extra points on a straight run do no harm (source: pkg:src/composables/flowPaths.ts:207).
-- `MFlow` uses the same conversion when you drag a segment and when a branch splits an edge into two halves (the `routes` of the `branch` event) (source: pkg:src/components/MFlow.vue:1359; pkg:src/components/MFlow.vue:1972-1973; lib@9f843a3:CHANGELOG.md:413).
+- `MFlow` uses the same conversion when you drag a segment and when a branch splits an edge into two halves (the `routes` of the `branch` event) (source: pkg:src/components/MFlow.vue:1349; pkg:src/components/MFlow.vue:1951-1952; lib@cdd6293:CHANGELOG.md:1045).
 - Import from `@m3ui-vue/m3ui-vue/flow`.
 
 ## Returns
@@ -39,11 +39,11 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function, safe on the server (source: pkg:src/composables/flowPaths.ts:1-3).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:69-71).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:82-84).
 
 ## Behavior
 
-- Round trip: the test builds corners with `routePoints({ route: [60, 40, 140] })` and gets `[60, 40, 140]` back with `pointsToRoute(pts, 'right', 'left')`. Without a target side the same call returns `[60, 40, 140, 100]` (the final vertical leg, which is the target's y) (source: pkg:src/__tests__/MFlow.test.ts:537-542).
+- Round trip: the test builds corners with `routePoints({ route: [60, 40, 140] })` and gets `[60, 40, 140]` back with `pointsToRoute(pts, 'right', 'left')`. Without a target side the same call returns `[60, 40, 140, 100]` (the final vertical leg, which is the target's y) (source: pkg:src/__tests__/MFlow.test.ts:550-555).
 - If a segment runs on the "wrong" axis for where the walk is, a zero-length leg keeps the axes alternating: it pushes the current coordinate (source: pkg:src/composables/flowPaths.ts:214-219).
 - Only the points between the ends are read; the ends themselves give the start and are otherwise implied by the nodes (source: pkg:src/composables/flowPaths.ts:210-213).
 - Run once: `[[0,0],[0,40],[100,40],[100,100]]` with the default `bottom` source gives `[40, 100]`; two points `[[0,0],[200,100]]` give `[]` (inferred from source: pkg:src/composables/flowPaths.ts:206-226).
@@ -152,10 +152,10 @@ const route = pointsToRoute([[0, 0], [50, 0], [50, 80], [100, 80]], 'right', 'le
 ## Pitfalls
 
 - The side arguments matter: with the default `sourcePosition` `'bottom'`, a horizontal start is read as a zero-length vertical leg, so a route for a `right` source comes out with an extra leading number (source: pkg:src/composables/flowPaths.ts:206-219).
-- Pass `targetPosition` when the points come from `routePoints` or `smoothStepPoints`; otherwise the last corner is kept and the stored route no longer follows the target when it moves vertically (source: pkg:src/composables/flowPaths.ts:220-221; pkg:src/__tests__/MFlow.test.ts:541-544).
+- Pass `targetPosition` when the points come from `routePoints` or `smoothStepPoints`; otherwise the last corner is kept and the stored route no longer follows the target when it moves vertically (source: pkg:src/composables/flowPaths.ts:220-221; pkg:src/__tests__/MFlow.test.ts:554-557).
 - Points are `[x, y]` arrays and must form an orthogonal polyline; diagonal segments are read by comparing y only (a segment counts as horizontal when its y differs by under 0.01) (source: pkg:src/composables/flowPaths.ts:214).
 - The ends are never stored: the stored route is relative to the nodes' handles, which is what makes it survive moving them (source: pkg:src/composables/flowPaths.ts:170-176).
 
 ## Demo
 
-- No demo page of its own; see `edgesReroutable` on the MFlow page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- No demo page of its own; see `edgesReroutable` on the MFlow page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

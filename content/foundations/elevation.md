@@ -82,10 +82,10 @@ sources:
   - "https://m3.material.io/styles/elevation/overview"
   - "https://m3.material.io/styles/elevation/applying-elevation"
   - "https://m3.material.io/styles/elevation/tokens"
-  - "pkg:src/styles/theme.css:158-163"
-  - "pkg:src/components/MCard.vue:80-104"
-  - "pkg:src/components/MButton.vue:171-197"
-  - "pkg:src/components/MTopAppBar.vue:44"
+  - "pkg:src/styles/theme.css:165-170"
+  - "pkg:src/components/MCard.vue:100-150"
+  - "pkg:src/components/MButton.vue:237-268"
+  - "pkg:src/components/MTopAppBar.vue:52"
   - "pkg:src/directives/vScrollElevation.ts:10-18"
 verified:
   by: "A3"
@@ -97,7 +97,7 @@ verified:
 
 Elevation is the z-distance between surfaces, in six levels; tokens carry no shadow or color, each platform decides
 how to render them, and M3 prefers tonal surface color over shadows (source: https://m3.material.io/styles/elevation/overview).
-M3UI renders levels 1-5 as `shadow-elevation-*` utilities (source: pkg:src/styles/theme.css:158-163) and its components
+M3UI renders levels 1-5 as `shadow-elevation-*` utilities (source: pkg:src/styles/theme.css:165-170) and its components
 pick their own level and hover/press behavior.
 
 ## Principles
@@ -111,7 +111,7 @@ Levels 0-5 map to 0, 1, 3, 6, 8 and 12dp; resting states use 0-3, 4-5 are for ho
 
 M3 moved away from shadows at every level: use color, and shadows only for protection or to invite interaction
 (source: https://m3.material.io/styles/elevation/overview). Filled and outlined `MCard` are flat; only `elevated` has
-`shadow-elevation-1` on `surface-container-low` (source: pkg:src/components/MCard.vue:80-104).
+`shadow-elevation-1` on `surface-container-low` (source: pkg:src/components/MCard.vue:100-150).
 
 ### keep-default-levels
 
@@ -121,13 +121,13 @@ Avoid changing component defaults; use a small number of levels (source: https:/
 
 Hover raises, press lowers (source: https://m3.material.io/styles/elevation/applying-elevation). Clickable `MCard`:
 elevated goes to level 2 on hover and level 1 on press, filled/outlined to level 1 on hover
-(source: pkg:src/components/MCard.vue:93-104). `MButton` filled/tonal get `shadow-elevation-1` on hover and none when
-pressed; elevated goes 1 → 2 (source: pkg:src/components/MButton.vue:171-197).
+(source: pkg:src/components/MCard.vue:144-150). `MButton` filled/tonal get `shadow-elevation-1` on hover and none when
+pressed; elevated goes 1 → 2 (source: pkg:src/components/MButton.vue:237-268).
 
 ### scrolled-app-bar
 
 App bar not scrolled = level 0, scrolled = level 2 (source: https://m3.material.io/styles/elevation/tokens).
-`MTopAppBar elevated` swaps the container color and elevation (source: pkg:src/components/MTopAppBar.vue:44);
+`MTopAppBar elevated` swaps the container color and elevation (source: pkg:src/components/MTopAppBar.vue:52);
 `v-scroll-elevation` does the color part for any element and sets `data-scrolled` (source: pkg:src/directives/vScrollElevation.ts:10-18).
 
 ### scrim-for-modals
@@ -138,7 +138,7 @@ Modals dim the page behind them (source: https://m3.material.io/styles/elevation
 
 - `shadow-elevation-1` … `shadow-elevation-5`; `shadow-none` for level 0.
 - In dark mode the shadows stay black (`--color-shadow` is black in both themes); tonal containers do the visible work
-  (source: pkg:src/styles/theme.css:88; pkg:src/styles/theme.css:333).
+  (source: pkg:src/styles/theme.css:95; pkg:src/styles/theme.css:362).
 - `data-scrolled:` variant from `v-scroll-elevation` lets you add your own shadow while scrolled.
 
 ## Application guide

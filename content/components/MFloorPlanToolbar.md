@@ -10,17 +10,17 @@ nuxt: { autoImport: true, name: MFloorPlanToolbar }
 related: [MFloorPlan, MFloorPlanInspector, useFloorPlan, floorDecorName]
 keywords: [floor plan toolbar, tools, add table, add decor, wall, zone, undo, redo]
 sources:
-  - "pkg:src/components/MFloorPlan.vue:1619-1638"
-  - "pkg:src/components/MFloorPlanToolbar.vue:1-129"
-  - "pkg:src/composables/useFloorPlan.ts:58-77"
-  - "pkg:src/__tests__/ssr.test.ts:65-77"
+  - "pkg:src/components/MFloorPlan.vue:2321-2340"
+  - "pkg:src/components/MFloorPlanToolbar.vue:1-147"
+  - "pkg:src/composables/useFloorPlan.ts:98-134"
+  - "pkg:src/__tests__/ssr.test.ts:105-117"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:381"
-  - "lib@9f843a3:CHANGELOG.md:434"
-  - "lib@9f843a3:CHANGELOG.md:440"
-  - "docs@5c4de07:src/pages/components/floorplan/MFloorPlanToolbar.vue"
-  - "pkg:src/components/MMenu.vue:391"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:1013"
+  - "lib@cdd6293:CHANGELOG.md:1066"
+  - "lib@cdd6293:CHANGELOG.md:1072"
+  - "docs@e5c48b9:src/pages/components/floorplan/MFloorPlanToolbar.vue"
+  - "pkg:src/components/MMenu.vue:304"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -29,14 +29,14 @@ verified:
 
 ## Summary
 
-`MFloorPlanToolbar` is an editing toolbar for `MFloorPlan` (auto-injected inside the overlay slot or bound via `:plan`) providing tool switching (`select`, `wall`, `area`, `polygon`), in-progress wall/polygon finish & cancel buttons, Add Table and Add Decor menus, duplicate, delete, undo/redo, and `#default` / `#end` extension slots (source: pkg:src/components/MFloorPlanToolbar.vue:1-129).
+`MFloorPlanToolbar` is an editing toolbar for `MFloorPlan` (auto-injected inside the overlay slot or bound via `:plan`) providing tool switching (`select`, `wall`, `area`, `polygon`), in-progress wall/polygon finish & cancel buttons, Add Table and Add Decor menus, duplicate, delete, undo/redo, and `#default` / `#end` extension slots (source: pkg:src/components/MFloorPlanToolbar.vue:1-147).
 
 ## Usage
 
 ### When to use
 
-- Floor plan layout editors that need ready-made controls for drawing walls/zones, inserting preset tables or architectural decor, duplicating/deleting picked items, and undo/redo (source: pkg:src/components/MFloorPlanToolbar.vue:26-47; docs@5c4de07:src/pages/components/floorplan/MFloorPlanToolbar.vue).
-- Pass `:tables="[]"` when tables are created from an external inventory list instead of generic presets (source: pkg:src/components/MFloorPlanToolbar.vue:29-30; lib@9f843a3:CHANGELOG.md:434).
+- Floor plan layout editors that need ready-made controls for drawing walls/zones, inserting preset tables or architectural decor, duplicating/deleting picked items, and undo/redo (source: pkg:src/components/MFloorPlanToolbar.vue:26-50; docs@e5c48b9:src/pages/components/floorplan/MFloorPlanToolbar.vue).
+- Pass `:tables="[]"` when tables are created from an external inventory list instead of generic presets (source: pkg:src/components/MFloorPlanToolbar.vue:29-30; lib@cdd6293:CHANGELOG.md:1066).
 
 ### When not to use
 
@@ -44,32 +44,32 @@ verified:
 
 ## Anatomy and variants
 
-- **Toolbar pill**: `<div role="toolbar">` styled in `@layer base` with `border-radius: 9999px`, `background-color: var(--color-surface-container)`, and `color: var(--color-on-surface)` (source: pkg:src/components/MFloorPlanToolbar.vue:76; pkg:src/components/MFloorPlanToolbar.vue:121-129).
+- **Toolbar pill**: `<div role="toolbar">` styled in `@layer base` with `border-radius: 9999px`, `background-color: var(--color-surface-container)`, and `color: var(--color-on-surface)` (source: pkg:src/components/MFloorPlanToolbar.vue:84; pkg:src/components/MFloorPlanToolbar.vue:137-147).
 - **Controls**:
   - `#default` slot;
   - `MSegmentedButton` (`tools`) for `select`, `wall`, `area`, and `polygon` tools;
   - conditional Finish (`check`) and Cancel (`close`) buttons while `ctx.drawingWall` is active;
   - `MMenu` for `tables` presets (hidden when `tables` is `[]`) and `MMenu` for `decor` kinds (defaults to all keys in `ctx.kinds`, including custom `decorKinds`);
   - duplicate and delete buttons (disabled when nothing eligible is selected/picked; walls cannot be duplicated);
-  - undo/redo buttons (`history`) and `#end` slot (source: pkg:src/components/MFloorPlanToolbar.vue:56-118).
+  - undo/redo buttons (`history`) and `#end` slot (source: pkg:src/components/MFloorPlanToolbar.vue:54-134).
 
 ## Behavior
 
-- Resolves `FloorPlanContext` from `:plan` (template ref or context object) or `inject(FLOOR_PLAN_KEY, null)` inside `MFloorPlan`'s overlay slot; renders nothing until a context is available (source: pkg:src/components/MFloorPlanToolbar.vue:49-54; pkg:src/components/MFloorPlanToolbar.vue:76).
-- Adding a preset table strips its display-only `name` field and calls `ctx.addTable(...)`, placing it at the plan center and selecting it; adding decor calls `ctx.addDecor(kind)` and picks it (source: pkg:src/components/MFloorPlanToolbar.vue:69-72; pkg:src/components/MFloorPlan.vue:1619-1638).
+- Resolves `FloorPlanContext` from `:plan` (template ref or context object) or `inject(FLOOR_PLAN_KEY, null)` inside `MFloorPlan`'s overlay slot; renders nothing until a context is available (source: pkg:src/components/MFloorPlanToolbar.vue:52; pkg:src/components/MFloorPlanToolbar.vue:84).
+- Adding a preset table strips its display-only `name` field and calls `ctx.addTable(...)`, placing it at the plan center and selecting it; adding decor calls `ctx.addDecor(kind)` and picks it (source: pkg:src/components/MFloorPlanToolbar.vue:77-80; pkg:src/components/MFloorPlan.vue:2321-2340).
 
 ## Styling
 
-- `.m3-floor-plan-toolbar` border radius and surface colors live in `@layer base` so utility overrides (`rounded-xl`, `bg-surface-container-low`, `self-start`) apply cleanly (source: pkg:src/components/MFloorPlanToolbar.vue:121-129).
+- `.m3-floor-plan-toolbar` border radius and surface colors live in `@layer base` so utility overrides (`rounded-xl`, `bg-surface-container-low`, `self-start`) apply cleanly (source: pkg:src/components/MFloorPlanToolbar.vue:137-147).
 
 ## Accessibility
 
-- Root has `role="toolbar"` and localized `aria-label` (`floorTools`); every `MIconButton` has a localized `label` and `MTooltip` hint (source: pkg:src/components/MFloorPlanToolbar.vue:76-116).
+- Root has `role="toolbar"` and localized `aria-label` (`floorTools`); every `MIconButton` has a localized `label` and `MTooltip` hint (source: pkg:src/components/MFloorPlanToolbar.vue:84-132).
 
 ## SSR / Nuxt
 
-- Renders safely on SSR (covered by the library SSR test suite); renders empty outside the overlay slot until the `:plan` template ref hydrates on mount (source: pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MFloorPlanToolbar.vue:76).
-- Auto-imported in Nuxt as `<MFloorPlanToolbar>` from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:58-63).
+- Renders safely on SSR (covered by the library SSR test suite); renders empty outside the overlay slot until the `:plan` template ref hydrates on mount (source: pkg:src/__tests__/ssr.test.ts:105-117; pkg:src/components/MFloorPlanToolbar.vue:84).
+- Auto-imported in Nuxt as `<MFloorPlanToolbar>` from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -160,13 +160,13 @@ const walls = ref([
 
 ## Pitfalls
 
-- **Not an overlay**: unlike `MDrawToolbar` it has no `absolute` positioning, only `flex flex-wrap items-center gap-1 px-2 py-1` and a pill background in `@layer base`. In the plan's overlay slot you must position it yourself (for example a wrapper `absolute top-3 left-3`); wrapped, it grows to several rows instead of scrolling. `class` falls through to the root (source: pkg:src/components/MFloorPlanToolbar.vue:76; pkg:src/components/MFloorPlanToolbar.vue:121-128).
-- **A missing plan fails silently**: with no injected context and `plan` null (or a ref not yet mounted) the root renders nothing (it is conditional on the resolved context) and no error is thrown; server and first client render are both empty, so passing `:plan="planRef"` causes no hydration mismatch, but the bar appears only after mount (source: pkg:src/components/MFloorPlanToolbar.vue:49-54; pkg:src/components/MFloorPlanToolbar.vue:76).
-- **Menus are teleported**: the table and decor menus use `MMenu` (teleported to `<body>`), so a plan container with `overflow-hidden` does not clip them (source: pkg:src/components/MMenu.vue:391).
-- Outside `MFloorPlan`'s overlay slot, `MFloorPlanToolbar` renders nothing until `:plan` resolves to a mounted `MFloorPlan` instance or `FloorPlanContext` (source: pkg:src/components/MFloorPlanToolbar.vue:50-54; pkg:src/components/MFloorPlanToolbar.vue:76).
-- Pass `:tables="[]"` to hide the Add Table menu, and `:decor="[]"` to hide the Add Decor menu (omitting `decor` includes all built-in and custom `decorKinds`) (source: pkg:src/components/MFloorPlanToolbar.vue:56-63; pkg:src/components/MFloorPlanToolbar.vue:94-100).
+- **Not an overlay**: unlike `MDrawToolbar` it has no `absolute` positioning, only `flex flex-wrap items-center gap-1 px-2 py-1` and a pill background in `@layer base`. In the plan's overlay slot you must position it yourself (for example a wrapper `absolute top-3 left-3`); wrapped, it grows to several rows instead of scrolling. `class` falls through to the root (source: pkg:src/components/MFloorPlanToolbar.vue:84; pkg:src/components/MFloorPlanToolbar.vue:137-146).
+- **A missing plan fails silently**: with no injected context and `plan` null (or a ref not yet mounted) the root renders nothing (it is conditional on the resolved context) and no error is thrown; server and first client render are both empty, so passing `:plan="planRef"` causes no hydration mismatch, but the bar appears only after mount (source: pkg:src/components/MFloorPlanToolbar.vue:52; pkg:src/components/MFloorPlanToolbar.vue:84).
+- **Menus are teleported**: the table and decor menus use `MMenu` (teleported to `<body>`), so a plan container with `overflow-hidden` does not clip them (source: pkg:src/components/MMenu.vue:304).
+- Outside `MFloorPlan`'s overlay slot, `MFloorPlanToolbar` renders nothing until `:plan` resolves to a mounted `MFloorPlan` instance or `FloorPlanContext` (source: pkg:src/components/MFloorPlanToolbar.vue:52; pkg:src/components/MFloorPlanToolbar.vue:84).
+- Pass `:tables="[]"` to hide the Add Table menu, and `:decor="[]"` to hide the Add Decor menu (omitting `decor` includes all built-in and custom `decorKinds`) (source: pkg:src/components/MFloorPlanToolbar.vue:54-61; pkg:src/components/MFloorPlanToolbar.vue:102-108).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/floorplan/MFloorPlanToolbar.vue; site: https://m3ui.dev/components/floorplan/mfloorplantoolbar.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/floorplan/MFloorPlanToolbar.vue; site: https://m3ui.dev/components/floorplan/mfloorplantoolbar.
 - No standalone example app uses `MFloorPlanToolbar` directly (`floor` renders its own buttons).

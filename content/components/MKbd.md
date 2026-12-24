@@ -12,13 +12,13 @@ keywords: [kbd, keyboard shortcut, hotkey hint, key chip, keycap, separator]
 sources:
   - "pkg:src/components/MKbd.vue:1-42"
   - "pkg:src/__tests__/MKbd.test.ts:5-33"
-  - "pkg:src/__tests__/ssr.test.ts:29"
+  - "pkg:src/__tests__/ssr.test.ts:49"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:1181"
-  - "docs@5c4de07:src/pages/components/layout/MKbd.vue"
-  - "docs@5c4de07:src/examples/dashboard/components/TopBar.vue:32"
-  - "docs@5c4de07:src/examples/mail/components/ShortcutsDialog.vue:20"
-  - "docs@5c4de07:src/examples/photo/components/ShortcutsDialog.vue:32-38"
+  - "lib@cdd6293:CHANGELOG.md:1813"
+  - "docs@e5c48b9:src/pages/components/layout/MKbd.vue"
+  - "docs@e5c48b9:src/examples/dashboard/components/TopBar.vue:32"
+  - "docs@e5c48b9:src/examples/mail/components/ShortcutsDialog.vue:20"
+  - "docs@e5c48b9:src/examples/photo/components/ShortcutsDialog.vue:32-38"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -30,7 +30,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Displaying shortcut hints inside command palette triggers (`MCommandPalette`, `MSpotlightSearch`), tooltips (`MTooltip`), menus or keyboard-shortcut cheat sheets paired with `MHotkeys` (source: pkg:src/components/MKbd.vue:3-4; docs@5c4de07:src/examples/dashboard/components/TopBar.vue:32; docs@5c4de07:src/examples/mail/components/ShortcutsDialog.vue:20).
+- Displaying shortcut hints inside command palette triggers (`MCommandPalette`, `MSpotlightSearch`), tooltips (`MTooltip`), menus or keyboard-shortcut cheat sheets paired with `MHotkeys` (source: pkg:src/components/MKbd.vue:3-4; docs@e5c48b9:src/examples/dashboard/components/TopBar.vue:32; docs@e5c48b9:src/examples/mail/components/ShortcutsDialog.vue:20).
 
 ### When not to use
 
@@ -61,7 +61,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MKbd>` in Nuxt. Renders pure static HTML (`<span>` and `<kbd>`) with no browser APIs; tested in the library's Node SSR suite with `{ keys: 'Ctrl+K' }` (source: pkg:src/components/MKbd.vue:32-41; pkg:src/__tests__/ssr.test.ts:29).
+- Auto-imported as `<MKbd>` in Nuxt. Renders pure static HTML (`<span>` and `<kbd>`) with no browser APIs; tested in the library's Node SSR suite with `{ keys: 'Ctrl+K' }` (source: pkg:src/components/MKbd.vue:32-41; pkg:src/__tests__/ssr.test.ts:49).
 
 ## Examples
 
@@ -148,5 +148,5 @@ function formatKeys(combo: string): string[] {
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MKbd.vue and https://m3ui.dev/components/layout/mkbd
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MKbd.vue and https://m3ui.dev/components/layout/mkbd
 - Used by example apps: `dashboard`, `mail`, `photo` (https://m3ui.dev/examples).

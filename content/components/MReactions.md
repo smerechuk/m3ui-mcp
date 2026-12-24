@@ -15,15 +15,15 @@ sources:
   - "pkg:src/__tests__/backlogComponents.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:114"
-  - "docs@5c4de07:src/pages/components/data-display/MReactions.vue"
-  - "pkg:src/components/MEmojiSelector.vue:94-110"
+  - "lib@cdd6293:CHANGELOG.md:746"
+  - "docs@e5c48b9:src/pages/components/data-display/MReactions.vue"
+  - "pkg:src/components/MEmojiSelector.vue:96-112"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MReactions` shows emoji reactions under a message, comment or post: a chip per emoji with its count, filled while you are one of the reactors, and a button opening quick reactions plus the full `MEmojiSelector`. Pressing a chip or picking an emoji toggles your reaction. Use `v-model` and it counts for you, or listen to `react` and update your own data. (source: pkg:src/components/MReactions.vue:2-10; lib@9f843a3:CHANGELOG.md:114)
+`MReactions` shows emoji reactions under a message, comment or post: a chip per emoji with its count, filled while you are one of the reactors, and a button opening quick reactions plus the full `MEmojiSelector`. Pressing a chip or picking an emoji toggles your reaction. Use `v-model` and it counts for you, or listen to `react` and update your own data. (source: pkg:src/components/MReactions.vue:2-10; lib@cdd6293:CHANGELOG.md:746)
 
 ## Usage
 
@@ -51,7 +51,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Accessibility
 
-- Each chip is a button with `aria-pressed` (not set when read-only) and an `aria-label` built from the locale key `reactionCount` (`{emoji}: {count}`); the add button is labelled with `reactionAdd`. (source: pkg:src/components/MReactions.vue:79; pkg:src/components/MReactions.vue:99-100; pkg:src/components/MReactions.vue:117; pkg:src/composables/useLocale.ts:1324-1325)
+- Each chip is a button with `aria-pressed` (not set when read-only) and an `aria-label` built from the locale key `reactionCount` (`{emoji}: {count}`); the add button is labelled with `reactionAdd`. (source: pkg:src/components/MReactions.vue:79; pkg:src/components/MReactions.vue:99-100; pkg:src/components/MReactions.vue:117; pkg:src/composables/useLocale.ts:2401-2402)
 - The group has `role="group"`, and keyboard focus shows a ring. (source: pkg:src/components/MReactions.vue:83; pkg:src/components/MReactions.vue:91)
 
 ## SSR / Nuxt
@@ -123,9 +123,9 @@ const archived: Reaction[] = [
 - **Without `v-model` nothing changes**: the component emits a new list; with only `:model-value` the chips will not update until you store it. (source: pkg:src/components/MReactions.vue:54-72)
 - **`readonly` renders disabled buttons**: every chip gets `disabled`, so it is not focusable and not reachable by keyboard, and `aria-pressed` is dropped; the chip still has its `aria-label` (locale key `reactionCount`, which carries the emoji and count). The `label` prop (who reacted) appears only in the tooltip, never in the accessible name (source: pkg:src/components/MReactions.vue:79; pkg:src/components/MReactions.vue:99-101).
 - **The picker never removes a reaction**: choosing an emoji you already reacted with (from the quick row or `MEmojiSelector`) closes the menu and does nothing; only pressing the chip toggles it off (source: pkg:src/components/MReactions.vue:73-78).
-- **`MEmojiSelector` inside the menu keeps its own recent emoji and skin tone** in `localStorage`, shared with any other picker on the page; it is mounted only while the menu is open, so it does not affect SSR (source: pkg:src/components/MReactions.vue:122-135; pkg:src/components/MEmojiSelector.vue:94-110).
+- **`MEmojiSelector` inside the menu keeps its own recent emoji and skin tone** in `localStorage`, shared with any other picker on the page; it is mounted only while the menu is open, so it does not affect SSR (source: pkg:src/components/MReactions.vue:122-135; pkg:src/components/MEmojiSelector.vue:96-112).
 - **Zero counts are hidden**: reactions with `count` 0 are not drawn and are dropped from the next emitted list. (source: pkg:src/components/MReactions.vue:55; pkg:src/components/MReactions.vue:71)
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MReactions.vue and https://m3ui.dev/components/data-display/mreactions
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MReactions.vue and https://m3ui.dev/components/data-display/mreactions

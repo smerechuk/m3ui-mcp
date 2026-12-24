@@ -10,27 +10,27 @@ nuxt: { autoImport: true, name: MListDetail }
 related: [MSupportingPane, MSplitter, MList, MListItem, MNavigationSuite, useWindowSizeClass, MSideSheet]
 keywords: [list detail, master detail, two pane, adaptive layout, canonical layout, inbox, split view]
 sources:
-  - "pkg:src/components/MListDetail.vue:1-159"
-  - "nuxt:README.md:158-166"
-  - "pkg:src/composables/viewportHints.ts:21-52"
-  - "pkg:src/composables/viewportHints.ts:71-79"
-  - "nuxt:dist/runtime/plugin.js:15-18"
-  - "nuxt:dist/module.d.mts:42-55"
-  - "pkg:src/components/MListDetail.vue:161-193"
+  - "pkg:src/components/MListDetail.vue:1-350"
+  - "nuxt:README.md:177-185"
+  - "pkg:src/composables/viewportHints.ts:23-54"
+  - "pkg:src/composables/viewportHints.ts:73-81"
+  - "nuxt:dist/runtime/plugin.js:17-20"
+  - "nuxt:dist/module.d.mts:49-62"
+  - "pkg:src/components/MListDetail.vue:352-388"
   - "pkg:src/composables/useWindowSizeClass.ts:9-26"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts:87-124"
-  - "lib@9f843a3:CHANGELOG.md:861"
-  - "lib@9f843a3:CHANGELOG.md:695"
+  - "lib@cdd6293:CHANGELOG.md:1493"
+  - "lib@cdd6293:CHANGELOG.md:1327"
   - "pkg:src/composables/_usePaneResize.ts"
-  - "docs@5c4de07:src/pages/components/layout/MListDetail.vue"
-  - "docs@5c4de07:src/examples/registry.ts"
+  - "docs@e5c48b9:src/pages/components/layout/MListDetail.vue"
+  - "docs@e5c48b9:src/examples/registry.ts"
   - "https://m3.material.io/foundations/layout/canonical-examples/list-detail"
 verified: { by: "audit-1.10.1", at: "2026-12-02", method: "test-read" }
 ---
 
 ## Summary
 
-M3's list-detail layout: a list of items and the details of the selected one. From 840px both panes sit side by side; below that one pane shows, with the detail sliding over the list and back on `back()` (source: pkg:src/components/MListDetail.vue:2-16; lib@9f843a3:CHANGELOG.md:861).
+M3's list-detail layout: a list of items and the details of the selected one. From 840px both panes sit side by side; below that one pane shows, with the detail sliding over the list and back on `back()` (source: pkg:src/components/MListDetail.vue:2-20; lib@cdd6293:CHANGELOG.md:1493).
 
 ## Usage
 
@@ -38,7 +38,7 @@ M3's list-detail layout: a list of items and the details of the selected one. Fr
 
 - Master-detail views such as an order list with order details across desktop dashboards and tablet screens: one component for compact screens (one pane) and wider viewports (two panes).
 - Inbox, contacts, files: any master-detail where the detail is a destination on a phone.
-- Inside a column, a dialog or a card: it measures itself, not the window (source: pkg:src/components/MListDetail.vue:58-60).
+- Inside a column, a dialog or a card: it measures itself, not the window (source: pkg:src/components/MListDetail.vue:95-97).
 
 ### When not to use
 
@@ -48,44 +48,44 @@ M3's list-detail layout: a list of items and the details of the selected one. Fr
 
 ## Anatomy and variants
 
-- Root: `div` with `relative flex overflow-hidden`, plus `gap-6` (24px spacer) in two-pane mode; with `resizable` the spacer is the drag handle instead of the gap. It has no size of its own: give it a height (`class="h-dvh"` or `h-full` in a sized parent) so each pane scrolls on its own (source: pkg:src/components/MListDetail.vue:106-107).
-- Two panes (width class expanded and up, 840px): the list pane is `shrink-0` with the width `listWidth`, default `360px`, `412px` from the large class (1200px); the detail pane takes the rest. Both panes are `overflow-auto` (source: pkg:src/components/MListDetail.vue:60-63; pkg:src/components/MListDetail.vue:108-112; pkg:src/__tests__/adaptiveLayouts.test.ts:99-108).
-- One pane (compact and medium width, under 840px): both panes are `absolute inset-0`; `showDetail` decides which is visible. The hidden one is moved aside (list: `translateX(-12%)`, detail: `translateX(100%)`, both multiplied by `--m3-dir`, so they mirror on a `dir="rtl"` page whatever its `lang`; since 1.10.2), made `opacity: 0`, `visibility: hidden`, `inert` and `aria-hidden` (source: pkg:src/components/MListDetail.vue:99-102; pkg:src/components/MListDetail.vue:161-186).
-- Slot scope: `list` gets `{ twoPane }`; `detail` gets `{ twoPane, back }`; `extra` gets `{ twoPane, close }` (source: pkg:src/components/MListDetail.vue:49-55).
-- `resizable` (since 1.10.0): in two-pane mode a 24px `role="separator"` drag handle sits between the list and the detail. Dragging it resizes the list, and on release the list settles to the closest of `anchors` (px numbers or `'NN%'` of the space; default `[0, 360, 412, '50%', '100%']`), or to the closest anchor in the fling's direction when flung faster than 200 px/s. `0` hides the list and `'100%'` the detail. A tap or Enter on the handle goes to the next wider anchor; the `resize` event is emitted with the anchor it settled to. `resizeKey` stores the anchor in `localStorage` as `m3-pane-<key>`; without it a resize lasts until reload (source: pkg:src/components/MListDetail.vue:39-47; pkg:src/components/MListDetail.vue:81-97; pkg:src/components/MListDetail.vue:118-136; pkg:src/composables/_usePaneResize.ts:5-19; pkg:src/composables/_usePaneResize.ts:104-126; lib@9f843a3:CHANGELOG.md:117).
-- Third pane, slot `extra` (since 1.10.0): shown while `showExtra` is `true` (`v-model:show-extra`; `close()` emits `update:showExtra` with `false`). From 1200px (large) it sits beside the list and the detail; at 840-1199px it takes the list's place (the list is hidden); below 840px it takes the whole space. Its width is `extraWidth` (default 360px, 412px from the large class) (source: pkg:src/components/MListDetail.vue:33-36; pkg:src/components/MListDetail.vue:68-79; pkg:src/components/MListDetail.vue:145-157; lib@9f843a3:CHANGELOG.md:118).
+- Root: `div` with `relative flex overflow-hidden`, plus `gap-6` (24px spacer) in two-pane mode; with `resizable` the spacer is the drag handle instead of the gap. It has no size of its own: give it a height (`class="h-dvh"` or `h-full` in a sized parent) so each pane scrolls on its own (source: pkg:src/components/MListDetail.vue:245-246).
+- Two panes (width class expanded and up, 840px): the list pane is `shrink-0` with the width `listWidth`, default `360px`, `412px` from the large class (1200px); the detail pane takes the rest. Both panes are `overflow-auto` (source: pkg:src/components/MListDetail.vue:97-100; pkg:src/components/MListDetail.vue:247-251; pkg:src/__tests__/adaptiveLayouts.test.ts:99-108).
+- One pane (compact and medium width, under 840px): both panes are `absolute inset-0`; `showDetail` decides which is visible. The hidden one is moved aside (list: `translateX(-12%)`, detail: `translateX(100%)`, both multiplied by `--m3-dir`, so they mirror on a `dir="rtl"` page whatever its `lang`; since 1.10.2), made `opacity: 0`, `visibility: hidden`, `inert` and `aria-hidden` (source: pkg:src/components/MListDetail.vue:211-214; pkg:src/components/MListDetail.vue:352-377).
+- Slot scope: `list` gets `{ twoPane }`; `detail` gets `{ twoPane, back }`; `extra` gets `{ twoPane, close }` (source: pkg:src/components/MListDetail.vue:84-92).
+- `resizable` (since 1.10.0): in two-pane mode a 24px `role="separator"` drag handle sits between the list and the detail. Dragging it resizes the list, and on release the list settles to the closest of `anchors` (px numbers or `'NN%'` of the space; default `[0, 360, 412, '50%', '100%']`), or to the closest anchor in the fling's direction when flung faster than 200 px/s. `0` hides the list and `'100%'` the detail. A tap or Enter on the handle goes to the next wider anchor; the `resize` event is emitted with the anchor it settled to. `resizeKey` stores the anchor in `localStorage` as `m3-pane-<key>`; without it a resize lasts until reload (source: pkg:src/components/MListDetail.vue:48-82; pkg:src/components/MListDetail.vue:146-165; pkg:src/components/MListDetail.vue:259-282; pkg:src/composables/_usePaneResize.ts:6-33; pkg:src/composables/_usePaneResize.ts:169-191; lib@cdd6293:CHANGELOG.md:749).
+- Third pane, slot `extra` (since 1.10.0): shown while `showExtra` is `true` (`v-model:show-extra`; `close()` emits `update:showExtra` with `false`). From 1200px (large) it sits beside the list and the detail; at 840-1199px it takes the list's place (the list is hidden); below 840px it takes the whole space. Its width is `extraWidth` (default 360px, 412px from the large class) (source: pkg:src/components/MListDetail.vue:42-45; pkg:src/components/MListDetail.vue:113-146; pkg:src/components/MListDetail.vue:315-348; lib@cdd6293:CHANGELOG.md:750).
 
 ## Behavior
 
-- v-model: `showDetail` (`v-model:show-detail`), default `false`. In one pane it chooses the visible pane; in two panes it is ignored, both panes are shown (source: pkg:src/components/MListDetail.vue:30-39; pkg:src/components/MListDetail.vue:101-102).
-- Opening a detail is your job: set `showDetail` to `true` in the list's click handler. `back()` only emits `update:showDetail` with `false`; it does not change anything when you do not bind the model (source: pkg:src/components/MListDetail.vue:65; pkg:src/__tests__/adaptiveLayouts.test.ts:110-123).
-- Both panes stay mounted in one-pane mode, so the list keeps its scroll position and the detail its state; only visibility changes (source: pkg:src/components/MListDetail.vue:99-100).
-- The pane that is hidden is `inert`, so focus cannot reach it and it is hidden from assistive technology (source: pkg:src/components/MListDetail.vue:113-114; pkg:src/__tests__/adaptiveLayouts.test.ts:110-122).
-- Motion: the slide is a 0.4s `cubic-bezier(0.2, 0, 0, 1)` transform with a 0.2s fade, and `visibility` flips at the end of a hide so the pane fades first. Under `prefers-reduced-motion: reduce` only `visibility` transitions, so the panes switch without sliding (source: pkg:src/components/MListDetail.vue:161-193).
-- The selected item in the list is not tracked here; keep the selected id in your state and highlight it with `MListItem.active` yourself (inferred from source: pkg:src/components/MListDetail.vue:30-55).
-- Resize keyboard (handle focused): Left/Right arrows (swapped on a `dir="rtl"` page) step to the next narrower or wider anchor, Home and End go to the first and last, Enter and Space go to the next wider anchor and wrap to the narrowest after the widest. The list collapsed to `0` becomes `invisible` and the detail collapsed by `'100%'` likewise (source: pkg:src/composables/_usePaneResize.ts:247-262; pkg:src/components/MListDetail.vue:96-97; pkg:src/components/MListDetail.vue:111; pkg:src/components/MListDetail.vue:139).
-- The size is measured on the root with a `ResizeObserver`, so resizing a window or a container switches between one and two panes live; the wide-to-narrow switch keeps `showDetail` as it was (inferred from source: pkg:src/components/MListDetail.vue:58-102).
+- v-model: `showDetail` (`v-model:show-detail`), default `false`. In one pane it chooses the visible pane; in two panes it is ignored, both panes are shown (source: pkg:src/components/MListDetail.vue:39-48; pkg:src/components/MListDetail.vue:213-214).
+- Opening a detail is your job: set `showDetail` to `true` in the list's click handler. `back()` only emits `update:showDetail` with `false`; it does not change anything when you do not bind the model (source: pkg:src/components/MListDetail.vue:102; pkg:src/__tests__/adaptiveLayouts.test.ts:110-123).
+- Both panes stay mounted in one-pane mode, so the list keeps its scroll position and the detail its state; only visibility changes (source: pkg:src/components/MListDetail.vue:211-212).
+- The pane that is hidden is `inert`, so focus cannot reach it and it is hidden from assistive technology (source: pkg:src/components/MListDetail.vue:252-253; pkg:src/__tests__/adaptiveLayouts.test.ts:110-122).
+- Motion: the slide is a 0.4s `cubic-bezier(0.2, 0, 0, 1)` transform with a 0.2s fade, and `visibility` flips at the end of a hide so the pane fades first. Under `prefers-reduced-motion: reduce` only `visibility` transitions, so the panes switch without sliding (source: pkg:src/components/MListDetail.vue:352-388).
+- The selected item in the list is not tracked here; keep the selected id in your state and highlight it with `MListItem.active` yourself (inferred from source: pkg:src/components/MListDetail.vue:39-92).
+- Resize keyboard (handle focused): Left/Right arrows (swapped on a `dir="rtl"` page) step to the next narrower or wider anchor, Home and End go to the first and last, Enter and Space go to the next wider anchor and wrap to the narrowest after the widest. The list collapsed to `0` becomes `invisible` and the detail collapsed by `'100%'` likewise (source: pkg:src/composables/_usePaneResize.ts:333-348; pkg:src/components/MListDetail.vue:164-165; pkg:src/components/MListDetail.vue:250; pkg:src/components/MListDetail.vue:285).
+- The size is measured on the root with a `ResizeObserver`, so resizing a window or a container switches between one and two panes live; the wide-to-narrow switch keeps `showDetail` as it was (inferred from source: pkg:src/components/MListDetail.vue:95-214).
 
 ## Styling
 
-- No colours are applied: the panes are transparent. Give the root a surface (`class="h-dvh bg-surface text-on-surface"`), and give the list or detail content its own container colour if M3 asks for one (source: pkg:src/components/MListDetail.vue:106).
-- `listWidth` takes any CSS width string (`"220px"`, `"30%"`) and is the starting width of the list when `resizable`; the spacer between panes is fixed at 24px (`gap-6`, or the drag handle) (source: pkg:src/components/MListDetail.vue:37-38; pkg:src/components/MListDetail.vue:106).
-- Do not set `overflow` or `position` on the panes: the component controls both, and the one-pane slide depends on `absolute inset-0` (source: pkg:src/components/MListDetail.vue:108-111).
+- No colours are applied: the panes are transparent. Give the root a surface (`class="h-dvh bg-surface text-on-surface"`), and give the list or detail content its own container colour if M3 asks for one (source: pkg:src/components/MListDetail.vue:245).
+- `listWidth` takes any CSS width string (`"220px"`, `"30%"`) and is the starting width of the list when `resizable`; the spacer between panes is fixed at 24px (`gap-6`, or the drag handle) (source: pkg:src/components/MListDetail.vue:46-47; pkg:src/components/MListDetail.vue:245).
+- Do not set `overflow` or `position` on the panes: the component controls both, and the one-pane slide depends on `absolute inset-0` (source: pkg:src/components/MListDetail.vue:247-250).
 
 ## Accessibility
 
-- Hidden pane: `inert` plus `aria-hidden="true"`; the visible one has no extra roles. Add landmarks yourself (`<nav aria-label>` or a list role in the list slot, `<article>` or `<main>` in the detail) (source: pkg:src/components/MListDetail.vue:113-114; pkg:src/components/MListDetail.vue:141-142).
-- Show a back button in the detail only when `!twoPane`, and give it an accessible name (`MIconButton` with `aria-label`, or `MTopAppBar` using its `navigationIcon` and `navigationLabel` props) (source: pkg:src/components/MListDetail.vue:11).
-- When the detail opens in one pane, focus is not moved for you; move it to the detail heading in your own handler if screen reader users need it (inferred from source: pkg:src/components/MListDetail.vue:65-102).
-- Resize handle: `role="separator"`, `tabindex="0"`, `aria-orientation="vertical"`, `aria-valuenow` (the handle position, 0-100), `aria-valuemin` 0 and `aria-valuemax` 100, labelled with the `paneResize` locale string (translate it) (source: pkg:src/components/MListDetail.vue:118-131; lib@9f843a3:CHANGELOG.md:117).
-- Reduced motion is respected through CSS (see Behavior); a settled resize then jumps to the anchor without the spring (source: pkg:src/composables/_usePaneResize.ts:128-138).
+- Hidden pane: `inert` plus `aria-hidden="true"`; the visible one has no extra roles. Add landmarks yourself (`<nav aria-label>` or a list role in the list slot, `<article>` or `<main>` in the detail) (source: pkg:src/components/MListDetail.vue:252-253; pkg:src/components/MListDetail.vue:287-302).
+- Show a back button in the detail only when `!twoPane`, and give it an accessible name (`MIconButton` with `aria-label`, or `MTopAppBar` using its `navigationIcon` and `navigationLabel` props) (source: pkg:src/components/MListDetail.vue:14).
+- When the detail opens in one pane, focus is not moved for you; move it to the detail heading in your own handler if screen reader users need it (inferred from source: pkg:src/components/MListDetail.vue:102-214).
+- Resize handle: `role="separator"`, `tabindex="0"`, `aria-orientation="vertical"`, `aria-valuenow` (the handle position, 0-100), `aria-valuemin` 0 and `aria-valuemax` 100, labelled with the `paneResize` locale string (translate it) (source: pkg:src/components/MListDetail.vue:259-275; lib@cdd6293:CHANGELOG.md:749).
+- Reduced motion is respected through CSS (see Behavior); a settled resize then jumps to the anchor without the spring (source: pkg:src/composables/_usePaneResize.ts:193-203).
 
 ## SSR / Nuxt
 
 - Auto-imported as `<MListDetail>`.
-- On the server and while hydrating it renders for the viewport in `initialState`: the `m3-viewport` cookie (module option `cookies`, default `true`, any visit after the first), the client hints (only with `viewportHints`), or on a first visit a size standing for the kind of device (phone 412x915, tablet 820x1180, desktop 1280x800). Without any of them it renders for width 0, which is compact: one pane. After mount it measures and switches to two panes on a wide window (source: pkg:src/composables/useWindowSizeClass.ts:53-60; pkg:src/composables/viewportHints.ts:21-52; pkg:src/composables/viewportHints.ts:71-79; nuxt:dist/runtime/plugin.js:15-18; nuxt:dist/module.d.mts:42-55; nuxt:README.md:158-166; lib@9f843a3:CHANGELOG.md:695).
+- On the server and while hydrating it renders for the viewport in `initialState`: the `m3-viewport` cookie (module option `cookies`, default `true`, any visit after the first), the client hints (only with `viewportHints`), or on a first visit a size standing for the kind of device (phone 412x915, tablet 820x1180, desktop 1280x800). Without any of them it renders for width 0, which is compact: one pane. After mount it measures and switches to two panes on a wide window (source: pkg:src/composables/useWindowSizeClass.ts:53-60; pkg:src/composables/viewportHints.ts:23-54; pkg:src/composables/viewportHints.ts:73-81; nuxt:dist/runtime/plugin.js:17-20; nuxt:dist/module.d.mts:49-62; nuxt:README.md:177-185; lib@cdd6293:CHANGELOG.md:1327).
 - A tablet held upright is guessed at 820px, which is still one pane (under 840px); on a first visit it can therefore show one pane and then switch to two once measured. Keep the one-pane and two-pane list styles visually similar to avoid a jump.
-- Since 1.0.2 the first client frame matches the server HTML; older versions broke hydration (source: lib@9f843a3:CHANGELOG.md:695).
+- Since 1.0.2 the first client frame matches the server HTML; older versions broke hydration (source: lib@cdd6293:CHANGELOG.md:1327).
 
 ## Examples
 
@@ -179,11 +179,12 @@ function open(id: number) {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MListDetail, MList, MListItem, MButton } from '@m3ui-vue/m3ui-vue'
+import type { PaneAnchor } from '@m3ui-vue/m3ui-vue'
 
 const showDetail = ref(false)
 const showExtra = ref(false)
 
-function onResize(anchor: number | `${number}%`) {
+function onResize(anchor: PaneAnchor) {
   console.log('list width', anchor)
 }
 </script>
@@ -316,17 +317,17 @@ function open(id: string) {
 
 ## Pitfalls
 
-- No default size: without a height the panes cannot scroll on their own and the one-pane mode (`absolute inset-0`) collapses to zero height (source: pkg:src/components/MListDetail.vue:107-111).
-- Not binding `v-model:show-detail` means `back()` does nothing visible; also set it to `true` yourself when the user picks an item (source: pkg:src/components/MListDetail.vue:65; pkg:src/__tests__/adaptiveLayouts.test.ts:117-121).
-- The breakpoint is 840px of the component's own width, not the window's; a list-detail in a 700px column on a 1400px monitor is one pane (source: pkg:src/components/MListDetail.vue:60).
-- In two-pane mode `showDetail` can be `true` or `false` without a visible change; do not use it to mean "something is selected". Keep a separate selected id (inferred from source: pkg:src/components/MListDetail.vue:101-102).
-- Both panes are always mounted: heavy detail content (maps, editors) is created even when hidden. Use `v-if` on the detail's content or on a selected id (source: pkg:src/components/MListDetail.vue:99-100).
-- A back button shown when `twoPane` is true is redundant and confusing; hide it using the slot prop (source: pkg:src/components/MListDetail.vue:11).
-- With `resizable` the list's own width comes from the resize state (inline `width`), not `listWidth` alone: after a user resize, changing `listWidth` does not move the list until the next layout change resets it to the settled anchor (inferred from source: pkg:src/composables/_usePaneResize.ts:78-101).
-- `anchors` percentages are of the space left after the 24px handle (and the extra pane when it sits in the row), not of the whole component (source: pkg:src/composables/_usePaneResize.ts:56-59; pkg:src/components/MListDetail.vue:75-79).
-- Nested scroll: each pane is `overflow-auto`; a parent with `overflow-y-auto` as well gives two scrollbars (inferred from source: pkg:src/components/MListDetail.vue:108-110).
+- No default size: without a height the panes cannot scroll on their own and the one-pane mode (`absolute inset-0`) collapses to zero height (source: pkg:src/components/MListDetail.vue:246-250).
+- Not binding `v-model:show-detail` means `back()` does nothing visible; also set it to `true` yourself when the user picks an item (source: pkg:src/components/MListDetail.vue:102; pkg:src/__tests__/adaptiveLayouts.test.ts:117-121).
+- The breakpoint is 840px of the component's own width, not the window's; a list-detail in a 700px column on a 1400px monitor is one pane (source: pkg:src/components/MListDetail.vue:97).
+- In two-pane mode `showDetail` can be `true` or `false` without a visible change; do not use it to mean "something is selected". Keep a separate selected id (inferred from source: pkg:src/components/MListDetail.vue:213-214).
+- Both panes are always mounted: heavy detail content (maps, editors) is created even when hidden. Use `v-if` on the detail's content or on a selected id (source: pkg:src/components/MListDetail.vue:211-212).
+- A back button shown when `twoPane` is true is redundant and confusing; hide it using the slot prop (source: pkg:src/components/MListDetail.vue:14).
+- With `resizable` the list's own width comes from the resize state (inline `width`), not `listWidth` alone: after a user resize, changing `listWidth` does not move the list until the next layout change resets it to the settled anchor (inferred from source: pkg:src/composables/_usePaneResize.ts:130-153).
+- `anchors` percentages are of the space left after the 24px handle (and the extra pane when it sits in the row), not of the whole component (source: pkg:src/composables/_usePaneResize.ts:94-97; pkg:src/components/MListDetail.vue:128-146).
+- Nested scroll: each pane is `overflow-auto`; a parent with `overflow-y-auto` as well gives two scrollbars (inferred from source: pkg:src/components/MListDetail.vue:247-249).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MListDetail.vue; site: https://m3ui.dev/components/layout/mlistdetail.
-- Example app that uses it: `chat` (source: docs@5c4de07:src/examples/registry.ts:36).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MListDetail.vue; site: https://m3ui.dev/components/layout/mlistdetail.
+- Example app that uses it: `chat` (source: docs@e5c48b9:src/examples/registry.ts:36).

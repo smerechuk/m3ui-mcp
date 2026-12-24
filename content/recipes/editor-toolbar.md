@@ -7,16 +7,16 @@ composables: []
 guidelines: [accessibility, interaction-states]
 keywords: [toolbar, editor toolbar, formatting, bold, italic, text alignment, toggle button, tooltip, overflow menu, more menu, keyboard shortcuts, hotkeys]
 sources:
-  - "pkg:src/components/MToolbar.vue:21"
-  - "pkg:src/components/MIconButton.vue:17-18"
-  - "pkg:src/components/MIconButton.vue:57"
-  - "pkg:src/components/MIconButton.vue:257"
-  - "pkg:src/components/MTooltip.vue:71-78"
-  - "pkg:src/components/MTooltip.vue:89-97"
-  - "pkg:src/components/MMenu.vue:387-388"
-  - "pkg:src/components/MButtonGroup.vue:2-7"
-  - "pkg:src/components/MHotkeys.vue:9-16"
-  - "pkg:src/components/MHotkeys.vue:79-105"
+  - "pkg:src/components/MToolbar.vue:29"
+  - "pkg:src/components/MIconButton.vue:24-25"
+  - "pkg:src/components/MIconButton.vue:83"
+  - "pkg:src/components/MIconButton.vue:330"
+  - "pkg:src/components/MTooltip.vue:170-177"
+  - "pkg:src/components/MTooltip.vue:188-196"
+  - "pkg:src/components/MMenu.vue:300-301"
+  - "pkg:src/components/MButtonGroup.vue:2-35"
+  - "pkg:src/components/MHotkeys.vue:10-17"
+  - "pkg:src/components/MHotkeys.vue:38"
 verified:
   by: "R3"
   at: "2026-12-04"
@@ -31,11 +31,11 @@ For rich text itself use `MRichTextEditor`, which brings its own formatting tool
 
 ## Components
 
-- `MToolbar`: the bar; `variant` `docked` (full width, on an edge) or `floating` (a pill), `align`, and `#leading` / `#trailing` slots (source: pkg:src/components/MToolbar.vue:21).
-- `MIconButton` with `v-model:checked` is a toggle (`aria-pressed`); `label` is its accessible name, not a visible tooltip (source: pkg:src/components/MIconButton.vue:17-18; pkg:src/components/MIconButton.vue:57; pkg:src/components/MIconButton.vue:257).
-- `MTooltip` wraps one trigger (`text`, `placement`, `delay`) (source: pkg:src/components/MTooltip.vue:71-78).
-- `MMenu` with the trigger in `#trigger`, `MMenuItem` (`icon`, `shortcut`, `danger`, `@click`) and `MMenuDivider`. A tooltip-wrapped icon button works as the trigger: the menu opens on any click inside its trigger box (source: pkg:src/components/MMenu.vue:387-388).
-- `MHotkeys` binds the shortcuts globally while mounted (`bindings`: `keys` such as `mod+b`, `label`, `handler`) (source: pkg:src/components/MHotkeys.vue:9-16).
+- `MToolbar`: the bar; `variant` `docked` (full width, on an edge) or `floating` (a pill), `align`, and `#leading` / `#trailing` slots (source: pkg:src/components/MToolbar.vue:29).
+- `MIconButton` with `v-model:checked` is a toggle (`aria-pressed`); `label` is its accessible name, not a visible tooltip (source: pkg:src/components/MIconButton.vue:24-25; pkg:src/components/MIconButton.vue:83; pkg:src/components/MIconButton.vue:330).
+- `MTooltip` wraps one trigger (`text`, `placement`, `delay`) (source: pkg:src/components/MTooltip.vue:170-177).
+- `MMenu` with the trigger in `#trigger`, `MMenuItem` (`icon`, `shortcut`, `danger`, `@click`) and `MMenuDivider`. A tooltip-wrapped icon button works as the trigger: the menu opens on any click inside its trigger box (source: pkg:src/components/MMenu.vue:300-301).
+- `MHotkeys` binds the shortcuts globally while mounted (`bindings`: `keys` such as `mod+b`, `label`, `handler`) (source: pkg:src/components/MHotkeys.vue:10-17).
 
 ## M3 guideline
 
@@ -126,8 +126,8 @@ There is room for every group; keep the bar at the top of the document (docked) 
 ## Pitfalls
 
 - `MMenuItem`'s `shortcut` is only a hint printed in the menu: it binds nothing. Register the keys with `MHotkeys` (or your editor) as above.
-- `MHotkeys` listens on the whole document and calls `preventDefault` on a match; shortcuts without a modifier are skipped while focus is in an input or a textarea, shortcuts with one (`mod+b`) are not, so they also fire while typing in a form on the same page (source: pkg:src/components/MHotkeys.vue:79-105).
+- `MHotkeys` listens on the whole document and calls `preventDefault` on a match; shortcuts without a modifier are skipped while focus is in an input or a textarea, shortcuts with one (`mod+b`) are not, so they also fire while typing in a form on the same page (source: pkg:src/components/MHotkeys.vue:38).
 - `MToolbar` sets no `role="toolbar"` or name: add both on the component, they fall through to its root `<div>`.
-- `MTooltip` renders `role="tooltip"` but does not link it to the trigger with `aria-describedby`; the button's `label` is what screen readers read, so keep the tooltip text the same as the label (plus the shortcut) (source: pkg:src/components/MTooltip.vue:89-97).
-- `MButtonGroup` options take only `value`, `label`, `icon` and `disabled`: an icon-only option has no accessible name and no tooltip (source: pkg:src/components/MButtonGroup.vue:2-7). For icon-only alignment buttons use `MIconButton`s with `label` and `checked`, as above; use `MButtonGroup` when the options have visible text.
+- `MTooltip` renders `role="tooltip"` but does not link it to the trigger with `aria-describedby`; the button's `label` is what screen readers read, so keep the tooltip text the same as the label (plus the shortcut) (source: pkg:src/components/MTooltip.vue:188-196).
+- `MButtonGroup` options take only `value`, `label`, `icon` and `disabled`: an icon-only option has no accessible name and no tooltip (source: pkg:src/components/MButtonGroup.vue:2-35). For icon-only alignment buttons use `MIconButton`s with `label` and `checked`, as above; use `MButtonGroup` when the options have visible text.
 - A checked `MIconButton` without `v-model:checked` (`:checked` plus your own `@click`) still renders `aria-pressed`, which is right for a one-of-several choice drawn as toggles.

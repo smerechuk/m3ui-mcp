@@ -16,14 +16,14 @@ sources:
   - "pkg:src/composables/useLocale.ts"
   - "pkg:src/__tests__/iconButtonNames.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/tables/MTreeTable.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/tables/MTreeTable.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-A table for hierarchical data: a row may carry a `children` array, and the first column shows the indentation and an expand or collapse chevron for it (source: pkg:src/components/MTreeTable.vue:2-5).
+A table for hierarchical data: a row may carry a `children` array, and the first column shows the indentation and an expand or collapse chevron for it (source: pkg:src/components/MTreeTable.vue:3-6).
 
 ## Usage
 
@@ -35,44 +35,44 @@ A table for hierarchical data: a row may carry a `children` array, and the first
 ### When not to use
 
 - A plain nested list without columns: `MTree`.
-- Sorting, searching, paging or selection: this component has none of them (no such props in the source). Use `MTable` or `MDataTable` with a flat list and an indent in a cell slot (source: pkg:src/components/MTreeTable.vue:26-46).
-- Large or lazily loaded trees: children must be present in `rows`; there is no lazy-load event (source: pkg:src/components/MTreeTable.vue:83-95).
+- Sorting, searching, paging or selection: this component has none of them (no such props in the source). Use `MTable` or `MDataTable` with a flat list and an indent in a cell slot (source: pkg:src/components/MTreeTable.vue:30-57).
+- Large or lazily loaded trees: children must be present in `rows`; there is no lazy-load event (source: pkg:src/components/MTreeTable.vue:97-109).
 - Phones: wide, pointer-oriented rows; use `MList` with `MListItem` and its `expandable` and `children` slot instead.
-- Material 3 has no tree table; the component is built from M3 surface and outline roles (inferred from source: pkg:src/components/MTreeTable.vue:108-117).
+- Material 3 has no tree table; the component is built from M3 surface and outline roles (inferred from source: pkg:src/components/MTreeTable.vue:122-131).
 
 ## Anatomy and variants
 
-- Root: bordered box with an optional toolbar band (only when `#toolbar` is used), a scrollable `<table>`, no footer (source: pkg:src/components/MTreeTable.vue:108-177).
-- Column: `{ key, label, width?, align? }`. There is no `sortable`. Row: any object with an `id` (or the key named by `rowKey`) and an optional `children` array of rows (source: pkg:src/components/MTreeTable.vue:14-24).
-- Only the first column carries the tree: indentation of `depth × indent` pixels (`indent` default 24), a 24px chevron button when the row has children, or a 24px spacer when it has none. Rows with children get a medium font weight in the first column when no cell slot is used (source: pkg:src/components/MTreeTable.vue:44-45; pkg:src/components/MTreeTable.vue:146-160).
-- Nested rows get a faint background tint; `dense` reduces paddings (source: pkg:src/components/MTreeTable.vue:124; pkg:src/components/MTreeTable.vue:137; pkg:src/components/MTreeTable.vue:143).
-- Slots: `#toolbar` with `{ expandAll, collapseAll }`, and per-column cell slots `cell-<key>` with `{ row, value, depth }` (dynamic names, not in the generated API table). In the first column, your cell slot replaces only the content after the chevron, so the tree controls stay (source: pkg:src/components/MTreeTable.vue:111; pkg:src/components/MTreeTable.vue:158-165).
-- Empty state: an icon and `emptyText`, or the locale `noResults` (source: pkg:src/components/MTreeTable.vue:169-175).
+- Root: bordered box with an optional toolbar band (only when `#toolbar` is used), a scrollable `<table>`, no footer (source: pkg:src/components/MTreeTable.vue:122-195).
+- Column: `{ key, label, width?, align? }`. There is no `sortable`. Row: any object with an `id` (or the key named by `rowKey`) and an optional `children` array of rows (source: pkg:src/components/MTreeTable.vue:18-28).
+- Only the first column carries the tree: indentation of `depth × indent` pixels (`indent` default 24), a 24px chevron button when the row has children, or a 24px spacer when it has none. Rows with children get a medium font weight in the first column when no cell slot is used (source: pkg:src/components/MTreeTable.vue:55-56; pkg:src/components/MTreeTable.vue:164-178).
+- Nested rows get a faint background tint; `dense` reduces paddings (source: pkg:src/components/MTreeTable.vue:139; pkg:src/components/MTreeTable.vue:152; pkg:src/components/MTreeTable.vue:161).
+- Slots: `#toolbar` with `{ expandAll, collapseAll }`, and per-column cell slots `cell-<key>` with `{ row, value, depth }` (dynamic names, not in the generated API table). In the first column, your cell slot replaces only the content after the chevron, so the tree controls stay (source: pkg:src/components/MTreeTable.vue:125; pkg:src/components/MTreeTable.vue:176-183).
+- Empty state: an icon and `emptyText`, or the locale `noResults` (source: pkg:src/components/MTreeTable.vue:187-193).
 
 ## Behavior
 
-- Expansion state is an internal set of row keys; there is no model and no exposed method. The only ways to drive it from outside are `defaultExpanded` and the `expandAll` and `collapseAll` functions passed to the `#toolbar` slot (source: pkg:src/components/MTreeTable.vue:52-54; pkg:src/components/MTreeTable.vue:97-102; pkg:src/components/MTreeTable.vue:111).
-- `defaultExpanded` is read once when the component is created, so rows that arrive later (after an async load) start collapsed. Call `expandAll` or mount the table after the data is there (source: pkg:src/components/MTreeTable.vue:52-65) (inferred from source: pkg:src/components/MTreeTable.vue:52-54).
-- Expand and collapse apply to rows by `rowKey`, in any depth. The flat row list is recomputed from `rows` and the expansion set, so replacing `rows` keeps the open state of keys that still exist (source: pkg:src/components/MTreeTable.vue:83-95).
-- `rowClick` is emitted for a click anywhere on a row, with the row object (including its `children`). The chevron stops propagation, so toggling does not emit it (source: pkg:src/components/MTreeTable.vue:138; pkg:src/components/MTreeTable.vue:153).
-- Rows are keyed by `row[rowKey]`, falling back to the index; expansion is also stored by `rowKey` (source: pkg:src/components/MTreeTable.vue:135; pkg:src/components/MTreeTable.vue:67-72).
-- No animation: the CHANGELOG once listed a height and opacity transition for the table, but the installed template swaps rows without a transition (searched the file for `Transition`; none) (source: lib@9f843a3:CHANGELOG.md:1278) (inferred from source: pkg:src/components/MTreeTable.vue:107-179).
+- Expansion state is an internal set of row keys; there is no model and no exposed method. The only ways to drive it from outside are `defaultExpanded` and the `expandAll` and `collapseAll` functions passed to the `#toolbar` slot (source: pkg:src/components/MTreeTable.vue:66-68; pkg:src/components/MTreeTable.vue:111-116; pkg:src/components/MTreeTable.vue:125).
+- `defaultExpanded` is read once when the component is created, so rows that arrive later (after an async load) start collapsed. Call `expandAll` or mount the table after the data is there (source: pkg:src/components/MTreeTable.vue:66-79) (inferred from source: pkg:src/components/MTreeTable.vue:66-68).
+- Expand and collapse apply to rows by `rowKey`, in any depth. The flat row list is recomputed from `rows` and the expansion set, so replacing `rows` keeps the open state of keys that still exist (source: pkg:src/components/MTreeTable.vue:97-109).
+- `rowClick` is emitted for a click anywhere on a row, with the row object (including its `children`). The chevron stops propagation, so toggling does not emit it (source: pkg:src/components/MTreeTable.vue:156; pkg:src/components/MTreeTable.vue:171).
+- Rows are keyed by `row[rowKey]`, falling back to the index; expansion is also stored by `rowKey` (source: pkg:src/components/MTreeTable.vue:150; pkg:src/components/MTreeTable.vue:81-86).
+- No animation: the CHANGELOG once listed a height and opacity transition for the table, but the installed template swaps rows without a transition (searched the file for `Transition`; none) (source: lib@cdd6293:CHANGELOG.md:1910) (inferred from source: pkg:src/components/MTreeTable.vue:121-197).
 
 ## Styling
 
-- Roles: `bg-surface-container-high` header, `border-outline-variant`, `hover:bg-on-surface/4` rows, chevron hover `bg-on-surface/8` (source: pkg:src/components/MTreeTable.vue:117; pkg:src/components/MTreeTable.vue:136; pkg:src/components/MTreeTable.vue:151).
-- Spacing is controlled by `indent` and `dense`, not classes. The chevron rotates 90 degrees over 200ms when open (source: pkg:src/components/MTreeTable.vue:152).
+- Roles: `bg-surface-container-high` header, `border-outline-variant`, `hover:bg-on-surface/4` rows, chevron hover `bg-on-surface/8` (source: pkg:src/components/MTreeTable.vue:131; pkg:src/components/MTreeTable.vue:151; pkg:src/components/MTreeTable.vue:169).
+- Spacing is controlled by `indent` and `dense`, not classes. The chevron rotates 90 degrees over 200ms when open (source: pkg:src/components/MTreeTable.vue:170).
 
 ## Accessibility
 
-- Native `<table>` structure. The chevron is a real `button` with `aria-expanded` and an accessible name from the locale (`expand` or `collapse`), and the test suite checks that icon buttons like it have names (source: pkg:src/components/MTreeTable.vue:147-155; pkg:src/__tests__/iconButtonNames.test.ts:41; lib@9f843a3:CHANGELOG.md:626).
-- Not provided: `role="treegrid"`, `aria-level`, arrow-key navigation, a caption, keyboard row activation. Rows are clickable by mouse and touch only (inferred from source: pkg:src/components/MTreeTable.vue:133-139).
-- The chevron button is 24px, below a 48px touch target (source: pkg:src/components/MTreeTable.vue:151).
-- Locale keys: `expand`, `collapse`, `noResults` (the CHANGELOG records that an earlier hard-coded Spanish empty text was replaced by the locale) (source: pkg:src/components/MTreeTable.vue:148; pkg:src/components/MTreeTable.vue:172; lib@9f843a3:CHANGELOG.md:980).
+- Native `<table>` structure. The chevron is a real `button` with `aria-expanded` and an accessible name from the locale (`expand` or `collapse`), and the test suite checks that icon buttons like it have names (source: pkg:src/components/MTreeTable.vue:165-173; pkg:src/__tests__/iconButtonNames.test.ts:41; lib@cdd6293:CHANGELOG.md:1258).
+- Not provided: `role="treegrid"`, `aria-level`, arrow-key navigation, a caption, keyboard row activation. Rows are clickable by mouse and touch only (inferred from source: pkg:src/components/MTreeTable.vue:148-157).
+- The chevron button is 24px, below a 48px touch target (source: pkg:src/components/MTreeTable.vue:169).
+- Locale keys: `expand`, `collapse`, `noResults` (the CHANGELOG records that an earlier hard-coded Spanish empty text was replaced by the locale) (source: pkg:src/components/MTreeTable.vue:166; pkg:src/components/MTreeTable.vue:190; lib@cdd6293:CHANGELOG.md:1612).
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MTreeTable>`. It renders on the server (the SSR test renders it with empty rows). Expansion state is created in setup, so server and client agree as long as `defaultExpanded` and `rows` are the same on both (source: pkg:src/__tests__/ssr.test.ts:27; pkg:src/components/MTreeTable.vue:52-54).
+- Auto-imported as `<MTreeTable>`. It renders on the server (the SSR test renders it with empty rows). Expansion state is created in setup, so server and client agree as long as `defaultExpanded` and `rows` are the same on both (source: pkg:src/__tests__/ssr.test.ts:47; pkg:src/components/MTreeTable.vue:66-68).
 
 ## Examples
 
@@ -188,15 +188,15 @@ const rows = [{ id: 1, name: 'Warehouse', children: [{ id: 2, name: 'Zone A' }] 
 
 ## Pitfalls
 
-- Every row needs a unique value under `rowKey` (default `id`). A missing key makes all such rows share one expansion state, because the set is keyed by that value (source: pkg:src/components/MTreeTable.vue:67-74).
-- `defaultExpanded` does not react to `rows` changes; with data loaded after mount nothing is open until the user clicks or you call `expandAll` (source: pkg:src/components/MTreeTable.vue:52-54).
-- The table has no search, sort, paging, selection, loading state or sticky header. Do not expect `MTable` props to work here (source: pkg:src/components/MTreeTable.vue:26-46).
-- Only the first column indents; a cell slot for the first column must not draw its own chevron, because the component already draws one before the slot content (source: pkg:src/components/MTreeTable.vue:146-160).
-- `rowClick` fires for any click inside a row, including links and buttons you put in cell slots; stop the click event in your own controls (source: pkg:src/components/MTreeTable.vue:138).
-- Expansion is not persisted. If users should return to the same open nodes, keep your own state and rebuild `rows` with it (there is no model for it), or remount with `defaultExpanded` (inferred from source: pkg:src/components/MTreeTable.vue:52-54).
-- The package exports the `TreeTableRow` and `TreeTableColumn` types from its entry point (`dist/index.d.ts`), but they are not in the generated type list; plain objects with an optional `children` array are accepted (source: pkg:dist/index.d.ts:334).
-- The CHANGELOG mentions an expand animation, but the installed template shows none; do not count on motion (source: lib@9f843a3:CHANGELOG.md:1278; pkg:src/components/MTreeTable.vue:132-168).
+- Every row needs a unique value under `rowKey` (default `id`). A missing key makes all such rows share one expansion state, because the set is keyed by that value (source: pkg:src/components/MTreeTable.vue:81-88).
+- `defaultExpanded` does not react to `rows` changes; with data loaded after mount nothing is open until the user clicks or you call `expandAll` (source: pkg:src/components/MTreeTable.vue:66-68).
+- The table has no search, sort, paging, selection, loading state or sticky header. Do not expect `MTable` props to work here (source: pkg:src/components/MTreeTable.vue:30-57).
+- Only the first column indents; a cell slot for the first column must not draw its own chevron, because the component already draws one before the slot content (source: pkg:src/components/MTreeTable.vue:164-178).
+- `rowClick` fires for any click inside a row, including links and buttons you put in cell slots; stop the click event in your own controls (source: pkg:src/components/MTreeTable.vue:156).
+- Expansion is not persisted. If users should return to the same open nodes, keep your own state and rebuild `rows` with it (there is no model for it), or remount with `defaultExpanded` (inferred from source: pkg:src/components/MTreeTable.vue:66-68).
+- The package exports the `TreeTableRow` and `TreeTableColumn` types from its entry point (`dist/index.d.ts`), but they are not in the generated type list; plain objects with an optional `children` array are accepted (source: pkg:dist/index.d.ts:520).
+- The CHANGELOG mentions an expand animation, but the installed template shows none; do not count on motion (source: lib@cdd6293:CHANGELOG.md:1910; pkg:src/components/MTreeTable.vue:147-186).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/tables/MTreeTable.vue; site: https://m3ui.dev/components/tables/mtreetable.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/tables/MTreeTable.vue; site: https://m3ui.dev/components/tables/mtreetable.

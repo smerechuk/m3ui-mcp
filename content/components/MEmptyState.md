@@ -14,7 +14,7 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "docs@5c4de07:src/pages/components/data-display/MEmptyState.vue"
+  - "docs@e5c48b9:src/pages/components/data-display/MEmptyState.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -59,7 +59,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## SSR / Nuxt
 
-- **SSR safe**: pure template with zero browser APIs or lifecycle hooks (source: pkg:src/components/MEmptyState.vue:1-49; pkg:src/__tests__/ssr.test.ts:71-84).
+- **SSR safe**: pure template with zero browser APIs or lifecycle hooks (source: pkg:src/components/MEmptyState.vue:1-49; pkg:src/__tests__/ssr.test.ts:111-124).
 - **Nuxt**: auto-imported as `<MEmptyState>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -147,5 +147,5 @@ function reload() {
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MEmptyState.vue and https://m3ui.dev/components/data-display/memptystate
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MEmptyState.vue and https://m3ui.dev/components/data-display/memptystate
 - Used by example apps: `feed`, `files`, `flick`, `forge`, `mail`, `music`, `recipes`, `travel` (https://m3ui.dev/examples).

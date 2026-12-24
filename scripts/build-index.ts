@@ -10,6 +10,7 @@
 //
 // The module exports shared functions for check-coverage.ts and tests; importing it runs nothing.
 
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -148,7 +149,7 @@ export function exposedType(pkgDir: string, component: string, name: string, typ
 }
 
 /** Categories assigned to components whose host page is not in pages/components. */
-export const LEADER_CATEGORIES: Record<string, string> = { MSnackbar: 'feedback' }
+export const LEADER_CATEGORIES: Record<string, string> = { MSnackbar: 'feedback', MConnectionPort: 'flow', MPortal: 'utility', MTextFieldGroup: 'inputs', MTourHost: 'utility' }
 
 /** `##` headings → section keys, in the required order. */
 export const SECTION_SPECS: Record<string, any> = {
@@ -628,11 +629,37 @@ export function fillMissingSignatures(values: any[], pkgDir: string): string[] {
   return filled
 }
 
+/** The component's own doc comment, for the ones api.json leaves without a description (an import comes before it). */
+function sourceDescription(pkgDir: string, name: string): string {
+  const file = path.join(pkgDir, 'src', 'components', `${name}.vue`)
+  const doc = exists(file) ? readText(file).split(/defineProps|withDefaults\(/)[0]!.match(/\/\*\*([\s\S]*?)\*\//)?.[1] ?? '' : ''
+  const lines = doc.split('\n').map((l) => l.replace(/^\s*\*\s?/, '').trim())
+  const tag = lines.findIndex((l) => l.startsWith('@'))
+  return lines.slice(0, tag < 0 ? undefined : tag).join(' ').replace(/\s+/g, ' ').trim()
+}
+
+/**
+ * Evens out what api.json 2.x changed, in place: aliased exports (`X as Y` is listed for `Y`, types with no source),
+ * values the main entry also exports but listed under a side entry (/kit, /color), and missing descriptions.
+ */
+export function normalizeApi(api: any, pkgDir: string): any {
+  const dts = path.join(pkgDir, 'dist', 'index.d.ts')
+  const main = new Set([...(exists(dts) ? readText(dts) : '').matchAll(/export (?:type )?\{([^}]*)\}/g)].flatMap((m) => m[1]!.split(',').map((x) => x.trim().replace(/^type\s+/, '').split(/\s+as\s+/).pop()!)))
+  for (const x of [...api.values, ...api.types]) {
+    x.name = x.name.split(' as ').pop()
+    if (x.import !== LIB && main.has(x.name)) x.import = LIB
+  }
+  for (const t of api.types) t.source ??= ''
+  for (const c of api.components) c.description ||= sourceDescription(pkgDir, c.name)
+  return api
+}
+
 export function loadP1(paths: any): any {
   const pkgFile = (rel: string) => path.join(paths.pkg, ...rel.split('/'))
   const nuxtFile = (rel: string) => path.join(paths.nuxt, ...rel.split('/'))
   if (!exists(pkgFile('dist/api.json'))) throw new Error(`Missing ${LIB}/dist/api.json in ${paths.pkg}: run npm ci.`)
   const api = readJson(pkgFile('dist/api.json'))
+  normalizeApi(api, paths.pkg)
   fillMissingSignatures(api.values ?? [], paths.pkg)
   const pkgJson = readJson(pkgFile('package.json'))
 
@@ -873,7 +900,7 @@ export function computeTypeUsage(api: any): Map<string, any[]> {
   }
   for (const v of api.values) scan(v.signature, () => ({ kind: 'value', name: v.name, where: 'signature' }))
   for (const t of api.types) {
-    for (const o of tests) if (o.name !== t.name && o.re.test(t.source)) usage.get(o.name)!.push({ kind: 'type', name: t.name, where: 'source' })
+    for (const o of tests) if (o.name !== t.name && o.re.test(t.source ?? '')) usage.get(o.name)!.push({ kind: 'type', name: t.name, where: 'source' })
   }
   for (const [name, list] of usage) {
     const seen = new Set<string>()
@@ -932,6 +959,90 @@ function verifiedOf(fm: any): any {
   const v = fm?.verified
   if (!v || typeof v !== 'object') return null
   return { by: String(v.by ?? ''), at: String(v.at ?? ''), method: String(v.method ?? '') }
+}
+
+// ─── What was not reviewed since an older library ────────────────────────────────────────────────
+
+interface Review { version: string | null; pins: Record<string, string>; text: (ref: any) => string | null; log: Array<{ version: string; kind: string; text: string }> }
+
+/** Fingerprint of the cited lines of a reference (ranges `a-b,c-d`), trailing spaces and line endings ignored. */
+export function linesFingerprint(text: string, lines: string): string {
+  const all = text.replace(/\r\n/g, '\n').split('\n')
+  const picked = lines.split(',').flatMap((r) => {
+    const [a, b] = r.split('-').map(Number) as [number, number | undefined]
+    return all.slice(a - 1, b ?? a).map((l) => l.trimEnd())
+  })
+  return createHash('sha1').update(picked.join('\n')).digest('hex').slice(0, 12)
+}
+
+const versionParts = (v: string): number[] => v.split('.').map(Number)
+const newer = (a: string, b: string): boolean => {
+  const [x, y] = [versionParts(a), versionParts(b)]
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return (x[i] ?? 0) > (y[i] ?? 0)
+  return false
+}
+
+/** refs.lock.json's `checkedAgainst` (the library version its fingerprints come from) and the changelog after it. */
+function reviewState(paths: any): Review {
+  const file = path.join(path.dirname(paths.lock), 'refs.lock.json')
+  const doc = exists(file) ? readJson(file) : {}
+  const version: string | null = doc.checkedAgainst ?? null
+  const changelog = path.join(paths.cache, 'm3ui-vue', 'CHANGELOG.md')
+  const log: Review['log'] = []
+  if (version && exists(changelog)) {
+    let at = ''
+    let kind = ''
+    for (const line of readText(changelog).split('\n')) {
+      const h = line.match(/^## \[(\d+\.\d+\.\d+)\]/)
+      if (h) { at = h[1]!; continue }
+      const k = line.match(/^### (\w+)/)
+      if (k) { kind = k[1]!; continue }
+      if (!at || !newer(at, version)) continue
+      if (/^- /.test(line)) log.push({ version: at, kind, text: line.slice(2) })
+      else if (/^\s+\S/.test(line) && log.length) log.at(-1)!.text += ` ${line.trim()}`
+    }
+  }
+  const texts = new Map<string, string | null>()
+  const text = (p: any): string | null => {
+    const base = p.kind === 'pkg' ? paths.pkg : p.kind === 'nuxt' ? paths.nuxt : null
+    if (!base) return null
+    const abs = path.join(base, ...p.path.split('/'))
+    if (!texts.has(abs)) texts.set(abs, exists(abs) && fs.statSync(abs).isFile() ? readText(abs) : null)
+    return texts.get(abs)!
+  }
+  return { version, pins: doc.pins ?? {}, text, log }
+}
+
+/** Puts `[1.13.1?]` before each line of a card citing code that changed since it was read with that version. */
+function markUnreviewed(f: any, review: Review): void {
+  f.unreviewed = 0
+  if (!review.version) return
+  for (const [key, value] of Object.entries(f.sectionValues ?? {})) {
+    if (typeof value !== 'string') continue
+    f.sectionValues[key] = value.split('\n').map((line) => {
+      const changed = extractTextRefs(line).some(({ ref }) => {
+        const pinned = review.pins[ref]
+        const lines = /:(\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*)$/.exec(ref)?.[1]
+        const text = pinned && lines ? review.text(parseRef(ref)) : null
+        return text != null && linesFingerprint(text, lines!) !== pinned
+      })
+      if (!changed) return line
+      f.unreviewed++
+      return line.replace(/^(\s*(?:[-*]\s+|\d+\.\s+|\|\s*)?)/, `$1[${review.version}?] `)
+    }).join('\n')
+  }
+}
+
+/** For a card written against an older library: how many of its lines are marked, and what the changelog says of it since. */
+function reviewNotes(card: any, name: string, review: Review): any {
+  if (!card || !review.version || card.frontmatter?.verified?.by === 'draft-cards') return {}
+  const re = new RegExp(`(?<![\\w-])${name.replace(/\$/g, '\\$')}(?![\\w-])`)
+  const changes = review.log.filter((e) => e.kind !== 'Added' && re.test(e.text)).slice(0, 25).map((e) => {
+    const text = e.text.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim()
+    return `${e.version}: ${text.length > 420 ? `${text.slice(0, 420).replace(/\s+\S*$/, '')} …` : text}`
+  })
+  if (!card.unreviewed && !changes.length) return {}
+  return { review: { version: review.version, unreviewed: card.unreviewed, changes } }
 }
 
 const examplesOut = (examples: any[]): any[] => examples.map(e => ({ title: e.title, lang: e.lang, nuxt: e.nuxt, code: e.code }))
@@ -1025,6 +1136,9 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   if (!cache) warn('.cache missing: categories, demos and example scans are empty (--allow-missing-cache)')
   const content = loadContent(paths)
 
+  const review = reviewState(paths)
+  for (const f of content.files) markUnreviewed(f, review)
+
   const valid = (f: any) => f.frontmatter && !f.fmError
   for (const f of content.files) if (f.fmError) warn(`${f.file}: ${f.fmError} (treated as not curated)`)
   const byKind = (kind: string) => content.files.filter((f: any) => f.kind === kind && valid(f))
@@ -1081,6 +1195,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
       demo: d.demo,
       sources: curatedSources(fm, lock),
       verified: verifiedOf(fm),
+      ...reviewNotes(card, c.name, review),
       curated: !!card
     }
   })
@@ -1130,6 +1245,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
       demo,
       sources: curatedSources(fm, lock),
       verified: verifiedOf(fm),
+      ...reviewNotes(card, v.name, review),
       curated: !!card
     }
   })
@@ -1384,7 +1500,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   }
   for (const t of types) {
     // A file's `//` header (about the whole module) can precede the type: skip it, the type's own doc comment follows
-    const own = t.source.replace(/^(?:\s*\/\/[^\n]*\n|\s*\n)+/, '')
+    const own = (t.source ?? '').replace(/^(?:\s*\/\/[^\n]*\n|\s*\n)+/, '')
     const comment = (own.match(/^\s*\/\*\*([\s\S]*?)\*\//) ?? [])[1]?.replace(/^\s*\*\s?/gm, ' ') ?? ''
     doc({ kind: 'type', name: t.name, title: t.name, summary: firstSentence(comment) || own.split('\n').find((l: string) => l.trim() && !/^\s*(\/\*\*|\*|\/\/)/.test(l))?.trim().slice(0, 160) || '', entry: t.entry, text: [splitWords(t.name), comment] })
   }

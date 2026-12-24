@@ -17,15 +17,15 @@ sources:
   - "pkg:src/styles/theme.css"
   - "pkg:src/__tests__/useTheme.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/composables/useTheme.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/composables/useTheme.vue"
   - "https://m3ui.dev/composables/usetheme.md"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 ---
 
 ## Summary
 
-Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'dark' | 'system'`, and the library applies it as the `dark` class on `<html>`; `isDark` (since 1.11.0) says which scheme is actually showing, and `cycle()` steps through the three values (source: pkg:src/composables/useTheme.ts:6; pkg:src/composables/useTheme.ts:24-39; pkg:src/composables/useTheme.ts:70-80; lib@9f843a3:CHANGELOG.md:66).
+Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'dark' | 'system'`, and the library applies it as the `dark` class on `<html>`; `isDark` (since 1.11.0) says which scheme is actually showing, and `cycle()` steps through the three values (source: pkg:src/composables/useTheme.ts:6; pkg:src/composables/useTheme.ts:24-39; pkg:src/composables/useTheme.ts:70-80; lib@cdd6293:CHANGELOG.md:698).
 
 ## Usage
 
@@ -45,10 +45,10 @@ Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'da
 
 - The ref is module-level, so every caller shares one value. It is read from `localStorage` (key `m3-theme`, or `<storagePrefix>-m3-theme`), falling back to the cookie `createM3UI({ cookies })` keeps, then `'system'` (source: pkg:src/composables/useTheme.ts:14-22; pkg:src/composables/_storageKeys.ts:17-19).
 - In the browser the stored theme is applied as soon as the module loads, before any component mounts and without animation (source: pkg:src/composables/useTheme.ts:41-42).
-- Each `useTheme()` call registers a `watchEffect` that writes the value to `localStorage` and to the cookie (the cookie only when `cookies` is enabled), and applies it; later changes that flip light/dark go through the theme transition (source: pkg:src/composables/useTheme.ts:32-34; pkg:src/composables/useTheme.ts:59-65; pkg:src/composables/_ssrState.ts:75-80).
+- Each `useTheme()` call registers a `watchEffect` that writes the value to `localStorage` and to the cookie (the cookie only when `cookies` is enabled), and applies it; later changes that flip light/dark go through the theme transition (source: pkg:src/composables/useTheme.ts:32-34; pkg:src/composables/useTheme.ts:59-65; pkg:src/composables/_ssrState.ts:89-94).
 - While `theme` is `system`, a `prefers-color-scheme` listener re-applies it on OS changes. The listener is added in `onMounted` and removed in `onUnmounted`, so call the composable from a component's `setup` (source: pkg:src/composables/useTheme.ts:53-68).
-- On the server nothing is read or applied: with no `initialState` the returned ref is the shared module ref (`'system'`); with `createM3UI({ initialState: { theme } })` the server returns that theme, and during hydration the first render uses it too, then switches to the live value once mounted (source: pkg:src/composables/useTheme.ts:10-15; pkg:src/composables/useTheme.ts:76-77; pkg:src/composables/_ssrState.ts:26-41; pkg:src/__tests__/ssr.test.ts:136-140).
-- In Nuxt, `themeInitScript` (module option `themeScript`, default on) puts the `dark` class on `<html>` before the first paint, so the page does not flash light (source: nuxt:dist/module.mjs:31; nuxt:dist/runtime/plugin.js:41-49).
+- On the server nothing is read or applied: with no `initialState` the returned ref is the shared module ref (`'system'`); with `createM3UI({ initialState: { theme } })` the server returns that theme, and during hydration the first render uses it too, then switches to the live value once mounted (source: pkg:src/composables/useTheme.ts:10-15; pkg:src/composables/useTheme.ts:76-77; pkg:src/composables/_ssrState.ts:40-55; pkg:src/__tests__/ssr.test.ts:201-205).
+- In Nuxt, `themeInitScript` (module option `themeScript`, default on) puts the `dark` class on `<html>` before the first paint, so the page does not flash light (source: nuxt:dist/module.mjs:43; nuxt:dist/runtime/plugin.js:45-58).
 
 ## Behavior
 
@@ -151,10 +151,10 @@ const { theme, cycle } = useTheme()
 - The value is global: two components that call `useTheme()` always agree, and a second call does not reset anything (source: pkg:src/composables/useTheme.ts:22).
 - `theme` is the user's choice, not the effective mode. Checking `theme.value === 'dark'` is wrong for a user on `system` with a dark OS; use `isDark` (source: pkg:src/composables/useTheme.ts:28-30; pkg:src/composables/useTheme.ts:79).
 - `isDark` is `false` on the server for `system`, so markup built from it (a dark logo, for example) can differ on a dark device after hydration; switch such images with the `dark:` variant in CSS instead (source: pkg:src/composables/useTheme.ts:77-79).
-- On the server `theme` is `'system'` unless `initialState.theme` is given (Nuxt does that when `cookies` is on, which is its default), so markup that depends on the exact value can mismatch if cookies are off (source: pkg:src/composables/useTheme.ts:15; nuxt:dist/module.mjs:29; nuxt:dist/runtime/plugin.js:29-34).
+- On the server `theme` is `'system'` unless `initialState.theme` is given (Nuxt does that when `cookies` is on, which is its default), so markup that depends on the exact value can mismatch if cookies are off (source: pkg:src/composables/useTheme.ts:15; nuxt:dist/module.mjs:41; nuxt:dist/runtime/plugin.js:32-37).
 - Calling `useTheme()` outside a component adds the `onMounted` and `onUnmounted` hooks with no active instance (inferred from source: pkg:src/composables/useTheme.ts:67-68).
 
 ## Demo
 
 - Docs page: https://m3ui.dev/composables/usetheme.md
-- Source: docs@5c4de07:src/pages/composables/useTheme.vue
+- Source: docs@e5c48b9:src/pages/composables/useTheme.vue

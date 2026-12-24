@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MSignaturePad.vue:1-221"
   - "pkg:src/__tests__/MSignaturePad.test.ts:14-62"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:332"
-  - "lib@9f843a3:CHANGELOG.md:1180"
-  - "docs@5c4de07:src/pages/components/inputs/MSignaturePad.vue"
+  - "lib@cdd6293:CHANGELOG.md:964"
+  - "lib@cdd6293:CHANGELOG.md:1812"
+  - "docs@e5c48b9:src/pages/components/inputs/MSignaturePad.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -31,7 +31,7 @@ and `name` work (source: pkg:src/components/MSignaturePad.vue:2-12; pkg:src/comp
 ### When to use
 
 - Capturing a handwritten signature or acknowledgement, for example a receipt of goods or a delivery handover, saved as an image.
-- Feeding a signature image into `MCertificate`, which accepts images produced this way (source: lib@9f843a3:CHANGELOG.md:332).
+- Feeding a signature image into `MCertificate`, which accepts images produced this way (source: lib@cdd6293:CHANGELOG.md:964).
 
 ### When not to use
 
@@ -88,7 +88,7 @@ and `name` work (source: pkg:src/components/MSignaturePad.vue:2-12; pkg:src/comp
 
 ## Accessibility
 
-- The canvas has `role="img"` and an `aria-label` from the locale's `signaturePad` (English "Signature pad"; fixed English before 1.13.1); there is no keyboard way to draw (source: pkg:src/components/MSignaturePad.vue:211; lib@9f843a3:CHANGELOG.md:17).
+- The canvas has `role="img"` and an `aria-label` from the locale's `signaturePad` (English "Signature pad"; fixed English before 1.13.1); there is no keyboard way to draw (source: pkg:src/components/MSignaturePad.vue:211; lib@cdd6293:CHANGELOG.md:649).
   Signing is a pointer-only task: offer an alternative (typing a name, a confirmation checkbox) where accessibility is required.
 - The error message is `role="alert"` and the canvas gets `aria-invalid` and `aria-describedby` (source: pkg:src/components/MSignaturePad.vue:212-213; pkg:src/components/MSignaturePad.vue:220).
 - Put buttons for "Clear" and "Undo" next to the pad, as native buttons; the component has none (source: pkg:src/components/MSignaturePad.vue:178-182).
@@ -255,5 +255,5 @@ function confirm() {
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/msignaturepad
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MSignaturePad.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MSignaturePad.vue
 - No example app in the docs registry uses it.

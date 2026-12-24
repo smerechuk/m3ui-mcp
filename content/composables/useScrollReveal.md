@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/motion.ts"
   - "pkg:src/__tests__/useScrollReveal.test.ts"
   - "pkg:src/index.ts"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/composables/useScrollReveal.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/composables/useScrollReveal.vue"
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3ui.dev/composables/usescrollreveal.md"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
@@ -22,7 +22,7 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 
 ## Summary
 
-Fades elements in (optionally sliding up, sideways or growing) as they scroll into view, on Material 3 springs played as compositor animations, cascading when several enter together; the composable form of the `v-reveal` directive (source: pkg:src/composables/useScrollReveal.ts:125-130; lib@9f843a3:CHANGELOG.md:543).
+Fades elements in (optionally sliding up, sideways or growing) as they scroll into view, on Material 3 springs played as compositor animations, cascading when several enter together; the composable form of the `v-reveal` directive (source: pkg:src/composables/useScrollReveal.ts:125-130; lib@cdd6293:CHANGELOG.md:1175).
 
 ## Usage
 
@@ -42,7 +42,7 @@ Options (`ScrollRevealOptions`) and defaults: `effect` `'fade-up'` (also `fade`,
 
 - The options are read once when the composable is called; changing them later has no effect, and whether reduced motion is on is also decided then (source: pkg:src/composables/useScrollReveal.ts:45-51; pkg:src/composables/useScrollReveal.ts:131).
 - Elements are attached after render (`flush: 'post'`); the target is watched, so elements added later (a `v-for` that grows) are observed and removed ones released. On unmount the observer is disconnected (source: pkg:src/composables/useScrollReveal.ts:136-145).
-- Nothing is hidden on the server, without `IntersectionObserver`, or with reduced motion (`prefers-reduced-motion: reduce`, or the app's `reducedMotion: 'always'` since 1.11.0, through `shouldReduceMotion()`): the elements are simply there (source: pkg:src/composables/_springAnimation.ts:74; pkg:src/composables/useScrollReveal.ts:85-87; pkg:src/composables/useScrollReveal.ts:107-111; pkg:src/__tests__/useScrollReveal.test.ts:74-82).
+- Nothing is hidden on the server, without `IntersectionObserver`, or with reduced motion (`prefers-reduced-motion: reduce`, or the app's `reducedMotion: 'always'` since 1.11.0, through `shouldReduceMotion()`): the elements are simply there (source: pkg:src/composables/_springAnimation.ts:85; pkg:src/composables/useScrollReveal.ts:85-87; pkg:src/composables/useScrollReveal.ts:107-111; pkg:src/__tests__/useScrollReveal.test.ts:74-82).
 - Server rendering throws `ReferenceError: Element is not defined` when the target resolves to anything truthy that is not an element, including an empty array: the immediate watcher runs once on the server and checks `instanceof Element`, which does not exist in Node. A single template ref is safe (it is `undefined` on the server); for arrays and getters return `null` until there are elements (source: pkg:src/composables/useScrollReveal.ts:133-144).
 - Hiding happens after mount, on the client. The server HTML shows the elements, so on a hydrated page the first paint can show them before they are hidden and revealed again (inferred from source: pkg:src/composables/useScrollReveal.ts:107-112; pkg:src/composables/useScrollReveal.ts:143).
 - Nuxt: auto-imported as `useM3ScrollReveal`. The `v-reveal` directive is registered by `createM3UI()`.
@@ -178,4 +178,4 @@ useScrollReveal(() => (cards.value.length ? cards.value : null), { effect: 'fade
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useScrollReveal.vue ; site: https://m3ui.dev/composables/usescrollreveal.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/composables/useScrollReveal.vue ; site: https://m3ui.dev/composables/usescrollreveal.

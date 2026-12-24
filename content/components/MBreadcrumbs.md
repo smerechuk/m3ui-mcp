@@ -12,14 +12,14 @@ keywords: [breadcrumbs, breadcrumb, trail, path, hierarchy, location]
 sources:
   - "pkg:src/components/MBreadcrumbs.vue"
   - "pkg:dist/index.d.ts"
-  - "docs@5c4de07:src/pages/components/navigation/MBreadcrumbs.vue"
-  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/navigation/MBreadcrumbs.vue"
+  - "lib@cdd6293:CHANGELOG.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-A horizontal trail of the current page's ancestors, each a button except the last item (the current page), which is plain text. It does not navigate by itself: it emits `select` and you route (source: pkg:src/components/MBreadcrumbs.vue:29-61).
+A horizontal trail of the current page's ancestors, each a button except the last item (the current page), which is plain text. It does not navigate by itself: it emits `select` and you route (source: pkg:src/components/MBreadcrumbs.vue:29-62).
 
 ## Usage
 
@@ -38,26 +38,26 @@ A horizontal trail of the current page's ancestors, each a button except the las
 
 - `items`: `BreadcrumbItem[]`, each `{ label, icon?, to?, disabled? }` (source: pkg:src/components/MBreadcrumbs.vue:10-15).
 - Between items a Material Symbol separator, `chevron_right` by default, changed with `separator` (source: pkg:src/components/MBreadcrumbs.vue:21-22; pkg:src/components/MBreadcrumbs.vue:32-38).
-- Non-last, non-disabled items are text buttons in `text-primary` with a `hover:bg-primary/8` state layer; the last item and any disabled item are a `<span>`, the current one in `font-medium text-on-surface`, a disabled one in `text-on-surface/38` (source: pkg:src/components/MBreadcrumbs.vue:41-59).
+- Non-last, non-disabled items are text buttons in `text-primary` with a `hover:bg-primary/8` state layer; the last item and any disabled item are a `<span>`, the current one in `font-medium text-on-surface`, a disabled one in `text-on-surface/38` (source: pkg:src/components/MBreadcrumbs.vue:41-60).
 - No variants, sizes or slots.
 
 ## Behavior
 
 - Clicking an enabled non-last item emits `select(item, index)`; the last item and disabled items are not buttons and emit nothing (source: pkg:src/components/MBreadcrumbs.vue:24; pkg:src/components/MBreadcrumbs.vue:41-49).
-- The `to` field is part of the item type but the template never reads it: there is no link and no router call. Navigate in your `select` handler (inferred from source: pkg:src/components/MBreadcrumbs.vue:29-61).
+- The `to` field is part of the item type but the template never reads it: there is no link and no router call. Navigate in your `select` handler (inferred from source: pkg:src/components/MBreadcrumbs.vue:29-62).
 - Items are keyed by index, so replacing the list re-renders positions rather than moving items (source: pkg:src/components/MBreadcrumbs.vue:31).
 - The row never wraps: `overflow-x-auto`, `scrollbar-none`, items `shrink-0`; a long trail scrolls sideways and is not auto-scrolled to the end (inferred from source: pkg:src/components/MBreadcrumbs.vue:30).
 
 ## Styling
 
-- Role colours only: `text-primary`, `text-on-surface`, `text-on-surface-variant` (separators). Change the palette through the theme, not per instance (source: pkg:src/components/MBreadcrumbs.vue:33-59).
+- Role colours only: `text-primary`, `text-on-surface`, `text-on-surface-variant` (separators). Change the palette through the theme, not per instance (source: pkg:src/components/MBreadcrumbs.vue:33-60).
 - Layout via `class` on the root `<nav>` (attributes fall through: single root, no `inheritAttrs: false`) (inferred from source: pkg:src/components/MBreadcrumbs.vue:30).
 - Item buttons use `focus-visible:outline-none` and define no focus ring of their own, so keyboard focus is invisible unless your global styles add one (source: pkg:src/components/MBreadcrumbs.vue:44).
 
 ## Accessibility
 
-- The root is a `<nav>` named by the locale's `breadcrumb` key (English "Breadcrumb"); before 1.13.1 the name was fixed English (source: pkg:src/components/MBreadcrumbs.vue:30; lib@9f843a3:CHANGELOG.md:17).
-- The current page is the last item but carries no `aria-current="page"`; no list markup (`<ol>`) is used (searched `aria-current` and `<ol` in the file) (inferred from source: pkg:src/components/MBreadcrumbs.vue:29-61).
+- The root is a `<nav>` named by the locale's `breadcrumb` key (English "Breadcrumb"); before 1.13.1 the name was fixed English (source: pkg:src/components/MBreadcrumbs.vue:30; lib@cdd6293:CHANGELOG.md:649).
+- The current page is the last item but carries no `aria-current="page"`; no list markup (`<ol>`) is used (searched `aria-current` and `<ol` in the file) (inferred from source: pkg:src/components/MBreadcrumbs.vue:29-62).
 - Button targets are about 28px high (`py-1` plus an 18px icon/label), below the 48px touch minimum: acceptable for pointer-first desktop views, not for touch-first mobile UIs (inferred from source: pkg:src/components/MBreadcrumbs.vue:44).
 
 ## SSR / Nuxt
@@ -159,9 +159,9 @@ const items = [
 - `to` is decoration: nothing navigates until your `select` handler does. Do not expect a `RouterLink` (see Behavior).
 - Labels are not truncated or wrapped; very long names stretch the row and scroll it.
 - The `<nav>` name comes from the locale (`breadcrumb`); with several trails on one page, wrap each in your own landmark with a distinct name (see Accessibility).
-- The type `BreadcrumbItem` is exported from the entry point's `.d.ts` (source: pkg:dist/index.d.ts:336) and listed in the component's `types` array in `api.json` (though absent from top-level `types`); the item object is not validated, so a missing `label` renders an empty button.
+- The type `BreadcrumbItem` is exported from the entry point's `.d.ts` (source: pkg:dist/index.d.ts:522) and listed in the component's `types` array in `api.json` (though absent from top-level `types`); the item object is not validated, so a missing `label` renders an empty button.
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/navigation/MBreadcrumbs.vue; site: https://m3ui.dev/components/navigation/mbreadcrumbs.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/navigation/MBreadcrumbs.vue; site: https://m3ui.dev/components/navigation/mbreadcrumbs.
 - Example apps that use it: `desktop`, `files`, `forge` (https://m3ui.dev/examples).

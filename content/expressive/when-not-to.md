@@ -93,8 +93,8 @@ sources:
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "pkg:src/composables/motion.ts:14-31"
   - "pkg:src/composables/useScrollReveal.ts:51"
-  - "pkg:src/composables/useColorPalette.ts:296-301"
-  - "pkg:src/components/MShape.vue:30-31"
+  - "pkg:src/composables/useColorPalette.ts:308-313"
+  - "pkg:src/components/MShape.vue:32-33"
   - "pkg:dist/api.json"
 verified:
   by: "A3"
@@ -133,12 +133,12 @@ pkg:src/composables/_useSpring.ts:10-17).
 
 ### respect-preferences
 
-(source: pkg:src/composables/useScrollReveal.ts:51; pkg:src/composables/useColorPalette.ts:296-301).
+(source: pkg:src/composables/useScrollReveal.ts:51; pkg:src/composables/useColorPalette.ts:308-313).
 
 ### performance-budget
 
-Inferred from source: `MShape` and `MLoadingIndicator` animate SVG paths per frame in JS (pkg:src/components/MShape.vue:72-94;
-pkg:src/components/MLoadingIndicator.vue:151-176), which is cheap for one or two instances and not for dozens.
+Inferred from source: `MShape` and `MLoadingIndicator` animate SVG paths per frame in JS (pkg:src/components/MShape.vue:75-98;
+pkg:src/components/MLoadingIndicator.vue:284-315), which is cheap for one or two instances and not for dozens.
 
 ### dont-shrink-essentials
 

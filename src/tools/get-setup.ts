@@ -88,7 +88,7 @@ The theme and the palettes are Tailwind CSS, so they go in **your own** styleshe
 - Components are auto-imported under their own names; composables get the \`M3\` prefix (\`useTheme\` → \`useM3Theme\`, \`useToast\` → \`useM3Toast\`). Functions, constants, and types are still imported explicitly from \`@m3ui-vue/m3ui-vue\`.
 - The module is beta: test SSR hydration on your screens.
 
-(source: nuxt:README.md:18-67)`
+(source: nuxt:README.md:18-84)`
 
 interface VueTopic {
   id: string

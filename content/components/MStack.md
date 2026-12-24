@@ -10,23 +10,23 @@ nuxt: { autoImport: true, name: MStack }
 related: [MFlex, MDivider, MGrid, MSection, MList]
 keywords: [stack, flex stack, vertical stack, horizontal stack, divider, spacing, gap, separator]
 sources:
-  - "pkg:src/components/MStack.vue:1-79"
-  - "pkg:src/__tests__/ssr.test.ts:65-77"
+  - "pkg:src/components/MStack.vue:1-86"
+  - "pkg:src/__tests__/ssr.test.ts:105-117"
   - "pkg:dist/api.json"
-  - "docs@5c4de07:src/pages/components/layout/MStack.vue"
+  - "docs@e5c48b9:src/pages/components/layout/MStack.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MStack` is a flexbox stack (vertical by default, `direction="column"`, `gap="md"`) with alignment, wrapping, `inline` mode and an optional `divider` prop that inserts 1px `outline-variant` separators between direct slot VNodes (source: pkg:src/components/MStack.vue:1-79).
+`MStack` is a flexbox stack (vertical by default, `direction="column"`, `gap="md"`) with alignment, wrapping, `inline` mode and an optional `divider` prop that inserts 1px `outline-variant` separators between direct slot VNodes (source: pkg:src/components/MStack.vue:1-86).
 
 ## Usage
 
 ### When to use
 
 - Vertical stacks of cards, form fields or sections with consistent spacing (`gap="md"` by default) (inferred from source: pkg:src/components/MStack.vue:9-27).
-- Breadcrumb-like metadata strips or stacked rows separated by hairline dividers (`divider`) where each child is written directly inside `<MStack>` (source: pkg:src/components/MStack.vue:71-76).
+- Breadcrumb-like metadata strips or stacked rows separated by hairline dividers (`divider`) where each child is written directly inside `<MStack>` (source: pkg:src/components/MStack.vue:78-83).
 
 ### When not to use
 
@@ -36,31 +36,31 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Anatomy and variants
 
-- Root element: a single `<div>` with `flex` (or `inline-flex` when `inline` is `true`), `flex-col` (when `direction="column"`, default) or `flex-row` (when `direction="row"`), plus `items-*`, `justify-*` and optional `flex-wrap` (source: pkg:src/components/MStack.vue:26-62; pkg:src/components/MStack.vue:70-78).
+- Root element: a single `<div>` with `flex` (or `inline-flex` when `inline` is `true`), `flex-col` (when `direction="column"`, default) or `flex-row` (when `direction="row"`), plus `items-*`, `justify-*` and optional `flex-wrap` (source: pkg:src/components/MStack.vue:26-62; pkg:src/components/MStack.vue:77-85).
 - `gap`: `none` (`gap-0`), `xs` (`gap-1`), `sm` (`gap-2`), `md` (`gap-4`, default), `lg` (`gap-6`), `xl` (`gap-8`). Applied only when `divider` is `false` (source: pkg:src/components/MStack.vue:26-36; pkg:src/components/MStack.vue:58).
 - `align`: `stretch` (default), `start`, `center`, `end`, `baseline` (source: pkg:src/components/MStack.vue:26; pkg:src/components/MStack.vue:38-44).
 - `justify`: `start` (default), `center`, `end`, `between`, `around`, `evenly` (source: pkg:src/components/MStack.vue:26; pkg:src/components/MStack.vue:46-53).
-- `divider`: when `true`, renders `<div v-if="i > 0" :class="dividerClass" role="separator" />` before each subsequent VNode in `$slots.default?.()`, using `h-px w-full bg-outline-variant` for `column` and `w-px self-stretch bg-outline-variant` for `row` (source: pkg:src/components/MStack.vue:64-75).
+- `divider`: when `true`, renders `<div v-if="i > 0" :class="dividerClass" role="separator" />` before each subsequent VNode in `$slots.default?.()`, using `h-px w-full bg-outline-variant` for `column` and `w-px self-stretch bg-outline-variant` for `row` (source: pkg:src/components/MStack.vue:71-82).
 
 ## Behavior
 
-- When `divider` is `false`, `<slot />` renders normally with `gap-*` (source: pkg:src/components/MStack.vue:58; pkg:src/components/MStack.vue:77).
-- When `divider` is `true`, `gap` is suppressed (`!props.divider && gapClasses[props.gap]`) and children are rendered one by one via `<component :is="_" />` from `$slots.default?.()` with `<div role="separator" />` inserted at `i > 0` (source: pkg:src/components/MStack.vue:58; pkg:src/components/MStack.vue:71-76).
-- Because the separator `<div>` has no margin or padding classes, adjacent items sit flush against the 1px line unless the child items add their own padding or margin (source: pkg:src/components/MStack.vue:64-66; docs@5c4de07:src/pages/components/layout/MStack.vue:73-77).
+- When `divider` is `false`, `<slot />` renders normally with `gap-*` (source: pkg:src/components/MStack.vue:58; pkg:src/components/MStack.vue:84).
+- When `divider` is `true`, `gap` is suppressed (`!props.divider && gapClasses[props.gap]`) and children are rendered one by one via `<component :is="_" />` from `$slots.default?.()` with `<div role="separator" />` inserted at `i > 0` (source: pkg:src/components/MStack.vue:58; pkg:src/components/MStack.vue:78-83).
+- Because the separator `<div>` has no margin or padding classes, adjacent items sit flush against the 1px line unless the child items add their own padding or margin (source: pkg:src/components/MStack.vue:71-73; docs@e5c48b9:src/pages/components/layout/MStack.vue:79-83).
 
 ## Styling
 
-- Dividers use `bg-outline-variant` (`1px` thick), adapting automatically to the active palette and dark mode (source: pkg:src/components/MStack.vue:64-66).
-- When `divider` is `true`, add padding (such as `py-3` in `column` or `px-3` in `row`) on the slotted children to give breathing room around the separator (inferred from source: pkg:src/components/MStack.vue:64-66).
+- Dividers use `bg-outline-variant` (`1px` thick), adapting automatically to the active palette and dark mode (source: pkg:src/components/MStack.vue:71-73).
+- When `divider` is `true`, add padding (such as `py-3` in `column` or `px-3` in `row`) on the slotted children to give breathing room around the separator (inferred from source: pkg:src/components/MStack.vue:71-73).
 
 ## Accessibility
 
-- With `divider`, each separator carries `role="separator"` (source: pkg:src/components/MStack.vue:73).
-- `MStack` does not set `aria-orientation="vertical"` on the separator when `direction="row"`, so horizontal stacks with dividers expose horizontal separator orientation by default (inferred from source: pkg:src/components/MStack.vue:64-73).
+- With `divider`, each separator carries `role="separator"` (source: pkg:src/components/MStack.vue:80).
+- `MStack` does not set `aria-orientation="vertical"` on the separator when `direction="row"`, so horizontal stacks with dividers expose horizontal separator orientation by default (inferred from source: pkg:src/components/MStack.vue:71-80).
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MStack>` in Nuxt. Renders identically on server and client (`$slots.default?.()` is available in SSR) with no browser APIs (source: pkg:src/components/MStack.vue:70-78; pkg:src/__tests__/ssr.test.ts:65-77).
+- Auto-imported as `<MStack>` in Nuxt. Renders identically on server and client (`$slots.default?.()` is available in SSR) with no browser APIs (source: pkg:src/components/MStack.vue:77-85; pkg:src/__tests__/ssr.test.ts:105-117).
 
 ## Examples
 
@@ -144,11 +144,11 @@ const props = defineProps<{
 
 ## Pitfalls
 
-- `divider` iterates the top-level array returned by `$slots.default?.()` without flattening Fragments or filtering comment nodes: a `v-for` inside `<MStack divider>` becomes a single Fragment VNode (no dividers between loop items), and a conditional `v-if` evaluating to `false` produces an extra separator next to an empty comment node (inferred from source: pkg:src/components/MStack.vue:72-75).
-- `gap` is ignored whenever `divider` is `true`, and the inserted divider has zero margin (`h-px w-full` or `w-px self-stretch`): add padding to child items so text does not touch the line (source: pkg:src/components/MStack.vue:58; pkg:src/components/MStack.vue:64-66).
+- `divider` iterates the top-level array returned by `$slots.default?.()` without flattening Fragments or filtering comment nodes: a `v-for` inside `<MStack divider>` becomes a single Fragment VNode (no dividers between loop items), and a conditional `v-if` evaluating to `false` produces an extra separator next to an empty comment node (inferred from source: pkg:src/components/MStack.vue:79-82).
+- `gap` is ignored whenever `divider` is `true`, and the inserted divider has zero margin (`h-px w-full` or `w-px self-stretch`): add padding to child items so text does not touch the line (source: pkg:src/components/MStack.vue:58; pkg:src/components/MStack.vue:71-73).
 - Unlike `MFlex`, `MStack` only accepts `column` and `row` for `direction` (no `row-reverse` or `column-reverse`) (source: pkg:src/components/MStack.vue:12; pkg:src/components/MStack.vue:57).
-- Hydration/SSR: only `divider` mode buffers VNodes (the slot is called in the render function and every VNode is re-rendered through `<component :is="_" />`; Vue clones a VNode passed as the type, so it is safe as long as the slot output is the same on server and client). Anything that makes it differ (a `v-if` on `Date.now()`, `Math.random()`, `window.*`, or `useId`-based children) breaks hydration the same way as elsewhere; a falsy `v-if` child is a comment VNode and still gets a separator before it, so the server and client count the same only if the condition is the same. The root is a plain `<div>` (`flex` or `inline-flex`, no `w-full`, no min-width, no `overflow`), so `class`, `style` and attrs fall through to it; children do not shrink below content unless you add `min-w-0` (source: pkg:src/components/MStack.vue:55-62; pkg:src/components/MStack.vue:70-78).
+- Hydration/SSR: only `divider` mode buffers VNodes (the slot is called in the render function and every VNode is re-rendered through `<component :is="_" />`; Vue clones a VNode passed as the type, so it is safe as long as the slot output is the same on server and client). Anything that makes it differ (a `v-if` on `Date.now()`, `Math.random()`, `window.*`, or `useId`-based children) breaks hydration the same way as elsewhere; a falsy `v-if` child is a comment VNode and still gets a separator before it, so the server and client count the same only if the condition is the same. The root is a plain `<div>` (`flex` or `inline-flex`, no `w-full`, no min-width, no `overflow`), so `class`, `style` and attrs fall through to it; children do not shrink below content unless you add `min-w-0` (source: pkg:src/components/MStack.vue:55-62; pkg:src/components/MStack.vue:77-85).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MStack.vue and https://m3ui.dev/components/layout/mstack
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MStack.vue and https://m3ui.dev/components/layout/mstack

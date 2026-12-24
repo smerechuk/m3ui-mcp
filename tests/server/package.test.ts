@@ -11,7 +11,9 @@ describe('npm package', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
     expect(pkg.bin['m3ui-mcp']).toBe('dist/server.js')
     const out = execSync('npm pack --dry-run --json', { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
-    const files = (JSON.parse(out.slice(out.indexOf('['))) as { files: { path: string }[] }[])[0]!.files.map((f) => f.path)
+    // npm 12 prints an object keyed by package name, older ones an array (both after whatever prepack printed)
+    const packed = JSON.parse(out.slice(out.search(/^[[{]/m))) as Record<string, { files: { path: string }[] }>
+    const files = Object.values(packed)[0]!.files.map((f) => f.path)
     for (const f of ['dist/server.js', 'dist/create-server.js', 'dist/tools/public.js', 'data/components.json', 'data/search-index.json', 'package.json', 'LICENSE']) expect(files).toContain(f)
     expect(files.filter((f) => /^(src|content|tests|scripts|\.cache)\//.test(f) || f.endsWith('.ts'))).toEqual([])
     expect(fs.readFileSync(path.join(ROOT, 'dist/server.js'), 'utf8')).toMatch(/^#!\/usr\/bin\/env node/)

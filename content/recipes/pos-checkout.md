@@ -7,13 +7,13 @@ composables: []
 guidelines: [accessibility, i18n]
 keywords: [pos, point of sale, cash register, till, checkout, keypad, numpad, amount entry, cash payment, change, card payment, receipt, print receipt, vat]
 sources:
-  - "pkg:src/components/MPosKeypad.vue:205-224"
+  - "pkg:src/components/MPosKeypad.vue:206-225"
   - "pkg:src/components/MReceipt.vue:3-27"
   - "pkg:src/components/MReceipt.vue:34"
   - "pkg:src/components/MReceipt.vue:87-96"
   - "pkg:src/components/MReceipt.vue:125-134"
-  - "pkg:src/composables/useLocale.ts:1709-1712"
-  - "pkg:src/composables/useLocale.ts:1718-1721"
+  - "pkg:src/composables/useLocale.ts:2834-2837"
+  - "pkg:src/composables/useLocale.ts:2843-2846"
 verified:
   by: "R3"
   at: "2026-12-04"
@@ -26,7 +26,7 @@ Use it for a till on a tablet or a phone: the cashier types the amount, takes ca
 
 ## Components
 
-- `MPosKeypad`: `v-model` is a string; `currency`, `entry="shift"` (digits fill from the cents, as on a till), `max`, `quickAmounts` (bank notes), `due` (the amount to pay: the display then shows "Amount due" or "Change" from the locale), `actionLabel` / `actionIcon` / `actionDisabled` and `@submit`. With `due`, the action button stays disabled until the amount covers it (source: pkg:src/components/MPosKeypad.vue:205-224).
+- `MPosKeypad`: `v-model` is a string; `currency`, `entry="shift"` (digits fill from the cents, as on a till), `max`, `quickAmounts` (bank notes), `due` (the amount to pay: the display then shows "Amount due" or "Change" from the locale), `actionLabel` / `actionIcon` / `actionDisabled` and `@submit`. With `due`, the action button stays disabled until the amount covers it (source: pkg:src/components/MPosKeypad.vue:206-225).
 - `MReceipt`: `items` (`{ name, quantity?, price, note? }`), `adjustments` (discounts, taxes; `included: true` for VAT inside the price), `payments` (more than the total prints the change), `currency`, `number`, `date`, `paper`, `footer`, and the exposed `print()` that prints only the receipt (source: pkg:src/components/MReceipt.vue:3-27; pkg:src/components/MReceipt.vue:34; pkg:src/components/MReceipt.vue:125-134). `ReceiptItem`, `ReceiptAdjustment` and `ReceiptPayment` are exported from the package.
 - `MDialog` (`persistent`) shows the receipt after payment; `MButton` for "Cash", "Card", "Print", "New sale".
 
@@ -126,7 +126,7 @@ function newSale() {
 </template>
 ```
 
-The keypad's "Amount due", "Change", "Delete" and the receipt's "Total" come from the app locale: for another language add the `keypad*` and `receipt*` keys (every locale preset has them) and `lang`, or they stay English and amounts are formatted as `12.50` (source: pkg:src/composables/useLocale.ts:1709-1712; pkg:src/composables/useLocale.ts:1718-1721).
+The keypad's "Amount due", "Change", "Delete" and the receipt's "Total" come from the app locale: for another language add the `keypad*` and `receipt*` keys (every locale preset has them) and `lang`, or they stay English and amounts are formatted as `12.50` (source: pkg:src/composables/useLocale.ts:2834-2837; pkg:src/composables/useLocale.ts:2843-2846).
 
 ## Phone
 
@@ -139,7 +139,7 @@ On a tablet in landscape put the product list or the cart on the left and this c
 ## Pitfalls
 
 - The model is a string: convert it with `Number(value || 0)`, and treat `''` as no amount.
-- Enter on a keyboard can emit `submit` even when the amount does not cover `due` if no `actionLabel` / `actionDisabled` is set; with them, as above, it is blocked, but check in your handler anyway (source: pkg:src/components/MPosKeypad.vue:205-224).
+- Enter on a keyboard can emit `submit` even when the amount does not cover `due` if no `actionLabel` / `actionDisabled` is set; with them, as above, it is blocked, but check in your handler anyway (source: pkg:src/components/MPosKeypad.vue:206-225).
 - `MReceipt` has no `locale` prop: its labels, money and date follow the app locale (see above).
 - Percentage adjustments apply one after another: a discount listed after the VAT line is computed on the amount with VAT (source: pkg:src/components/MReceipt.vue:87-96).
 - `print()` prints the receipt in its paper width (`paper`, default `80mm`); test it with the real printer driver, since browsers add their own margins.

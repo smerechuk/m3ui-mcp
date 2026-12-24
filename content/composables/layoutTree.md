@@ -14,8 +14,7 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/examples/org/OrgExample.vue"
+  - "lib@cdd6293:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/flowFormats.ts"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
@@ -28,8 +27,8 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Usage
 
 - Use it for org charts, mind maps, category trees, decision trees: graphs where each node has one parent. For workflows with joins and several parents use `layoutLayered` (source: pkg:src/composables/flowLayout.ts:173-178).
-- Two ways to run it. By hand: `const at = layoutTree(nodes, edges, { defaultSize, gap })` then map `at[id]` onto `position`. Through the canvas: `<MFlow layout="tree">` (re-runs when the graph's shape changes) or `useFlow().layout('tree')` (once, animated, undoable) (source: pkg:src/components/MFlow.vue:1051-1076).
-- In `MFlow` the layout gets the measured size of each node and the direction from the `direction` prop; the tree layout is also the fallback of `layout()` when no layout is chosen (source: pkg:src/components/MFlow.vue:1050-1061).
+- Two ways to run it. By hand: `const at = layoutTree(nodes, edges, { defaultSize, gap })` then map `at[id]` onto `position`. Through the canvas: `<MFlow layout="tree">` (re-runs when the graph's shape changes) or `useFlow().layout('tree')` (once, animated, undoable) (source: pkg:src/components/MFlow.vue:1040-1065).
+- In `MFlow` the layout gets the measured size of each node and the direction from the `direction` prop; the tree layout is also the fallback of `layout()` when no layout is chosen (source: pkg:src/components/MFlow.vue:1039-1050).
 - Options (`FlowLayoutOptions`): `direction` (`'TB'` default, `'BT'`, `'LR'`, `'RL'`), `gap` between neighbours in a level (default 40), `levelGap` between levels (default 80), `sizes` (a `Map` or a record `id -> { width, height }`), `defaultSize` for nodes without a size (default 180 x 60). A node's own `width` / `height` are used before `defaultSize` (source: pkg:src/composables/flowLayout.ts:7-20; pkg:src/composables/flowLayout.ts:64-72).
 - Roots are nodes that nothing points to, in the order of `nodes`; the order of children follows the order of `edges` (source: pkg:src/composables/flowLayout.ts:108-112).
 - Import from `@m3ui-vue/m3ui-vue/flow`.
@@ -41,7 +40,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function: no Vue, no DOM; safe on the server and in workers (source: pkg:src/composables/flowLayout.ts:1-5).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:69-71).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:82-84).
 - Without `sizes` it assumes 180 x 60 per node. On the server nothing is measured, so compute with sizes that match what you render (inferred from source: pkg:src/composables/flowLayout.ts:67-72).
 
 ## Behavior
@@ -51,7 +50,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 - Extra parents and cycles are ignored: a node goes under the first parent that reaches it (breadth-first); nodes only a cycle reaches become roots of their own, and a graph that is all cycles still gets a root (source: pkg:src/composables/flowLayout.ts:110-143; pkg:src/__tests__/flowLayout.test.ts:27-33).
 - Several roots sit side by side, separated by `2 * gap` (source: pkg:src/composables/flowLayout.ts:164-169).
 - Levels share one band depth: a level is as deep as its tallest (or widest, for `LR`) node, and nodes are centred in the band (source: pkg:src/composables/flowLayout.ts:84-105).
-- `MFlow` rounds the positions it writes and skips nodes that moved by less than half a pixel (source: pkg:src/components/MFlow.vue:1058-1066). The component test with `layout="tree"`, `direction="vertical"`, `gap 20`, `levelGap 40` and 180 x 60 nodes writes `root (100, 0)`, `l (0, 100)`, `r (200, 100)` (source: pkg:src/__tests__/MFlow.test.ts:290-298).
+- `MFlow` rounds the positions it writes and skips nodes that moved by less than half a pixel (source: pkg:src/components/MFlow.vue:1047-1055). The component test with `layout="tree"`, `direction="vertical"`, `gap 20`, `levelGap 40` and 180 x 60 nodes writes `root (100, 0)`, `l (0, 100)`, `r (200, 100)` (source: pkg:src/__tests__/MFlow.test.ts:303-311).
 
 ## Examples
 
@@ -181,12 +180,12 @@ const graph = computed(() => {
 ## Pitfalls
 
 - Positions are **top-left corners**, not centres, and in the layout's own origin: the first root starts at `(0, 0)`. Call `fitView` or `fit-view` to bring them into view (source: pkg:src/composables/flowLayout.ts:84-106; pkg:src/composables/flowLayout.ts:164-169).
-- With default sizes (180 x 60) but nodes that render larger, nodes overlap. Give real `sizes`, or let `MFlow` measure them via the `layout` prop (source: pkg:src/composables/flowLayout.ts:67; pkg:src/components/MFlow.vue:1054).
-- The automatic relayout that `layout="tree"` triggers when edges or nodes change **overwrites positions the user dragged**; use `useFlow().layout()` on a button if users should arrange by hand in between (source: pkg:src/components/MFlow.vue:1068-1076).
+- With default sizes (180 x 60) but nodes that render larger, nodes overlap. Give real `sizes`, or let `MFlow` measure them via the `layout` prop (source: pkg:src/composables/flowLayout.ts:67; pkg:src/components/MFlow.vue:1043).
+- The automatic relayout that `layout="tree"` triggers when edges or nodes change **overwrites positions the user dragged**; use `useFlow().layout()` on a button if users should arrange by hand in between (source: pkg:src/components/MFlow.vue:1057-1065).
 - Group children (`parentId`) are not laid out: only top-level nodes move. For nested groups from DOT or Mermaid, `parseDot` / `parseMermaid` lay out each group from the inside (source: pkg:src/composables/flowLayout.ts:51; pkg:src/composables/flowFormats.ts:81-83).
 - A node with two parents appears under only one of them (the first reached breadth-first); the other edge still draws, crossing the tree. Use `layoutLayered` for graphs like that (source: pkg:src/composables/flowLayout.ts:108-112).
-- For a vertical `MFlow` the layout direction defaults to `TB`, for a horizontal one (the default of the `direction` prop) to `LR`; unless `layoutOptions.direction` says otherwise (source: pkg:src/components/MFlow.vue:1050).
+- For a vertical `MFlow` the layout direction defaults to `TB`, for a horizontal one (the default of the `direction` prop) to `LR`; unless `layoutOptions.direction` says otherwise (source: pkg:src/components/MFlow.vue:1039).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/flow/MFlow.vue (layouts); site: https://m3ui.dev/components/flow/mflow. The `org` example uses `layout="tree"` with `layoutOptions` (source: docs@5c4de07:src/examples/org/OrgExample.vue:128-129); the `automations` example uses `layoutLayered` (see that card).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/flow/MFlow.vue (layouts); site: https://m3ui.dev/components/flow/mflow. The `automations` example uses `layoutLayered` (see that card).

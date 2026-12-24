@@ -11,7 +11,7 @@ related: [MPhoneInput, MTimezoneSelect, MAutocomplete]
 keywords: [country, select, picker, flag, iso, alpha-2, international]
 sources:
   - "pkg:dist/api.json"
-  - "pkg:src/components/MCountrySelect.vue:58-79"
+  - "pkg:src/components/MCountrySelect.vue:59-80"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -51,8 +51,8 @@ Supports `MForm` integration via `name`, `rules`, `validateOn`, `validateDebounc
 
 ## SSR / Nuxt
 
-- The list is built by a `computed` in setup with `Intl.DisplayNames([lang, 'en'], { type: 'region' })` and sorted with `localeCompare`. The closed field shows the selected option's label (flag emoji plus localized name) in the server HTML, so the server's ICU data and the browser's must produce the same name, or hydration reports a text mismatch. Set the locale explicitly (`M3Locale.lang`) and use `<ClientOnly>` if a mismatch shows up (source: pkg:src/components/MCountrySelect.vue:58-79).
-- The countries come from the library's phone dataset (`PHONE_COUNTRIES`), not from a separate ISO 3166-1 list; `only` restricts and `preferred` pins countries to the top (source: pkg:src/components/MCountrySelect.vue:70-78).
+- The list is built by a `computed` in setup with `Intl.DisplayNames([lang, 'en'], { type: 'region' })` and sorted with `localeCompare`. The closed field shows the selected option's label (flag emoji plus localized name) in the server HTML, so the server's ICU data and the browser's must produce the same name, or hydration reports a text mismatch. Set the locale explicitly (`M3Locale.lang`) and use `<ClientOnly>` if a mismatch shows up (source: pkg:src/components/MCountrySelect.vue:59-80).
+- The countries come from the library's phone dataset (`PHONE_COUNTRIES`), not from a separate ISO 3166-1 list; `only` restricts and `preferred` pins countries to the top (source: pkg:src/components/MCountrySelect.vue:71-79).
 
 ## Examples
 
@@ -112,4 +112,4 @@ const country = ref('')
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MCountrySelect.vue and https://m3ui.dev/components/inputs/mcountryselect
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MCountrySelect.vue and https://m3ui.dev/components/inputs/mcountryselect

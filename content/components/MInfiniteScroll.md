@@ -10,17 +10,17 @@ nuxt: { autoImport: true, name: MInfiniteScroll }
 related: [MPullToRefresh, MSpinner, MList, MVirtualTable, MPagination]
 keywords: [infinite scroll, pagination, load more, lazy load, intersection observer, sentinel]
 sources:
-  - "pkg:src/components/MInfiniteScroll.vue:1-89"
-  - "pkg:src/composables/useLocale.ts:141-142"
-  - "pkg:src/composables/useLocale.ts:776-777"
+  - "pkg:src/components/MInfiniteScroll.vue:1-92"
+  - "pkg:src/composables/useLocale.ts:200-201"
+  - "pkg:src/composables/useLocale.ts:1014-1015"
   - "pkg:dist/api.json"
-  - "docs@5c4de07:src/pages/components/utility/MInfiniteScroll.vue"
+  - "docs@e5c48b9:src/pages/components/utility/MInfiniteScroll.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MInfiniteScroll` wraps a list and places an `IntersectionObserver` sentinel at the bottom that emits `@load` when scrolled within `threshold` pixels, rendering localized loading and end-of-list states (source: pkg:src/components/MInfiniteScroll.vue:3-11; pkg:src/components/MInfiniteScroll.vue:46-88).
+`MInfiniteScroll` wraps a list and places an `IntersectionObserver` sentinel at the bottom that emits `@load` when scrolled within `threshold` pixels, rendering localized loading and end-of-list states (source: pkg:src/components/MInfiniteScroll.vue:3-11; pkg:src/components/MInfiniteScroll.vue:46-91).
 
 ## Usage
 
@@ -37,10 +37,10 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Anatomy and variants
 
-- Root `<div>`: renders `#default` followed by a sentinel `<div>` (`flex items-center justify-center py-4`) (source: pkg:src/components/MInfiniteScroll.vue:70-88).
-- Loading state (`loading` = `true`): renders `#loading` slot, defaulting to a `20` px `MSpinner` and `loadingText ?? locale.loadingMore` (source: pkg:src/components/MInfiniteScroll.vue:75-80).
-- Ended state (`ended` = `true`, `loading` = `false`): renders `#end` slot, defaulting to `endText ?? locale.noMoreItems` (source: pkg:src/components/MInfiniteScroll.vue:81-85).
-- Idle state (`!loading && !ended`): renders `#idle` slot, empty by default (source: pkg:src/components/MInfiniteScroll.vue:86).
+- Root `<div>`: renders `#default` followed by a sentinel `<div>` (`flex items-center justify-center py-4`) (source: pkg:src/components/MInfiniteScroll.vue:73-91).
+- Loading state (`loading` = `true`): renders `#loading` slot, defaulting to a `20` px `MSpinner` and `loadingText ?? locale.loadingMore` (source: pkg:src/components/MInfiniteScroll.vue:78-83).
+- Ended state (`ended` = `true`, `loading` = `false`): renders `#end` slot, defaulting to `endText ?? locale.noMoreItems` (source: pkg:src/components/MInfiniteScroll.vue:84-88).
+- Idle state (`!loading && !ended`): renders `#idle` slot, empty by default (source: pkg:src/components/MInfiniteScroll.vue:89).
 
 ## Behavior
 
@@ -51,18 +51,18 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Styling
 
-- Root element is a plain `<div>`; pass `class="h-96 overflow-y-auto"` if you want a self-contained scroll box, or leave it unstyled to scroll with the page or an outer scrolling ancestor (inferred from source: pkg:src/components/MInfiniteScroll.vue:71).
-- Default loading/end indicators use `text-primary`, `text-on-surface-variant`, `text-body-medium`, and `text-body-small` (source: pkg:src/components/MInfiniteScroll.vue:77-84).
+- Root element is a plain `<div>`; pass `class="h-96 overflow-y-auto"` if you want a self-contained scroll box, or leave it unstyled to scroll with the page or an outer scrolling ancestor (inferred from source: pkg:src/components/MInfiniteScroll.vue:74).
+- Default loading/end indicators use `text-primary`, `text-on-surface-variant`, `text-body-medium`, and `text-body-small` (source: pkg:src/components/MInfiniteScroll.vue:80-87).
 
 ## Accessibility
 
-- Default loading state renders `MSpinner`, which carries `role="status"` with the locale's loading label (source: pkg:src/components/MInfiniteScroll.vue:77).
-- Locale keys used: `loadingMore` and `noMoreItems` (source: pkg:src/composables/useLocale.ts:141-142; pkg:src/composables/useLocale.ts:776-777).
-- When using `#idle` for a manual "Load more" fallback button, users on tall screens can still trigger loading even if the sentinel never exits the viewport (inferred from source: pkg:src/components/MInfiniteScroll.vue:86).
+- Default loading state renders `MSpinner`, which carries `role="status"` with the locale's loading label (source: pkg:src/components/MInfiniteScroll.vue:80).
+- Locale keys used: `loadingMore` and `noMoreItems` (source: pkg:src/composables/useLocale.ts:200-201; pkg:src/composables/useLocale.ts:1014-1015).
+- When using `#idle` for a manual "Load more" fallback button, users on tall screens can still trigger loading even if the sentinel never exits the viewport (inferred from source: pkg:src/components/MInfiniteScroll.vue:89).
 
 ## SSR / Nuxt
 
-- Safe under SSR: `IntersectionObserver` is instantiated on mount and cleaned up before unmount (source: pkg:src/components/MInfiniteScroll.vue:63-67).
+- Safe under SSR: `IntersectionObserver` is instantiated on mount and cleaned up before unmount (source: pkg:src/components/MInfiniteScroll.vue:63-70).
 - Auto-imported in Nuxt as `<MInfiniteScroll>`.
 
 ## Examples
@@ -224,12 +224,12 @@ const ended = ref(true)
 ## Pitfalls
 
 - The observer has no `root` (the viewport), and `rootMargin` only grows the viewport's box. For a list inside your own `overflow-y-auto` box the `threshold` does not pre-trigger: the load fires when the sentinel is actually visible inside that box (the scroll container clips it first). Use `threshold` for page scrolling; for a nested box make the sentinel reachable earlier yourself (for example load when the previous page is half read, or `#idle` button) (inferred from source: pkg:src/components/MInfiniteScroll.vue:50-58).
-- `MInfiniteScroll` is not itself scrollable and renders the sentinel after the default slot with `py-4`: the slot content and the sentinel must be in the same scrolling parent, and an empty list with `ended` false shows only the sentinel and fires `load` at once (source: pkg:src/components/MInfiniteScroll.vue:70-88).
+- `MInfiniteScroll` is not itself scrollable and renders the sentinel after the default slot with `py-4`: the slot content and the sentinel must be in the same scrolling parent, and an empty list with `ended` false shows only the sentinel and fires `load` at once (source: pkg:src/components/MInfiniteScroll.vue:73-91).
 - Setting `threshold` dynamically after mount does **not** recreate the `IntersectionObserver`, because `watch` only observes `[props.disabled, props.ended]` (source: pkg:src/components/MInfiniteScroll.vue:65).
 - Always set `loading` to `true` synchronously at the start of your `@load` handler and restore it in `finally`: otherwise a failed request can leave `loading` stuck `true`, or multiple rapid intersections can trigger duplicate fetches (inferred from source: pkg:src/components/MInfiniteScroll.vue:53-55).
 - If the initial page of items is shorter than the viewport/scroll container, the sentinel stays visible after `@load` resolves and `IntersectionObserver` will not fire a second time on its own; provide a manual `#idle` button or ensure the initial fetch fills the viewport (inferred from source: pkg:src/components/MInfiniteScroll.vue:50-61).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/utility/MInfiniteScroll.vue; site: https://m3ui.dev/components/utility/minfinitescroll.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/utility/MInfiniteScroll.vue; site: https://m3ui.dev/components/utility/minfinitescroll.
 - Used by example apps: `feed` (https://m3ui.dev/examples).

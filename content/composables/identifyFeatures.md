@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/useMap.ts"
   - "pkg:src/__tests__/MMapLayers.test.ts"
   - "pkg:src/map.ts"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/examples/orvian/OrvianExample.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/examples/orvian/OrvianExample.vue"
   - "https://m3ui.dev/composables/usemaplayers.md"
 verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "test-read" }
 ---
@@ -150,5 +150,5 @@ on('moveend', identifyCenter)
 
 ## Demo
 
-- Reference page (shared with the layers composable): https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useMapLayers.vue ; site: https://m3ui.dev/composables/usemaplayers.
+- Reference page (shared with the layers composable): https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/composables/useMapLayers.vue ; site: https://m3ui.dev/composables/usemaplayers.
 - Example app `orvian` shows identify with `MMapIdentify` and a panel: https://m3ui.dev/examples/orvian.

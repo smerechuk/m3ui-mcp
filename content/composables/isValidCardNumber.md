@@ -13,14 +13,14 @@ sources:
   - "pkg:src/__tests__/MCreditCardInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/inputs/MCreditCardInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
 ## Summary
 
-`isValidCardNumber(number)` is `true` when a card number is complete for its detected network (one of that network's valid lengths) and, for networks that use it, passes the Luhn checksum. It is what `MCreditCardInput` uses to flag the number field (source: pkg:src/composables/cardBrand.ts:85-91; pkg:src/components/MCreditCardInput.vue:83-86).
+`isValidCardNumber(number)` is `true` when a card number is complete for its detected network (one of that network's valid lengths) and, for networks that use it, passes the Luhn checksum. It is what `MCreditCardInput` uses to flag the number field (source: pkg:src/composables/cardBrand.ts:85-91; pkg:src/components/MCreditCardInput.vue:85-88).
 
 ## Usage
 
@@ -35,7 +35,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous; usable on the server as a second line of defence for a payload. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:205; nuxt:dist/module.mjs:67-71).
+Pure and synchronous; usable on the server as a second line of defence for a payload. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:323; nuxt:dist/module.mjs:80-84).
 
 ## Behavior
 
@@ -105,7 +105,7 @@ export function invalidCardFields({ number, expiry, cvc }: CardInput): Array<key
 
 ### Scenario: practical usage
 
-For standard billing forms, prefer `MCreditCardInput`, which already runs these checks, and use `isValidCardNumber` directly when validating custom or imported card fields (source: pkg:src/components/MCreditCardInput.vue:78-90).
+For standard billing forms, prefer `MCreditCardInput`, which already runs these checks, and use `isValidCardNumber` directly when validating custom or imported card fields (source: pkg:src/components/MCreditCardInput.vue:80-92).
 
 ## Pitfalls
 
@@ -113,8 +113,8 @@ For standard billing forms, prefer `MCreditCardInput`, which already runs these 
 - An unrecognised network with a Luhn-correct 12-16 digit string passes; `'0000000000000000'` is valid by this function (source: pkg:src/composables/cardBrand.ts:43; pkg:src/composables/cardBrand.ts:86-91).
 - Digits only count: letters in the string are dropped before checking, so `'4242 4242 4242 4242 abc'` is valid (source: pkg:src/composables/cardBrand.ts:87).
 - Do not log or store card numbers because a validation failed; send them only to the payment provider.
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:80-84).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@9f843a3:CHANGELOG.md:320).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@cdd6293:CHANGELOG.md:952).

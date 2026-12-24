@@ -20,7 +20,7 @@ sources:
   - "pkg:src/__tests__/MListItemShape.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "docs@5c4de07:src/pages/components/data-display/MList.vue"
+  - "docs@e5c48b9:src/pages/components/data-display/MList.vue"
   - "https://m3.material.io/components/lists"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -52,12 +52,12 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Static: no state, no events, no keyboard interaction (source: pkg:src/components/MListSubheader.vue:7-24).
 - In a segmented list it is "any other child" and therefore closes the previous run and opens a new one; the test gives rows 16/4/16 px corners around it (source: pkg:src/__tests__/MListItemShape.test.ts:46-68).
-- Selection and arrow navigation in a listbox ignore it, because only `[role="option"]` rows take part (source: pkg:src/components/MList.vue:200-201).
+- Selection and arrow navigation in a listbox ignore it, because only `[role="option"]` rows take part (source: pkg:src/components/MList.vue:214-215).
 
 ## Styling
 
 - Colours and size are fixed; add a `class` for spacing only. The attribute falls to the root `li` (inferred from source: pkg:src/components/MListSubheader.vue:17).
-- A subheader has no background; inside a segmented list it sits on whatever is behind the list (the list has no background of its own), between the rounded blocks (source: pkg:src/components/MList.vue:227-236).
+- A subheader has no background; inside a segmented list it sits on whatever is behind the list (the list has no background of its own), between the rounded blocks (source: pkg:src/components/MList.vue:241-251).
 
 ## Accessibility
 
@@ -152,5 +152,5 @@ defineProps<{ baskets: { id: string; name: string }[] }>()
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MList.vue ("Dense & Sections" and "Navigation List" demos); site: https://m3ui.dev/components/data-display/mlist.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MList.vue ("Dense & Sections" and "Navigation List" demos); site: https://m3ui.dev/components/data-display/mlist.
 - No example application uses it.

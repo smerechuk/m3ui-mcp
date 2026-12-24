@@ -7,12 +7,11 @@ import { describe, expect, it, beforeAll, afterAll } from 'vitest'
 import MiniSearch from 'minisearch'
 import {
   build, defaultPaths, diffFiles, writeFiles, parseRef, expandRef, extractTextRefs, splitFrontmatter, parseContentFile,
-  valueKind, headingKey, sha256, TOOL_ROOT, readJson, uniqSorted, parseLiteral, parseCss,
-} from '../../scripts/build-index.ts'
+  valueKind, headingKey, sha256, TOOL_ROOT, readJson, uniqSorted, parseLiteral, parseCss, normalizeApi } from '../../scripts/build-index.ts'
 
 const paths = defaultPaths()
 const hasCache = fs.existsSync(path.join(paths.cache, 'm3ui-vue-docs', 'src', 'pages'))
-const api = readJson(path.join(paths.pkg, 'dist', 'api.json'))
+const api = normalizeApi(readJson(path.join(paths.pkg, 'dist', 'api.json')), paths.pkg)
 // Consistency tests read a fresh build result (not disk) so they don't depend on the momentary staleness of data/; data/ freshness is checked by a separate test
 const dataFile = (name) => JSON.parse(result.files.get(name))
 
@@ -106,7 +105,7 @@ describe('consistency with api.json', () => {
 
   it('every component has a category from the dictionary, and with a working .cache none is "undocumented" (except new ones without a demo)', () => {
     const items = dataFile('components.json').items
-    const ids = new Set(['buttons', 'inputs', 'feedback', 'data-display', 'navigation', 'layout', 'overlays', 'tables', 'utility', 'editors', 'advanced', 'map', 'media', 'pdf', 'flow', 'gantt', 'draw', 'floorplan', 'games', 'undocumented'])
+    const ids = new Set(['ai', 'commerce', 'devtools', 'education', 'games', 'math', 'floorplan', 'buttons', 'inputs', 'feedback', 'data-display', 'navigation', 'layout', 'overlays', 'tables', 'utility', 'editors', 'advanced', 'map', 'media', 'pdf', 'flow', 'gantt', 'draw', 'floorplan', 'games', 'undocumented'])
     for (const c of items) expect(ids.has(c.category), c.name).toBe(true)
     // 22 components added in 1.8.1 have no demo pages yet — legitimately undocumented
     const knownUndocumented = new Set(['MAddressField', 'MAudioRecorder', 'MCameraCapture', 'MCollapse', 'MCountrySelect', 'MCronField', 'MDashboardGrid', 'MDiffViewer', 'MFilterBuilder', 'MForm', 'MFormBuilder', 'MFormRenderer', 'MMapCluster', 'MMapDraw', 'MMapRoute', 'MMentionField', 'MNotificationCenter', 'MPdfSigner', 'MQRScanner', 'MSpreadsheet', 'MTimezoneSelect', 'MTrackingTimeline'])

@@ -12,11 +12,11 @@ keywords: [image cropper, crop, rotate, flip, avatar, aspect ratio, canvas, blob
 sources:
   - "pkg:src/components/MImageCropper.vue:1-507"
   - "pkg:src/__tests__/MImageCropper.test.ts:29-89"
-  - "pkg:src/composables/useLocale.ts:426-431"
-  - "pkg:src/composables/useLocale.ts:1091-1096"
+  - "pkg:src/composables/useLocale.ts:602-607"
+  - "pkg:src/composables/useLocale.ts:2053-2071"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:500"
-  - "docs@5c4de07:src/pages/components/utility/MImageCropper.vue"
+  - "lib@cdd6293:CHANGELOG.md:1132"
+  - "docs@e5c48b9:src/pages/components/utility/MImageCropper.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -60,7 +60,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - The crop frame has `role="slider"`, `tabindex="0"`, `aria-label` set from `locale.cropArea`, and `aria-valuetext` reporting rounded pixel dimensions (`width × height`) (source: pkg:src/components/MImageCropper.vue:457-460).
-- Toolbar icon buttons use `locale.cropRotateLeft`, `locale.cropRotateRight`, `locale.cropFlip`, and `locale.cropReset`, while the free-aspect `MChip` (`label: ''`) falls back to `locale.cropFree` (source: pkg:src/components/MImageCropper.vue:495-502; pkg:src/composables/useLocale.ts:1596-1601).
+- Toolbar icon buttons use `locale.cropRotateLeft`, `locale.cropRotateRight`, `locale.cropFlip`, and `locale.cropReset`, while the free-aspect `MChip` (`label: ''`) falls back to `locale.cropFree` (source: pkg:src/components/MImageCropper.vue:495-502; pkg:src/composables/useLocale.ts:2698-2703).
 - Pass a descriptive `alt` prop for the underlying image (source: pkg:src/components/MImageCropper.vue:60; pkg:src/components/MImageCropper.vue:447).
 
 ## SSR / Nuxt
@@ -202,5 +202,5 @@ const crop = ref(null)
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/utility/MImageCropper.vue; site: https://m3ui.dev/components/utility/mimagecropper.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/utility/MImageCropper.vue; site: https://m3ui.dev/components/utility/mimagecropper.
 - Not used directly in any upstream example app in `docs@5c4de07`.

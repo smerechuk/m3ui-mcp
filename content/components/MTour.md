@@ -7,222 +7,162 @@ since: null
 ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTour }
-related: [MTooltip, MDialog, MButton, MIcon]
-keywords: [tour, walkthrough, onboarding, coach marks, spotlight, step guide]
+related: [MTourHost, MTourBeacon, MTourChecklist, MMascot, MTooltip, MDialog]
+keywords: [tour, tutorial, walkthrough, onboarding, coach marks, spotlight, step guide, product tour]
 sources:
-  - "pkg:src/components/MTour.vue:1-407"
-  - "pkg:src/__tests__/MTour.test.ts:31-102"
-  - "pkg:src/__tests__/ssr.test.ts:50"
-  - "pkg:src/composables/useLocale.ts:10"
-  - "pkg:src/composables/useLocale.ts:17-18"
-  - "pkg:src/composables/useLocale.ts:39"
-  - "pkg:src/composables/useLocale.ts:671-691"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:343-350"
-  - "lib@9f843a3:CHANGELOG.md:626"
-  - "lib@9f843a3:CHANGELOG.md:1032"
-  - "docs@5c4de07:src/pages/components/utility/MTour.vue"
-verified: { by: "R2", at: "2026-12-02", method: "source-read" }
+  - "pkg:src/components/MTour.vue"
+  - "docs@e5c48b9:src/pages/components/utility/MTour.vue"
+  - "docs@e5c48b9:src/pages/composables/useTour.vue"
+verified: { by: "local", at: "2026-12-24", method: "demo-read" }
 ---
 
 ## Summary
 
-`MTour` guides users through a sequence of `TourStep` items, pointing a floating tooltip card with an arrow at each step's `target` element over a dimming scrim—or, in `interactive` mode, leaving the page usable with a pulsing highlight ring that tracks moving targets every animation frame (source: pkg:src/components/MTour.vue:3-19; pkg:src/components/MTour.vue:39-65).
+A guided walkthrough of one page or several (`mode="tour"`), or a tutorial the user learns by doing (`mode="tutorial"`). Each step lights its target through a hole in the scrim and explains it in a card beside it, docked to the screen's edge under 600px. Rewritten in 2.4.0. Not an M3 spec component.
 
 ## Usage
 
 ### When to use
 
-- First-time onboarding tours pointing out key controls on a screen with Previous / Next / Finish controls (source: pkg:src/components/MTour.vue:3-4).
-- Interactive tutorials (`interactive` + `v-model:step`) where the user performs real actions on the page or pans a canvas while the tour ring follows the target and the app advances `step` programmatically (source: pkg:src/components/MTour.vue:6-10; pkg:src/__tests__/MTour.test.ts:44-75).
+- `MTour` with `v-model` and `steps`: a tour that belongs to one page.
+- `defineTour()` + `useTour()` + one `<MTourHost />` in App.vue: tours started from anywhere, that cross routes, are remembered and can start on their own.
+- `mode="tutorial"` with `advanceOn` in the steps: the user does each thing and the step moves on by itself.
 
 ### When not to use
 
-- Hover/focus hint on a single control: use `MTooltip`.
-- Blocking confirmation or form modal: use `MDialog` or `MConfirmDialog`.
+- One explanation of one control: `MTooltip` or `MTourBeacon`.
+- A list of things to complete over days: `MTourChecklist`.
 
-## Anatomy and variants
+### Targets
 
-- Teleported overlay (`<Teleport to="body">`): renders a backdrop scrim (`bg-scrim/32`, `z-200`) when `!interactive`, a fixed ring (`.m3-tour-ring`, `z-201`) when `interactive` and a target is visible, and the floating tooltip card (`z-202`, `w-80 max-w-[calc(100vw-1rem)]`, `bg-surface-container-high`, `rounded-xl`, `shadow-elevation-3`) (source: pkg:src/components/MTour.vue:299-374).
-- Tooltip sections and slots: step indicator (`#indicator` with `{ index, count }`), close `MIcon` button, `#content` (`{ step, index }`, defaulting to `step.title` and `step.content`), `#progress` dots (`{ index, count }`), and `#actions` (`{ step, index, isFirst, isLast, next, prev, close }`, defaulting to Previous/Next/Finish `MButton`s) (source: pkg:src/components/MTour.vue:323-371).
-- `TourStep`: `{ target?: string | (() => Element | null | undefined), title: string, content: string, placement?: 'top' | 'bottom' | 'left' | 'right' }` (source: pkg:src/components/MTour.vue:27-37).
+- `target` is a CSS selector, `'@name'` for an element marked with `v-tour-step="'name'"`, or a function returning the element; an array lights several. Without a target the card sits in the viewport.
 
 ## Behavior
 
-- Target lookup & placement: accepts a CSS selector or getter function, verifies the element has layout (`getClientRects().length > 0`), auto-flips `placement` if space is insufficient, and forces horizontal placements (`left`/`right`) to vertical (`bottom`/`top`) on narrow viewports (source: pkg:src/components/MTour.vue:89-95; pkg:src/components/MTour.vue:164-176).
-- Missing or omitted target: when `target` is omitted or resolves to nothing visible, the arrow hides and the tooltip anchors to `step.placement` edge of the viewport (or centers in the viewport if `placement` is omitted) (source: pkg:src/components/MTour.vue:133-154; pkg:src/__tests__/MTour.test.ts:77-84).
-- Modal vs `interactive`: by default (`interactive` = `false`), clicking the scrim closes the tour, the target receives `.m3-tour-highlight` (`z-index: 201`, 4px `primary` outline), and `scrollIntoView({ behavior: 'smooth', block: 'center' })` scrolls to it; when `interactive` is `true`, there is no scrim, no auto-scroll, the target element itself is untouched, and a `requestAnimationFrame()` loop repositions both `.m3-tour-ring` and tooltip every frame (source: pkg:src/components/MTour.vue:97-113; pkg:src/components/MTour.vue:231-241; pkg:src/components/MTour.vue:303-307; pkg:src/__tests__/MTour.test.ts:58-75).
-- Step & open state: supports controlled `v-model:step` or internal step tracking (which resets to `0` on `close()`). Completing the last step calls `close()` (emitting `update:modelValue` `false`) and emits `finish` (source: pkg:src/components/MTour.vue:67-74; pkg:src/components/MTour.vue:247-265).
-- Does **not** close on `Escape` and does not use the Escape stack (source: pkg:src/components/MTour.vue:16-17).
-
-## Styling
-
-- Tooltip uses `bg-surface-container-high` and `shadow-elevation-3`; arrow triangles match `var(--color-surface-container-high)` (source: pkg:src/components/MTour.vue:199-224; pkg:src/components/MTour.vue:316).
-- Highlight styles (`.m3-tour-highlight` and `.m3-tour-ring`) are global `<style>` rules using `var(--color-primary)`; `.m3-tour-ring` disables its pulse animation under `prefers-reduced-motion: reduce` (source: pkg:src/components/MTour.vue:377-394).
+- A step with `route` goes there first (vue-router, or your `navigate`) and waits for the target up to `targetTimeout`; `missingTarget` says what to do if it never appears.
+- `beforeEnter` runs, awaited, before the step shows; `afterLeave` when it is left; `when` leaves the step out, also of the count.
+- `choices` replace Next and branch the tour; `next` names the step that follows (`null` ends it).
+- If the user leaves the step's page, `onRouteLeave` decides: `pause` (default, a pill resumes), `follow`, `close` or `stay`.
+- `interactive` (implied by a tutorial) removes the scrim and leaves the page usable, with a ring over the target.
 
 ## Accessibility
 
-- Tooltip container sets `role="dialog"` in modal mode or `role="region"` in `interactive` mode, with `aria-label` set to `step.title` (source: pkg:src/components/MTour.vue:314-315).
-- Close button uses `locale.close`; navigation buttons use `prevLabel ?? locale.previous`, `nextLabel ?? locale.next`, and `finishLabel ?? locale.finish` (source: pkg:src/components/MTour.vue:330; pkg:src/components/MTour.vue:364-368; pkg:src/composables/useLocale.ts:671-691).
-- Does not trap keyboard focus or move focus into the tooltip when opened (inferred from source: pkg:src/components/MTour.vue:267-287; pkg:src/components/MTour.vue:311-318).
-
-## SSR / Nuxt
-
-- Safe under SSR: verified in `ssr.test.ts` with `MTour` mounted; DOM target lookup, `scrollIntoView()`, and `requestAnimationFrame()` run on mount and next tick (source: pkg:src/__tests__/ssr.test.ts:50; pkg:src/components/MTour.vue:267-287).
-- Auto-imported in Nuxt as `<MTour>`.
+- Keyboard focus is trapped in the card and given back on closing, except with `interactive` and in steps with `advanceOn`. Arrow keys move between steps; Escape closes.
 
 ## Examples
 
-### Minimal
+### Tour of a page
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MTour, MButton } from '@m3ui-vue/m3ui-vue'
-
-type StepItem = InstanceType<typeof MTour>['$props']['steps'][number]
+import { MButton, MTour, vTourStep } from '@m3ui-vue/m3ui-vue'
+import type { TourStep } from '@m3ui-vue/m3ui-vue'
 
 const open = ref(false)
-const steps: StepItem[] = [
-  { target: '#tour-save', title: 'Save', content: 'Click here to save your changes.', placement: 'bottom' },
-  { title: 'All set', content: 'You are ready to go.' },
+const steps: TourStep[] = [
+  { target: '@new-order', title: 'New order', content: 'Everything starts here.', placement: 'bottom' },
+  { target: '@history', title: 'History', content: 'Past orders, by day.' },
+  { title: 'Ready', content: 'You can open this tour again from Help.' },
 ]
 </script>
 
 <template>
-  <div class="flex gap-2">
-    <MButton variant="tonal" @click="open = true">Start tour</MButton>
-    <MButton id="tour-save">Save</MButton>
+  <div class="flex gap-4">
+    <MButton v-tour-step="'new-order'" icon="add">New order</MButton>
+    <MButton v-tour-step="'history'" variant="outlined">History</MButton>
+    <MButton variant="text" @click="open = true">Show me around</MButton>
+    <MTour v-model="open" :steps="steps" />
   </div>
-  <MTour v-model="open" :steps="steps" />
 </template>
 ```
 
-### Typical: localized labels and finish callback
+### Tutorial: each step moves on when it is done
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MTour, MButton, MChip } from '@m3ui-vue/m3ui-vue'
-
-type StepItem = InstanceType<typeof MTour>['$props']['steps'][number]
+import { MButton, MSwitch, MTextField, MTour, vTourStep } from '@m3ui-vue/m3ui-vue'
+import type { TourStep } from '@m3ui-vue/m3ui-vue'
 
 const open = ref(false)
-const done = ref(false)
-
-const steps: StepItem[] = [
-  { target: '#btn-scan', title: 'Scanner', content: 'Start scanning barcodes.', placement: 'bottom' },
-  { target: '#btn-print', title: 'Label', content: 'Print the label after packing.', placement: 'bottom' },
+const note = ref('')
+const pinned = ref(false)
+const steps: TourStep[] = [
+  { target: '@note-text', title: 'Write a note', content: 'Anything you like.', advanceOn: 'input', hint: 'Click the field and type.' },
+  { target: '@note-pin', title: 'Pin it', content: 'Pinned notes stay on top.', advanceOn: () => pinned.value },
+  { target: '@note-save', title: 'Save', advanceOn: 'click' },
+  { title: 'Your first note!', content: 'You learned it by doing it.', mood: 'excited' },
 ]
 </script>
 
 <template>
-  <div class="flex items-center gap-3">
-    <MButton id="btn-scan" icon="qr_code_scanner">Scan</MButton>
-    <MButton id="btn-print" variant="tonal" icon="print">Print</MButton>
-    <MButton variant="text" @click="open = true">Show the tour</MButton>
-    <MChip v-if="done">Completed</MChip>
+  <div class="flex flex-col gap-4">
+    <MTextField v-model="note" v-tour-step="'note-text'" label="Note" />
+    <MSwitch v-model="pinned" v-tour-step="'note-pin'" label="Pinned" />
+    <MButton v-tour-step="'note-save'">Save</MButton>
+    <MButton variant="text" @click="open = true">Teach me</MButton>
+    <MTour v-model="open" :steps="steps" mode="tutorial" mascot />
   </div>
-  <MTour
-    v-model="open"
-    :steps="steps"
-    prev-label="Back"
-    next-label="Next"
-    finish-label="Done"
-    @finish="done = true"
-  />
 </template>
 ```
 
-### Advanced: interactive guided workflow with v-model:step
+### Across pages, started from anywhere
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { MTour, MButton, MTextField } from '@m3ui-vue/m3ui-vue'
+```ts
+// tours.ts, imported once in main.ts. App.vue has <MTourHost /> outside the router view.
+import { defineTour, useTour } from '@m3ui-vue/m3ui-vue'
 
-type StepItem = InstanceType<typeof MTour>['$props']['steps'][number]
+defineTour({
+  id: 'welcome',
+  auto: true, // once, on its own, for who has not seen it
+  version: 1, // change it to show the tour again
+  steps: [
+    { route: '/orders', target: '@new-order', title: 'New order', content: 'Everything starts here.' },
+    { route: '/tables', target: '@floor', title: 'Your tables' },
+  ],
+})
 
-const open = ref(false)
-const step = ref(0)
-const basketCode = ref('')
-const inputWrap = ref<HTMLElement | null>(null)
-
-const steps: StepItem[] = [
-  {
-    target: () => inputWrap.value,
-    title: 'Step 1: Scan the basket',
-    content: 'Enter the basket code to continue.',
-    placement: 'bottom',
-  },
-  {
-    target: '#confirm-pack',
-    title: 'Step 2: Approve',
-    content: 'Click the confirm button.',
-    placement: 'top',
-  },
-]
-
-function onBasketInput(val: string) {
-  basketCode.value = val
-  if (open.value && step.value === 0 && val.trim().length >= 3) {
-    step.value = 1
-  }
+export function showWelcome() {
+  useTour().start('welcome')
 }
-</script>
-
-<template>
-  <div class="space-y-4">
-    <MButton variant="tonal" @click="() => { step = 0; open = true }">Interactive mode</MButton>
-    <div ref="inputWrap" class="max-w-xs">
-      <MTextField
-        :model-value="basketCode"
-        label="Basket code"
-        @update:model-value="onBasketInput"
-      />
-    </div>
-    <MButton id="confirm-pack" :disabled="!basketCode" @click="open = false">Approve</MButton>
-  </div>
-
-  <MTour v-model="open" v-model:step="step" :steps="steps" interactive>
-    <template #actions="{ index, isLast, close, next }">
-      <div class="flex justify-end gap-2">
-        <MButton variant="text" @click="close">Skip</MButton>
-        <MButton v-if="isLast || index > 0" @click="next">Finish</MButton>
-      </div>
-    </template>
-  </MTour>
-</template>
 ```
 
-### Nuxt
+### Branches
 
 ```vue
-<!-- nuxt -->
 <script setup lang="ts">
-const showTour = ref(false)
-const steps = [
-  { target: '#start-btn', title: 'New job', content: 'Click to start receiving.' },
+import { ref } from 'vue'
+import { MButton, MTour, vTourStep } from '@m3ui-vue/m3ui-vue'
+import type { TourStep } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(true)
+const steps: TourStep[] = [
+  { id: 'role', title: 'What do you do here?', choices: [
+    { label: 'I wait tables', icon: 'room_service', next: 'tables' },
+    { label: 'I run the register', icon: 'point_of_sale', next: 'payments' },
+  ] },
+  { id: 'tables', target: '@tables', title: 'Your tables', next: null },
+  { id: 'payments', target: '@payments', title: 'Payments', next: null },
 ]
 </script>
 
 <template>
-  <MButton id="start-btn" @click="showTour = true">Start</MButton>
-  <MTour v-model="showTour" :steps="steps" />
+  <div class="flex gap-4">
+    <MButton v-tour-step="'tables'">Tables</MButton>
+    <MButton v-tour-step="'payments'">Payments</MButton>
+    <MTour v-model="open" :steps="steps" />
+  </div>
 </template>
 ```
 
 ## Pitfalls
 
-- In non-`interactive` mode, `.m3-tour-highlight` adds `position: relative; z-index: 201 !important;` directly onto the matched target element; if that element sits inside an ancestor with `overflow: hidden` or its own stacking context (`transform`, `z-index`), the target may still be clipped or stay behind the `z-200` scrim (inferred from source: pkg:src/components/MTour.vue:240; pkg:src/components/MTour.vue:378-383).
-- The highlight class forces `position: relative` on the target (a `fixed`, `absolute` or `sticky` target such as a FAB or a sticky header loses its positioning while its step is shown), sets `border-radius: 8px` and a `box-shadow` that replaces the target's own shadow. It is added with `classList` outside Vue, so a re-render of the target that rewrites its `class` binding removes it until the step changes again. Use `interactive` (ring only, the target is left alone) for such targets (source: pkg:src/components/MTour.vue:236-241; pkg:src/components/MTour.vue:378-383).
-- The tour is a `<Teleport to="body">` and reads `window` / `document` only in `onMounted`, watchers and `requestAnimationFrame`. Do not render it already open on the server (`modelValue` initially true during SSR): the teleported content would be part of the server render and hydrate against `<body>`. Open it from `onMounted` (or `<ClientOnly>` in Nuxt) after the page is hydrated (inferred from source: pkg:src/components/MTour.vue:282-287; pkg:src/components/MTour.vue:300).
-- `step.content` and `step.title` are plain text (interpolated, not `v-html`); use the `#content` slot for markup. A `step` index outside `steps` renders nothing (`step` is undefined) while `modelValue` stays true (source: pkg:src/components/MTour.vue:82; pkg:src/components/MTour.vue:339-342; pkg:src/components/MTour.vue:312).
-- `target` selectors are resolved with `document.querySelector` on each positioning pass, so the first match wins; a target in a closed panel (`display: none`) counts as missing and the tooltip falls back to the viewport (source: pkg:src/components/MTour.vue:89-95).
-- `MTour` does not close when pressing `Escape` (neither in modal nor in `interactive` mode); users close it via the `X` button, scrim click (when `!interactive`), or finishing the last step (source: pkg:src/components/MTour.vue:16-17; pkg:src/components/MTour.vue:303).
-- In `interactive` mode, a `requestAnimationFrame()` loop runs continuously while `modelValue` is `true`; ensure `modelValue` is set to `false` when the tour completes or is dismissed (source: pkg:src/components/MTour.vue:97-113; pkg:src/components/MTour.vue:278-281).
+- 2.4.0 no longer lifts the target: there is no `m3-tour-highlight` class, `position` or `z-index` on it, so CSS that relied on them does nothing.
+- On windows narrower than 600px the card is docked; `compact-layout="anchored"` keeps it beside the target.
+- `MTourHost` goes in App.vue outside the router view, once: inside a page, a tour ends when the page changes.
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/utility/MTour.vue; site: https://m3ui.dev/components/utility/mtour.
-- Used by example apps: `circuits`, `travel` (https://m3ui.dev/examples).
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/utility/MTour.vue and https://m3ui.dev/components/utility/mtour

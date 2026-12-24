@@ -49,9 +49,11 @@ SOFTWARE.
 ## Unlicensed content (links and original summaries only)
 
 - `m3ui-vue/m3ui-vue-docs` (demo pages, example apps, `llms.txt`, `llms-full.txt` from https://m3ui.dev):
-  the repository carries no license. Nothing from it is copied into `data/` or `content/`: we store the path,
-  SHA, URL, an original summary, and the list of components used. A working copy lives in `.cache/` (outside
+  the repository carries no license. Except for the demos named below, nothing from it is copied into `data/` or
+  `content/`: we store the path, SHA, URL, an original summary, and the list of components used. A working copy lives in `.cache/` (outside
   git) and is read only by the `get_demo_source` tool on the user's machine.
+  Exception: the cards marked `verified.by: draft-cards` include demo code from its pages, contributed to this
+  repository by the author of those docs (GitHub: SrWither).
 - m3.material.io and design.google (Google): original summaries only, at most short quoted phrases, each with
   a link to the specific page.
 

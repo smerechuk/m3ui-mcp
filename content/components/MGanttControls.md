@@ -12,14 +12,14 @@ keywords: [gantt controls, timeline toolbar, scale, zoom, fit, today, fold, undo
 sources:
   - "pkg:src/components/MGanttControls.vue:1-105"
   - "pkg:src/composables/useGantt.ts:72-95"
-  - "pkg:src/components/MGantt.vue:1298-1303"
-  - "pkg:src/components/MResourceTimeline.vue:852-868"
+  - "pkg:src/components/MGantt.vue:1300-1305"
+  - "pkg:src/components/MResourceTimeline.vue:854-870"
   - "pkg:src/__tests__/MGantt.test.ts:199-207"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:258-266"
-  - "lib@9f843a3:CHANGELOG.md:490"
-  - "docs@5c4de07:src/pages/components/gantt/MGanttControls.vue"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:890-898"
+  - "lib@cdd6293:CHANGELOG.md:1122"
+  - "docs@e5c48b9:src/pages/components/gantt/MGanttControls.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -34,7 +34,7 @@ verified:
 
 ### When to use
 
-- Placed in the default slot of `MGantt` or `MResourceTimeline` whenever users need quick switching between time scales, zoom/fit controls, jump-to-today, tree/group folding, or undo/redo buttons (source: pkg:src/components/MGanttControls.vue:39-104; docs@5c4de07:src/pages/components/gantt/MGanttControls.vue).
+- Placed in the default slot of `MGantt` or `MResourceTimeline` whenever users need quick switching between time scales, zoom/fit controls, jump-to-today, tree/group folding, or undo/redo buttons (source: pkg:src/components/MGanttControls.vue:39-104; docs@e5c48b9:src/pages/components/gantt/MGanttControls.vue).
 - Customizing the toolbar with extra filters or "Add" buttons in `#default` (start) or `#end` (right-aligned) (source: pkg:src/components/MGanttControls.vue:75; pkg:src/components/MGanttControls.vue:102-103).
 
 ### When not to use
@@ -54,7 +54,7 @@ verified:
 
 ## Behavior
 
-- Automatically adapts to its host (`MGantt` or `MResourceTimeline`) via `TIMELINE_CONTROLS_KEY` (`TimelineControls`): `list` shows only on `MGantt`, `fold` shows only when summaries or resource groups exist, and `history` hides when `readonly` is true (source: pkg:src/components/MGanttControls.vue:62; pkg:src/components/MGanttControls.vue:90-100; pkg:src/components/MGantt.vue:1298-1303; pkg:src/components/MResourceTimeline.vue:852-868).
+- Automatically adapts to its host (`MGantt` or `MResourceTimeline`) via `TIMELINE_CONTROLS_KEY` (`TimelineControls`): `list` shows only on `MGantt`, `fold` shows only when summaries or resource groups exist, and `history` hides when `readonly` is true (source: pkg:src/components/MGanttControls.vue:62; pkg:src/components/MGanttControls.vue:90-100; pkg:src/components/MGantt.vue:1300-1305; pkg:src/components/MResourceTimeline.vue:854-870).
 - Listens to `(pointer: coarse)` via `window.matchMedia` on mount and increases icon button size from `sm` to `48` px on touch devices (source: pkg:src/components/MGanttControls.vue:52-61).
 - Clicking `fit` zooms and scrolls the host so all tasks or events fit across the timeline width (source: pkg:src/components/MGanttControls.vue:88; pkg:src/__tests__/MGantt.test.ts:228-234).
 
@@ -69,7 +69,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders cleanly on SSR inside `<MGantt>` or `<MResourceTimeline>`; `window.matchMedia` is checked only inside the mount hook, defaulting button size to `sm` on the server (source: pkg:src/components/MGanttControls.vue:52-61).
-- Auto-imported in Nuxt as `<MGanttControls>` from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:58-63).
+- Auto-imported in Nuxt as `<MGanttControls>` from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -152,10 +152,10 @@ const tasks = ref([
 - **Layout**: root is `div.flex.flex-wrap.items-center.gap-2.border-b.px-3.py-2`; the default slot goes before the scale selector, `#end` after a `flex-1` spacer. `class` falls through to the root. Unlike `MFlowControls` it is a normal-flow bar, not an overlay: place it in the host's default slot and it takes its own row (source: pkg:src/components/MGanttControls.vue:66-104).
 - **Buttons disappear by state, not only by prop**: the fold button needs `gantt.foldable`, undo/redo are hidden when the host is `readonly`, and the list button needs the host's `hasList`; a prop set to `true` does not force them (source: pkg:src/components/MGanttControls.vue:62; pkg:src/components/MGanttControls.vue:90-97).
 - Rendering `MGanttControls` outside `<MGantt>` or `<MResourceTimeline>` throws immediately during setup (source: pkg:src/components/MGanttControls.vue:39-40).
-- On `MResourceTimeline`, the `list` button never renders even when `:list="true"` because `MResourceTimeline` does not expose `hasList` or `setGridCollapsed` on `TIMELINE_CONTROLS_KEY` (source: pkg:src/components/MGanttControls.vue:62; pkg:src/components/MResourceTimeline.vue:852-868).
+- On `MResourceTimeline`, the `list` button never renders even when `:list="true"` because `MResourceTimeline` does not expose `hasList` or `setGridCollapsed` on `TIMELINE_CONTROLS_KEY` (source: pkg:src/components/MGanttControls.vue:62; pkg:src/components/MResourceTimeline.vue:854-870).
 - Pass `:scales="[]"` rather than omitting `scales` when you want to hide the scale segmented control (source: pkg:src/components/MGanttControls.vue:30; pkg:src/components/MGanttControls.vue:77).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/gantt/MGanttControls.vue; site: https://m3ui.dev/components/gantt/mganttcontrols.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/gantt/MGanttControls.vue; site: https://m3ui.dev/components/gantt/mganttcontrols.
 - Example apps that use it: `roadmap`, `shifts` (https://m3ui.dev/examples).

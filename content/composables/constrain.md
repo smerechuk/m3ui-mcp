@@ -9,12 +9,12 @@ related: [shapePath, MDrawCanvas, useDrawing, hitItem]
 keywords: [constrain, snap, shift, 45 degrees, square, circle, aspect ratio, straight line, angle snapping]
 sources:
   - "pkg:src/composables/drawGeometry.ts:193-204"
-  - "pkg:src/components/MDrawCanvas.vue:369"
+  - "pkg:src/components/MDrawCanvas.vue:370"
   - "pkg:src/__tests__/drawGeometry.test.ts:45-49"
-  - "lib@9f843a3:CHANGELOG.md:495"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "lib@cdd6293:CHANGELOG.md:1127"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -24,7 +24,7 @@ The Shift behaviour of the shape tools as a function: given a shape kind, its st
 
 ## Usage
 
-- Call it while dragging out a shape, with the raw pointer as `to`, and use the returned point as the shape's end: `to = e.shiftKey ? constrain(kind, from, pointer) : pointer` (the canvas does exactly this) (source: pkg:src/components/MDrawCanvas.vue:369).
+- Call it while dragging out a shape, with the raw pointer as `to`, and use the returned point as the shape's end: `to = e.shiftKey ? constrain(kind, from, pointer) : pointer` (the canvas does exactly this) (source: pkg:src/components/MDrawCanvas.vue:370).
 - Signature: `constrain(kind: DrawShapeKind, from: [number, number], to: [number, number]): [number, number]`.
 - Useful beyond Shift: on touch there is no Shift, so an "aligned" toggle in your own toolbar can call it always (inferred from source: pkg:src/composables/drawGeometry.ts:194).
 
@@ -34,7 +34,7 @@ A new `[x, y]` end point; `from` is unchanged.
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -142,4 +142,4 @@ const snapped = computed(() => constrain('line', [0, 0], [100, 38]))
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Shift snapping is part of the canvas shape tools (source: lib@9f843a3:CHANGELOG.md:495).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Shift snapping is part of the canvas shape tools (source: lib@cdd6293:CHANGELOG.md:1127).

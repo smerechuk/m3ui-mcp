@@ -11,9 +11,9 @@ related: [MFlex, MStack, MMasonry, MContainer, MBox]
 keywords: [grid, css grid, columns, responsive grid, breakpoints, layout, gap]
 sources:
   - "pkg:src/components/MGrid.vue:1-111"
-  - "pkg:src/__tests__/ssr.test.ts:65-77"
+  - "pkg:src/__tests__/ssr.test.ts:105-117"
   - "pkg:dist/api.json"
-  - "docs@5c4de07:src/pages/components/layout/MGrid.vue"
+  - "docs@e5c48b9:src/pages/components/layout/MGrid.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -60,7 +60,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MGrid>` in Nuxt. Pure CSS grid classes with no DOM or `window` access; renders identically on server and client with zero hydration layout jump (source: pkg:src/components/MGrid.vue:95-110; pkg:src/__tests__/ssr.test.ts:65-77).
+- Auto-imported as `<MGrid>` in Nuxt. Pure CSS grid classes with no DOM or `window` access; renders identically on server and client with zero hydration layout jump (source: pkg:src/components/MGrid.vue:95-110; pkg:src/__tests__/ssr.test.ts:105-117).
 
 ## Examples
 
@@ -150,4 +150,4 @@ const note = ref('')
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MGrid.vue and https://m3ui.dev/components/layout/mgrid
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MGrid.vue and https://m3ui.dev/components/layout/mgrid

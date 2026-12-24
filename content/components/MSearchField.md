@@ -14,11 +14,11 @@ related: [MSearchBar, MTextField, MAppBarWithSearch, MTopAppBar, MDataTable, MCo
 keywords: [search field, search input, filter, filter list, pill, search bar, find, query, clearable]
 sources:
   - "pkg:src/components/MSearchField.vue:1-91"
-  - "pkg:src/components/MSearchField.vue:93-142"
+  - "pkg:src/components/MSearchField.vue:93-143"
   - "pkg:src/__tests__/MSearchField.test.ts:6-71"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:537"
-  - "docs@5c4de07:src/pages/components/inputs/MSearchField.vue"
+  - "lib@cdd6293:CHANGELOG.md:1169"
+  - "docs@e5c48b9:src/pages/components/inputs/MSearchField.vue"
   - "https://m3.material.io/components/search/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -48,15 +48,15 @@ the field: it never expands into a results view (that is `MSearchBar`). Event `s
 ## Anatomy and variants
 
 - A `<label>` pill (so a click anywhere focuses the input) with, in order: leading icon or `#leading` slot, the input,
-  the clear button, the `#trailing` slot (source: pkg:src/components/MSearchField.vue:94-126).
+  the clear button, the `#trailing` slot (source: pkg:src/components/MSearchField.vue:94-127).
 - `size`: `sm` 40px (body-medium text, 20px icon), `md` 48px (22px icon), `lg` 56px, the default and the M3 search bar
-  height (source: pkg:src/components/MSearchField.vue:32-33; pkg:src/components/MSearchField.vue:60; pkg:src/components/MSearchField.vue:139-141).
+  height (source: pkg:src/components/MSearchField.vue:32-33; pkg:src/components/MSearchField.vue:60; pkg:src/components/MSearchField.vue:140-142).
 - Default look: `surface-container-high` background, fully rounded, 16px horizontal padding, 12px gap, in the base layer
   so any of your own `bg-*`, `rounded-*`, `px-*`, `gap-*` or `h-*` classes win
-  (source: pkg:src/components/MSearchField.vue:130-142; lib@9f843a3:CHANGELOG.md:537).
+  (source: pkg:src/components/MSearchField.vue:131-143; lib@cdd6293:CHANGELOG.md:1169).
 - `icon` is the leading Material Symbol (default `search`); an empty string removes it. With the `#leading` slot the
   slot replaces the icon and the padding becomes 8px so a 40px icon button lines up with the default icon position
-  (source: pkg:src/components/MSearchField.vue:30-31; pkg:src/components/MSearchField.vue:99-101; pkg:src/components/MSearchField.vue:138).
+  (source: pkg:src/components/MSearchField.vue:30-31; pkg:src/components/MSearchField.vue:99-101; pkg:src/components/MSearchField.vue:139).
 
 ## Behavior
 
@@ -64,7 +64,7 @@ the field: it never expands into a results view (that is `MSearchBar`). Event `s
 - **`search`** fires on Enter with the current text. Enter is not prevented, so inside a `<form>` it also submits the
   form (inferred from source: pkg:src/components/MSearchField.vue:70-71).
 - **Clear**: the button shows only while there is text and the field is enabled; it empties the value, emits `clear` and
-  returns focus to the input (source: pkg:src/components/MSearchField.vue:65-69; pkg:src/components/MSearchField.vue:116-124;
+  returns focus to the input (source: pkg:src/components/MSearchField.vue:65-69; pkg:src/components/MSearchField.vue:117-125;
   pkg:src/__tests__/MSearchField.test.ts:16-23).
 - **Escape** (`clearOnEscape`, default true): with text, Escape empties the field, emits `clear` and stops the event so
   a dialog or menu around it stays open; on an empty field it blurs the input and lets the key through
@@ -73,9 +73,9 @@ the field: it never expands into a results view (that is `MSearchBar`). Event `s
   listeners such as `@focus` and `@keydown`) goes to the `<input>` (source: pkg:src/components/MSearchField.vue:20;
   pkg:src/components/MSearchField.vue:49-56; pkg:src/__tests__/MSearchField.test.ts:49-57).
 - **Placeholder and name**: `placeholder` defaults to the locale key `search` ("Search..."); `label` is the accessible
-  name and defaults to the placeholder (source: pkg:src/components/MSearchField.vue:59; pkg:src/components/MSearchField.vue:107;
+  name and defaults to the placeholder (source: pkg:src/components/MSearchField.vue:59; pkg:src/components/MSearchField.vue:108;
   pkg:src/__tests__/MSearchField.test.ts:59-63).
-- **Disabled**: the pill is dimmed (opacity 38%), the clear button is not rendered (source: pkg:src/components/MSearchField.vue:96; pkg:src/components/MSearchField.vue:117).
+- **Disabled**: the pill is dimmed (opacity 38%), the clear button is not rendered (source: pkg:src/components/MSearchField.vue:96; pkg:src/components/MSearchField.vue:118).
 - **Exposed**: `inputEl`, `focus()`, `blur()` (source: pkg:src/components/MSearchField.vue:83-90).
 - **No debounce**: v-model updates immediately; debounce the filtering yourself (for example with VueUse
   watchDebounced) (source: pkg:dist/api.json).
@@ -86,22 +86,22 @@ the field: it never expands into a results view (that is `MSearchBar`). Event `s
   `class="bg-surface-container-highest"` is the tested case (source: pkg:src/__tests__/MSearchField.test.ts:49-52).
 - The ring on focus is a 2px `secondary` ring on the whole pill (`focus-within`) (source: pkg:src/components/MSearchField.vue:95).
 - Do not set height with padding on the input: use `size` or an `h-*` class on the component
-  (source: pkg:src/components/MSearchField.vue:139-141).
+  (source: pkg:src/components/MSearchField.vue:140-142).
 
 ## Accessibility
 
 - The input is a search-type input with the `enterkeyhint` hint set to search, so mobile keyboards show a search key
-  (source: pkg:src/components/MSearchField.vue:105; pkg:src/components/MSearchField.vue:109).
+  (source: pkg:src/components/MSearchField.vue:106; pkg:src/components/MSearchField.vue:110).
 - It always has an accessible name (`label`, else the placeholder) and the clear button is named from the locale key
-  `clearSearch` ("Clear search"); translate both with `M3Locale` (source: pkg:src/components/MSearchField.vue:107;
-  pkg:src/components/MSearchField.vue:120).
-- The native WebKit cancel button is hidden, so only the library's clear button shows (source: pkg:src/components/MSearchField.vue:110).
+  `clearSearch` ("Clear search"); translate both with `M3Locale` (source: pkg:src/components/MSearchField.vue:108;
+  pkg:src/components/MSearchField.vue:121).
+- The native WebKit cancel button is hidden, so only the library's clear button shows (source: pkg:src/components/MSearchField.vue:111).
 - Do not announce results through this component: update a visible count or a live region next to the list yourself.
 
-- **Layout**: the root is `<label class="m3-search-field flex min-w-0 items-center text-on-surface ...">`, so it fills the parent's width like a block (add `max-w-*` on it to limit); the input is `min-w-0 flex-1` and the clear button and `#trailing` content are `shrink-0`. Because the slots live inside the `<label>`, a click on non-interactive slot content focuses the input; put real buttons there, as the leading and trailing slots are meant for (source: pkg:src/components/MSearchField.vue:94-126).
-- **No validation, no form field role**: it has no `rules`, `name` prop or `MForm` registration; `name`, `required`, `maxlength` and `autocomplete` pass through as attributes to the `<input>`, and `required` adds no asterisk (source: pkg:src/components/MSearchField.vue:22-56; pkg:src/components/MSearchField.vue:112).
-- **`modelValue` is optional** (default `''`); the field is controlled, so without `v-model` typing does not change what the input shows (source: pkg:src/components/MSearchField.vue:25; pkg:src/components/MSearchField.vue:104; pkg:src/components/MSearchField.vue:62-64).
-- **The value does not render a clear button when empty or disabled**, and the clear button is a a plain button (type button), so it never submits a surrounding form (source: pkg:src/components/MSearchField.vue:116-119).
+- **Layout**: the root is `<label class="m3-search-field flex min-w-0 items-center text-on-surface ...">`, so it fills the parent's width like a block (add `max-w-*` on it to limit); the input is `min-w-0 flex-1` and the clear button and `#trailing` content are `shrink-0`. Because the slots live inside the `<label>`, a click on non-interactive slot content focuses the input; put real buttons there, as the leading and trailing slots are meant for (source: pkg:src/components/MSearchField.vue:94-127).
+- **No validation, no form field role**: it has no `rules`, `name` prop or `MForm` registration; `name`, `required`, `maxlength` and `autocomplete` pass through as attributes to the `<input>`, and `required` adds no asterisk (source: pkg:src/components/MSearchField.vue:22-56; pkg:src/components/MSearchField.vue:113).
+- **`modelValue` is optional** (default `''`); the field is controlled, so without `v-model` typing does not change what the input shows (source: pkg:src/components/MSearchField.vue:25; pkg:src/components/MSearchField.vue:105; pkg:src/components/MSearchField.vue:62-64).
+- **The value does not render a clear button when empty or disabled**, and the clear button is a a plain button (type button), so it never submits a surrounding form (source: pkg:src/components/MSearchField.vue:117-120).
 
 ## SSR / Nuxt
 
@@ -209,7 +209,7 @@ const query = defineModel<string>({ default: '' })
   (source: pkg:src/components/MSearchField.vue:72-80).
 - `search` carries the text on Enter only; use v-model for live updates and `clear` to reset results when the field is
   emptied by the button or Escape (source: pkg:src/components/MSearchField.vue:47; pkg:src/components/MSearchField.vue:65-69).
-- Setting `icon` to an empty string removes the icon but keeps the 16px padding (source: pkg:src/components/MSearchField.vue:30; pkg:src/components/MSearchField.vue:101; pkg:src/components/MSearchField.vue:134).
+- Setting `icon` to an empty string removes the icon but keeps the 16px padding (source: pkg:src/components/MSearchField.vue:30; pkg:src/components/MSearchField.vue:101; pkg:src/components/MSearchField.vue:135).
 - The disabled style dims the whole pill to 38% opacity; do not add your own dimming on top (source: pkg:src/components/MSearchField.vue:96).
 - Barcode scanners that send Enter trigger `search`, which suits scan-to-find screens (inferred from source:
   pkg:src/components/MSearchField.vue:70-71).
@@ -217,5 +217,5 @@ const query = defineModel<string>({ default: '' })
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/msearchfield
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MSearchField.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MSearchField.vue
 - Used by example apps: chat, desktop, feed, files, forge, mail, music, org, store.

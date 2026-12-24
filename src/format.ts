@@ -1,3 +1,4 @@
+import type { ReviewNotes } from './types.ts'
 // Tool responses: one Markdown text for the model, optional structured data (kept internal, see createServer), one way of paging.
 
 /** Characters per page of a long answer (about 2 000 tokens). */
@@ -69,6 +70,14 @@ export interface Part {
 }
 
 /** Joins parts, skipping empty ones. */
+/** Note on top of a guide written against an older library version: what its marks mean and what changed since. */
+export function reviewNote(r: ReviewNotes | undefined, library: string): string | null {
+  if (!r) return null
+  const lines = [`> **Guide written for ${r.version}** (the API tables are ${library}'s).${r.unreviewed ? ` Lines starting with \`[${r.version}?]\` cite code that changed since and were not read again: check them against the API before relying on them.` : ''}`]
+  if (r.changes.length) lines.push('>', '> Changed since, from the changelog (wins over the guide):', ...r.changes.map((c) => `> - ${c}`))
+  return lines.join('\n')
+}
+
 export function joinParts(parts: Part[]): string {
   return parts.map((p) => p.markdown.trim()).filter(Boolean).join('\n\n')
 }

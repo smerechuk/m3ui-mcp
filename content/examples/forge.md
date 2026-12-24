@@ -8,12 +8,12 @@ patterns: [tree-and-editor, split-panes, timeline, live-log-terminal, split-butt
 relevance: low
 source:
   path: "src/examples/forge"
-  github: "https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/forge"
+  github: "https://github.com/m3ui-vue/m3ui-vue-docs/tree/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/examples/forge"
   site: "https://m3ui.dev/examples/forge"
 keywords: [forge, code hosting, file tree, code editor, terminal, timeline, split button, spotlight]
 sources:
-  - "docs@5c4de07:src/examples/forge/README.md"
-  - "docs@5c4de07:src/examples/registry.ts:66-74"
+  - "docs@e5c48b9:src/examples/forge/README.md"
+  - "docs@e5c48b9:src/examples/registry.ts:93-101"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -24,19 +24,19 @@ verified:
 
 ## Summary
 
-A code hosting site that browses the real source of the other examples: a file tree beside the code, rendered READMEs, edits you commit or propose as pull requests with a diff, issues, a merge box and CI runs with live logs in a terminal. (source: docs@5c4de07:src/examples/forge/README.md:6-33; docs@5c4de07:src/examples/forge/README.md:34-41; docs@5c4de07:src/examples/registry.ts:66-74)
+A code hosting site that browses the real source of the other examples: a file tree beside the code, rendered READMEs, edits you commit or propose as pull requests with a diff, issues, a merge box and CI runs with live logs in a terminal. (source: docs@e5c48b9:src/examples/forge/README.md:6-33; docs@e5c48b9:src/examples/forge/README.md:34-41; docs@e5c48b9:src/examples/registry.ts:93-101)
 
 ## What it shows
 
-- Real files loaded lazily: paths are globbed at build time as raw text, the tree is built from the paths, and each file is fetched when opened while an `MSkeleton` shows. (source: docs@5c4de07:src/examples/forge/README.md:34-41)
-- Editing in `MCodeEditor`, a diff comparing the edit with the original, and a merge control (`MSplitButton`) offering merge commit, squash or rebase. (source: docs@5c4de07:src/examples/forge/README.md:34-41)
-- CI runs that queue, run for a few seconds and finish, with the log streaming into `MTerminal`. (source: docs@5c4de07:src/examples/forge/README.md:34-41)
-- A file finder opened by pressing `t` outside text fields through `MSpotlightSearch`; layout with `MSplitter`, `MTabs` and `MTimeline`. (source: docs@5c4de07:src/examples/forge/README.md:6-33; docs@5c4de07:src/examples/forge/README.md:34-41)
+- Real files loaded lazily: paths are globbed at build time as raw text, the tree is built from the paths, and each file is fetched when opened while an `MSkeleton` shows. (source: docs@e5c48b9:src/examples/forge/README.md:34-41)
+- Editing in `MCodeEditor`, a diff comparing the edit with the original, and a merge control (`MSplitButton`) offering merge commit, squash or rebase. (source: docs@e5c48b9:src/examples/forge/README.md:34-41)
+- CI runs that queue, run for a few seconds and finish, with the log streaming into `MTerminal`. (source: docs@e5c48b9:src/examples/forge/README.md:34-41)
+- A file finder opened by pressing `t` outside text fields through `MSpotlightSearch`; layout with `MSplitter`, `MTabs` and `MTimeline`. (source: docs@e5c48b9:src/examples/forge/README.md:6-33; docs@e5c48b9:src/examples/forge/README.md:34-41)
 
 ## Patterns worth reusing
 
-- A primary action with variants behind a split button (merge strategies, send options). (source: docs@5c4de07:src/examples/forge/README.md:34-41)
-- A global shortcut that opens a quick finder but stays out of text fields. (source: docs@5c4de07:src/examples/forge/README.md:34-41)
+- A primary action with variants behind a split button (merge strategies, send options). (source: docs@e5c48b9:src/examples/forge/README.md:34-41)
+- A global shortcut that opens a quick finder but stays out of text fields. (source: docs@e5c48b9:src/examples/forge/README.md:34-41)
 
 ## Use cases
 
@@ -44,6 +44,6 @@ Low. `MSplitButton` and `MSpotlightSearch` are candidates for secondary actions 
 
 ## Links
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/forge (docs@5c4de07, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/examples/forge (docs@5c4de07, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/forge
-- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/examples/forge/README.md
+- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/examples/forge/README.md

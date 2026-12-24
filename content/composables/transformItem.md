@@ -9,25 +9,25 @@ related: [itemBox, unionBox, inLasso, MDrawCanvas, useDrawing]
 keywords: [transform, move, translate, scale, resize, drag selection, origin, flip, mirror, immutable update]
 sources:
   - "pkg:src/composables/drawGeometry.ts:331-340"
-  - "pkg:src/components/MDrawCanvas.vue:376-392"
+  - "pkg:src/components/MDrawCanvas.vue:377-393"
   - "pkg:src/__tests__/drawGeometry.test.ts:39-44"
-  - "lib@9f843a3:CHANGELOG.md:495"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "lib@cdd6293:CHANGELOG.md:1127"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
 
 ## Summary
 
-Returns a **new** drawing item moved by `(dx, dy)` and scaled by `(sx, sy)` around the origin `(ox, oy)`. It is what the canvas runs when a selection is dragged or resized by its corner (source: pkg:src/composables/drawGeometry.ts:331-340; pkg:src/components/MDrawCanvas.vue:384; pkg:src/components/MDrawCanvas.vue:391).
+Returns a **new** drawing item moved by `(dx, dy)` and scaled by `(sx, sy)` around the origin `(ox, oy)`. It is what the canvas runs when a selection is dragged or resized by its corner (source: pkg:src/composables/drawGeometry.ts:331-340; pkg:src/components/MDrawCanvas.vue:385; pkg:src/components/MDrawCanvas.vue:392).
 
 ## Usage
 
 - Signature: `transformItem(item, { dx?, dy?, sx?, sy?, ox?, oy? }): DrawItem`; all numbers default to the identity (`dx = dy = ox = oy = 0`, `sx = sy = 1`) (source: pkg:src/composables/drawGeometry.ts:333).
-- Move: `transformItem(item, { dx: 20, dy: -5 })`. Scale around a point: `transformItem(item, { sx: 2, sy: 2, ox: cx, oy: cy })`, with `ox, oy` the fixed point of the scaling. The canvas uses the corner of the selection's box opposite to the handle being dragged (the top-left only when the bottom-right handle is dragged) and a uniform factor (source: pkg:src/components/MDrawCanvas.vue:300-306; pkg:src/components/MDrawCanvas.vue:388-391).
-- Apply it to every selected item with the **same** origin so the group scales as one (source: pkg:src/components/MDrawCanvas.vue:388-391).
-- To commit, put the results in the `v-model` array in one assignment (one undo step); while dragging keep a draft copy (as the canvas does) (source: pkg:src/components/MDrawCanvas.vue:384).
+- Move: `transformItem(item, { dx: 20, dy: -5 })`. Scale around a point: `transformItem(item, { sx: 2, sy: 2, ox: cx, oy: cy })`, with `ox, oy` the fixed point of the scaling. The canvas uses the corner of the selection's box opposite to the handle being dragged (the top-left only when the bottom-right handle is dragged) and a uniform factor (source: pkg:src/components/MDrawCanvas.vue:303-309; pkg:src/components/MDrawCanvas.vue:389-392).
+- Apply it to every selected item with the **same** origin so the group scales as one (source: pkg:src/components/MDrawCanvas.vue:389-392).
+- To commit, put the results in the `v-model` array in one assignment (one undo step); while dragging keep a draft copy (as the canvas does) (source: pkg:src/components/MDrawCanvas.vue:385).
 
 ## Returns
 
@@ -35,7 +35,7 @@ A copy of the item of the same type. The input item is not mutated (source: pkg:
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -44,8 +44,8 @@ Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from
 - Strokes: each `[x, y, pressure]` keeps its pressure; shapes: `from` and `to` are transformed; text: only `at` (its top-left) is transformed, the box grows through the new `size` (source: pkg:src/composables/drawGeometry.ts:337-339).
 - Test: a line of 11 points from 0 to 10, `{ dx: 5, sx: 2, sy: 2 }` gives last point x = 25 and size 8 (4 x 2) (source: pkg:src/__tests__/drawGeometry.test.ts:40-43).
 - Negative `sx` or `sy` mirrors the item. The size factor uses the absolute value, so it stays positive (inferred from source: pkg:src/composables/drawGeometry.ts:336).
-- `sx = 0` collapses coordinates to the origin; the canvas keeps a floor of 0.05 on the scale factor it drags with (source: pkg:src/components/MDrawCanvas.vue:389-391).
-- In `mode="pages"` the canvas passes `oy` minus the item's page offset because item y is page-relative (source: pkg:src/components/MDrawCanvas.vue:391).
+- `sx = 0` collapses coordinates to the origin; the canvas keeps a floor of 0.05 on the scale factor it drags with (source: pkg:src/components/MDrawCanvas.vue:390-392).
+- In `mode="pages"` the canvas passes `oy` minus the item's page offset because item y is page-relative (source: pkg:src/components/MDrawCanvas.vue:392).
 
 ## Examples
 
@@ -157,4 +157,4 @@ const bigger = computed(() => transformItem(note, { sx: 2, sy: 2 }))
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Move and scale of a selection belong to the 1.3.0 canvas (source: lib@9f843a3:CHANGELOG.md:495).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Move and scale of a selection belong to the 1.3.0 canvas (source: lib@cdd6293:CHANGELOG.md:1127).

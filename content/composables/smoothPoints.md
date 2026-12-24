@@ -9,24 +9,24 @@ related: [simulatePressure, strokePath, MDrawCanvas, useDrawing]
 keywords: [smooth, smoothing, stroke, points, jitter, low pass, stylus, ink, freehand, pointer samples]
 sources:
   - "pkg:src/composables/drawGeometry.ts:65-86"
-  - "pkg:src/components/MDrawCanvas.vue:231-236"
+  - "pkg:src/components/MDrawCanvas.vue:234-239"
   - "pkg:src/draw.ts:6-24"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
   - "https://m3ui.dev/components/draw/mdrawcanvas.md"
-  - "nuxt:dist/module.mjs:65-72"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
 
 ## Summary
 
-A pure function that smooths raw pointer samples (`[x, y, pressure]` points): every sample moves part of the way toward the pointer, samples that end up too close together are dropped, pressure is kept, and the line still ends exactly where the pointer did. It is the smoothing step `MDrawCanvas` runs before a stroke is stored (source: pkg:src/composables/drawGeometry.ts:65-86; pkg:src/components/MDrawCanvas.vue:231-236).
+A pure function that smooths raw pointer samples (`[x, y, pressure]` points): every sample moves part of the way toward the pointer, samples that end up too close together are dropped, pressure is kept, and the line still ends exactly where the pointer did. It is the smoothing step `MDrawCanvas` runs before a stroke is stored (source: pkg:src/composables/drawGeometry.ts:65-86; pkg:src/components/MDrawCanvas.vue:234-239).
 
 ## Usage
 
-- Use it when you capture pointer input yourself (a custom drawing surface, replaying a recorded stroke) and want the same look as `MDrawCanvas`. For an ordinary drawing screen just use `MDrawCanvas` and its `smoothing` prop (0-1, default 0.5) (source: pkg:src/components/MDrawCanvas.vue:66; pkg:src/components/MDrawCanvas.vue:86).
+- Use it when you capture pointer input yourself (a custom drawing surface, replaying a recorded stroke) and want the same look as `MDrawCanvas`. For an ordinary drawing screen just use `MDrawCanvas` and its `smoothing` prop (0-1, default 0.5) (source: pkg:src/components/MDrawCanvas.vue:69; pkg:src/components/MDrawCanvas.vue:89).
 - Arguments: `points: DrawPoint[]`, `smoothing = 0.5`, `size = 4`. `smoothing` 0 keeps points as they are, 1 is the laziest; `size` is the pen width and only sets how close two kept points may be (source: pkg:src/composables/drawGeometry.ts:65-69).
-- Order in the canvas: raw points → `simulatePressure` (only for a mouse or finger on pens that thin with pressure) → `smoothPoints` → rounding to two decimals → stored in the item (source: pkg:src/components/MDrawCanvas.vue:231-236).
+- Order in the canvas: raw points → `simulatePressure` (only for a mouse or finger on pens that thin with pressure) → `smoothPoints` → rounding to two decimals → stored in the item (source: pkg:src/components/MDrawCanvas.vue:234-239).
 
 ## Returns
 
@@ -34,7 +34,7 @@ A new `DrawPoint[]`. With fewer than two input points it returns a copy of the i
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM: runs on the server and in tests. No cleanup (source: pkg:src/composables/drawGeometry.ts:1-3). Import from `@m3ui-vue/m3ui-vue/draw`; in Nuxt it is **not** auto-imported (only `use*` are), so import it explicitly (source: nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM: runs on the server and in tests. No cleanup (source: pkg:src/composables/drawGeometry.ts:1-3). Import from `@m3ui-vue/m3ui-vue/draw`; in Nuxt it is **not** auto-imported (only `use*` are), so import it explicitly (source: nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -155,8 +155,8 @@ const smooth = computed(() => smoothPoints(points.value))
 - It smooths, it does not resample: a very slow hand with many events keeps many points; a very fast one keeps few (inferred from source: pkg:src/composables/drawGeometry.ts:75-81).
 - Pass the real pen `size`: with the default 4 the minimum spacing is 0.5 units; with a 20-unit pen it is 2 units.
 - Smoothing changes the geometry, so do not use it on shapes (`line`, `rect`...); shapes have only two points.
-- Round the result before storing it (the canvas keeps two decimals) so saved JSON stays small (source: pkg:src/components/MDrawCanvas.vue:235).
+- Round the result before storing it (the canvas keeps two decimals) so saved JSON stays small (source: pkg:src/components/MDrawCanvas.vue:238).
 
 ## Demo
 
-- No page of its own: see the drawing demo https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Part of the geometry functions added in 1.3.0 (source: lib@9f843a3:CHANGELOG.md:497).
+- No page of its own: see the drawing demo https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Part of the geometry functions added in 1.3.0 (source: lib@cdd6293:CHANGELOG.md:1129).

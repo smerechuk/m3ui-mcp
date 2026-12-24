@@ -6,20 +6,20 @@ keywords: [ssr, hydration, server rendering, viewport, window size, mismatch, cl
 options: [cookies, viewportHints, themeScript]
 sources:
   - "nuxt:README.md:13-16"
-  - "nuxt:README.md:138-172"
-  - "nuxt:dist/runtime/plugin.js:10-51"
-  - "nuxt:dist/module.d.mts:43-56"
-  - "nuxt:dist/module.mjs:7-18"
-  - "pkg:src/plugin.ts:69-148"
-  - "pkg:src/composables/_ssrState.ts:26-80"
+  - "nuxt:README.md:157-193"
+  - "nuxt:dist/runtime/plugin.js:12-60"
+  - "nuxt:dist/module.d.mts:50-63"
+  - "nuxt:dist/module.mjs:8-19"
+  - "pkg:src/plugin.ts:90-212"
+  - "pkg:src/composables/_ssrState.ts:40-94"
   - "pkg:src/composables/_hydration.ts:3-10"
-  - "pkg:src/composables/viewportHints.ts:71-81"
-  - "lib@9f843a3:CHANGELOG.md:562"
-  - "lib@9f843a3:CHANGELOG.md:633"
-  - "lib@9f843a3:CHANGELOG.md:679-695"
-  - "lib@9f843a3:CHANGELOG.md:698"
-  - "nuxtrepo@3a11195:test/basic.test.ts:8-45"
-  - "nuxtrepo@3a11195:test/browser.test.ts:9-30"
+  - "pkg:src/composables/viewportHints.ts:73-83"
+  - "lib@cdd6293:CHANGELOG.md:1194"
+  - "lib@cdd6293:CHANGELOG.md:1265"
+  - "lib@cdd6293:CHANGELOG.md:1311-1327"
+  - "lib@cdd6293:CHANGELOG.md:1330"
+  - "nuxtrepo@792a350:test/basic.test.ts:8-45"
+  - "nuxtrepo@792a350:test/browser.test.ts:9-30"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -30,21 +30,21 @@ verified:
 
 ## Summary
 
-Every component renders on the server, and the author says server rendering and the Nuxt module are new and in beta (source: nuxt:README.md:13-16). Two things the server cannot know are bridged by the module: the user's theme choice (through cookies) and the browser window's size (through a cookie, client hints, or a guess from the device). A flag tells the library when the app is still hydrating so the first client frame matches the server's HTML (source: nuxt:README.md:138-172; pkg:src/plugin.ts:69-124).
+Every component renders on the server, and the author says server rendering and the Nuxt module are new and in beta (source: nuxt:README.md:13-16). Two things the server cannot know are bridged by the module: the user's theme choice (through cookies) and the browser window's size (through a cookie, client hints, or a guess from the device). A flag tells the library when the app is still hydrating so the first client frame matches the server's HTML (source: nuxt:README.md:157-193; pkg:src/plugin.ts:90-187).
 
 ## Details
 
 ### Theme on the server
 
-With `cookies` on (the default) the plugin reads the cookies `m3-theme`, `m3-palette` and `m3-contrast` (with the `storagePrefix`, if any) and passes them to the library as `initialState` (source: nuxt:dist/runtime/plugin.js:14-34). `useM3Theme()` and `useM3ColorPalette()` then report the user's choice during server rendering and while hydrating, so UI built from them needs no `<ClientOnly>` (source: pkg:src/composables/_ssrState.ts:26-41; nuxt:README.md:140-143).
+With `cookies` on (the default) the plugin reads the cookies `m3-theme`, `m3-palette` and `m3-contrast` (with the `storagePrefix`, if any) and passes them to the library as `initialState` (source: nuxt:dist/runtime/plugin.js:16-37). `useM3Theme()` and `useM3ColorPalette()` then report the user's choice during server rendering and while hydrating, so UI built from them needs no `<ClientOnly>` (source: pkg:src/composables/_ssrState.ts:40-55; nuxt:README.md:159-162).
 
-Missing or invalid cookie values fall back to the plugin's defaults by the same rules as the client: an invalid theme becomes `system`, an invalid contrast is ignored, a missing palette uses `palette`, or the baseline when a `seed` is configured (source: pkg:src/plugin.ts:135-148).
+Missing or invalid cookie values fall back to the plugin's defaults by the same rules as the client: an invalid theme becomes `system`, an invalid contrast is ignored, a missing palette uses `palette`, or the baseline when a `seed` is configured (source: pkg:src/plugin.ts:198-212).
 
-What the server cannot know is the operating system's preferences. With the `system` theme the server reports `theme` as `system` (whether the page ends up dark is decided in the browser), and a `system` contrast resolves to `standard` there (source: nuxt:README.md:155-158; lib@9f843a3:CHANGELOG.md:679).
+What the server cannot know is the operating system's preferences. With the `system` theme the server reports `theme` as `system` (whether the page ends up dark is decided in the browser), and a `system` contrast resolves to `standard` there (source: nuxt:README.md:174-177; lib@cdd6293:CHANGELOG.md:1311).
 
 ### Window size and adaptive layouts
 
-`MNavigationSuite`, `MListDetail`, `MSupportingPane` and `useWindowSizeClass()` measure their own size, which the server does not have (source: nuxt:README.md:162-164). The server resolves a size in this order (source: pkg:src/composables/viewportHints.ts:71-81; nuxt:dist/runtime/plugin.js:15-19):
+`MNavigationSuite`, `MListDetail`, `MSupportingPane` and `useWindowSizeClass()` measure their own size, which the server does not have (source: nuxt:README.md:181-183). The server resolves a size in this order (source: pkg:src/composables/viewportHints.ts:73-83; nuxt:dist/runtime/plugin.js:17-21):
 
 | Order | Source | When it is available |
 |---|---|---|
@@ -52,35 +52,35 @@ What the server cannot know is the operating system's preferences. With the `sys
 | 2 | Client hints `Sec-CH-Viewport-Width` and `Sec-CH-Viewport-Height` | First visit, Chromium, only with `viewportHints` |
 | 3 | A guess for the kind of device (phone, tablet or desktop) from `Sec-CH-UA-Mobile` and the user agent | First visit, library 1.2.0 or later |
 
-(source: nuxt:README.md:162-169; lib@9f843a3:CHANGELOG.md:562; pkg:src/composables/_ssrState.ts:52-65)
+(source: nuxt:README.md:181-190; lib@cdd6293:CHANGELOG.md:1194; pkg:src/composables/_ssrState.ts:66-79)
 
-The resolved size is stored with `useState('m3ui-viewport')` so it travels to the client in the payload (source: nuxt:dist/runtime/plugin.js:15-19; nuxtrepo@3a11195:test/basic.test.ts:35-37). On the client, the cookie is read when there is no payload value (source: nuxt:dist/runtime/plugin.js:17-18).
+The resolved size is stored with `useState('m3ui-viewport')` so it travels to the client in the payload (source: nuxt:dist/runtime/plugin.js:17-21; nuxtrepo@792a350:test/basic.test.ts:35-37). On the client, the cookie is read when there is no payload value (source: nuxt:dist/runtime/plugin.js:19-20).
 
-With `viewportHints: true` the server sends `Accept-CH`, `Critical-CH` and `Vary` for the two hint headers, and Chromium repeats the first request once with them; later visits have the cookie anyway (source: nuxt:dist/runtime/plugin.js:20-28; nuxt:README.md:167-169; nuxtrepo@3a11195:test/basic.test.ts:39-44).
+With `viewportHints: true` the server sends `Accept-CH`, `Critical-CH` and `Vary` for the two hint headers, and Chromium repeats the first request once with them; later visits have the cookie anyway (source: nuxt:dist/runtime/plugin.js:22-30; nuxt:README.md:186-190; nuxtrepo@792a350:test/basic.test.ts:39-44).
 
 ### The hydration rule
 
-The plugin passes `isHydrating: () => !!nuxtApp.isHydrating` to the library (source: nuxt:dist/runtime/plugin.js:40). While a component is being hydrated:
+The plugin passes `isHydrating: () => !!nuxtApp.isHydrating` to the library (source: nuxt:dist/runtime/plugin.js:44). While a component is being hydrated:
 
 - the adaptive layouts and `useWindowSizeClass()` render their first frame at the server's size, then adapt once mounted;
 - `useM3Theme()` and `useM3ColorPalette()` return the initial state until the component is mounted, then switch to the live stored value.
 
-(source: pkg:src/plugin.ts:69-75; pkg:src/composables/_ssrState.ts:26-41; pkg:src/composables/_hydration.ts:3-10)
+(source: pkg:src/plugin.ts:90-96; pkg:src/composables/_ssrState.ts:40-55; pkg:src/composables/_hydration.ts:3-10)
 
-So when the cookie was missing or the window differs, the layout may change right after hydration instead of producing a mismatch warning (inferred from source: pkg:src/composables/_ssrState.ts:31-41).
+So when the cookie was missing or the window differs, the layout may change right after hydration instead of producing a mismatch warning (inferred from source: pkg:src/composables/_ssrState.ts:45-55).
 
 ### Known server-rendering fixes in the library
 
 These explain odd advice in older issues and tell you the minimum versions to expect:
 
-- Importing the library used to read `localStorage`, `window` and `document` at module load; since 1.0.2 theme, palette, contrast and theme-color are applied only in the browser (source: lib@9f843a3:CHANGELOG.md:698).
-- A dialog mounted open on the server used to touch `ResizeObserver`; the open watcher now handles the server (source: lib@9f843a3:CHANGELOG.md:633).
-- `MLightbox` open on load opens once mounted while hydrating, and a choice kept only in a cookie is no longer erased (source: lib@9f843a3:CHANGELOG.md:688-689).
-- The module's own tests build fixture apps, check their server-rendered HTML and hydrate one in Chromium, failing on any hydration warning or page error; the browser test is skipped without a Chromium (source: nuxtrepo@3a11195:test/browser.test.ts:9-30; nuxt:README.md:184-186).
+- Importing the library used to read `localStorage`, `window` and `document` at module load; since 1.0.2 theme, palette, contrast and theme-color are applied only in the browser (source: lib@cdd6293:CHANGELOG.md:1330).
+- A dialog mounted open on the server used to touch `ResizeObserver`; the open watcher now handles the server (source: lib@cdd6293:CHANGELOG.md:1265).
+- `MLightbox` open on load opens once mounted while hydrating, and a choice kept only in a cookie is no longer erased (source: lib@cdd6293:CHANGELOG.md:1320-1321).
+- The module's own tests build fixture apps, check their server-rendered HTML and hydrate one in Chromium, failing on any hydration warning or page error; the browser test is skipped without a Chromium (source: nuxtrepo@792a350:test/browser.test.ts:9-30; nuxt:README.md:206-208).
 
 ### Enabling viewportHints in SSR apps
 
-With SSR enabled (default in Nuxt) and `viewportHints: true`, a first visit in Chromium renders adaptive layouts (`MNavigationSuite`, `MListDetail`, `MSupportingPane`, `useM3WindowSizeClass()`) at the exact window class without waiting for client hydration. Note that `Critical-CH` / `Vary` headers repeat the first uncached request and split shared CDN caches by viewport headers, so `viewportHints` fits authenticated apps best (source: nuxt:README.md:162-169).
+With SSR enabled (default in Nuxt) and `viewportHints: true`, a first visit in Chromium renders adaptive layouts (`MNavigationSuite`, `MListDetail`, `MSupportingPane`, `useM3WindowSizeClass()`) at the exact window class without waiting for client hydration. Note that `Critical-CH` / `Vary` headers repeat the first uncached request and split shared CDN caches by viewport headers, so `viewportHints` fits authenticated apps best (source: nuxt:README.md:181-190).
 
 ## Examples
 
@@ -116,8 +116,8 @@ const { theme } = useM3Theme()
 ## Pitfalls
 
 - Code of your own that reads `window.innerWidth` or `matchMedia` during setup will not match the server's HTML. Use `useM3WindowSizeClass()` or measure in `onMounted` (inferred from source: pkg:src/composables/_hydration.ts:3-10).
-- A page that is prerendered or cached for everyone cannot read a user's cookies; it renders for whatever size and theme the build or the first request had, and the layout adapts after hydration (inferred from source: nuxt:dist/runtime/plugin.js:14-34).
-- `viewportHints` adds `Vary` headers for the hint names, which can split shared caches in front of the app; use it only where the pages are personalized anyway (inferred from source: nuxt:dist/runtime/plugin.js:20-28).
-- Disabling `cookies` removes the server's knowledge of theme and size: `useM3Theme()` then reports the library defaults on the server, and a theme toggle's icon may differ until hydration (source: nuxt:dist/runtime/plugin.js:29-34; nuxt:README.md:140-143).
-- The `system` theme and `system` contrast cannot be resolved on the server, so the first paint for such users depends on the inline theme script (see `cookies-and-theme-script`) (source: nuxt:README.md:155-158).
-- Optional entry points (maps, PDF, charts, editors) work on the server only when their peer packages are installed; the module does not register them otherwise (source: nuxt:dist/module.mjs:7-18).
+- A page that is prerendered or cached for everyone cannot read a user's cookies; it renders for whatever size and theme the build or the first request had, and the layout adapts after hydration (inferred from source: nuxt:dist/runtime/plugin.js:16-37).
+- `viewportHints` adds `Vary` headers for the hint names, which can split shared caches in front of the app; use it only where the pages are personalized anyway (inferred from source: nuxt:dist/runtime/plugin.js:22-30).
+- Disabling `cookies` removes the server's knowledge of theme and size: `useM3Theme()` then reports the library defaults on the server, and a theme toggle's icon may differ until hydration (source: nuxt:dist/runtime/plugin.js:32-37; nuxt:README.md:159-162).
+- The `system` theme and `system` contrast cannot be resolved on the server, so the first paint for such users depends on the inline theme script (see `cookies-and-theme-script`) (source: nuxt:README.md:174-177).
+- Optional entry points (maps, PDF, charts, editors) work on the server only when their peer packages are installed; the module does not register them otherwise (source: nuxt:dist/module.mjs:8-19).

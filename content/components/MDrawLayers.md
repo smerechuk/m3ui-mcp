@@ -10,12 +10,12 @@ nuxt: { autoImport: true, name: MDrawLayers }
 related: [MDrawCanvas, MDrawToolbar, useDrawing]
 keywords: [draw layers, layers panel, visibility, lock, reorder, drawing]
 sources:
-  - "pkg:src/components/MDrawLayers.vue:1-114"
+  - "pkg:src/components/MDrawLayers.vue:1-115"
   - "pkg:src/composables/useDrawing.ts:46-53"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:496"
-  - "docs@5c4de07:src/pages/components/draw/MDrawLayers.vue"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:1128"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawLayers.vue"
   - "pkg:src/composables/drawGeometry.ts:53"
 verified:
   by: "R2"
@@ -25,43 +25,43 @@ verified:
 
 ## Summary
 
-`MDrawLayers` is a floating layers panel for `MDrawCanvas` (placed in its default slot) that lets users select the active drawing layer, toggle visibility and locking, double-click to rename, reorder stacking order, and add or delete layers (source: pkg:src/components/MDrawLayers.vue:1-114).
+`MDrawLayers` is a floating layers panel for `MDrawCanvas` (placed in its default slot) that lets users select the active drawing layer, toggle visibility and locking, double-click to rename, reorder stacking order, and add or delete layers (source: pkg:src/components/MDrawLayers.vue:1-115).
 
 ## Usage
 
 ### When to use
 
-- Multi-layer `MDrawCanvas` workflows such as tracing over a locked background layer, separating annotations from base sketches, or toggling overlays cleanly (source: pkg:src/components/MDrawLayers.vue:19-42; docs@5c4de07:src/pages/components/draw/MDrawLayers.vue).
+- Multi-layer `MDrawCanvas` workflows such as tracing over a locked background layer, separating annotations from base sketches, or toggling overlays cleanly (source: pkg:src/components/MDrawLayers.vue:20-43; docs@e5c48b9:src/pages/components/draw/MDrawLayers.vue).
 
 ### When not to use
 
-- Outside `<MDrawCanvas>`: `MDrawLayers` injects `DRAW_KEY` directly and throws `MDrawLayers must be inside <MDrawCanvas>` if no canvas ancestor exists (source: pkg:src/components/MDrawLayers.vue:14-15).
+- Outside `<MDrawCanvas>`: `MDrawLayers` injects `DRAW_KEY` directly and throws `MDrawLayers must be inside <MDrawCanvas>` if no canvas ancestor exists (source: pkg:src/components/MDrawLayers.vue:15-16).
 - Single-layer quick signatures or simple markups where layer management adds unnecessary UI clutter.
 
 ## Anatomy and variants
 
-- **Panel container**: `<div role="group">` (`w-64 rounded-xl bg-surface-container p-2 shadow-elevation-2`), positioned at `top: 16px; right: 16px` inside `@layer base` (source: pkg:src/components/MDrawLayers.vue:65; pkg:src/components/MDrawLayers.vue:106-114).
-- **Header and rows**: title with an `add` icon button at the top, followed by layers listed top-first (reversed from `MDrawCanvas.layers`, which stores bottom-first) (source: pkg:src/components/MDrawLayers.vue:21; pkg:src/components/MDrawLayers.vue:66-70).
-- **Row actions**: layer name button (`aria-pressed` when active, double-click opens inline `<input>` rename), visibility toggle (`visibility`/`visibility_off`), lock toggle (`lock`/`lock_open`), hover/focus up-down reorder arrows, and delete button (hidden when only one layer exists) (source: pkg:src/components/MDrawLayers.vue:70-103).
+- **Panel container**: `<div role="group">` (`w-64 rounded-xl bg-surface-container p-2 shadow-elevation-2`), positioned at `top: 16px; right: 16px` inside `@layer base` (source: pkg:src/components/MDrawLayers.vue:66; pkg:src/components/MDrawLayers.vue:107-115).
+- **Header and rows**: title with an `add` icon button at the top, followed by layers listed top-first (reversed from `MDrawCanvas.layers`, which stores bottom-first) (source: pkg:src/components/MDrawLayers.vue:22; pkg:src/components/MDrawLayers.vue:67-71).
+- **Row actions**: layer name button (`aria-pressed` when active, double-click opens inline `<input>` rename), visibility toggle (`visibility`/`visibility_off`), lock toggle (`lock`/`lock_open`), hover/focus up-down reorder arrows, and delete button (hidden when only one layer exists) (source: pkg:src/components/MDrawLayers.vue:71-104).
 
 ## Behavior
 
-- When `MDrawCanvas.layers` is empty, `MDrawLayers` displays one virtual layer (`layer-1`); the first edit materializes it into `MDrawCanvas.layers` (source: pkg:src/components/MDrawLayers.vue:19-23).
-- Deleting a layer first removes all `DrawItem`s belonging to it via `d.selection` and `d.deleteSelection()`, then updates `layers` and switches `layer` if the active layer was deleted (source: pkg:src/components/MDrawLayers.vue:30-42).
-- `move(id, by)` swaps adjacent layers in the underlying bottom-first array (`by: 1` moves toward the top of the visual list, `by: -1` toward the bottom) (source: pkg:src/components/MDrawLayers.vue:21; pkg:src/components/MDrawLayers.vue:43-50).
+- When `MDrawCanvas.layers` is empty, `MDrawLayers` displays one virtual layer (`layer-1`); the first edit materializes it into `MDrawCanvas.layers` (source: pkg:src/components/MDrawLayers.vue:20-24).
+- Deleting a layer first removes all `DrawItem`s belonging to it via `d.selection` and `d.deleteSelection()`, then updates `layers` and switches `layer` if the active layer was deleted (source: pkg:src/components/MDrawLayers.vue:31-43).
+- `move(id, by)` swaps adjacent layers in the underlying bottom-first array (`by: 1` moves toward the top of the visual list, `by: -1` toward the bottom) (source: pkg:src/components/MDrawLayers.vue:22; pkg:src/components/MDrawLayers.vue:44-51).
 
 ## Styling
 
-- Root `.m3-draw-layers` rules (`position: absolute; top: 16px; right: 16px`) live in `@layer base`, so passing utility classes like `top-3 left-3` overrides placement without CSS specificity fights (source: pkg:src/components/MDrawLayers.vue:106-114).
+- Root `.m3-draw-layers` rules (`position: absolute; top: 16px; right: 16px`) live in `@layer base`, so passing utility classes like `top-3 left-3` overrides placement without CSS specificity fights (source: pkg:src/components/MDrawLayers.vue:107-115).
 
 ## Accessibility
 
-- Root has `role="group"` and localized `aria-label` (`drawLayers`); active layer buttons expose `aria-pressed`; inline rename input and every action button use localized `aria-label` strings (`drawLayerName`, `drawAddLayer`, `drawShowLayer`, `drawHideLayer`, `drawLockLayer`, `drawUnlockLayer`, `drawLayerUp`, `drawLayerDown`, `drawDeleteLayer`) (source: pkg:src/components/MDrawLayers.vue:65-102).
+- Root has `role="group"` and localized `aria-label` (`drawLayers`); active layer buttons expose `aria-pressed`; inline rename input and every action button use localized `aria-label` strings (`drawLayerName`, `drawAddLayer`, `drawShowLayer`, `drawHideLayer`, `drawLockLayer`, `drawUnlockLayer`, `drawLayerUp`, `drawLayerDown`, `drawDeleteLayer`) (source: pkg:src/components/MDrawLayers.vue:66-103).
 
 ## SSR / Nuxt
 
-- Renders cleanly on SSR inside `<MDrawCanvas>` with no browser-only APIs in setup (source: pkg:src/components/MDrawLayers.vue:14-62).
-- Auto-imported in Nuxt as `<MDrawLayers>` from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:58-63).
+- Renders cleanly on SSR inside `<MDrawCanvas>` with no browser-only APIs in setup (source: pkg:src/components/MDrawLayers.vue:15-63).
+- Auto-imported in Nuxt as `<MDrawLayers>` from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -129,15 +129,15 @@ const layers = ref([
 
 ## Pitfalls
 
-- **Reorder arrows are hover-only**: the up/down buttons sit in `div.hidden.group-hover:flex.group-focus-within:flex`. A `display: none` button cannot receive focus, so `group-focus-within` never triggers from the keyboard unless focus is already inside the row (for example on the layer name button); on touch there is no hover. Reordering is effectively pointer-only; rename is also only by double-click (source: pkg:src/components/MDrawLayers.vue:93; pkg:src/components/MDrawLayers.vue:97-100).
-- **Fixed 16rem width and absolute placement**: root is `w-64` (256px) and `position: absolute; top/right: 16px` (in `@layer base`), so the parent (usually `MDrawCanvas`) must be positioned; two panels (`MDrawToolbar`, `MFloorPlanInspector`-style) in the same corner overlap. `class` falls through to the root (source: pkg:src/components/MDrawLayers.vue:65; pkg:src/components/MDrawLayers.vue:106-114).
-- **Layer names are truncated** (`truncate` in a `min-w-0 flex-1` button) and the last remaining layer cannot be deleted (the delete button is hidden for a single layer; `remove` returns early) (source: pkg:src/components/MDrawLayers.vue:30-31; pkg:src/components/MDrawLayers.vue:89; pkg:src/components/MDrawLayers.vue:101).
-- **New layer ids are time-based**: `drawId()` is `d<Date.now() in base 36><counter>`, generated only on click, so there is no SSR/hydration issue, but ids are not stable across sessions (source: pkg:src/components/MDrawLayers.vue:25; pkg:src/composables/drawGeometry.ts:53).
-- Rendering `MDrawLayers` outside `<MDrawCanvas>` throws `MDrawLayers must be inside <MDrawCanvas>` (source: pkg:src/components/MDrawLayers.vue:14-15).
-- Deleting a layer immediately deletes all items on that layer (and modifies `selection` in the process) (source: pkg:src/components/MDrawLayers.vue:30-37).
-- `MDrawLayers` accepts no props and defines no slots (`props: []`, `slots: []` in `api.json`); customize its position via `class` on the root element (source: pkg:dist/api.json; pkg:src/components/MDrawLayers.vue:106-114).
+- **Reorder arrows are hover-only**: the up/down buttons sit in `div.hidden.group-hover:flex.group-focus-within:flex`. A `display: none` button cannot receive focus, so `group-focus-within` never triggers from the keyboard unless focus is already inside the row (for example on the layer name button); on touch there is no hover. Reordering is effectively pointer-only; rename is also only by double-click (source: pkg:src/components/MDrawLayers.vue:94; pkg:src/components/MDrawLayers.vue:98-101).
+- **Fixed 16rem width and absolute placement**: root is `w-64` (256px) and `position: absolute; top/right: 16px` (in `@layer base`), so the parent (usually `MDrawCanvas`) must be positioned; two panels (`MDrawToolbar`, `MFloorPlanInspector`-style) in the same corner overlap. `class` falls through to the root (source: pkg:src/components/MDrawLayers.vue:66; pkg:src/components/MDrawLayers.vue:107-115).
+- **Layer names are truncated** (`truncate` in a `min-w-0 flex-1` button) and the last remaining layer cannot be deleted (the delete button is hidden for a single layer; `remove` returns early) (source: pkg:src/components/MDrawLayers.vue:31-32; pkg:src/components/MDrawLayers.vue:90; pkg:src/components/MDrawLayers.vue:102).
+- **New layer ids are time-based**: `drawId()` is `d<Date.now() in base 36><counter>`, generated only on click, so there is no SSR/hydration issue, but ids are not stable across sessions (source: pkg:src/components/MDrawLayers.vue:26; pkg:src/composables/drawGeometry.ts:53).
+- Rendering `MDrawLayers` outside `<MDrawCanvas>` throws `MDrawLayers must be inside <MDrawCanvas>` (source: pkg:src/components/MDrawLayers.vue:15-16).
+- Deleting a layer immediately deletes all items on that layer (and modifies `selection` in the process) (source: pkg:src/components/MDrawLayers.vue:31-38).
+- `MDrawLayers` accepts no props and defines no slots (`props: []`, `slots: []` in `api.json`); customize its position via `class` on the root element (source: pkg:dist/api.json; pkg:src/components/MDrawLayers.vue:107-115).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawLayers.vue; site: https://m3ui.dev/components/draw/mdrawlayers.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawLayers.vue; site: https://m3ui.dev/components/draw/mdrawlayers.
 - Example apps that use it: `sketchbook` (https://m3ui.dev/examples).

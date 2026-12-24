@@ -157,7 +157,7 @@ export interface BuiltResult {
   model: {
     p1: {
       api: ApiJson
-      pkgJson: { peerDependencies?: Record<string, string>; peerDependenciesMeta?: Record<string, unknown> }
+      pkgJson: { version: string; peerDependencies?: Record<string, string>; peerDependenciesMeta?: Record<string, unknown> }
       componentSources: Map<string, string>
       globalDirectives: Map<string, string>
       m3uiOptions: Array<{ name: string }>

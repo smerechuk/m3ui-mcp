@@ -7,8 +7,8 @@ options: [cookies, viewportHints]
 sources:
   - "pkg:src/composables/_useItemLink.ts:12-18"
   - "pkg:src/components/MPageProgress.vue:34-44"
-  - "nuxt:dist/runtime/plugin.js:15-19"
-  - "nuxt:dist/runtime/plugin.js:29-40"
+  - "nuxt:dist/runtime/plugin.js:17-21"
+  - "nuxt:dist/runtime/plugin.js:32-44"
 verified:
   by: "nuxt-coverage"
   at: "2026-12-03"
@@ -35,7 +35,7 @@ Derive the selected item from `useRoute()` and pass it as `:model-value`; let `t
 
 ### Adaptive layouts on the server
 
-`MNavigationSuite`, `MListDetail` and `MSupportingPane` choose their layout from the window size. The module gives the server that size from the `m3-viewport` cookie (or client hints, or a device guess) and hands it to the library as `initialState.viewport` (source: nuxt:dist/runtime/plugin.js:15-19; nuxt:dist/runtime/plugin.js:29-40), so keep `cookies` on. See `get_setup({"target":"nuxt","topic":"ssr-and-hydration"})`.
+`MNavigationSuite`, `MListDetail` and `MSupportingPane` choose their layout from the window size. The module gives the server that size from the `m3-viewport` cookie (or client hints, or a device guess) and hands it to the library as `initialState.viewport` (source: nuxt:dist/runtime/plugin.js:17-21; nuxt:dist/runtime/plugin.js:32-44), so keep `cookies` on. See `get_setup({"target":"nuxt","topic":"ssr-and-hydration"})`.
 
 ### App-wide pieces
 

@@ -12,21 +12,21 @@ keywords: [virtual list, virtualized, windowing, long list, infinite scroll, loa
 sources:
   - "pkg:src/components/MVirtualList.vue"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/data-display/MVirtualList.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/data-display/MVirtualList.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MVirtualList` is an `MList` that renders only the rows on screen plus a few around them, so thousands of items scroll smoothly. Row heights may differ: each row is measured once rendered, with `itemHeight` as the first guess (source: pkg:src/components/MVirtualList.vue:2-8; lib@9f843a3:CHANGELOG.md:112).
+`MVirtualList` is an `MList` that renders only the rows on screen plus a few around them, so thousands of items scroll smoothly. Row heights may differ: each row is measured once rendered, with `itemHeight` as the first guess (source: pkg:src/components/MVirtualList.vue:2-8; lib@cdd6293:CHANGELOG.md:744).
 
 ## Usage
 
 ### When to use
 
 - Lists of thousands of `MListItem` rows (contacts, log lines, search results) where rendering all of them is slow (source: pkg:src/components/MVirtualList.vue:3-4).
-- Endless feeds: `end-reached` tells you to load the next page, and `#footer` holds the spinner (source: pkg:src/components/MVirtualList.vue:7; pkg:src/components/MVirtualList.vue:131-138).
+- Endless feeds: `end-reached` tells you to load the next page, and `#footer` holds the spinner (source: pkg:src/components/MVirtualList.vue:7; pkg:src/components/MVirtualList.vue:107-114).
 
 ### When not to use
 
@@ -35,27 +35,27 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Anatomy and variants
 
-- Props: `items` (required), `itemKey` (field name or function, default `'id'`, falling back to the index), `itemHeight` (default 56), `overscan` (default 6), `endThreshold` (default 5) (source: pkg:src/components/MVirtualList.vue:19-50; pkg:src/components/MVirtualList.vue:73-77).
-- `MList` pass-through props: `dense`, `dividers`, `segmented`, `selectable`, `multiSelect`, `lines`, and models `v-model:selected`, `v-model:checked`, `v-model:selection-mode` (source: pkg:src/components/MVirtualList.vue:30-38; pkg:src/components/MVirtualList.vue:189-202).
-- Slots: the default slot renders one row with `{ item, index }` (a single `MListItem`), `#footer` renders after the rows (source: pkg:src/components/MVirtualList.vue:59-62).
-- Event `endReached`; the model events are forwarded from `MList` (source: pkg:src/components/MVirtualList.vue:52-57).
-- Exposed: `scrollToIndex(index, align?, behavior?)` with `align` `'start'` (default), `'center'`, `'end'` or `'auto'` (source: pkg:src/components/MVirtualList.vue:163-182).
+- Props: `items` (required), `itemKey` (field name or function, default `'id'`, falling back to the index), `itemHeight` (default 56), `overscan` (default 6), `endThreshold` (default 5) (source: pkg:src/components/MVirtualList.vue:20-51; pkg:src/components/MVirtualList.vue:71-75).
+- `MList` pass-through props: `dense`, `dividers`, `segmented`, `selectable`, `multiSelect`, `lines`, and models `v-model:selected`, `v-model:checked`, `v-model:selection-mode` (source: pkg:src/components/MVirtualList.vue:31-39; pkg:src/components/MVirtualList.vue:154-167).
+- Slots: the default slot renders one row with `{ item, index }` (a single `MListItem`), `#footer` renders after the rows (source: pkg:src/components/MVirtualList.vue:60-63).
+- Event `endReached`; the model events are forwarded from `MList` (source: pkg:src/components/MVirtualList.vue:53-58).
+- Exposed: `scrollToIndex(index, align?, behavior?)` with `align` `'start'` (default), `'center'`, `'end'` or `'auto'` (source: pkg:src/components/MVirtualList.vue:138-147).
 
 ## Behavior
 
-- The root scrolls itself (`overflow-y: auto`), so it needs a height: `class="h-96"` or a flex parent (source: pkg:src/components/MVirtualList.vue:215-220).
-- Heights are stored by key. A resize of the scroller clears them all, since a new width can rewrap rows (source: pkg:src/components/MVirtualList.vue:69-72; pkg:src/components/MVirtualList.vue:145-158).
-- `endReached` fires when the rendered range comes within `endThreshold` rows of the end, once per `items.length`; after you append items it can fire again (source: pkg:src/components/MVirtualList.vue:131-138; pkg:src/components/MVirtualList.vue:161).
-- Rows are keyed by `itemKey`, so selection and measured heights follow the item when the array changes (source: pkg:src/components/MVirtualList.vue:73-77; pkg:src/components/MVirtualList.vue:204).
+- The root scrolls itself (`overflow-y: auto`), so it needs a height: `class="h-96"` or a flex parent (source: pkg:src/components/MVirtualList.vue:180-185).
+- Heights are stored by key. A resize of the scroller clears them all, since a new width can rewrap rows (source: pkg:src/components/MVirtualList.vue:68-70; pkg:src/components/MVirtualList.vue:121-133).
+- `endReached` fires when the rendered range comes within `endThreshold` rows of the end, once per `items.length`; after you append items it can fire again (source: pkg:src/components/MVirtualList.vue:107-114; pkg:src/components/MVirtualList.vue:136).
+- Rows are keyed by `itemKey`, so selection and measured heights follow the item when the array changes (source: pkg:src/components/MVirtualList.vue:71-75; pkg:src/components/MVirtualList.vue:169).
 
 ## Accessibility
 
-- The two spacer `<li>` elements are `role="presentation"` and `aria-hidden`; rows are the `MList` items you supply (source: pkg:src/components/MVirtualList.vue:203-207).
-- Rows outside the window are not in the DOM, so browser find-in-page and screen reader "list of N items" counts see only the rendered part (inferred from source: pkg:src/components/MVirtualList.vue:108).
+- The two spacer `<li>` elements are `role="presentation"` and `aria-hidden`; rows are the `MList` items you supply (source: pkg:src/components/MVirtualList.vue:168-172).
+- Rows outside the window are not in the DOM, so browser find-in-page and screen reader "list of N items" counts see only the rendered part (inferred from source: pkg:src/components/MVirtualList.vue:89).
 
 ## SSR / Nuxt
 
-- Auto-imported in Nuxt as `<MVirtualList>`. Before mount the viewport is unknown, so it assumes 600 px and renders that many rows on the server (source: pkg:src/components/MVirtualList.vue:100-107).
+- Auto-imported in Nuxt as `<MVirtualList>`. Before mount the viewport is unknown, so it assumes 600 px and renders that many rows on the server (source: pkg:src/components/MVirtualList.vue:84-85).
 
 ## Examples
 
@@ -161,15 +161,15 @@ function loadMore() {
 
 ## Pitfalls
 
-- Without a height the list grows to its full content height and nothing is virtualized; the scroller is the root element (source: pkg:src/components/MVirtualList.vue:215-220).
-- The default slot must render exactly one element per item, an `MListItem` or similar: rows are measured by walking the siblings between the spacers (source: pkg:src/components/MVirtualList.vue:112-129).
-- Items with no `id` field fall back to the index as key; give `itemKey` when the list is reordered or filtered, or measured heights stick to the wrong row (source: pkg:src/components/MVirtualList.vue:73-77).
-- Every resize of the scroller clears all measured heights (`heights.clear()`) and re-measures from `itemHeight`, because a new width can rewrap rows. Dragging a window edge on a list of tall variable rows can make the scrollbar jump while the measures rebuild (source: pkg:src/components/MVirtualList.vue:145-157).
-- `#footer` is rendered inside the scroller but outside the `MList`, after the bottom spacer: it is not a list row and gets no list styling or `role` (source: pkg:src/components/MVirtualList.vue:188-210).
-- Two rows with the same key (an `itemKey` that is not unique) share one measured height and one Vue key; keep the key unique (source: pkg:src/components/MVirtualList.vue:73-77; pkg:src/components/MVirtualList.vue:204).
-- The event is `endReached` in the emits, so listen with `@end-reached` in a template; `update:selectionMode` becomes `@update:selection-mode` (source: pkg:src/components/MVirtualList.vue:52-57).
-- `endReached` fires once per `items.length`. If a load adds nothing, it will not fire again until the length changes (source: pkg:src/components/MVirtualList.vue:131-138).
+- Without a height the list grows to its full content height and nothing is virtualized; the scroller is the root element (source: pkg:src/components/MVirtualList.vue:180-185).
+- The default slot must render exactly one element per item, an `MListItem` or similar: rows are measured by walking the siblings between the spacers (source: pkg:src/components/MVirtualList.vue:93-105).
+- Items with no `id` field fall back to the index as key; give `itemKey` when the list is reordered or filtered, or measured heights stick to the wrong row (source: pkg:src/components/MVirtualList.vue:71-75).
+- Every resize of the scroller clears all measured heights (`heights.clear()`) and re-measures from `itemHeight`, because a new width can rewrap rows. Dragging a window edge on a list of tall variable rows can make the scrollbar jump while the measures rebuild (source: pkg:src/components/MVirtualList.vue:121-132).
+- `#footer` is rendered inside the scroller but outside the `MList`, after the bottom spacer: it is not a list row and gets no list styling or `role` (source: pkg:src/components/MVirtualList.vue:153-175).
+- Two rows with the same key (an `itemKey` that is not unique) share one measured height and one Vue key; keep the key unique (source: pkg:src/components/MVirtualList.vue:71-75; pkg:src/components/MVirtualList.vue:169).
+- The event is `endReached` in the emits, so listen with `@end-reached` in a template; `update:selectionMode` becomes `@update:selection-mode` (source: pkg:src/components/MVirtualList.vue:53-58).
+- `endReached` fires once per `items.length`. If a load adds nothing, it will not fire again until the length changes (source: pkg:src/components/MVirtualList.vue:107-114).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MVirtualList.vue; site: https://m3ui.dev/components/data-display/mvirtuallist (source: docs@5c4de07:src/pages/components/data-display/MVirtualList.vue:40-60).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MVirtualList.vue; site: https://m3ui.dev/components/data-display/mvirtuallist (source: docs@e5c48b9:src/pages/components/data-display/MVirtualList.vue:41-61).

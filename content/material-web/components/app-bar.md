@@ -16,8 +16,8 @@ sources:
   - "material-web@875a8b6:labs/README.md:3-6"
   - "https://m3.material.io/components/app-bars"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MTopAppBar.vue:60-120"
-  - "pkg:src/components/MTopAppBar.vue:230-260"
+  - "pkg:src/components/MTopAppBar.vue:107-223"
+  - "pkg:src/components/MTopAppBar.vue:476-527"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -51,7 +51,7 @@ a heading element (`<h1>`) and place the bar in a `<header>`. Icon buttons in `l
   `enter-always` | `exit-until-collapsed`), `scrollTarget`; event `navigation`; slots `navigation`, `title`,
   `subtitle`, `actions` (source: pkg:dist/api.json).
 - Root is a `<header>`; the one-row bar is `h-16` (64dp); medium and large use two rows whose heights follow the spring
-  collapse state (`TopAppBarState`, source: pkg:src/components/MTopAppBar.vue:68-120 and :230-260). The big title row is
+  collapse state (`TopAppBarState`, source: pkg:src/components/MTopAppBar.vue:115-223 and :230-260). The big title row is
   `aria-hidden` while collapsed.
 - `MAppBar` is the generic slot bar; `MAppBarWithSearch` and `MSearchBar` cover the search variant; `MBottomAppBar` the
   bottom one.

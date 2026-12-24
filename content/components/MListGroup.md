@@ -19,8 +19,8 @@ sources:
   - "pkg:src/__tests__/MListItemShape.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:616"
-  - "docs@5c4de07:src/pages/components/data-display/MList.vue"
+  - "lib@cdd6293:CHANGELOG.md:1248"
+  - "docs@e5c48b9:src/pages/components/data-display/MList.vue"
   - "https://m3.material.io/components/lists"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -48,13 +48,13 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - `li role="none"` wrapper, an optional title `div`, then a nested `ul role="list"` with the rows (source: pkg:src/components/MListGroup.vue:36-54).
 - The title (`title` prop or `#title` slot) uses `text-label-medium`, `font-medium`, `on-surface-variant`, `px-4 pb-2`; top padding is `pt-4` in a flat list and `pt-2` in a segmented one (source: pkg:src/components/MListGroup.vue:37-44).
 - `inset` adds `ps-16` (logical start padding, 64 px, flips in RTL) to align the title with rows that have a leading icon (source: pkg:src/components/MListGroup.vue:41).
-- In a segmented list each group's first and last row take the 16 px outer corners and the rest 4 px; the group is set apart from its neighbours by 10 px plus the list's 2 px gap (12 px) (source: pkg:src/__tests__/MListItemShape.test.ts:70-86; pkg:src/components/MListGroup.vue:57-65; lib@9f843a3:CHANGELOG.md:616).
+- In a segmented list each group's first and last row take the 16 px outer corners and the rest 4 px; the group is set apart from its neighbours by 10 px plus the list's 2 px gap (12 px) (source: pkg:src/__tests__/MListItemShape.test.ts:70-86; pkg:src/components/MListGroup.vue:57-65; lib@cdd6293:CHANGELOG.md:1248).
 - With `nav` or `segmented` the inner list has `gap-0.5` (source: pkg:src/components/MListGroup.vue:50).
 
 ## Behavior
 
 - The group re-provides the list's settings to its rows with its own segment measurement, so `dense`, `dividers`, `nav` and the list's selection still reach the rows (source: pkg:src/components/MListGroup.vue:24-28; pkg:src/__tests__/MListItemShape.test.ts:88-102).
-- Selection and the listbox keyboard work across groups: the list collects all `[role="option"]` rows inside it, in document order (source: pkg:src/components/MList.vue:198-216).
+- Selection and the listbox keyboard work across groups: the list collects all `[role="option"]` rows inside it, in document order (source: pkg:src/components/MList.vue:212-230).
 - The 10 px separation is a CSS rule in the `components` layer, so a margin utility on the group wins (source: pkg:src/components/MListGroup.vue:57-65).
 
 ## Styling
@@ -168,9 +168,9 @@ defineProps<{ today: Collection[]; earlier: Collection[] }>()
 - `MListGroup` is for `MListItem` children; a group inside a group is not styled for nesting (the inner title has the same fixed classes) (inferred from source: pkg:src/components/MListGroup.vue:36-55).
 - Without a title the nested list has no accessible name and screen readers announce an anonymous list (source: pkg:src/components/MListGroup.vue:48).
 - Spacing between groups only applies in a `segmented` list; in a flat list groups follow each other with just the title's top padding (source: pkg:src/components/MListGroup.vue:36; pkg:src/components/MListGroup.vue:57-65).
-- Before 1.1.3 there was no group component: splitting segmented runs needed an empty element between items (source: lib@9f843a3:CHANGELOG.md:616).
+- Before 1.1.3 there was no group component: splitting segmented runs needed an empty element between items (source: lib@cdd6293:CHANGELOG.md:1248).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MList.vue (documents `MList` and its parts); site: https://m3ui.dev/components/data-display/mlist.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MList.vue (documents `MList` and its parts); site: https://m3ui.dev/components/data-display/mlist.
 - No example application uses it (the docs demo "Settings Screen" does).

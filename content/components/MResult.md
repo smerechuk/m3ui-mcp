@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:901"
-  - "docs@5c4de07:src/pages/components/data-display/MResult.vue"
+  - "lib@cdd6293:CHANGELOG.md:1533"
+  - "docs@e5c48b9:src/pages/components/data-display/MResult.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MResult` renders a centered outcome or HTTP status screen (`success`, `error`, `warning`, `info`, `404`, `403`, `500`) with a status-colored icon badge, locale-aware default title and description (overridable via `title`/`description`), an `#actions` row, and a `#default` extra slot (source: pkg:src/components/MResult.vue:2-86; lib@9f843a3:CHANGELOG.md:901).
+`MResult` renders a centered outcome or HTTP status screen (`success`, `error`, `warning`, `info`, `404`, `403`, `500`) with a status-colored icon badge, locale-aware default title and description (overridable via `title`/`description`), an `#actions` row, and a `#default` extra slot (source: pkg:src/components/MResult.vue:2-86; lib@cdd6293:CHANGELOG.md:1533).
 
 ## Usage
 
@@ -43,7 +43,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - **Icon circle**: `80×80` px (`h-20 w-20 rounded-full`) with a `40` px `MIcon` mapped by `status`:
   - `success`: `check_circle` on `bg-success-container text-on-success-container` (source: pkg:src/components/MResult.vue:29).
   - `error`: `error` on `bg-error-container text-on-error-container` (source: pkg:src/components/MResult.vue:30).
-  - `warning`: `warning` on `bg-warning-container text-on-warning-container` (amber since 1.11.0; tertiary before) (source: pkg:src/components/MResult.vue:31; lib@9f843a3:CHANGELOG.md:71).
+  - `warning`: `warning` on `bg-warning-container text-on-warning-container` (amber since 1.11.0; tertiary before) (source: pkg:src/components/MResult.vue:31; lib@cdd6293:CHANGELOG.md:703).
   - `info`: `info` on `bg-primary-container text-on-primary-container` (source: pkg:src/components/MResult.vue:32).
   - `404`: `search_off` on `bg-surface-container-high text-on-surface-variant` (source: pkg:src/components/MResult.vue:33).
   - `403`: `lock` on `bg-error-container text-on-error-container` (source: pkg:src/components/MResult.vue:34).
@@ -52,7 +52,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Behavior
 
-- **Locale defaults**: `title` and `description` fall back to `useLocale()` keys `result<Status>Title` and `result<Status>Desc` (e.g. `resultSuccessTitle`, `result404Desc`); passing `title` or `description` replaces the respective default (source: pkg:src/components/MResult.vue:38-46; pkg:src/components/MResult.vue:68-73; pkg:src/composables/useLocale.ts:813-826).
+- **Locale defaults**: `title` and `description` fall back to `useLocale()` keys `result<Status>Title` and `result<Status>Desc` (e.g. `resultSuccessTitle`, `result404Desc`); passing `title` or `description` replaces the respective default (source: pkg:src/components/MResult.vue:38-46; pkg:src/components/MResult.vue:68-73; pkg:src/composables/useLocale.ts:1051-1064).
 - **No events or exposed state**: `MResult` is purely presentational; attach handlers to buttons inside `#actions` (source: pkg:src/components/MResult.vue:14-86; pkg:dist/api.json).
 
 ## Styling
@@ -67,7 +67,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## SSR / Nuxt
 
-- **SSR safe**: pure template + `useLocale()`, verified in `ssr.test.ts` without a DOM (source: pkg:src/components/MResult.vue:10-86; pkg:src/__tests__/ssr.test.ts:51; pkg:src/__tests__/ssr.test.ts:71-84).
+- **SSR safe**: pure template + `useLocale()`, verified in `ssr.test.ts` without a DOM (source: pkg:src/components/MResult.vue:10-86; pkg:src/__tests__/ssr.test.ts:75; pkg:src/__tests__/ssr.test.ts:111-124).
 - **Nuxt**: auto-imported as `<MResult>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -138,10 +138,10 @@ const titles: Record<'404' | '403' | '500', string> = {
 - **`info` has no role of its own**: `status="info"` paints `primary-container` (same as `MAlert`), while `success`, `warning` and `error` use their own roles. `403` and `500` use the same red `error-container` as `error`, and `404` is neutral `surface-container-high` (source: pkg:src/components/MResult.vue:28-36).
 - **Heading and live region**: the title is a fixed `<h2>` and the root has no `role` or `aria-live`, so a result swapped in after an action is not announced; move focus to it or add `role="status"` yourself (source: pkg:src/components/MResult.vue:55; pkg:src/components/MResult.vue:67-69).
 - **No custom `icon` prop**: unlike `MEmptyState`, `MResult` always picks the icon from `status` (`check_circle`, `error`, `warning`, `info`, `search_off`, `lock`, `cloud_off`) and cannot be overridden via a prop or slot (source: pkg:src/components/MResult.vue:28-36; pkg:dist/api.json).
-- **Default English copy without a custom locale**: without passing a translated `M3Locale` to `createM3UI({ locale })` (or `@m3ui-vue/nuxt` locale configuration), omitting `title` or `description` renders English defaults (source: pkg:src/components/MResult.vue:4-5; pkg:src/composables/useLocale.ts:813-826; lib@9f843a3:CHANGELOG.md:901).
+- **Default English copy without a custom locale**: without passing a translated `M3Locale` to `createM3UI({ locale })` (or `@m3ui-vue/nuxt` locale configuration), omitting `title` or `description` renders English defaults (source: pkg:src/components/MResult.vue:4-5; pkg:src/composables/useLocale.ts:1051-1064; lib@cdd6293:CHANGELOG.md:1533).
 - **Empty string `""` hides description, not `undefined`**: passing `description=""` evaluates `description ?? config.defaultDesc` to `""` (falsy in `v-if`), hiding the `<p>`, whereas omitting it shows the locale default (inferred from source: pkg:src/components/MResult.vue:72).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MResult.vue and https://m3ui.dev/components/data-display/mresult
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MResult.vue and https://m3ui.dev/components/data-display/mresult
 - Used by example apps: `desktop`, `store` (https://m3ui.dev/examples).

@@ -10,10 +10,10 @@ sources:
   - "pkg:src/components/MChatBubble.vue:1-8"
   - "pkg:src/components/MChatBubble.vue:14-42"
   - "pkg:src/components/MRelativeTime.vue:1-6"
-  - "pkg:src/components/MRelativeTime.vue:24"
-  - "pkg:src/components/MRelativeTime.vue:73"
-  - "pkg:src/components/MEmojiSelector.vue:117"
-  - "pkg:src/components/MTextField.vue:23-76"
+  - "pkg:src/components/MRelativeTime.vue:25"
+  - "pkg:src/components/MRelativeTime.vue:49"
+  - "pkg:src/components/MEmojiSelector.vue:119"
+  - "pkg:src/components/MTextField.vue:31-109"
 verified:
   by: "R3"
   at: "2026-12-04"
@@ -29,9 +29,9 @@ Do not use it for a log of system events (use a list or `MTimeline`) or for comm
 ## Components
 
 - `MChatBubble`: one message. `text` or the default slot for custom content, `side` (`left` received, `right` sent), `sender` and `avatar` (initials, left side only), `time` (a plain string such as "10:32"), `status` (`sent`, `delivered`, `read`; right side only), `tail`, `color`, `maxWidth`, and `typing` (`text` or `audio`) for the "is typing" bubble (source: pkg:src/components/MChatBubble.vue:14-42).
-- `MRelativeTime`: a `<time>` element with "5 minutes ago" that updates itself, formatted by `Intl.RelativeTimeFormat` in the app's language or `locale`; hovering shows the full date (source: pkg:src/components/MRelativeTime.vue:1-6; pkg:src/components/MRelativeTime.vue:73). Use it for the separators between groups of messages; the bubble's own `time` stays a short clock time.
-- `MTextField` with `multiline`, `autoGrow`, `rows: 1` and `maxRows` as the composer; it exposes `inputEl`, `focus` and `setSelectionRange`, which inserting an emoji at the caret needs (source: pkg:src/components/MTextField.vue:23-76).
-- `MEmojiSelector` emits `select` with the emoji; it renders inline, so open it in a panel above the composer (source: pkg:src/components/MEmojiSelector.vue:117).
+- `MRelativeTime`: a `<time>` element with "5 minutes ago" that updates itself, formatted by `Intl.RelativeTimeFormat` in the app's language or `locale`; hovering shows the full date (source: pkg:src/components/MRelativeTime.vue:1-6; pkg:src/components/MRelativeTime.vue:49). Use it for the separators between groups of messages; the bubble's own `time` stays a short clock time.
+- `MTextField` with `multiline`, `autoGrow`, `rows: 1` and `maxRows` as the composer; it exposes `inputEl`, `focus` and `setSelectionRange`, which inserting an emoji at the caret needs (source: pkg:src/components/MTextField.vue:31-109).
+- `MEmojiSelector` emits `select` with the emoji; it renders inline, so open it in a panel above the composer (source: pkg:src/components/MEmojiSelector.vue:119).
 - `MIconButton` for the emoji and send buttons, `MTopAppBar` for the other person's name.
 
 ## M3 guideline
@@ -164,7 +164,7 @@ Keep the conversation column at a reading width (`max-w-3xl` centered) or in the
 ## Pitfalls
 
 - `MChatBubble.time` is a plain string: the bubble does not format or update it. Pass a short clock time and put relative times in separators, as above (source: pkg:src/components/MChatBubble.vue:14-42).
-- `MRelativeTime` reads `Date.now()` during setup, so a server-rendered page can say "5 minutes ago" while the client says "6 minutes ago" and Vue reports a hydration text mismatch. In Nuxt render the conversation on the client (`<ClientOnly>`) or pass a time that is the same on both sides (source: pkg:src/components/MRelativeTime.vue:24).
+- `MRelativeTime` reads `Date.now()` during setup, so a server-rendered page can say "5 minutes ago" while the client says "6 minutes ago" and Vue reports a hydration text mismatch. In Nuxt render the conversation on the client (`<ClientOnly>`) or pass a time that is the same on both sides (source: pkg:src/components/MRelativeTime.vue:25).
 - `MRelativeTime` uses the long `Intl` style ("2 minutes ago"); there is no short style prop.
 - `role="log"` on the list makes screen readers announce new messages without the whole history; do not also put `aria-live` on a parent that re-renders all bubbles.
 - `MEmojiSelector` keeps recent emoji and the skin tone in `localStorage` and reads them at setup: mount it only when opened (`v-if`, as above) to avoid a hydration mismatch in Nuxt.

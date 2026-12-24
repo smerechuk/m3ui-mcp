@@ -10,27 +10,27 @@ nuxt: { autoImport: true, name: MSupportingPane }
 related: [MListDetail, MBottomSheet, MSideSheet, MSplitter, useWindowSizeClass, MNavigationSuite]
 keywords: [supporting pane, side panel, secondary pane, adaptive layout, canonical layout, bottom sheet on phone, summary panel]
 sources:
-  - "pkg:src/components/MSupportingPane.vue:1-169"
-  - "nuxt:README.md:158-166"
-  - "pkg:src/composables/viewportHints.ts:21-52"
-  - "pkg:src/composables/viewportHints.ts:71-79"
-  - "nuxt:dist/runtime/plugin.js:15-18"
-  - "nuxt:dist/module.d.mts:42-55"
-  - "pkg:src/components/MBottomSheet.vue:231-269"
+  - "pkg:src/components/MSupportingPane.vue:1-367"
+  - "nuxt:README.md:177-185"
+  - "pkg:src/composables/viewportHints.ts:23-54"
+  - "pkg:src/composables/viewportHints.ts:73-81"
+  - "nuxt:dist/runtime/plugin.js:17-20"
+  - "nuxt:dist/module.d.mts:49-62"
+  - "pkg:src/components/MBottomSheet.vue:374-423"
   - "pkg:src/composables/useWindowSizeClass.ts:10-25"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts:126-157"
-  - "lib@9f843a3:CHANGELOG.md:862"
-  - "lib@9f843a3:CHANGELOG.md:695"
+  - "lib@cdd6293:CHANGELOG.md:1494"
+  - "lib@cdd6293:CHANGELOG.md:1327"
   - "pkg:src/composables/_usePaneResize.ts"
-  - "docs@5c4de07:src/pages/components/layout/MSupportingPane.vue"
-  - "docs@5c4de07:src/examples/registry.ts"
+  - "docs@e5c48b9:src/pages/components/layout/MSupportingPane.vue"
+  - "docs@e5c48b9:src/examples/registry.ts"
   - "https://m3.material.io/foundations/layout/canonical-examples/supporting-pane"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-M3's supporting pane layout: the main content plus a narrower pane that supports it (summary, tools, filters, related items). From 840px the supporting pane sits beside the main one; below that it moves under it, or into a bottom sheet with `single-pane="sheet"` (source: pkg:src/components/MSupportingPane.vue:2-15; lib@9f843a3:CHANGELOG.md:862).
+M3's supporting pane layout: the main content plus a narrower pane that supports it (summary, tools, filters, related items). From 840px the supporting pane sits beside the main one; below that it moves under it, or into a bottom sheet with `single-pane="sheet"` (source: pkg:src/components/MSupportingPane.vue:2-18; lib@cdd6293:CHANGELOG.md:1494).
 
 ## Usage
 
@@ -38,7 +38,7 @@ M3's supporting pane layout: the main content plus a narrower pane that supports
 
 - A main task with secondary information that is useful but optional: order contents next to a packing screen, filters next to a table, comments next to a document.
 - When the secondary pane should become a bottom sheet on a phone (`single-pane="sheet"`), opened by a button, instead of pushing the main content down.
-- Inside a column or a dialog: it measures itself, not the window (source: pkg:src/components/MSupportingPane.vue:62-64).
+- Inside a column or a dialog: it measures itself, not the window (source: pkg:src/components/MSupportingPane.vue:98-100).
 
 ### When not to use
 
@@ -49,44 +49,44 @@ M3's supporting pane layout: the main content plus a narrower pane that supports
 
 ## Anatomy and variants
 
-- Root: a `div` with `flex gap-6` (24px spacer; with `resizable` the drag handle is the spacer and the gap is dropped). Two panes: `overflow-hidden`. One pane: `flex-col overflow-y-auto`, so the whole component scrolls as a single column (source: pkg:src/components/MSupportingPane.vue:108).
-- Main pane: `min-w-0`; in two panes `min-h-0 flex-1 overflow-auto`, in one pane `shrink-0` (source: pkg:src/components/MSupportingPane.vue:113).
-- Supporting pane: in two panes `min-h-0 shrink-0 overflow-auto` with the width `supportingWidth`, default `360px` and `412px` from the large class (1200px); in one pane with `singlePane="below"` it follows the main pane in the column (source: pkg:src/components/MSupportingPane.vue:65-67; pkg:src/components/MSupportingPane.vue:140-149).
-- `singlePane="sheet"` (one pane only): the supporting slot is rendered inside an `MBottomSheet` with `v-model:open` and `sheetTitle` instead of in the layout; the slot scope then reports `twoPane: false` (source: pkg:src/components/MSupportingPane.vue:100; pkg:src/components/MSupportingPane.vue:150-157).
-- The two-pane breakpoint is the expanded width class: 840px of the component's own width (source: pkg:src/components/MSupportingPane.vue:64; pkg:src/composables/useWindowSizeClass.ts:10-19).
-- Slots: `main` and `supporting`, both with `{ twoPane }`, and `extra` with `{ twoPane, close }` (source: pkg:src/components/MSupportingPane.vue:54-59).
-- `resizable` (since 1.10.0): in two-pane mode a 24px `role="separator"` drag handle sits between the panes. Dragging it resizes the supporting pane, and on release it settles to the closest of `anchors` (px numbers or `'NN%'` of the space; default `[0, 360, 412, '50%', '100%']`), or to the closest anchor in the fling's direction when flung faster than 200 px/s. `0` hides the supporting pane and `'100%'` the main one. A tap or Enter on the handle goes to the next wider anchor; `resize` is emitted with the anchor it settled to. `resizeKey` stores it in `localStorage` as `m3-pane-<key>`, otherwise a resize lasts until reload (source: pkg:src/components/MSupportingPane.vue:44-49; pkg:src/components/MSupportingPane.vue:83-99; pkg:src/components/MSupportingPane.vue:121-139; pkg:src/composables/_usePaneResize.ts:5-19; pkg:src/composables/_usePaneResize.ts:104-126; lib@9f843a3:CHANGELOG.md:117).
-- Third pane, slot `extra` (since 1.10.0): shown while `showExtra` is `true` (`v-model:show-extra`; `close()` emits `update:showExtra` with `false`). From 1200px it sits beside the main and supporting panes; at 840-1199px it takes the supporting pane's place; below 840px it takes the whole space. Its width is `extraWidth` (default 360px, 412px from the large class) (source: pkg:src/components/MSupportingPane.vue:38-41; pkg:src/components/MSupportingPane.vue:71-82; pkg:src/components/MSupportingPane.vue:158-168; lib@9f843a3:CHANGELOG.md:118).
+- Root: a `div` with `flex gap-6` (24px spacer; with `resizable` the drag handle is the spacer and the gap is dropped). Two panes: `overflow-hidden`. One pane: `flex-col overflow-y-auto`, so the whole component scrolls as a single column (source: pkg:src/components/MSupportingPane.vue:230).
+- Main pane: `min-w-0`; in two panes `min-h-0 flex-1 overflow-auto`, in one pane `shrink-0` (source: pkg:src/components/MSupportingPane.vue:235).
+- Supporting pane: in two panes `min-h-0 shrink-0 overflow-auto` with the width `supportingWidth`, default `360px` and `412px` from the large class (1200px); in one pane with `singlePane="below"` it follows the main pane in the column (source: pkg:src/components/MSupportingPane.vue:101-103; pkg:src/components/MSupportingPane.vue:269-280).
+- `singlePane="sheet"` (one pane only): the supporting slot is rendered inside an `MBottomSheet` with `v-model:open` and `sheetTitle` instead of in the layout; the slot scope then reports `twoPane: false` (source: pkg:src/components/MSupportingPane.vue:162; pkg:src/components/MSupportingPane.vue:281-288).
+- The two-pane breakpoint is the expanded width class: 840px of the component's own width (source: pkg:src/components/MSupportingPane.vue:100; pkg:src/composables/useWindowSizeClass.ts:10-19).
+- Slots: `main` and `supporting`, both with `{ twoPane }`, and `extra` with `{ twoPane, close }` (source: pkg:src/components/MSupportingPane.vue:88-95).
+- `resizable` (since 1.10.0): in two-pane mode a 24px `role="separator"` drag handle sits between the panes. Dragging it resizes the supporting pane, and on release it settles to the closest of `anchors` (px numbers or `'NN%'` of the space; default `[0, 360, 412, '50%', '100%']`), or to the closest anchor in the fling's direction when flung faster than 200 px/s. `0` hides the supporting pane and `'100%'` the main one. A tap or Enter on the handle goes to the next wider anchor; `resize` is emitted with the anchor it settled to. `resizeKey` stores it in `localStorage` as `m3-pane-<key>`, otherwise a resize lasts until reload (source: pkg:src/components/MSupportingPane.vue:54-59; pkg:src/components/MSupportingPane.vue:138-156; pkg:src/components/MSupportingPane.vue:245-268; pkg:src/composables/_usePaneResize.ts:6-33; pkg:src/composables/_usePaneResize.ts:169-191; lib@cdd6293:CHANGELOG.md:749).
+- Third pane, slot `extra` (since 1.10.0): shown while `showExtra` is `true` (`v-model:show-extra`; `close()` emits `update:showExtra` with `false`). From 1200px it sits beside the main and supporting panes; at 840-1199px it takes the supporting pane's place; below 840px it takes the whole space. Its width is `extraWidth` (default 360px, 412px from the large class) (source: pkg:src/components/MSupportingPane.vue:48-51; pkg:src/components/MSupportingPane.vue:115-137; pkg:src/components/MSupportingPane.vue:289-303; lib@cdd6293:CHANGELOG.md:750).
 
 ## Behavior
 
-- `open` is the sheet's state (`v-model:open`, default `false`); it matters only with `singlePane="sheet"` on a narrow component. It is your job to open it from a button in the main content (source: pkg:src/components/MSupportingPane.vue:34-35; pkg:src/components/MSupportingPane.vue:150-155).
-- `update:open` is emitted with `false` when the sheet is dismissed, and also when the component becomes wide enough for two panes while `open` is `true`, so the sheet does not pop up again on the next narrowing (source: pkg:src/components/MSupportingPane.vue:101-104; pkg:src/__tests__/adaptiveLayouts.test.ts:145-156).
+- `open` is the sheet's state (`v-model:open`, default `false`); it matters only with `singlePane="sheet"` on a narrow component. It is your job to open it from a button in the main content (source: pkg:src/components/MSupportingPane.vue:44-45; pkg:src/components/MSupportingPane.vue:281-286).
+- `update:open` is emitted with `false` when the sheet is dismissed, and also when the component becomes wide enough for two panes while `open` is `true`, so the sheet does not pop up again on the next narrowing (source: pkg:src/components/MSupportingPane.vue:163-226; pkg:src/__tests__/adaptiveLayouts.test.ts:145-156).
 - When both panes fit, the supporting slot returns to the layout and the sheet is removed (the slot is rendered again as a normal pane) (source: pkg:src/__tests__/adaptiveLayouts.test.ts:151-155).
-- In `below` mode the main pane does not scroll alone: the root scrolls both. Give the root a height to make it a scroll container, or let the page scroll (source: pkg:src/components/MSupportingPane.vue:108-113).
-- Resize keyboard (handle focused): Left/Right arrows (swapped on a `dir="rtl"` page) step to the next narrower or wider anchor, Home and End go to the first and last, Enter and Space go to the next wider anchor and wrap to the narrowest after the widest (source: pkg:src/composables/_usePaneResize.ts:247-262).
-- Sheet behavior (focus, Escape, scrim, dragging) belongs to `MBottomSheet`; see its card (inferred from source: pkg:src/components/MSupportingPane.vue:150-157).
+- In `below` mode the main pane does not scroll alone: the root scrolls both. Give the root a height to make it a scroll container, or let the page scroll (source: pkg:src/components/MSupportingPane.vue:230-235).
+- Resize keyboard (handle focused): Left/Right arrows (swapped on a `dir="rtl"` page) step to the next narrower or wider anchor, Home and End go to the first and last, Enter and Space go to the next wider anchor and wrap to the narrowest after the widest (source: pkg:src/composables/_usePaneResize.ts:333-348).
+- Sheet behavior (focus, Escape, scrim, dragging) belongs to `MBottomSheet`; see its card (inferred from source: pkg:src/components/MSupportingPane.vue:281-288).
 
 ## Styling
 
-- No colours are applied: the panes are transparent. Give the supporting content its own container (a filled `MCard`, or a `bg-surface-container` block) if you want it set apart (source: pkg:src/components/MSupportingPane.vue:107-149).
-- `supportingWidth` accepts any CSS width string, for example `"260px"` (source: pkg:src/components/MSupportingPane.vue:42; pkg:src/components/MSupportingPane.vue:65-67).
-- The spacer is fixed at 24px (`gap-6`, or the drag handle with `resizable`); there is no prop for it. Do not set `overflow` on the panes from outside, the component switches it with the layout (source: pkg:src/components/MSupportingPane.vue:108).
-- Give the root a height (`class="h-96"`, `h-full` in a sized parent) so each pane scrolls on its own in two-pane mode (source: pkg:src/components/MSupportingPane.vue:109-112).
+- No colours are applied: the panes are transparent. Give the supporting content its own container (a filled `MCard`, or a `bg-surface-container` block) if you want it set apart (source: pkg:src/components/MSupportingPane.vue:229-280).
+- `supportingWidth` accepts any CSS width string, for example `"260px"` (source: pkg:src/components/MSupportingPane.vue:52; pkg:src/components/MSupportingPane.vue:101-103).
+- The spacer is fixed at 24px (`gap-6`, or the drag handle with `resizable`); there is no prop for it. Do not set `overflow` on the panes from outside, the component switches it with the layout (source: pkg:src/components/MSupportingPane.vue:230).
+- Give the root a height (`class="h-96"`, `h-full` in a sized parent) so each pane scrolls on its own in two-pane mode (source: pkg:src/components/MSupportingPane.vue:231-234).
 
 ## Accessibility
 
-- The component adds no landmarks or labels. Mark the supporting area yourself, for example `<aside aria-label="Summary">` inside the slot (inferred from source: pkg:src/components/MSupportingPane.vue:107-169).
-- In sheet mode the supporting content is inside an `MBottomSheet`; `sheetTitle` becomes its visible `<h2>` heading and gives the close button a header to sit in. Since 1.11.0 the sheet panel is a `role="dialog"` with `aria-modal`, named by that heading through `aria-labelledby`, so set `sheetTitle` for screen readers as well (source: pkg:src/components/MSupportingPane.vue:36-37; pkg:src/components/MSupportingPane.vue:153; pkg:src/components/MBottomSheet.vue:231-269).
-- The button that opens the sheet must say what it opens (`aria-expanded` can mirror `open`); the pane never adds one for you (inferred from source: pkg:src/components/MSupportingPane.vue:34-35).
-- Resize handle: `role="separator"`, `tabindex="0"`, `aria-orientation="vertical"`, `aria-valuenow` (the handle position, 0-100), `aria-valuemin` 0, `aria-valuemax` 100 and the `paneResize` locale string as its label; translate that key (source: pkg:src/components/MSupportingPane.vue:121-134).
-- In `below` mode the supporting content sits after the main content in the DOM and in the reading order, which is the right order for "supporting" content (source: pkg:src/components/MSupportingPane.vue:113-149).
+- The component adds no landmarks or labels. Mark the supporting area yourself, for example `<aside aria-label="Summary">` inside the slot (inferred from source: pkg:src/components/MSupportingPane.vue:229-367).
+- In sheet mode the supporting content is inside an `MBottomSheet`; `sheetTitle` becomes its visible `<h2>` heading and gives the close button a header to sit in. Since 1.11.0 the sheet panel is a `role="dialog"` with `aria-modal`, named by that heading through `aria-labelledby`, so set `sheetTitle` for screen readers as well (source: pkg:src/components/MSupportingPane.vue:46-47; pkg:src/components/MSupportingPane.vue:284; pkg:src/components/MBottomSheet.vue:374-423).
+- The button that opens the sheet must say what it opens (`aria-expanded` can mirror `open`); the pane never adds one for you (inferred from source: pkg:src/components/MSupportingPane.vue:44-45).
+- Resize handle: `role="separator"`, `tabindex="0"`, `aria-orientation="vertical"`, `aria-valuenow` (the handle position, 0-100), `aria-valuemin` 0, `aria-valuemax` 100 and the `paneResize` locale string as its label; translate that key (source: pkg:src/components/MSupportingPane.vue:245-261).
+- In `below` mode the supporting content sits after the main content in the DOM and in the reading order, which is the right order for "supporting" content (source: pkg:src/components/MSupportingPane.vue:235-280).
 
 ## SSR / Nuxt
 
 - Auto-imported as `<MSupportingPane>`.
-- On the server and while hydrating it renders for the viewport in `initialState`: the `m3-viewport` cookie (module option `cookies`, default `true`, any visit after the first), the client hints (only with `viewportHints`), or on a first visit a size standing for the kind of device (phone 412x915, tablet 820x1180, desktop 1280x800). Without any of them it renders for width 0, which is compact: one pane, and `singlePane="sheet"` renders the closed `MBottomSheet`. After mount it measures and switches to two panes on a wide window (source: pkg:src/composables/useWindowSizeClass.ts:53-59; pkg:src/composables/viewportHints.ts:21-52; pkg:src/composables/viewportHints.ts:71-79; nuxt:dist/runtime/plugin.js:15-18; nuxt:dist/module.d.mts:42-55; nuxt:README.md:158-166; lib@9f843a3:CHANGELOG.md:695).
-- A tablet held upright is guessed at 820px, which is still one pane (under 840px), so on a first visit it can show one pane and then switch to two once measured. With `open: true` on the server the sheet is not meant to be opened initially; keep `open` false at first render (inferred from source: pkg:src/components/MSupportingPane.vue:100).
+- On the server and while hydrating it renders for the viewport in `initialState`: the `m3-viewport` cookie (module option `cookies`, default `true`, any visit after the first), the client hints (only with `viewportHints`), or on a first visit a size standing for the kind of device (phone 412x915, tablet 820x1180, desktop 1280x800). Without any of them it renders for width 0, which is compact: one pane, and `singlePane="sheet"` renders the closed `MBottomSheet`. After mount it measures and switches to two panes on a wide window (source: pkg:src/composables/useWindowSizeClass.ts:53-59; pkg:src/composables/viewportHints.ts:23-54; pkg:src/composables/viewportHints.ts:73-81; nuxt:dist/runtime/plugin.js:17-20; nuxt:dist/module.d.mts:49-62; nuxt:README.md:177-185; lib@cdd6293:CHANGELOG.md:1327).
+- A tablet held upright is guessed at 820px, which is still one pane (under 840px), so on a first visit it can show one pane and then switch to two once measured. With `open: true` on the server the sheet is not meant to be opened initially; keep `open` false at first render (inferred from source: pkg:src/components/MSupportingPane.vue:162).
 
 ## Examples
 
@@ -268,19 +268,19 @@ const showExtra = ref(false)
 
 ## Pitfalls
 
-- The `extra` slot is wrapped in `v-show`, not `v-if`: whenever the slot is provided, its content is mounted and runs its setup (requests, timers) even while `showExtra` is `false`. Guard content that must not load eagerly with your own `v-if` on the same flag you pass as `showExtra`. The main and supporting panes are also kept in the DOM when hidden (`hidden`/`invisible` plus `inert`), not unmounted (source: pkg:src/components/MSupportingPane.vue:113-120; pkg:src/components/MSupportingPane.vue:140-149; pkg:src/components/MSupportingPane.vue:158-167).
-- `class` falls through to the root `<div>` (there is no inline height on it), so `h-*` classes work; the supporting pane's width is an inline style (`supportingWidth`), so a `w-*` class on the slot's own wrapper is the only way to change content width, not a class on the component (source: pkg:src/components/MSupportingPane.vue:108; pkg:src/components/MSupportingPane.vue:144).
-- `resizable` works only with two panes beside each other: below 840px, or while the `extra` pane takes the supporting pane's place (840-1199px), there is no handle (source: pkg:src/components/MSupportingPane.vue:76; pkg:src/components/MSupportingPane.vue:83).
-- `anchors` are the width of the supporting pane (not of the main one), and percentages are of the space left after the 24px handle (and the extra pane when it sits in the row) (source: pkg:src/composables/_usePaneResize.ts:12-14; pkg:src/composables/_usePaneResize.ts:56-59).
-- With `singlePane="sheet"` nothing opens the sheet by itself and the supporting content is not in the page until it is open; add an opener in the main slot and show it only when `!twoPane` (source: pkg:src/components/MSupportingPane.vue:100; pkg:src/components/MSupportingPane.vue:150-157).
-- `open`, `sheetTitle` and the sheet apply only when `singlePane="sheet"`; with `below` they are ignored (source: pkg:src/components/MSupportingPane.vue:33-37; pkg:src/components/MSupportingPane.vue:100).
-- With `singlePane="sheet"` the supporting slot is rendered in one place at a time (layout or sheet), so its state is lost when the component crosses 840px; keep state (filters, input) in the parent, not inside the slot content (inferred from source: pkg:src/components/MSupportingPane.vue:140-157).
-- The breakpoint is the component's own width, not the window's (source: pkg:src/components/MSupportingPane.vue:64).
-- No height means no independent scroll in two panes; the main and supporting content then grow the page (source: pkg:src/components/MSupportingPane.vue:109-112).
-- In `below` mode on a phone the supporting content can be far below the fold; if it matters, use the sheet (source: pkg:src/components/MSupportingPane.vue:113-149).
-- Keep the library at 1.0.2 or newer: before it, the first client frame of a server-rendered page did not match the server HTML (source: lib@9f843a3:CHANGELOG.md:695).
+- The `extra` slot is wrapped in `v-show`, not `v-if`: whenever the slot is provided, its content is mounted and runs its setup (requests, timers) even while `showExtra` is `false`. Guard content that must not load eagerly with your own `v-if` on the same flag you pass as `showExtra`. The main and supporting panes are also kept in the DOM when hidden (`hidden`/`invisible` plus `inert`), not unmounted (source: pkg:src/components/MSupportingPane.vue:235-244; pkg:src/components/MSupportingPane.vue:269-280; pkg:src/components/MSupportingPane.vue:289-302).
+- `class` falls through to the root `<div>` (there is no inline height on it), so `h-*` classes work; the supporting pane's width is an inline style (`supportingWidth`), so a `w-*` class on the slot's own wrapper is the only way to change content width, not a class on the component (source: pkg:src/components/MSupportingPane.vue:230; pkg:src/components/MSupportingPane.vue:273).
+- `resizable` works only with two panes beside each other: below 840px, or while the `extra` pane takes the supporting pane's place (840-1199px), there is no handle (source: pkg:src/components/MSupportingPane.vue:120; pkg:src/components/MSupportingPane.vue:138).
+- `anchors` are the width of the supporting pane (not of the main one), and percentages are of the space left after the 24px handle (and the extra pane when it sits in the row) (source: pkg:src/composables/_usePaneResize.ts:16-18; pkg:src/composables/_usePaneResize.ts:94-97).
+- With `singlePane="sheet"` nothing opens the sheet by itself and the supporting content is not in the page until it is open; add an opener in the main slot and show it only when `!twoPane` (source: pkg:src/components/MSupportingPane.vue:162; pkg:src/components/MSupportingPane.vue:281-288).
+- `open`, `sheetTitle` and the sheet apply only when `singlePane="sheet"`; with `below` they are ignored (source: pkg:src/components/MSupportingPane.vue:43-47; pkg:src/components/MSupportingPane.vue:162).
+- With `singlePane="sheet"` the supporting slot is rendered in one place at a time (layout or sheet), so its state is lost when the component crosses 840px; keep state (filters, input) in the parent, not inside the slot content (inferred from source: pkg:src/components/MSupportingPane.vue:269-288).
+- The breakpoint is the component's own width, not the window's (source: pkg:src/components/MSupportingPane.vue:100).
+- No height means no independent scroll in two panes; the main and supporting content then grow the page (source: pkg:src/components/MSupportingPane.vue:231-234).
+- In `below` mode on a phone the supporting content can be far below the fold; if it matters, use the sheet (source: pkg:src/components/MSupportingPane.vue:235-280).
+- Keep the library at 1.0.2 or newer: before it, the first client frame of a server-rendered page did not match the server HTML (source: lib@cdd6293:CHANGELOG.md:1327).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MSupportingPane.vue; site: https://m3ui.dev/components/layout/msupportingpane.
-- Example app that uses it: `store` (source: docs@5c4de07:src/examples/registry.ts:108).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MSupportingPane.vue; site: https://m3ui.dev/components/layout/msupportingpane.
+- Example app that uses it: `store` (source: docs@e5c48b9:src/examples/registry.ts:135).

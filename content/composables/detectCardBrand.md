@@ -13,19 +13,19 @@ sources:
   - "pkg:src/__tests__/MCreditCardInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/inputs/MCreditCardInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
 ## Summary
 
-`detectCardBrand(number)` returns the card network of a full or partial card number from its leading digits, together with that network's valid lengths, digit grouping, security-code length and whether it uses the Luhn checksum. It is the lookup behind `MCreditCardInput` and the other card helpers (source: pkg:src/composables/cardBrand.ts:45-53; pkg:src/components/MCreditCardInput.vue:78-85).
+`detectCardBrand(number)` returns the card network of a full or partial card number from its leading digits, together with that network's valid lengths, digit grouping, security-code length and whether it uses the Luhn checksum. It is the lookup behind `MCreditCardInput` and the other card helpers (source: pkg:src/composables/cardBrand.ts:45-53; pkg:src/components/MCreditCardInput.vue:80-87).
 
 ## Usage
 
 - Call it on whatever the user has typed so far: spaces, dashes and any non-digits are stripped first, so `'4242 4242'` and `'4242-4242'` give the same answer (source: pkg:src/composables/cardBrand.ts:46-47; pkg:src/__tests__/MCreditCardInput.test.ts:9-18).
-- Use it to show a network logo or name, to limit the input length (`Math.max(...info.lengths)`), to choose the CVC length and to know whether Luhn applies. `MCreditCardInput` does all of this itself; use the function when you build a different field (source: pkg:src/components/MCreditCardInput.vue:140-143).
+- Use it to show a network logo or name, to limit the input length (`Math.max(...info.lengths)`), to choose the CVC length and to know whether Luhn applies. `MCreditCardInput` does all of this itself; use the function when you build a different field (source: pkg:src/components/MCreditCardInput.vue:142-145).
 - It identifies a **format**, not a real card: a recognised prefix says nothing about whether the number exists. Validation is `isValidCardNumber`.
 - Not an M3 feature; the library's own helper (source: pkg:src/composables/cardBrand.ts:1).
 
@@ -53,7 +53,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure, synchronous and side-effect free; safe on the server and in the browser. No Nuxt auto-import: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:205; nuxt:dist/module.mjs:67-71).
+Pure, synchronous and side-effect free; safe on the server and in the browser. No Nuxt auto-import: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:323; nuxt:dist/module.mjs:80-84).
 
 ## Behavior
 
@@ -142,8 +142,8 @@ When building a payment or billing screen, let a payment provider's hosted field
 - UnionPay and Naranja skip Luhn (`luhn: false`), so a Luhn failure there is not an error; do not call `luhnCheck` yourself on `info.luhn === false` brands (source: pkg:src/composables/cardBrand.ts:31; pkg:src/composables/cardBrand.ts:39; pkg:src/composables/cardBrand.ts:90).
 - The `unknown` info allows 12 to 16 digits with Luhn. An unrecognised but Luhn-correct 16-digit string (even `0000000000000000`) passes `isValidCardNumber` (source: pkg:src/composables/cardBrand.ts:43; pkg:src/composables/cardBrand.ts:86-91).
 - `gaps` are digit positions, not group sizes: `[4, 10]` for Amex means a space after the 4th and the 10th digit (`3782 822463 10005`) (source: pkg:src/composables/cardBrand.ts:21; pkg:src/__tests__/MCreditCardInput.test.ts:28-31).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:80-84).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Helpers exported since 1.4.0 (source: lib@9f843a3:CHANGELOG.md:320).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Helpers exported since 1.4.0 (source: lib@cdd6293:CHANGELOG.md:952).

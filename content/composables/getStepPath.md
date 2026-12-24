@@ -13,16 +13,16 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
+  - "lib@cdd6293:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/useFlow.ts"
-  - "docs@5c4de07:src/examples/circuits/CircuitsExample.vue"
+  - "docs@e5c48b9:src/examples/circuits/CircuitsExample.vue"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
 
 ## Summary
 
-`getStepPath(params)` is `getSmoothStepPath` with sharp corners: right-angled steps between two points that leave and arrive square to the nodes' sides. With a `route` it runs through the corners you choose. It is the shape of an `MFlow` edge with `type: 'step'` (source: pkg:src/composables/flowPaths.ts:303-306; pkg:src/components/MFlow.vue:644).
+`getStepPath(params)` is `getSmoothStepPath` with sharp corners: right-angled steps between two points that leave and arrive square to the nodes' sides. With a `route` it runs through the corners you choose. It is the shape of an `MFlow` edge with `type: 'step'` (source: pkg:src/composables/flowPaths.ts:303-306; pkg:src/components/MFlow.vue:636).
 
 ## Usage
 
@@ -38,13 +38,13 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function, safe on the server (source: pkg:src/composables/flowPaths.ts:1-3).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:69-71).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:82-84).
 
 ## Behavior
 
 - With facing sides, 200 apart horizontally and 100 vertically: `M0,0 L100,0 L100,100 L200,100` (run once, `right` to `left`) (inferred from source: pkg:src/composables/flowPaths.ts:104-109; pkg:src/composables/flowPaths.ts:239-255).
-- With `route: [60, 40, 140]` for `(0,0) right` to `(200,100) left`: `M0,0 L60,0 L60,40 L140,40 L140,100 L200,100`. The test pins the same corners for `routePoints` (source: pkg:src/__tests__/MFlow.test.ts:537-541).
-- When the edge has a `route`, `MFlow` calls `getRoutedPath` with `borderRadius: 0` for `step` and `8` for `smoothstep` (source: pkg:src/components/MFlow.vue:722).
+- With `route: [60, 40, 140]` for `(0,0) right` to `(200,100) left`: `M0,0 L60,0 L60,40 L140,40 L140,100 L200,100`. The test pins the same corners for `routePoints` (source: pkg:src/__tests__/MFlow.test.ts:550-554).
+- When the edge has a `route`, `MFlow` calls `getRoutedPath` with `borderRadius: 0` for `step` and `8` for `smoothstep` (source: pkg:src/components/MFlow.vue:710).
 - The result of `getStepPath` without `route` equals `getSmoothStepPath` with `borderRadius: 0`: for `0` the loop emits `L` only (source: pkg:src/composables/flowPaths.ts:241-246).
 
 ## Examples
@@ -135,11 +135,11 @@ const d = getStepPath({ sourceX: 0, sourceY: 0, targetX: 120, targetY: 80 }).pat
 
 ## Pitfalls
 
-- `route` is meaningful only for orthogonal paths; in `MFlow` it is ignored for `bezier` and `straight` edges and for edges that touch a `circle` node (source: pkg:src/components/MFlow.vue:687-688; pkg:src/composables/useFlow.ts:100-105).
+- `route` is meaningful only for orthogonal paths; in `MFlow` it is ignored for `bezier` and `straight` edges and for edges that touch a `circle` node (source: pkg:src/components/MFlow.vue:675-676; pkg:src/composables/useFlow.ts:100-105).
 - Do not mix up `route` with the corner list: `route` holds only the positions of the inner segments (x, y, x...), ends excluded; `pointsToRoute` converts from corners (source: pkg:src/composables/flowPaths.ts:170-176; pkg:src/composables/flowPaths.ts:205).
 - The path is plain `M`/`L` segments, so corners take the SVG `stroke-linejoin` (`miter` by default, which shows pointed outer corners on a thick line); set `stroke-linejoin="round"` or `"bevel"` for a softer corner (inferred from source: pkg:src/composables/flowPaths.ts:239-247).
 - For a slot edge set `pathType: 'step'`, otherwise the click target follows a bezier (source: pkg:src/composables/useFlow.ts:75-79).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. The `circuits` example draws wires in an `#edge-wire` slot routed with `pathType: 'smoothstep'` and `edges-reroutable` (source: docs@5c4de07:src/examples/circuits/CircuitsExample.vue:643-648).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. The `circuits` example draws wires in an `#edge-wire` slot routed with `pathType: 'smoothstep'` and `edges-reroutable` (source: docs@e5c48b9:src/examples/circuits/CircuitsExample.vue:643-648).

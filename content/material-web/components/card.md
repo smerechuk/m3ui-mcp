@@ -18,7 +18,7 @@ sources:
   - "material-web@875a8b6:labs/README.md:3-6"
   - "https://m3.material.io/components/cards"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MCard.vue:81-147"
+  - "pkg:src/components/MCard.vue:101-258"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -51,9 +51,9 @@ A card is a plain container with no role. If the whole card is a control, make i
   `imageAlt`, `imageHeight`, `title`, `subtitle`; slots `media`, `header`, `default`, `actions` (source:
   pkg:dist/api.json).
 - Elevated: `bg-surface-container-low shadow-elevation-1`, hover `shadow-elevation-2` (source:
-  pkg:src/components/MCard.vue:85,101).
+  pkg:src/components/MCard.vue:105,147).
 - `clickable` makes the root `role="button"` with `tabindex`, Enter/Space handling and `aria-disabled` (source:
-  pkg:src/components/MCard.vue:118-145); focus ring `ring-2 ring-secondary`.
+  pkg:src/components/MCard.vue:164-256); focus ring `ring-2 ring-secondary`.
 - `MStatCard` is the dashboard card (value, delta).
 
 ## Differences
@@ -63,7 +63,7 @@ A card is a plain container with no role. If the whole card is a control, make i
 | Structure | default slot only | `media`, `header`, `default`, `actions`, or `title`/`subtitle`/`image` props |
 | Interactive card | author builds it | `clickable` (`role="button"`, keys) |
 | Disabled | none | `disabled` |
-| Corner radius | 12dp (`corner-medium`) | 12dp (`rounded-md`, pkg:src/components/MCard.vue:135) |
+| Corner radius | 12dp (`corner-medium`) | 12dp (`rounded-md`, pkg:src/components/MCard.vue:240) |
 | Status | labs, experimental | stable |
 
 ## Practical notes

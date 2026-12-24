@@ -13,7 +13,7 @@ sources:
   - "pkg:src/components/MAutocomplete.vue"
   - "pkg:src/components/MTextField.vue"
   - "pkg:src/index.ts"
-  - "docs@5c4de07:src/pages/composables/useDebounce.vue"
+  - "docs@e5c48b9:src/pages/composables/useDebounce.vue"
   - "https://m3ui.dev/composables/usedebounce.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -24,7 +24,7 @@ Wraps a function so it runs once, `ms` milliseconds after the last call, with th
 
 ## Usage
 
-- Use it for search-as-you-type, validation on idle and resize-style handlers inside a component. It is the same helper the library's own autocompletes use for their filter input (source: pkg:src/components/MAutocomplete.vue:101).
+- Use it for search-as-you-type, validation on idle and resize-style handlers inside a component. It is the same helper the library's own autocompletes use for their filter input (source: pkg:src/components/MAutocomplete.vue:76).
 - It is trailing-edge only: there is no immediate first call, no `maxWait` and no `flush` (inferred from source: pkg:src/composables/useDebounce.ts:6-12).
 - `fn` is typed `(...args: any[]) => void`, so the arguments are not type-checked against it; wrap the call or type the parameters of `fn` yourself (source: pkg:src/composables/useDebounce.ts:3).
 
@@ -178,8 +178,8 @@ const { debounced } = useDebounce((t: string) => emit('search', t.trim()), 300)
 - Must be created during `setup`; calling it inside an event handler leaves the pending call without cleanup and warns.
 - Arguments are `any[]`: no type safety between `debounced` and `fn`.
 - A debounced async function does not cancel the request in flight; use a ticket or `AbortController` (see Advanced).
-- `MTextField` and the autocompletes already have a `debounce` prop and a `debounced` event (the autocompletes use this composable for it); prefer those for a plain field, and do not stack your own delay on top (source: pkg:src/components/MAutocomplete.vue:101-102; pkg:src/components/MTextField.vue:66-67).
+- `MTextField` and the autocompletes already have a `debounce` prop and a `debounced` event (the autocompletes use this composable for it); prefer those for a plain field, and do not stack your own delay on top (source: pkg:src/components/MAutocomplete.vue:76; pkg:src/components/MTextField.vue:99-100).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useDebounce.vue ; site: https://m3ui.dev/composables/usedebounce.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/composables/useDebounce.vue ; site: https://m3ui.dev/composables/usedebounce.

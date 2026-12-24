@@ -67,19 +67,19 @@ sources:
   - "https://m3.material.io/styles/color/system/how-the-system-works"
   - "https://m3.material.io/styles/color/system/overview"
   - "https://m3.material.io/foundations/designing/color-contrast"
-  - "pkg:src/styles/theme.css:278-285"
-  - "pkg:src/styles/theme.css:343-368"
+  - "pkg:src/styles/theme.css:302-309"
+  - "pkg:src/styles/theme.css:397-442"
   - "pkg:src/composables/useTheme.ts:9-81"
-  - "pkg:src/composables/useColorPalette.ts:105-136"
-  - "pkg:src/composables/useColorPalette.ts:296-316"
-  - "pkg:src/composables/themeInitScript.ts:4-54"
+  - "pkg:src/composables/useColorPalette.ts:109-140"
+  - "pkg:src/composables/useColorPalette.ts:308-328"
+  - "pkg:src/composables/themeInitScript.ts:5-73"
   - "pkg:src/composables/_themeTransition.ts:2-53"
-  - "pkg:src/plugin.ts:51-68"
+  - "pkg:src/plugin.ts:61-89"
   - "pkg:src/__tests__/contrast.test.ts"
   - "pkg:src/__tests__/themeInitScript.test.ts"
-  - "pkg:package.json:100-101"
-  - "nuxt:dist/module.d.mts:42-61"
-  - "nuxt:dist/module.mjs:73"
+  - "pkg:package.json:108-109"
+  - "nuxt:dist/module.d.mts:49-68"
+  - "nuxt:dist/module.mjs:86"
   - "pkg:src/styles/palettes-contrast.css"
 verified:
   by: "R2"
@@ -92,16 +92,16 @@ verified:
 Colour roles come in light and dark, and independently in three contrast levels: standard, medium (minimum 3:1) and
 high (7:1); high contrast applies to content in a card, not to the card container (source:
 https://m3.material.io/styles/color/system/how-the-system-works). In M3UI dark mode is the `dark` class on `<html>`
-(source: pkg:src/composables/useTheme.ts:23-32; pkg:src/styles/theme.css:282) and contrast is `data-contrast` on `<html>`
-(source: pkg:src/composables/useColorPalette.ts:133-137). The theme switch animates the colour tokens for 250ms, or just
+(source: pkg:src/composables/useTheme.ts:23-32; pkg:src/styles/theme.css:306) and contrast is `data-contrast` on `<html>`
+(source: pkg:src/composables/useColorPalette.ts:137-141). The theme switch animates the colour tokens for 250ms, or just
 applies at once under reduced motion (source: pkg:src/composables/_themeTransition.ts:45-51).
 
 ## Principles
 
 ### both-schemes-from-roles
 
-Roles are `@theme` variables; `.dark` and palette files redefine them (source: pkg:src/styles/theme.css:278-285).
-`color-scheme` is set to light or dark so native controls follow (source: pkg:src/styles/theme.css:347-364).
+Roles are `@theme` variables; `.dark` and palette files redefine them (source: pkg:src/styles/theme.css:302-309).
+`color-scheme` is set to light or dark so native controls follow (source: pkg:src/styles/theme.css:401-438).
 
 ### follow-system-by-default
 
@@ -113,18 +113,18 @@ Roles are `@theme` variables; `.dark` and palette files redefine them (source: p
 
 Medium and high use values from `palettes-contrast.css`, generated per palette; the built-in purple baseline is included
 (source: pkg:src/styles/palettes-contrast.css:1-6). Seed palettes use contrast amounts 0, 0.5, 1 (source:
-pkg:src/composables/useColorPalette.ts:126-136). The Nuxt module only adds the base stylesheet (`@m3ui-vue/m3ui-vue/styles`),
+pkg:src/composables/useColorPalette.ts:130-140). The Nuxt module only adds the base stylesheet (`@m3ui-vue/m3ui-vue/styles`),
 so for medium/high you add `@m3ui-vue/m3ui-vue/palettes-contrast` (and `palettes` for named palettes) to your CSS
-(source: nuxt:dist/module.mjs:73; pkg:package.json:100-101).
+(source: nuxt:dist/module.mjs:86; pkg:package.json:108-109).
 
 ### no-flash-on-load
 
-The script is plain ES5 and tolerates blocked storage (source: pkg:src/composables/themeInitScript.ts:36-56; tests in
-pkg:src/__tests__/themeInitScript.test.ts). The Nuxt module inlines it by default (source: nuxt:dist/module.d.mts:57-61).
+The script is plain ES5 and tolerates blocked storage (source: pkg:src/composables/themeInitScript.ts:53-75; tests in
+pkg:src/__tests__/themeInitScript.test.ts). The Nuxt module inlines it by default (source: nuxt:dist/module.d.mts:64-68).
 
 ### browser-chrome-matches
 
-`themeColor` is opt-in and follows the active palette and dark mode (source: pkg:src/plugin.ts:59-68).
+`themeColor` is opt-in and follows the active palette and dark mode (source: pkg:src/plugin.ts:69-89).
 
 ### dark-is-not-inverted
 
@@ -162,4 +162,4 @@ In `createM3UI({ contrast: 'system' })` or the `m3ui` key of `nuxt.config.ts`, s
 - `data-contrast` has no effect on named palettes unless `palettes-contrast.css` is loaded.
 - A manual `.dark` class toggle bypasses storage and the transition; use `useTheme`.
 - `prefers-contrast` is read at runtime; the server cannot know it, so `system` renders standard on the first server paint
-  (source: pkg:src/composables/useColorPalette.ts:305-306).
+  (source: pkg:src/composables/useColorPalette.ts:317-318).

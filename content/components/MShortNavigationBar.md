@@ -10,17 +10,17 @@ nuxt: { autoImport: true, name: MShortNavigationBar }
 related: [MNavigationBar, MNavigationRail, MNavigationSuite, MNavigationDrawer, MBadge, MTabs, MBottomAppBar]
 keywords: [short navigation bar, bottom navigation, expressive navigation bar, 64dp bar, centered navigation, landscape navigation, icon beside label, disabled item, link items]
 sources:
-  - "pkg:src/components/MShortNavigationBar.vue:1-147"
+  - "pkg:src/components/MShortNavigationBar.vue:1-122"
   - "pkg:src/composables/_useItemLink.ts:1-19"
   - "pkg:src/__tests__/MShortNavigationBar.test.ts:10-25"
-  - "pkg:src/components/MNavigationBar.vue:28-64"
-  - "pkg:src/components/MBadge.vue:37"
+  - "pkg:src/components/MNavigationBar.vue:65-85"
+  - "pkg:src/components/MBadge.vue:42"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:860"
-  - "lib@9f843a3:CHANGELOG.md:863-864"
-  - "lib@9f843a3:CHANGELOG.md:992"
-  - "docs@5c4de07:src/pages/components/navigation/MShortNavigationBar.vue"
-  - "docs@5c4de07:src/examples/registry.ts"
+  - "lib@cdd6293:CHANGELOG.md:1492"
+  - "lib@cdd6293:CHANGELOG.md:1495-1496"
+  - "lib@cdd6293:CHANGELOG.md:1624"
+  - "docs@e5c48b9:src/pages/components/navigation/MShortNavigationBar.vue"
+  - "docs@e5c48b9:src/examples/registry.ts"
   - "https://m3.material.io/components/navigation-bar/overview"
 verified: { by: "B4", at: "2026-11-26", method: "test-read" }
 ---
@@ -29,15 +29,15 @@ verified: { by: "B4", at: "2026-11-26", method: "test-read" }
 
 M3 Expressive's shorter navigation bar: 64px instead of the classic 80px, a separate component rather than a size variant,
 with link items, disabled items, a centred arrangement for wider screens and an icon-beside-label layout
-(source: pkg:src/components/MShortNavigationBar.vue:2-5; lib@9f843a3:CHANGELOG.md:992).
+(source: pkg:src/components/MShortNavigationBar.vue:2-5; lib@cdd6293:CHANGELOG.md:1624).
 
 ## Usage
 
 ### When to use
 
 - The bottom navigation of a phone app (compact width), especially when the items are routes and should be real links, or when a section may be unavailable (`disabled`).
-- A compact-height or medium window (landscape phone, foldable, small tablet): `arrangement="centered"` with `iconPosition="start"` (source: pkg:src/components/MShortNavigationBar.vue:31-49; docs@5c4de07:src/pages/components/navigation/MShortNavigationBar.vue).
-- Inside `MNavigationSuite`, which uses this bar at compact width and picks the layout for you (source: lib@9f843a3:CHANGELOG.md:860).
+- A compact-height or medium window (landscape phone, foldable, small tablet): `arrangement="centered"` with `iconPosition="start"` (source: pkg:src/components/MShortNavigationBar.vue:35-53; docs@e5c48b9:src/pages/components/navigation/MShortNavigationBar.vue).
+- Inside `MNavigationSuite`, which uses this bar at compact width and picks the layout for you (source: lib@cdd6293:CHANGELOG.md:1492).
 
 ### When not to use
 
@@ -47,35 +47,35 @@ with link items, disabled items, a centred arrangement for wider screens and an 
 
 ## Anatomy and variants
 
-- Root `<nav>`: `h-16` (64px), `w-full`, `bg-surface-container`, a top `border-outline-variant` border and `shadow-elevation-2` (source: pkg:src/components/MShortNavigationBar.vue:91-94).
-- Item (`ShortNavBarItem`): `value`, `label`, `icon`, optional `badge` (count) and badgeDot, `disabled`, and `to` (a router location or a URL string) (source: pkg:src/components/MShortNavigationBar.vue:13-23).
-- `iconPosition="top"` (default): a 56px-wide, 32px-high pill with the icon above a separate `label-medium` label, like `MNavigationBar`, but its pill is 56px wide where `MNavigationBar`'s is 64px (source: pkg:src/components/MShortNavigationBar.vue:104-124; pkg:src/components/MShortNavigationBar.vue:64-70).
-- `iconPosition="start"`: one 40px-high pill with `px-4` containing icon and label side by side; the selected label then uses the icon's colour (`on-secondary-container`), not the `secondary` label colour of the top layout (source: pkg:src/components/MShortNavigationBar.vue:126-144; lib@9f843a3:CHANGELOG.md:992).
-- `arrangement="equal"` (default): items fill the bar edge to edge. `arrangement="centered"`: items are grouped toward the middle with side padding of `(100 - 10 x (n + 3)) / 2` percent per side: 3 items 20%, 4 items 15%, 5 items 10%, 6 items 5%, 7 or more 0 (source: pkg:src/components/MShortNavigationBar.vue:81-87; lib@9f843a3:CHANGELOG.md:992).
-- Disabled item: not selectable, icon and label at 38% of the unselected colour (also when selected), no hover, `cursor-not-allowed` (source: pkg:src/components/MShortNavigationBar.vue:61-79; pkg:src/__tests__/MShortNavigationBar.test.ts:11-24).
+- Root `<nav>`: `h-16` (64px), `w-full`, `bg-surface-container`, a top `border-outline-variant` border and `shadow-elevation-2` (source: pkg:src/components/MShortNavigationBar.vue:104-108).
+- Item (`ShortNavBarItem`): `value`, `label`, `icon`, optional `badge` (count) and badgeDot, `disabled`, and `to` (a router location or a URL string) (source: pkg:src/components/MShortNavigationBar.vue:13-27).
+- `iconPosition="top"` (default): a 56px-wide, 32px-high pill with the icon above a separate `label-medium` label, like `MNavigationBar`, but its pill is 56px wide where `MNavigationBar`'s is 64px (source: pkg:src/components/MShortNavigationBar.vue:119-120; pkg:src/components/MShortNavigationBar.vue:85).
+- `iconPosition="start"`: one 40px-high pill with `px-4` containing icon and label side by side; the selected label then uses the icon's colour (`on-secondary-container`), not the `secondary` label colour of the top layout (source: pkg:src/components/MShortNavigationBar.vue:120; lib@cdd6293:CHANGELOG.md:1624).
+- `arrangement="equal"` (default): items fill the bar edge to edge. `arrangement="centered"`: items are grouped toward the middle with side padding of `(100 - 10 x (n + 3)) / 2` percent per side: 3 items 20%, 4 items 15%, 5 items 10%, 6 items 5%, 7 or more 0 (source: pkg:src/components/MShortNavigationBar.vue:86-92; lib@cdd6293:CHANGELOG.md:1624).
+- Disabled item: not selectable, icon and label at 38% of the unselected colour (also when selected), no hover, `cursor-not-allowed` (source: pkg:src/components/MShortNavigationBar.vue:85; pkg:src/__tests__/MShortNavigationBar.test.ts:11-24).
 
 ## Behavior
 
-- `v-model` holds the selected `value`. A click on an enabled item emits `update:modelValue` with its value; a disabled item emits nothing even if the click reaches it (source: pkg:src/components/MShortNavigationBar.vue:102; pkg:src/__tests__/MShortNavigationBar.test.ts:20-23).
-- An item with `to` becomes a link: a `RouterLink` when vue-router is installed in the app (detected through the global `RouterLink` component), otherwise a plain `<a>` whose `href` is the `to` string. Items without `to`, and disabled items, stay `<button>` elements (a disabled item is a disabled button) (source: pkg:src/composables/_useItemLink.ts:6-18; lib@9f843a3:CHANGELOG.md:863).
-- Clicking a link item still updates `v-model`, so the model can follow the selection even though the router performs the navigation (source: lib@9f843a3:CHANGELOG.md:863; pkg:src/components/MShortNavigationBar.vue:102).
+- `v-model` holds the selected `value`. A click on an enabled item emits `update:modelValue` with its value; a disabled item emits nothing even if the click reaches it (source: pkg:src/components/MShortNavigationBar.vue:117; pkg:src/__tests__/MShortNavigationBar.test.ts:20-23).
+- An item with `to` becomes a link: a `RouterLink` when vue-router is installed in the app (detected through the global `RouterLink` component), otherwise a plain `<a>` whose `href` is the `to` string. Items without `to`, and disabled items, stay `<button>` elements (a disabled item is a disabled button) (source: pkg:src/composables/_useItemLink.ts:6-18; lib@cdd6293:CHANGELOG.md:1495).
+- Clicking a link item still updates `v-model`, so the model can follow the selection even though the router performs the navigation (source: lib@cdd6293:CHANGELOG.md:1495; pkg:src/components/MShortNavigationBar.vue:117).
 - A `to` that is a location object, used without vue-router, produces an `<a>` with no `href`, which is not a working link (inferred from source: pkg:src/composables/_useItemLink.ts:17).
-- With `to`, the active state of the pill still comes from `v-model`, not from the route: keep them in sync (inferred from source: pkg:src/components/MShortNavigationBar.vue:64-70).
-- The pill width change on select is a 200 ms CSS transition (source: pkg:src/components/MShortNavigationBar.vue:107).
+- With `to`, the active state of the pill still comes from `v-model`, not from the route: keep them in sync (inferred from source: pkg:src/components/MShortNavigationBar.vue:85).
+- The pill width change on select is a 200 ms CSS transition (source: pkg:src/components/MShortNavigationBar.vue:120).
 
 ## Styling
 
-- Colours are fixed roles as in `MNavigationBar`; the bar has no `color` prop. Attributes fall through to the root `<nav>` (inferred from source: pkg:src/components/MShortNavigationBar.vue:91-94).
-- In `centered` mode the side padding is an inline style in percent of the bar's width, so a wide window leaves the group in the middle; combine with `iconPosition="start"` to avoid cramped labels (source: pkg:src/components/MShortNavigationBar.vue:93; lib@9f843a3:CHANGELOG.md:992).
-- Heights are tokens; there is no 80px option here (source: lib@9f843a3:CHANGELOG.md:992).
+- Colours are fixed roles as in `MNavigationBar`; the bar has no `color` prop. Attributes fall through to the root `<nav>` (inferred from source: pkg:src/components/MShortNavigationBar.vue:104-108).
+- In `centered` mode the side padding is an inline style in percent of the bar's width, so a wide window leaves the group in the middle; combine with `iconPosition="start"` to avoid cramped labels (source: pkg:src/components/MShortNavigationBar.vue:106; lib@cdd6293:CHANGELOG.md:1624).
+- Heights are tokens; there is no 80px option here (source: lib@cdd6293:CHANGELOG.md:1624).
 
 ## Accessibility
 
-- A `<nav>` landmark with no name: pass `aria-label` through attributes (source: pkg:src/components/MShortNavigationBar.vue:91).
-- Items are buttons, or links when `to` is set. A `RouterLink` item gets `aria-current` from vue-router when its route is active; button items, and every item without vue-router, carry no selected state for assistive technology (source: pkg:src/composables/_useItemLink.ts:6-11) (inferred from source: pkg:src/components/MShortNavigationBar.vue:99-103).
+- A `<nav>` landmark with no name: pass `aria-label` through attributes (source: pkg:src/components/MShortNavigationBar.vue:104).
+- Items are buttons, or links when `to` is set. A `RouterLink` item gets `aria-current` from vue-router when its route is active; button items, and every item without vue-router, carry no selected state for assistive technology (source: pkg:src/composables/_useItemLink.ts:6-11) (inferred from source: pkg:src/components/MShortNavigationBar.vue:114-118).
 - Disabled items are real `disabled` buttons, so they leave the tab order (source: pkg:src/composables/_useItemLink.ts:15).
-- Every item has `focus-visible:outline-none` and the template adds no replacement ring, so keyboard focus is not drawn on the item unless your CSS adds one (inferred from source: pkg:src/components/MShortNavigationBar.vue:100).
-- Disabled text is the unselected colour at 38%, which by design is below normal contrast; do not use `disabled` for information the user must read (source: pkg:src/components/MShortNavigationBar.vue:61-63).
+- Every item has `focus-visible:outline-none` and the template adds no replacement ring, so keyboard focus is not drawn on the item unless your CSS adds one (inferred from source: pkg:src/components/MShortNavigationBar.vue:115).
+- Disabled text is the unselected colour at 38%, which by design is below normal contrast; do not use `disabled` for information the user must read (source: pkg:src/components/MShortNavigationBar.vue:85).
 
 ## SSR / Nuxt
 
@@ -191,16 +191,16 @@ const active = computed(() => items.find((i) => route.path.startsWith(i.value))?
 
 ## Pitfalls
 
-- The selected pill follows `v-model`, not the route; a link item without a matching `v-model` navigates but does not look selected (inferred from source: pkg:src/components/MShortNavigationBar.vue:64-70).
+- The selected pill follows `v-model`, not the route; a link item without a matching `v-model` navigates but does not look selected (inferred from source: pkg:src/components/MShortNavigationBar.vue:85).
 - Without vue-router, `to` must be a string; an object location yields an `<a>` without `href` (inferred from source: pkg:src/composables/_useItemLink.ts:17).
-- `badge: 0` shows nothing and also hides the dot: `badge` is checked before badgeDot and `MBadge` renders a count only above 0 (source: pkg:src/components/MShortNavigationBar.vue:110-116; pkg:src/components/MBadge.vue:37).
-- `arrangement="centered"` with seven or more items has no side padding and behaves like `equal` (source: pkg:src/components/MShortNavigationBar.vue:85).
-- `iconPosition="start"` puts each label next to its icon in one pill; with four or more items on a 360px phone the labels crowd or truncate, so keep it for wider windows (inferred from source: pkg:src/components/MShortNavigationBar.vue:131-143).
-- The bar does not position itself or add the bottom safe-area inset; add both in your layout (inferred from source: pkg:src/components/MShortNavigationBar.vue:91).
-- It is a different component from `MNavigationBar`, with a different pill width (56 vs 64px) and height (64 vs 80px); swapping one for the other changes the layout (source: pkg:src/components/MShortNavigationBar.vue:64-70; pkg:src/components/MNavigationBar.vue:29; pkg:src/components/MNavigationBar.vue:42).
+- `badge: 0` shows nothing and also hides the dot: `badge` is checked before badgeDot and `MBadge` renders a count only above 0 (source: pkg:src/components/MShortNavigationBar.vue:120; pkg:src/components/MBadge.vue:42).
+- `arrangement="centered"` with seven or more items has no side padding and behaves like `equal` (source: pkg:src/components/MShortNavigationBar.vue:90).
+- `iconPosition="start"` puts each label next to its icon in one pill; with four or more items on a 360px phone the labels crowd or truncate, so keep it for wider windows (inferred from source: pkg:src/components/MShortNavigationBar.vue:120).
+- The bar does not position itself or add the bottom safe-area inset; add both in your layout (inferred from source: pkg:src/components/MShortNavigationBar.vue:104).
+- It is a different component from `MNavigationBar`, with a different pill width (56 vs 64px) and height (64 vs 80px); swapping one for the other changes the layout (source: pkg:src/components/MShortNavigationBar.vue:85; pkg:src/components/MNavigationBar.vue:66; pkg:src/components/MNavigationBar.vue:83).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/navigation/MShortNavigationBar.vue
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/navigation/MShortNavigationBar.vue
 - Site: https://m3ui.dev/components/navigation/mshortnavigationbar (Markdown: https://m3ui.dev/components/navigation/mshortnavigationbar.md)
-- Example apps that use it: flick, music, recipes (docs@5c4de07:src/examples/registry.ts).
+- Example apps that use it: flick, music, recipes (docs@e5c48b9:src/examples/registry.ts).

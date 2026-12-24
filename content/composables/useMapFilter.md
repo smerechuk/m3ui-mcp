@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/MMapLayers.test.ts"
   - "pkg:src/map.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/composables/useMapFilter.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/composables/useMapFilter.vue"
   - "https://m3ui.dev/composables/usemapfilter.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -42,7 +42,7 @@ Filters for the layers of the enclosing `MMap`, on top of the filter the layer's
 
 - Everything happens on demand through the `Map`, which exists only in the browser; on the server `setFilter` returns early and `valuesOf` returns `[]` (source: pkg:src/composables/useMapFilter.ts:19-20; pkg:src/composables/useMapFilter.ts:35).
 - The original filter of each layer is remembered per map in a module-level `WeakMap`, so nothing leaks when the map is destroyed (source: pkg:src/composables/useMapFilter.ts:5-6).
-- Nuxt: auto-imported as `useM3MapFilter` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:66-71).
+- Nuxt: auto-imported as `useM3MapFilter` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:79-84).
 
 ## Behavior
 
@@ -166,4 +166,4 @@ function show(kind: string) {
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useMapFilter.vue ; site: https://m3ui.dev/composables/usemapfilter.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/composables/useMapFilter.vue ; site: https://m3ui.dev/composables/usemapfilter.

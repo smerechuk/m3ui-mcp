@@ -11,17 +11,17 @@ related: [MBetChip, MCard]
 keywords: [playing card, deck, poker, blackjack, solitaire, card game, suit, rank, joker, deck of cards]
 sources:
   - "pkg:src/components/MPlayingCard.vue:1-190"
-  - "pkg:src/__tests__/games.test.ts:246-261"
+  - "pkg:src/__tests__/games.test.ts:247-262"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:39"
-  - "docs@5c4de07:src/pages/components/games/MPlayingCard.vue"
+  - "lib@cdd6293:CHANGELOG.md:671"
+  - "docs@e5c48b9:src/pages/components/games/MPlayingCard.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MPlayingCard` is a French-suited playing card: corner indices, pips laid out as on a real deck for 2–10, a big suit for the ace, a framed letter for the court cards and a joker. `faceDown` turns it over with a 3D flip; the back is a pattern in a role color, or yours through `#back`. Clickable cards are buttons, `selected` lifts one, and screen readers hear "Queen of hearts" in the app's language (source: pkg:src/components/MPlayingCard.vue:6-15; lib@9f843a3:CHANGELOG.md:39). Not an M3 component.
+`MPlayingCard` is a French-suited playing card: corner indices, pips laid out as on a real deck for 2–10, a big suit for the ace, a framed letter for the court cards and a joker. `faceDown` turns it over with a 3D flip; the back is a pattern in a role color, or yours through `#back`. Clickable cards are buttons, `selected` lifts one, and screen readers hear "Queen of hearts" in the app's language (source: pkg:src/components/MPlayingCard.vue:6-15; lib@cdd6293:CHANGELOG.md:671). Not an M3 component.
 
 ## Usage
 
@@ -146,4 +146,4 @@ async function reveal() {
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/games/MPlayingCard.vue and https://m3ui.dev/components/games/mplayingcard ; the `casino` example deals blackjack with it.
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/games/MPlayingCard.vue and https://m3ui.dev/components/games/mplayingcard ; the `casino` example deals blackjack with it.

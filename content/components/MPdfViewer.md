@@ -16,12 +16,11 @@ sources:
   - "pkg:src/composables/usePdf.ts:1-456"
   - "pkg:src/pdf.ts:1-15"
   - "pkg:src/__tests__/MPdfViewer.test.ts:1-235"
-  - "lib@9f843a3:CHANGELOG.md:462"
-  - "lib@9f843a3:CHANGELOG.md:473-475"
-  - "nuxt:dist/module.mjs:7-17"
-  - "nuxt:dist/module.mjs:58-63"
-  - "docs@5c4de07:src/pages/components/pdf/MPdfViewer.vue"
-  - "docs@5c4de07:src/examples/files/components/Viewer.vue:56"
+  - "lib@cdd6293:CHANGELOG.md:1094"
+  - "lib@cdd6293:CHANGELOG.md:1105-1107"
+  - "nuxt:dist/module.mjs:8-18"
+  - "nuxt:dist/module.mjs:71-76"
+  - "docs@e5c48b9:src/pages/components/pdf/MPdfViewer.vue"
 verified:
   by: "update-1.13.0"
   at: "2026-12-05"
@@ -77,9 +76,9 @@ verified:
 ## SSR / Nuxt
 
 - SSR caveats: `usePdf` immediately returns when `typeof window === 'undefined'`, and `coarse` checks `typeof window !== 'undefined'`; on the server `MPdfViewer` renders only the toolbar shell and `#empty` slot without loading `pdfjs-dist` (source: pkg:src/components/MPdfViewer.vue:681; pkg:src/composables/usePdf.ts:192-195).
-- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MPdfViewer>` from `@m3ui-vue/m3ui-vue/pdf` only when `pdfjs-dist` is installed; call `setPdfWorker()` in a client plugin for off-thread parsing (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:58-63; pkg:src/composables/usePdf.ts:106-124).
+- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MPdfViewer>` from `@m3ui-vue/m3ui-vue/pdf` only when `pdfjs-dist` is installed; call `setPdfWorker()` in a client plugin for off-thread parsing (source: nuxt:dist/module.mjs:8-18; nuxt:dist/module.mjs:71-76; pkg:src/composables/usePdf.ts:106-124).
 - Client-only work is confined to `onMounted` (wheel listener, `ResizeObserver`, `fullscreenchange`) and to `usePdf`, which does nothing when `window` is undefined, so the server and the first client render match (toolbar plus `#empty`/blank body) and no `<ClientOnly>` is needed; `pdfjs-dist` is loaded with a dynamic `import()` on the first document, so it stays out of the initial bundle (source: pkg:src/components/MPdfViewer.vue:773-803; pkg:src/composables/usePdf.ts:114-121; pkg:src/composables/usePdf.ts:192-195).
-- In Nuxt the worker is not set up for you (`mapWorker` is MapLibre-only): call `setPdfWorker(workerUrl)` from a client plugin, with `import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'`, or pass `worker-src`; otherwise `loadPdfjs` imports the worker on the main thread (source: pkg:src/composables/usePdf.ts:58-61; pkg:src/composables/usePdf.ts:106-121; nuxt:dist/module.mjs:74-88).
+- In Nuxt the worker is not set up for you (`mapWorker` is MapLibre-only): call `setPdfWorker(workerUrl)` from a client plugin, with `import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'`, or pass `worker-src`; otherwise `loadPdfjs` imports the worker on the main thread (source: pkg:src/composables/usePdf.ts:58-61; pkg:src/composables/usePdf.ts:106-121; nuxt:dist/module.mjs:105-119).
 
 ## Examples
 
@@ -196,9 +195,9 @@ const page = ref(1)
 - When `inkWidths` has multiple items (`[1, 2, 4, 8]`), the initial pen width is `inkWidths[1]` (`2` pt), not `inkWidths[0]` (source: pkg:src/components/MPdfViewer.vue:552).
 - Annotations live solely in `v-model:annotations` JSON; `download()` and `print()` export the original PDF bytes without baking highlights, notes, or ink strokes into the PDF (source: pkg:src/components/MPdfViewer.vue:84; pkg:src/composables/usePdf.ts:372-415).
 - Remote PDF URLs are subject to browser CORS restrictions when fetched by `pdf.js` (inferred from source: pkg:src/composables/usePdf.ts:203-208).
-- A note without text is named by the locale's `pdfNote` (English "Note"); before 1.13.1 the fallback was a fixed English "Note" (source: pkg:src/components/_MPdfPage.vue:452; lib@9f843a3:CHANGELOG.md:17).
+- A note without text is named by the locale's `pdfNote` (English "Note"); before 1.13.1 the fallback was a fixed English "Note" (source: pkg:src/components/_MPdfPage.vue:452; lib@cdd6293:CHANGELOG.md:649).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/pdf/MPdfViewer.vue and https://m3ui.dev/components/pdf/mpdfviewer
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/pdf/MPdfViewer.vue and https://m3ui.dev/components/pdf/mpdfviewer
 - Used by example apps: `files` (https://m3ui.dev/examples/files).

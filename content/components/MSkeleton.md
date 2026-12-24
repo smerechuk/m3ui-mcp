@@ -17,15 +17,15 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:534"
-  - "lib@9f843a3:CHANGELOG.md:579"
-  - "docs@5c4de07:src/pages/components/data-display/MSkeleton.vue"
+  - "lib@cdd6293:CHANGELOG.md:1166"
+  - "lib@cdd6293:CHANGELOG.md:1211"
+  - "docs@e5c48b9:src/pages/components/data-display/MSkeleton.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MSkeleton` renders loading placeholder shapes (`text`, `circular`, `rectangular`, `rounded`) with `pulse`, `wave`, or `none` animation, configurable `lines` for text blocks, and an M3 shape `radius` step (`none`, `xs`–`xl`, `full`, or any CSS length) (source: pkg:src/components/MSkeleton.vue:2-35; lib@9f843a3:CHANGELOG.md:534).
+`MSkeleton` renders loading placeholder shapes (`text`, `circular`, `rectangular`, `rounded`) with `pulse`, `wave`, or `none` animation, configurable `lines` for text blocks, and an M3 shape `radius` step (`none`, `xs`–`xl`, `full`, or any CSS length) (source: pkg:src/components/MSkeleton.vue:2-35; lib@cdd6293:CHANGELOG.md:1166).
 
 ## Usage
 
@@ -52,7 +52,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Behavior
 
 - **Pure CSS / template component**: declares no events, slots, or exposed methods (source: pkg:src/components/MSkeleton.vue:7-60; pkg:dist/api.json).
-- **Base-layer defaults**: default `width`, `height`, and `border-radius` live in `@layer base` (`.m3-skeleton*`), so Tailwind utilities like `w-40`, `aspect-video`, or `rounded-xl` override them without `!` (source: pkg:src/components/MSkeleton.vue:62-70; pkg:src/__tests__/MSkeleton.test.ts:9-17; lib@9f843a3:CHANGELOG.md:579).
+- **Base-layer defaults**: default `width`, `height`, and `border-radius` live in `@layer base` (`.m3-skeleton*`), so Tailwind utilities like `w-40`, `aspect-video`, or `rounded-xl` override them without `!` (source: pkg:src/components/MSkeleton.vue:62-70; pkg:src/__tests__/MSkeleton.test.ts:9-17; lib@cdd6293:CHANGELOG.md:1211).
 
 ## Styling
 
@@ -62,11 +62,11 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - **No built-in `aria-busy` or `role="status"`**: `MSkeleton` renders plain `<div>` elements with no ARIA attributes of its own; add `aria-busy="true"` on the loading container or `aria-hidden="true"` on decorative skeletons, and pair with an accessible loading announcement when appropriate (inferred from source: pkg:src/components/MSkeleton.vue:38-60). Compare with the `v-skeleton` directive, which sets `aria-busy="true"` automatically (source: pkg:src/directives/vSkeleton.ts:32).
-- **Reduced motion**: neither animation of the component stops under `prefers-reduced-motion`. The pulse is the plain Tailwind `animate-pulse` class (no `motion-safe:` / `motion-reduce:` variant on it), and the scoped `.skeleton-wave::after` rule has no `@media (prefers-reduced-motion: reduce)` block. Only the `v-skeleton` directive has that rule in `theme.css`. Pass `animation="none"` when the user prefers reduced motion (`matchMedia('(prefers-reduced-motion: reduce)')` read on the client) or add `class="motion-reduce:animate-none"` for pulse (inferred from source: pkg:src/components/MSkeleton.vue:45; pkg:src/components/MSkeleton.vue:56; pkg:src/components/MSkeleton.vue:78-89; pkg:src/styles/theme.css:519-521).
+- **Reduced motion**: neither animation of the component stops under `prefers-reduced-motion`. The pulse is the plain Tailwind `animate-pulse` class (no `motion-safe:` / `motion-reduce:` variant on it), and the scoped `.skeleton-wave::after` rule has no `@media (prefers-reduced-motion: reduce)` block. Only the `v-skeleton` directive has that rule in `theme.css`. Pass `animation="none"` when the user prefers reduced motion (`matchMedia('(prefers-reduced-motion: reduce)')` read on the client) or add `class="motion-reduce:animate-none"` for pulse (inferred from source: pkg:src/components/MSkeleton.vue:45; pkg:src/components/MSkeleton.vue:56; pkg:src/components/MSkeleton.vue:78-89; pkg:src/styles/theme.css:653-655).
 
 ## SSR / Nuxt
 
-- **SSR safe**: pure template + computed CSS style object; renders identically on server and client (source: pkg:src/components/MSkeleton.vue:1-90; pkg:src/__tests__/ssr.test.ts:71-84).
+- **SSR safe**: pure template + computed CSS style object; renders identically on server and client (source: pkg:src/components/MSkeleton.vue:1-90; pkg:src/__tests__/ssr.test.ts:111-124).
 - **Nuxt**: auto-imported as `<MSkeleton>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -154,5 +154,5 @@ onMounted(() => {
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MSkeleton.vue and https://m3ui.dev/components/data-display/mskeleton
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MSkeleton.vue and https://m3ui.dev/components/data-display/mskeleton
 - Used by example apps: `feed`, `flick`, `forge` (https://m3ui.dev/examples).

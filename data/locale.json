@@ -1,74 +1,139 @@
 {
  "schemaVersion": 1,
- "source": "pkg:src/composables/useLocale.ts:1027",
+ "source": "pkg:src/composables/useLocale.ts:1967",
  "keys": [
   {
    "key": "lang",
    "en": "en",
    "pl": null,
    "usedBy": [
+    "MAchievementCard",
     "MAnimatedNumber",
+    "MApprovalRequest",
+    "MAutomaton",
     "MAvailabilityCalendar",
     "MAvatarGroup",
     "MBetChip",
+    "MBoxPlot",
+    "MBranchNavigator",
+    "MBudgetBar",
+    "MCalculator",
     "MCalendar",
     "MCalendarHeatmap",
     "MCandlestickChart",
     "MCarousel",
+    "MCartItem",
     "MCertificate",
+    "MCharacterStats",
+    "MChessboard",
     "MCoinFlip",
     "MCommentThread",
+    "MConnectionLayer",
+    "MCooldown",
     "MCountdown",
     "MCountrySelect",
     "MCronField",
     "MDataTable",
     "MDatePicker",
+    "MDatePickerInline",
     "MDatePickerModal",
     "MDateRangePicker",
+    "MDateRangePickerInline",
     "MDateRangePickerModal",
+    "MDeviceTile",
+    "MDialogueBox",
     "MDice",
     "MDiffViewer",
     "MDrawLayers",
+    "MEditorTabs",
     "MEmojiSelector",
+    "MEquipmentPanel",
+    "MExperienceBar",
+    "MFileExplorer",
+    "MFileUpload",
+    "MFlashcardDeck",
     "MFloorPlan",
     "MFloorPlanInspector",
+    "MFloorPlanLegend",
     "MFlow",
+    "MFractionBar",
     "MGantt",
+    "MGauge",
+    "MGitGraph",
+    "MHealthBar",
+    "MHeroStat",
+    "MHexEditor",
+    "MHistogram",
+    "MInfiniteCanvas",
+    "MInventoryGrid",
     "MJsonViewer",
+    "MLeaderboard",
     "MLightbox",
+    "MLogViewer",
     "MMapCluster",
     "MMeterGroup",
+    "MModelSelector",
     "MMortgageCalculator",
+    "MNetworkWaterfall",
     "MNotificationCenter",
+    "MNumberField",
+    "MNumberLine",
     "MOdontogram",
     "MOrderBook",
+    "MOrderSummary",
     "MPagination",
     "MPdfSigner",
     "MPdfViewer",
+    "MPeriodicTable",
     "MPhoneInput",
+    "MPinInput",
     "MPlayingCard",
     "MPosKeypad",
+    "MPrice",
+    "MProductCard",
     "MProductConfigurator",
+    "MPromptInput",
+    "MPropertyGrid",
+    "MQuestTracker",
     "MQuiz",
+    "MRating",
     "MReactions",
     "MReceipt",
     "MRelativeTime",
     "MResourceTimeline",
+    "MResponseCompare",
     "MRoulette",
     "MRouletteTable",
     "MScheduler",
+    "MScrollField",
     "MSeatMap",
+    "MSelectionBox",
     "MSimpleCarousel",
+    "MSkillTree",
     "MSlotMachine",
+    "MSlotPicker",
+    "MSourceCitation",
     "MSparkline",
     "MSpinWheel",
+    "MStatCard",
+    "MStatsSummary",
     "MTable",
+    "MTaskExecution",
+    "MThermostatDial",
+    "MThinking",
+    "MTimePicker",
+    "MTimePickerInline",
     "MTimePickerModal",
     "MTimeScroll",
     "MTimeline",
+    "MTokenMeter",
+    "MToolCallCard",
     "MTrackingTimeline",
+    "MTransactionList",
+    "MUnitCircle",
     "MVirtualTable",
-    "MVitalsChart"
+    "MVitalsChart",
+    "MWeatherStrip"
    ]
   },
   {
@@ -78,20 +143,22 @@
    "usedBy": [
     "MAddressField",
     "MAppBarWithSearch",
-    "MAutocomplete",
     "MCommandPalette",
     "MDataTable",
     "MEmojiSelector",
+    "MLogViewer",
     "MMapLayers",
     "MMapSearch",
-    "MMultiAutocomplete",
-    "MMultiSelect",
+    "MModelSelector",
     "MPdfViewer",
+    "MPeriodicTable",
     "MPhoneInput",
     "MSearchBar",
     "MSearchField",
+    "MShortcutEditor",
     "MSpotlightSearch",
     "MTable",
+    "MTestRunner",
     "MTransferList"
    ]
   },
@@ -100,19 +167,17 @@
    "en": "No results",
    "pl": null,
    "usedBy": [
-    "MAutocomplete",
     "MCommandPalette",
     "MDataTable",
     "MMapSearch",
     "MMentionField",
-    "MMultiAutocomplete",
-    "MMultiSelect",
     "MPagination",
     "MPhoneInput",
-    "MSelect",
+    "MPropertyGrid",
     "MSpotlightSearch",
     "MTable",
-    "MTreeTable"
+    "MTreeTable",
+    "MVirtualGrid"
    ]
   },
   {
@@ -121,20 +186,31 @@
    "pl": null,
    "usedBy": [
     "MAddressField",
+    "MAgentGraph",
     "MAlert",
-    "MAutocomplete",
+    "MApiRequest",
+    "MAppBarRow",
     "MBar",
     "MBottomSheet",
+    "MButtonGroup",
+    "MCalendar",
+    "MCartItem",
+    "MCascader",
     "MChip",
-    "MCommandPalette",
+    "MContextualToolbar",
     "MDataTable",
-    "MDatePicker",
-    "MDateRangePicker",
+    "MDateRangePickerModal",
     "MDialog",
+    "MDockLayout",
+    "MEditorTabs",
     "MEmojiSelector",
+    "MFabMenu",
     "MFileUpload",
     "MFilterBuilder",
+    "MFloorPlanInspector",
     "MFloorPlanToolbar",
+    "MFlow",
+    "MGantt",
     "MLightbox",
     "MMap",
     "MMapMeasure",
@@ -143,21 +219,26 @@
     "MMentionField",
     "MMultiAutocomplete",
     "MMultiSelect",
+    "MNavigationDrawer",
     "MNotificationCenter",
     "MPdfViewer",
-    "MScaffold",
+    "MPermissionPrompt",
+    "MPromptInput",
     "MSearchBar",
     "MSearchField",
-    "MSelect",
+    "MShortcutEditor",
     "MSideSheet",
     "MSnackbar",
+    "MSnackbarHost",
     "MSpotlightSearch",
     "MTable",
     "MTagInput",
     "MTextField",
-    "MTimePicker",
     "MTour",
+    "MTourChecklist",
     "MTrackingTimeline",
+    "MTreeSelect",
+    "MTruthTable",
     "MWindow"
    ]
   },
@@ -174,6 +255,9 @@
     "MPdfSigner",
     "MQuiz",
     "MRichTextEditor",
+    "MTestRunner",
+    "MTimePicker",
+    "MTimePickerInline",
     "MTimePickerModal",
     "MTrackingTimeline"
    ]
@@ -183,10 +267,16 @@
    "en": "Confirm",
    "pl": null,
    "usedBy": [
+    "MApprovalRequest",
     "MColorPickerModal",
     "MConfirmDialog",
     "MDatePickerModal",
     "MDateRangePickerModal",
+    "MEquipmentPanel",
+    "MQuestTracker",
+    "MSkillTree",
+    "MTimePicker",
+    "MTimePickerInline",
     "MTimePickerModal"
    ]
   },
@@ -196,20 +286,26 @@
    "pl": null,
    "usedBy": [
     "MAddressField",
+    "MApiResponse",
     "MAppBarWithSearch",
     "MConfirmDialog",
     "MDataTable",
     "MFormRenderer",
+    "MHeroStat",
     "MInfiniteScroll",
     "MLoadingIndicator",
     "MMapSearch",
     "MMentionField",
+    "MOrderSummary",
+    "MProductCard",
     "MSearchBar",
     "MShader",
     "MSpinner",
     "MSpotlightSearch",
+    "MStatCard",
     "MTable",
-    "MVideoPlayer"
+    "MVideoPlayer",
+    "MVirtualGrid"
    ]
   },
   {
@@ -218,11 +314,14 @@
    "pl": null,
    "usedBy": [
     "MAppBarWithSearch",
+    "MEditorTabs",
     "MMenuBar",
+    "MModelSelector",
     "MReactions",
     "MSplitButton",
     "MTopAppBar",
-    "MVideoPlayer"
+    "MVideoPlayer",
+    "MVirtualGamepad"
    ]
   },
   {
@@ -232,6 +331,7 @@
    "usedBy": [
     "MAudioPlayer",
     "MAvailabilityCalendar",
+    "MCalendar",
     "MLightbox",
     "MScheduler",
     "MSimpleCarousel",
@@ -246,8 +346,10 @@
    "usedBy": [
     "MAudioPlayer",
     "MAvailabilityCalendar",
+    "MCalendar",
     "MLightbox",
     "MPdfSigner",
+    "MProofSteps",
     "MQuiz",
     "MScheduler",
     "MSimpleCarousel",
@@ -261,8 +363,16 @@
    "pl": null,
    "usedBy": [
     "MCalendar",
+    "MDatePicker",
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePicker",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal",
     "MGanttControls",
-    "MScheduler"
+    "MScheduler",
+    "MSlotPicker",
+    "MWeatherStrip"
    ]
   },
   {
@@ -276,11 +386,21 @@
    ]
   },
   {
+   "key": "navigationMenu",
+   "en": "Navigation menu",
+   "pl": null,
+   "usedBy": [
+    "MNavigationDrawer"
+   ]
+  },
+  {
    "key": "selectedCount",
    "en": "{count} selected",
    "pl": null,
    "usedBy": [
     "MDataTable",
+    "MInfiniteCanvas",
+    "MSelectionBox",
     "MTable"
    ]
   },
@@ -299,7 +419,13 @@
    "pl": null,
    "usedBy": [
     "MDataTable",
+    "MFloorPlanInspector",
+    "MListDetail",
+    "MLogViewer",
     "MPdfViewer",
+    "MSupportingPane",
+    "MTable",
+    "MTourChecklist",
     "MTree",
     "MTreeTable"
    ]
@@ -309,7 +435,12 @@
    "en": "Collapse",
    "pl": null,
    "usedBy": [
+    "MFloorPlanInspector",
+    "MListDetail",
+    "MLogViewer",
     "MPdfViewer",
+    "MSupportingPane",
+    "MTourChecklist",
     "MTree",
     "MTreeTable"
    ]
@@ -320,24 +451,38 @@
    "pl": null,
    "usedBy": [
     "MAddressField",
-    "MAutocomplete",
     "MAvailabilityCalendar",
+    "MCalculator",
     "MDatePicker",
     "MDateRangePicker",
     "MFileUpload",
+    "MLogViewer",
     "MMapMeasure",
     "MMapSearch",
     "MMaskField",
-    "MMultiAutocomplete",
-    "MMultiSelect",
     "MPdfSigner",
     "MPosKeypad",
     "MSearchField",
-    "MSelect",
     "MShader",
     "MTagInput",
     "MTextField",
     "MTimePicker"
+   ]
+  },
+  {
+   "key": "showPassword",
+   "en": "Show password",
+   "pl": null,
+   "usedBy": [
+    "MTextField"
+   ]
+  },
+  {
+   "key": "hidePassword",
+   "en": "Hide password",
+   "pl": null,
+   "usedBy": [
+    "MTextField"
    ]
   },
   {
@@ -353,7 +498,8 @@
    "en": "Decrease",
    "pl": null,
    "usedBy": [
-    "MNumberField"
+    "MNumberField",
+    "MQuantityStepper"
    ]
   },
   {
@@ -361,7 +507,9 @@
    "en": "Columns",
    "pl": null,
    "usedBy": [
-    "MDataTable"
+    "MDataTable",
+    "MPropertyGrid",
+    "MTable"
    ]
   },
   {
@@ -388,6 +536,86 @@
     "MPdfSigner",
     "MQuiz",
     "MTour"
+   ]
+  },
+  {
+   "key": "tourSkipStep",
+   "en": "Skip step",
+   "pl": null,
+   "usedBy": [
+    "MTour"
+   ]
+  },
+  {
+   "key": "tourNotNow",
+   "en": "Not now",
+   "pl": null,
+   "usedBy": [
+    "MTour"
+   ]
+  },
+  {
+   "key": "tourResume",
+   "en": "Resume",
+   "pl": null,
+   "usedBy": [
+    "MTour"
+   ]
+  },
+  {
+   "key": "tourMinimize",
+   "en": "Minimize",
+   "pl": null,
+   "usedBy": [
+    "MTour"
+   ]
+  },
+  {
+   "key": "tourGotIt",
+   "en": "Got it",
+   "pl": null,
+   "usedBy": [
+    "MTourBeacon"
+   ]
+  },
+  {
+   "key": "tourPaused",
+   "en": "Tour paused",
+   "pl": null,
+   "usedBy": [
+    "MTour"
+   ]
+  },
+  {
+   "key": "tourStepOf",
+   "en": "Step {step} of {total}",
+   "pl": null,
+   "usedBy": [
+    "MTour"
+   ]
+  },
+  {
+   "key": "tourNew",
+   "en": "New: {title}",
+   "pl": null,
+   "usedBy": [
+    "MTourBeacon"
+   ]
+  },
+  {
+   "key": "tourChecklistTitle",
+   "en": "Getting started",
+   "pl": null,
+   "usedBy": [
+    "MTourChecklist"
+   ]
+  },
+  {
+   "key": "tourChecklistProgress",
+   "en": "{done} of {total} done",
+   "pl": null,
+   "usedBy": [
+    "MTourChecklist"
    ]
   },
   {
@@ -419,20 +647,39 @@
    "en": "Remove",
    "pl": null,
    "usedBy": [
+    "MAutomaton",
+    "MCartItem",
+    "MCascader",
+    "MCharacterStats",
     "MChip",
+    "MComplexPlane",
     "MDiffViewer",
     "MFileUpload",
     "MFilterBuilder",
     "MFloorPlan",
     "MFloorPlanInspector",
     "MFlowControls",
+    "MFunctionPlot",
+    "MGeometryBoard",
+    "MGraph",
     "MMap",
+    "MMatrix",
     "MMultiAutocomplete",
     "MMultiSelect",
     "MNumberField",
     "MPdfViewer",
+    "MPlot3D",
+    "MProductCard",
     "MProductConfigurator",
-    "MTagInput"
+    "MPromptInput",
+    "MPropertyGrid",
+    "MQuantityStepper",
+    "MQuestTracker",
+    "MResponseCompare",
+    "MTagInput",
+    "MTreeSelect",
+    "MVectorField",
+    "MZoomable"
    ]
   },
   {
@@ -441,7 +688,10 @@
    "pl": null,
    "usedBy": [
     "MDatePicker",
-    "MDatePickerModal"
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal"
    ]
   },
   {
@@ -450,8 +700,9 @@
    "pl": null,
    "usedBy": [
     "MDatePickerModal",
-    "MDateRangePickerModal",
     "MPdfSigner",
+    "MTimePicker",
+    "MTimePickerInline",
     "MTimePickerModal"
    ]
   },
@@ -460,7 +711,10 @@
    "en": "Switch to text input",
    "pl": null,
    "usedBy": [
-    "MDatePickerModal"
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal"
    ]
   },
   {
@@ -468,7 +722,10 @@
    "en": "Switch to calendar",
    "pl": null,
    "usedBy": [
-    "MDatePickerModal"
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal"
    ]
   },
   {
@@ -477,9 +734,26 @@
    "pl": null,
    "usedBy": [
     "MDatePicker",
+    "MDatePickerInline",
     "MDatePickerModal",
     "MDateRangePicker",
-    "MDateRangePickerModal"
+    "MDateRangePickerInline",
+    "MDateRangePickerModal",
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "dateSwitchToMonth",
+   "en": "Switch to selecting a month",
+   "pl": null,
+   "usedBy": [
+    "MDatePicker",
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePicker",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal",
+    "MSlotPicker"
    ]
   },
   {
@@ -488,9 +762,12 @@
    "pl": null,
    "usedBy": [
     "MDatePicker",
+    "MDatePickerInline",
     "MDatePickerModal",
     "MDateRangePicker",
-    "MDateRangePickerModal"
+    "MDateRangePickerInline",
+    "MDateRangePickerModal",
+    "MSlotPicker"
    ]
   },
   {
@@ -554,7 +831,10 @@
    "en": "Date",
    "pl": null,
    "usedBy": [
-    "MDatePickerModal"
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal"
    ]
   },
   {
@@ -563,6 +843,7 @@
    "pl": null,
    "usedBy": [
     "MTimePicker",
+    "MTimePickerInline",
     "MTimePickerModal"
    ]
   },
@@ -571,6 +852,9 @@
    "en": "Select hour",
    "pl": null,
    "usedBy": [
+    "MTimePicker",
+    "MTimePickerInline",
+    "MTimePickerModal",
     "MTimeScroll"
    ]
   },
@@ -579,6 +863,9 @@
    "en": "Select minutes",
    "pl": null,
    "usedBy": [
+    "MTimePicker",
+    "MTimePickerInline",
+    "MTimePickerModal",
     "MTimeScroll"
    ]
   },
@@ -587,6 +874,9 @@
    "en": "Select AM or PM",
    "pl": null,
    "usedBy": [
+    "MTimePicker",
+    "MTimePickerInline",
+    "MTimePickerModal",
     "MTimeScroll"
    ]
   },
@@ -595,6 +885,8 @@
    "en": "Switch to text input mode",
    "pl": null,
    "usedBy": [
+    "MTimePicker",
+    "MTimePickerInline",
     "MTimePickerModal"
    ]
   },
@@ -603,6 +895,8 @@
    "en": "Switch to clock mode",
    "pl": null,
    "usedBy": [
+    "MTimePicker",
+    "MTimePickerInline",
     "MTimePickerModal"
    ]
   },
@@ -611,6 +905,68 @@
    "en": "Switch to scroll mode",
    "pl": null,
    "usedBy": [
+    "MTimePicker",
+    "MTimePickerInline",
+    "MTimePickerModal"
+   ]
+  },
+  {
+   "key": "enterTime",
+   "en": "Enter time",
+   "pl": null,
+   "usedBy": [
+    "MTimePicker",
+    "MTimePickerInline",
+    "MTimePickerModal"
+   ]
+  },
+  {
+   "key": "timeHourValue",
+   "en": "{n} o'clock",
+   "pl": null,
+   "usedBy": [
+    "MTimePicker",
+    "MTimePickerInline",
+    "MTimePickerModal"
+   ]
+  },
+  {
+   "key": "timeHour24Value",
+   "en": "{n} hours",
+   "pl": null,
+   "usedBy": [
+    "MTimePicker",
+    "MTimePickerInline",
+    "MTimePickerModal"
+   ]
+  },
+  {
+   "key": "timeMinuteValue",
+   "en": "{n} minutes",
+   "pl": null,
+   "usedBy": [
+    "MTimePicker",
+    "MTimePickerInline",
+    "MTimePickerModal"
+   ]
+  },
+  {
+   "key": "timeHourLabel",
+   "en": "Hour",
+   "pl": null,
+   "usedBy": [
+    "MTimePicker",
+    "MTimePickerInline",
+    "MTimePickerModal"
+   ]
+  },
+  {
+   "key": "timeMinuteLabel",
+   "en": "Minute",
+   "pl": null,
+   "usedBy": [
+    "MTimePicker",
+    "MTimePickerInline",
     "MTimePickerModal"
    ]
   },
@@ -637,7 +993,24 @@
    "en": "Dismiss bottom sheet",
    "pl": null,
    "usedBy": [
+    "MBottomSheet",
     "MBottomSheetScaffold"
+   ]
+  },
+  {
+   "key": "bottomSheet",
+   "en": "Bottom sheet",
+   "pl": null,
+   "usedBy": [
+    "MBottomSheet"
+   ]
+  },
+  {
+   "key": "sideSheet",
+   "en": "Side sheet",
+   "pl": null,
+   "usedBy": [
+    "MSideSheet"
    ]
   },
   {
@@ -678,7 +1051,10 @@
    "en": "Select range",
    "pl": null,
    "usedBy": [
+    "MDatePickerInline",
+    "MDatePickerModal",
     "MDateRangePicker",
+    "MDateRangePickerInline",
     "MDateRangePickerModal"
    ]
   },
@@ -687,8 +1063,7 @@
    "en": "Select start",
    "pl": null,
    "usedBy": [
-    "MDateRangePicker",
-    "MDateRangePickerModal"
+    "MDateRangePicker"
    ]
   },
   {
@@ -696,7 +1071,133 @@
    "en": "Select end",
    "pl": null,
    "usedBy": [
+    "MDateRangePicker"
+   ]
+  },
+  {
+   "key": "dateRangeStart",
+   "en": "Start date",
+   "pl": null,
+   "usedBy": [
+    "MDatePicker",
+    "MDatePickerInline",
+    "MDatePickerModal",
     "MDateRangePicker",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal",
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "dateRangeEnd",
+   "en": "End date",
+   "pl": null,
+   "usedBy": [
+    "MDatePicker",
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePicker",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal",
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "dateRangeSave",
+   "en": "Save",
+   "pl": null,
+   "usedBy": [
+    "MDateRangePickerModal"
+   ]
+  },
+  {
+   "key": "dateInRange",
+   "en": "In range",
+   "pl": null,
+   "usedBy": [
+    "MDatePicker",
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePicker",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal",
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "datePickerHeadline",
+   "en": "Selected date",
+   "pl": null,
+   "usedBy": [
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal"
+   ]
+  },
+  {
+   "key": "dateInputHeadline",
+   "en": "Entered date",
+   "pl": null,
+   "usedBy": [
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal"
+   ]
+  },
+  {
+   "key": "dateRangeInputTitle",
+   "en": "Enter dates",
+   "pl": null,
+   "usedBy": [
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal"
+   ]
+  },
+  {
+   "key": "dateInputInvalidPattern",
+   "en": "Date does not match expected pattern: {pattern}",
+   "pl": null,
+   "usedBy": [
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal"
+   ]
+  },
+  {
+   "key": "dateInputInvalidYearRange",
+   "en": "Date out of expected year range {start} - {end}",
+   "pl": null,
+   "usedBy": [
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal"
+   ]
+  },
+  {
+   "key": "dateInputNotAllowed",
+   "en": "Date not allowed: {date}",
+   "pl": null,
+   "usedBy": [
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal"
+   ]
+  },
+  {
+   "key": "dateRangeInputInvalid",
+   "en": "Invalid date range input",
+   "pl": null,
+   "usedBy": [
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePickerInline",
     "MDateRangePickerModal"
    ]
   },
@@ -707,9 +1208,12 @@
    "usedBy": [
     "MCalendar",
     "MDatePicker",
+    "MDatePickerInline",
     "MDatePickerModal",
     "MDateRangePicker",
-    "MDateRangePickerModal"
+    "MDateRangePickerInline",
+    "MDateRangePickerModal",
+    "MSlotPicker"
    ]
   },
   {
@@ -719,9 +1223,40 @@
    "usedBy": [
     "MCalendar",
     "MDatePicker",
+    "MDatePickerInline",
     "MDatePickerModal",
     "MDateRangePicker",
-    "MDateRangePickerModal"
+    "MDateRangePickerInline",
+    "MDateRangePickerModal",
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "previousYear",
+   "en": "Previous year",
+   "pl": null,
+   "usedBy": [
+    "MDatePicker",
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePicker",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal",
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "nextYear",
+   "en": "Next year",
+   "pl": null,
+   "usedBy": [
+    "MDatePicker",
+    "MDatePickerInline",
+    "MDatePickerModal",
+    "MDateRangePicker",
+    "MDateRangePickerInline",
+    "MDateRangePickerModal",
+    "MSlotPicker"
    ]
   },
   {
@@ -819,6 +1354,7 @@
    "en": "Day",
    "pl": null,
    "usedBy": [
+    "MCalendar",
     "MScheduler"
    ]
   },
@@ -827,6 +1363,7 @@
    "en": "Week",
    "pl": null,
    "usedBy": [
+    "MCalendar",
     "MScheduler"
    ]
   },
@@ -835,7 +1372,48 @@
    "en": "All day",
    "pl": null,
    "usedBy": [
+    "MCalendar",
     "MScheduler"
+   ]
+  },
+  {
+   "key": "monthView",
+   "en": "Month",
+   "pl": null,
+   "usedBy": [
+    "MCalendar"
+   ]
+  },
+  {
+   "key": "agendaView",
+   "en": "Agenda",
+   "pl": null,
+   "usedBy": [
+    "MCalendar"
+   ]
+  },
+  {
+   "key": "calendarNoEvents",
+   "en": "No events",
+   "pl": null,
+   "usedBy": [
+    "MCalendar"
+   ]
+  },
+  {
+   "key": "calendarEventCount",
+   "en": "{count} events",
+   "pl": null,
+   "usedBy": [
+    "MScheduler"
+   ]
+  },
+  {
+   "key": "calendarViewLabel",
+   "en": "Calendar view",
+   "pl": null,
+   "usedBy": [
+    "MCalendar"
    ]
   },
   {
@@ -973,6 +1551,7 @@
    "usedBy": [
     "MAvailabilityCalendar",
     "MSeatMap",
+    "MSkillTree",
     "MTransferList"
    ]
   },
@@ -981,8 +1560,12 @@
    "en": "Selected",
    "pl": null,
    "usedBy": [
+    "MAgentGraph",
     "MBetChip",
+    "MCalendar",
+    "MDatePickerModal",
     "MFormBuilder",
+    "MNavigationDrawer",
     "MQuiz",
     "MSeatMap",
     "MTransferList"
@@ -1102,6 +1685,8 @@
    "pl": null,
    "usedBy": [
     "MCodeEditor",
+    "MEditorTabs",
+    "MLogViewer",
     "MRichTextEditor"
    ]
   },
@@ -1110,6 +1695,7 @@
    "en": "Underline",
    "pl": null,
    "usedBy": [
+    "MLogViewer",
     "MRichTextEditor"
    ]
   },
@@ -1126,6 +1712,7 @@
    "en": "Highlight",
    "pl": null,
    "usedBy": [
+    "MFloorPlan",
     "MPdfViewer",
     "MRichTextEditor"
    ]
@@ -1159,9 +1746,14 @@
    "en": "Code",
    "pl": null,
    "usedBy": [
+    "MAiMessage",
     "MBeforeAfter",
     "MCertificate",
+    "MCodeEditor",
     "MMarkdown",
+    "MModelSelector",
+    "MOrderSummary",
+    "MPrice",
     "MRichTextEditor"
    ]
   },
@@ -1197,6 +1789,7 @@
     "MColorPicker",
     "MColorPickerModal",
     "MDrawToolbar",
+    "MFlashcardDeck",
     "MFloorPlanToolbar",
     "MFlowControls",
     "MGanttControls",
@@ -1221,11 +1814,13 @@
    "en": "Link",
    "pl": null,
    "usedBy": [
+    "MFloorPlan",
     "MFormBuilder",
     "MGantt",
     "MLink",
     "MPdfViewer",
-    "MRichTextEditor"
+    "MRichTextEditor",
+    "MSourceCitation"
    ]
   },
   {
@@ -1233,6 +1828,10 @@
    "en": "Image",
    "pl": null,
    "usedBy": [
+    "MCartItem",
+    "MNetworkWaterfall",
+    "MProductCard",
+    "MPromptInput",
     "MRichTextEditor"
    ]
   },
@@ -1478,6 +2077,612 @@
    ]
   },
   {
+   "key": "aiPromptPlaceholder",
+   "en": "Ask anything",
+   "pl": null,
+   "usedBy": [
+    "MPromptInput"
+   ]
+  },
+  {
+   "key": "aiSend",
+   "en": "Send",
+   "pl": null,
+   "usedBy": [
+    "MPromptInput"
+   ]
+  },
+  {
+   "key": "aiStop",
+   "en": "Stop generating",
+   "pl": null,
+   "usedBy": [
+    "MPromptInput"
+   ]
+  },
+  {
+   "key": "aiAttach",
+   "en": "Attach files",
+   "pl": null,
+   "usedBy": [
+    "MPromptInput"
+   ]
+  },
+  {
+   "key": "aiRemoveAttachment",
+   "en": "Remove {name}",
+   "pl": null,
+   "usedBy": [
+    "MPromptInput"
+   ]
+  },
+  {
+   "key": "aiDropFiles",
+   "en": "Drop files to attach",
+   "pl": null,
+   "usedBy": [
+    "MPromptInput"
+   ]
+  },
+  {
+   "key": "aiModel",
+   "en": "Model",
+   "pl": null,
+   "usedBy": [
+    "MModelSelector",
+    "MPromptInput"
+   ]
+  },
+  {
+   "key": "aiCharCount",
+   "en": "{count} of {max} characters",
+   "pl": null,
+   "usedBy": [
+    "MPromptInput"
+   ]
+  },
+  {
+   "key": "aiCommands",
+   "en": "Commands",
+   "pl": null,
+   "usedBy": [
+    "MPromptInput"
+   ]
+  },
+  {
+   "key": "aiAssistant",
+   "en": "Assistant",
+   "pl": null,
+   "usedBy": [
+    "MAiMessage",
+    "MConversationTree"
+   ]
+  },
+  {
+   "key": "aiYou",
+   "en": "You",
+   "pl": null,
+   "usedBy": [
+    "MAiMessage",
+    "MConversationTree"
+   ]
+  },
+  {
+   "key": "aiRegenerate",
+   "en": "Regenerate",
+   "pl": null,
+   "usedBy": [
+    "MAiMessage"
+   ]
+  },
+  {
+   "key": "aiGoodResponse",
+   "en": "Good response",
+   "pl": null,
+   "usedBy": [
+    "MAiMessage"
+   ]
+  },
+  {
+   "key": "aiBadResponse",
+   "en": "Bad response",
+   "pl": null,
+   "usedBy": [
+    "MAiMessage"
+   ]
+  },
+  {
+   "key": "aiThinking",
+   "en": "Thinking…",
+   "pl": null,
+   "usedBy": [
+    "MThinking"
+   ]
+  },
+  {
+   "key": "aiThoughtFor",
+   "en": "Thought for {duration}",
+   "pl": null,
+   "usedBy": [
+    "MThinking"
+   ]
+  },
+  {
+   "key": "aiToolRunning",
+   "en": "Running {name}",
+   "pl": null,
+   "usedBy": [
+    "MToolCallCard"
+   ]
+  },
+  {
+   "key": "aiToolDone",
+   "en": "Ran {name}",
+   "pl": null,
+   "usedBy": [
+    "MToolCallCard"
+   ]
+  },
+  {
+   "key": "aiToolError",
+   "en": "{name} failed",
+   "pl": null,
+   "usedBy": [
+    "MToolCallCard"
+   ]
+  },
+  {
+   "key": "aiArguments",
+   "en": "Arguments",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest",
+    "MToolCallCard"
+   ]
+  },
+  {
+   "key": "aiResult",
+   "en": "Result",
+   "pl": null,
+   "usedBy": [
+    "MToolCallCard"
+   ]
+  },
+  {
+   "key": "aiJumpToLatest",
+   "en": "Jump to latest",
+   "pl": null,
+   "usedBy": [
+    "MChatThread"
+   ]
+  },
+  {
+   "key": "aiSuggestions",
+   "en": "Suggestions",
+   "pl": null,
+   "usedBy": [
+    "MSuggestionChips"
+   ]
+  },
+  {
+   "key": "aiSearchModels",
+   "en": "Search models",
+   "pl": null,
+   "usedBy": [
+    "MModelSelector"
+   ]
+  },
+  {
+   "key": "aiNoModels",
+   "en": "No models match",
+   "pl": null,
+   "usedBy": [
+    "MModelSelector"
+   ]
+  },
+  {
+   "key": "aiContextWindow",
+   "en": "{size} context",
+   "pl": null,
+   "usedBy": [
+    "MModelSelector"
+   ]
+  },
+  {
+   "key": "aiCapVision",
+   "en": "Vision",
+   "pl": null,
+   "usedBy": [
+    "MModelSelector"
+   ]
+  },
+  {
+   "key": "aiCapTools",
+   "en": "Tools",
+   "pl": null,
+   "usedBy": [
+    "MModelSelector"
+   ]
+  },
+  {
+   "key": "aiCapReasoning",
+   "en": "Reasoning",
+   "pl": null,
+   "usedBy": [
+    "MModelSelector"
+   ]
+  },
+  {
+   "key": "aiCapAudio",
+   "en": "Audio",
+   "pl": null,
+   "usedBy": [
+    "MModelSelector"
+   ]
+  },
+  {
+   "key": "aiCapCode",
+   "en": "Code",
+   "pl": null,
+   "usedBy": [
+    "MModelSelector"
+   ]
+  },
+  {
+   "key": "aiCapWeb",
+   "en": "Web search",
+   "pl": null,
+   "usedBy": [
+    "MModelSelector"
+   ]
+  },
+  {
+   "key": "aiSpeedLevel",
+   "en": "Speed {level} of 3",
+   "pl": null,
+   "usedBy": [
+    "MModelSelector"
+   ]
+  },
+  {
+   "key": "aiCostLevel",
+   "en": "Cost {level} of 3",
+   "pl": null,
+   "usedBy": [
+    "MModelSelector"
+   ]
+  },
+  {
+   "key": "aiTokensUsed",
+   "en": "{used} of {limit} tokens",
+   "pl": null,
+   "usedBy": [
+    "MTokenMeter"
+   ]
+  },
+  {
+   "key": "aiTokensLeft",
+   "en": "{count} left",
+   "pl": null,
+   "usedBy": [
+    "MTokenMeter"
+   ]
+  },
+  {
+   "key": "aiTokensOver",
+   "en": "{count} over the limit",
+   "pl": null,
+   "usedBy": [
+    "MTokenMeter"
+   ]
+  },
+  {
+   "key": "aiTokenSystem",
+   "en": "System",
+   "pl": null,
+   "usedBy": [
+    "MTokenMeter"
+   ]
+  },
+  {
+   "key": "aiTokenHistory",
+   "en": "History",
+   "pl": null,
+   "usedBy": [
+    "MTokenMeter"
+   ]
+  },
+  {
+   "key": "aiTokenAttachments",
+   "en": "Attachments",
+   "pl": null,
+   "usedBy": [
+    "MTokenMeter"
+   ]
+  },
+  {
+   "key": "aiTokenOutput",
+   "en": "Output",
+   "pl": null,
+   "usedBy": [
+    "MTokenMeter"
+   ]
+  },
+  {
+   "key": "aiContextNearLimit",
+   "en": "Near the context limit",
+   "pl": null,
+   "usedBy": [
+    "MTokenMeter"
+   ]
+  },
+  {
+   "key": "aiSources",
+   "en": "Sources",
+   "pl": null,
+   "usedBy": [
+    "MSourceList"
+   ]
+  },
+  {
+   "key": "aiSourceN",
+   "en": "Source {n}: {title}",
+   "pl": null,
+   "usedBy": [
+    "MSourceCitation"
+   ]
+  },
+  {
+   "key": "aiOpenLink",
+   "en": "Open link",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "aiApprovalTitle",
+   "en": "Allow {name}?",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest"
+   ]
+  },
+  {
+   "key": "aiApprove",
+   "en": "Approve",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest"
+   ]
+  },
+  {
+   "key": "aiDeny",
+   "en": "Deny",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest"
+   ]
+  },
+  {
+   "key": "aiAlwaysAllow",
+   "en": "Always allow",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest"
+   ]
+  },
+  {
+   "key": "aiEditArgs",
+   "en": "Edit arguments",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest"
+   ]
+  },
+  {
+   "key": "aiInvalidJson",
+   "en": "Not valid JSON",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest"
+   ]
+  },
+  {
+   "key": "aiApproved",
+   "en": "Approved",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest"
+   ]
+  },
+  {
+   "key": "aiDenied",
+   "en": "Denied",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest"
+   ]
+  },
+  {
+   "key": "aiAlwaysAllowed",
+   "en": "Always allowed",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest"
+   ]
+  },
+  {
+   "key": "aiRiskLow",
+   "en": "Low risk",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest"
+   ]
+  },
+  {
+   "key": "aiRiskMedium",
+   "en": "Medium risk",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest"
+   ]
+  },
+  {
+   "key": "aiRiskHigh",
+   "en": "High risk",
+   "pl": null,
+   "usedBy": [
+    "MApprovalRequest"
+   ]
+  },
+  {
+   "key": "aiResponseN",
+   "en": "Response {n}",
+   "pl": null,
+   "usedBy": [
+    "MResponseCompare"
+   ]
+  },
+  {
+   "key": "aiPreferThis",
+   "en": "This one is better",
+   "pl": null,
+   "usedBy": [
+    "MResponseCompare"
+   ]
+  },
+  {
+   "key": "aiPreferred",
+   "en": "Preferred",
+   "pl": null,
+   "usedBy": [
+    "MResponseCompare"
+   ]
+  },
+  {
+   "key": "aiRateResponse",
+   "en": "Rate {label}",
+   "pl": null,
+   "usedBy": [
+    "MResponseCompare"
+   ]
+  },
+  {
+   "key": "aiBranch",
+   "en": "Branch {index} of {count}",
+   "pl": null,
+   "usedBy": [
+    "MBranchNavigator"
+   ]
+  },
+  {
+   "key": "aiPrevBranch",
+   "en": "Previous branch",
+   "pl": null,
+   "usedBy": [
+    "MBranchNavigator"
+   ]
+  },
+  {
+   "key": "aiNextBranch",
+   "en": "Next branch",
+   "pl": null,
+   "usedBy": [
+    "MBranchNavigator"
+   ]
+  },
+  {
+   "key": "aiConversationTree",
+   "en": "Conversation branches",
+   "pl": null,
+   "usedBy": [
+    "MConversationTree"
+   ]
+  },
+  {
+   "key": "aiStatusIdle",
+   "en": "Idle",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "aiStatusPending",
+   "en": "Pending",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "aiStatusRunning",
+   "en": "Running",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "aiStatusDone",
+   "en": "Done",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "aiStatusError",
+   "en": "Failed",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "aiStatusSkipped",
+   "en": "Skipped",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "aiStepsProgress",
+   "en": "{done} of {total} steps",
+   "pl": null,
+   "usedBy": [
+    "MTaskExecution"
+   ]
+  },
+  {
+   "key": "aiLogs",
+   "en": "Logs",
+   "pl": null,
+   "usedBy": [
+    "MTaskExecution"
+   ]
+  },
+  {
+   "key": "aiRetry",
+   "en": "Retry",
+   "pl": null,
+   "usedBy": [
+    "MTaskExecution"
+   ]
+  },
+  {
+   "key": "aiSkip",
+   "en": "Skip",
+   "pl": null,
+   "usedBy": [
+    "MTaskExecution"
+   ]
+  },
+  {
+   "key": "aiMarkDone",
+   "en": "Mark as done",
+   "pl": null,
+   "usedBy": [
+    "MTaskExecution"
+   ]
+  },
+  {
+   "key": "aiAgentGraph",
+   "en": "Agent run",
+   "pl": null,
+   "usedBy": [
+    "MAgentGraph"
+   ]
+  },
+  {
    "key": "reorderHandle",
    "en": "Reorder",
    "pl": null,
@@ -1499,7 +2704,9 @@
    "en": "Moved to position {pos} of {total}.",
    "pl": null,
    "usedBy": [
-    "MDragDropList"
+    "MDragDropList",
+    "MEditorTabs",
+    "MTabs"
    ]
   },
   {
@@ -1521,10 +2728,20 @@
    ]
   },
   {
+   "key": "reorderTabsHint",
+   "en": "Press Control+Shift with the arrow keys, Home or End to move this tab.",
+   "pl": null,
+   "usedBy": [
+    "MEditorTabs",
+    "MTabs"
+   ]
+  },
+  {
    "key": "selectAll",
    "en": "Select all",
    "pl": null,
    "usedBy": [
+    "MFileExplorer",
     "MSpreadsheet",
     "MTransferList"
    ]
@@ -1671,6 +2888,7 @@
    "en": "Carousel",
    "pl": null,
    "usedBy": [
+    "MCardWallet",
     "MCarousel"
    ]
   },
@@ -2352,6 +3570,7 @@
    "en": "Copy code",
    "pl": null,
    "usedBy": [
+    "MAiMessage",
     "MCodeEditor",
     "MMarkdown"
    ]
@@ -2365,8 +3584,157 @@
    ]
   },
   {
+   "key": "codeCursor",
+   "en": "Ln {line}, Col {col}",
+   "pl": null,
+   "usedBy": [
+    "MCodeEditor"
+   ]
+  },
+  {
+   "key": "codeFoldLine",
+   "en": "Fold line",
+   "pl": null,
+   "usedBy": [
+    "MCodeEditor"
+   ]
+  },
+  {
+   "key": "codeUnfoldLine",
+   "en": "Unfold line",
+   "pl": null,
+   "usedBy": [
+    "MCodeEditor"
+   ]
+  },
+  {
+   "key": "codeFoldedCode",
+   "en": "Folded code",
+   "pl": null,
+   "usedBy": [
+    "MCodeEditor"
+   ]
+  },
+  {
+   "key": "codeFoldedLines",
+   "en": "Folded lines",
+   "pl": null,
+   "usedBy": [
+    "MCodeEditor"
+   ]
+  },
+  {
+   "key": "codeUnfoldedLines",
+   "en": "Unfolded lines",
+   "pl": null,
+   "usedBy": [
+    "MCodeEditor"
+   ]
+  },
+  {
+   "key": "codeLineRangeTo",
+   "en": "to",
+   "pl": null,
+   "usedBy": [
+    "MCodeEditor"
+   ]
+  },
+  {
    "key": "paneResize",
-   "en": "Resize panes",
+   "en": "Pane expansion drag handle",
+   "pl": null,
+   "usedBy": [
+    "MListDetail",
+    "MSupportingPane"
+   ]
+  },
+  {
+   "key": "paneSplitState",
+   "en": "Current pane split, {anchor}",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "paneSplitAction",
+   "en": "Change pane split to {anchor}",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "paneAnchorPercent",
+   "en": "{n} percent",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "paneAnchorFromStart",
+   "en": "{n} pixels from start",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "paneAnchorFromEnd",
+   "en": "{n} pixels from end",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "panePartiallyExpand",
+   "en": "Partially expand",
+   "pl": null,
+   "usedBy": [
+    "MListDetail",
+    "MSupportingPane"
+   ]
+  },
+  {
+   "key": "paneExpanded",
+   "en": "Expanded",
+   "pl": null,
+   "usedBy": [
+    "MListDetail",
+    "MSupportingPane"
+   ]
+  },
+  {
+   "key": "paneCollapsed",
+   "en": "Collapsed",
+   "pl": null,
+   "usedBy": [
+    "MListDetail",
+    "MSupportingPane"
+   ]
+  },
+  {
+   "key": "panePartiallyExpanded",
+   "en": "Partially expanded",
+   "pl": null,
+   "usedBy": [
+    "MListDetail",
+    "MSupportingPane"
+   ]
+  },
+  {
+   "key": "panePrimary",
+   "en": "Primary pane",
+   "pl": null,
+   "usedBy": [
+    "MListDetail",
+    "MSupportingPane"
+   ]
+  },
+  {
+   "key": "paneSecondary",
+   "en": "Secondary pane",
+   "pl": null,
+   "usedBy": [
+    "MListDetail",
+    "MSupportingPane"
+   ]
+  },
+  {
+   "key": "paneTertiary",
+   "en": "Tertiary pane",
    "pl": null,
    "usedBy": [
     "MListDetail",
@@ -3210,6 +4578,12 @@
    "usedBy": []
   },
   {
+   "key": "cronAtOne",
+   "en": "At {time}",
+   "pl": null,
+   "usedBy": []
+  },
+  {
    "key": "cronEveryNHoursAt",
    "en": "Every {n} hours, at minute {m}",
    "pl": null,
@@ -3583,6 +4957,158 @@
    ]
   },
   {
+   "key": "slotPickDay",
+   "en": "Pick a day to see the available times",
+   "pl": null,
+   "usedBy": [
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "slotNoTimes",
+   "en": "No times available on this day",
+   "pl": null,
+   "usedBy": [
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "slotTimesFor",
+   "en": "Available times for {date}",
+   "pl": null,
+   "usedBy": [
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "slotTimezone",
+   "en": "Times shown in {zone}",
+   "pl": null,
+   "usedBy": [
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "slotLoading",
+   "en": "Loading available times",
+   "pl": null,
+   "usedBy": [
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "slotBooked",
+   "en": "Booked",
+   "pl": null,
+   "usedBy": [
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "slotPrevDays",
+   "en": "Previous days",
+   "pl": null,
+   "usedBy": [
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "slotNextDays",
+   "en": "Next days",
+   "pl": null,
+   "usedBy": [
+    "MSlotPicker"
+   ]
+  },
+  {
+   "key": "transactionsEmpty",
+   "en": "No transactions yet",
+   "pl": null,
+   "usedBy": [
+    "MTransactionList"
+   ]
+  },
+  {
+   "key": "transactionPending",
+   "en": "Pending",
+   "pl": null,
+   "usedBy": [
+    "MTransactionList"
+   ]
+  },
+  {
+   "key": "transactionDayTotal",
+   "en": "Total for the day",
+   "pl": null,
+   "usedBy": [
+    "MTransactionList"
+   ]
+  },
+  {
+   "key": "budgetSpentOf",
+   "en": "{spent} of {budget}",
+   "pl": null,
+   "usedBy": [
+    "MBudgetBar"
+   ]
+  },
+  {
+   "key": "budgetLeft",
+   "en": "{amount} left",
+   "pl": null,
+   "usedBy": [
+    "MBudgetBar"
+   ]
+  },
+  {
+   "key": "budgetOver",
+   "en": "{amount} over budget",
+   "pl": null,
+   "usedBy": [
+    "MBudgetBar"
+   ]
+  },
+  {
+   "key": "cardWalletLabel",
+   "en": "Payment cards",
+   "pl": null,
+   "usedBy": [
+    "MCardWallet"
+   ]
+  },
+  {
+   "key": "cardWalletCard",
+   "en": "{brand} ending in {last4}",
+   "pl": null,
+   "usedBy": [
+    "MCardWallet"
+   ]
+  },
+  {
+   "key": "cardWalletExpires",
+   "en": "Expires {date}",
+   "pl": null,
+   "usedBy": [
+    "MCardWallet"
+   ]
+  },
+  {
+   "key": "cardWalletFlip",
+   "en": "Turn the card over",
+   "pl": null,
+   "usedBy": [
+    "MCardWallet"
+   ]
+  },
+  {
+   "key": "cardWalletGoTo",
+   "en": "Go to card {index}",
+   "pl": null,
+   "usedBy": [
+    "MCardWallet"
+   ]
+  },
+  {
    "key": "notifDismiss",
    "en": "Dismiss",
    "pl": null,
@@ -3948,6 +5474,15 @@
    ]
   },
   {
+   "key": "moreOptions",
+   "en": "More options",
+   "pl": null,
+   "usedBy": [
+    "MAppBarRow",
+    "MButtonGroup"
+   ]
+  },
+  {
    "key": "pdfRotate",
    "en": "Rotate",
    "pl": null,
@@ -4160,6 +5695,7 @@
    "en": "Connection from {source} to {target}",
    "pl": null,
    "usedBy": [
+    "MConnectionLayer",
     "MFlow"
    ]
   },
@@ -4240,6 +5776,7 @@
    "en": "Connected {source} to {target}",
    "pl": null,
    "usedBy": [
+    "MConnectionLayer",
     "MFlow"
    ]
   },
@@ -4248,6 +5785,7 @@
    "en": "{count} deleted",
    "pl": null,
    "usedBy": [
+    "MConnectionLayer",
     "MFlow"
    ]
   },
@@ -4256,6 +5794,7 @@
    "en": "Delete connection",
    "pl": null,
    "usedBy": [
+    "MConnectionLayer",
     "MFlow"
    ]
   },
@@ -4265,6 +5804,38 @@
    "pl": null,
    "usedBy": [
     "MFlowControls"
+   ]
+  },
+  {
+   "key": "connectionPicked",
+   "en": "{port} picked. Choose a port to connect it to, or press Escape to cancel",
+   "pl": null,
+   "usedBy": [
+    "MConnectionLayer"
+   ]
+  },
+  {
+   "key": "connectionInvalid",
+   "en": "{source} can't connect to {target}",
+   "pl": null,
+   "usedBy": [
+    "MConnectionLayer"
+   ]
+  },
+  {
+   "key": "connectionCancelled",
+   "en": "Connection cancelled",
+   "pl": null,
+   "usedBy": [
+    "MConnectionLayer"
+   ]
+  },
+  {
+   "key": "connectionRemoved",
+   "en": "Disconnected {source} from {target}",
+   "pl": null,
+   "usedBy": [
+    "MConnectionLayer"
    ]
   },
   {
@@ -4812,7 +6383,8 @@
    "en": "Floor plan",
    "pl": null,
    "usedBy": [
-    "MFloorPlan"
+    "MFloorPlan",
+    "MFloorPlanInspector"
    ]
   },
   {
@@ -4933,7 +6505,9 @@
    "key": "floorShape",
    "en": "Shape",
    "pl": null,
-   "usedBy": []
+   "usedBy": [
+    "MFloorPlanInspector"
+   ]
   },
   {
    "key": "floorRound",
@@ -4997,6 +6571,30 @@
   {
    "key": "floorZoomFit",
    "en": "Whole plan",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlan"
+   ]
+  },
+  {
+   "key": "floorZoomControls",
+   "en": "Zoom",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlan"
+   ]
+  },
+  {
+   "key": "floorFullscreen",
+   "en": "Full screen",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlan"
+   ]
+  },
+  {
+   "key": "floorExitFullscreen",
+   "en": "Exit full screen",
    "pl": null,
    "usedBy": [
     "MFloorPlan"
@@ -5091,6 +6689,110 @@
    ]
   },
   {
+   "key": "floorNothingPickedNoTables",
+   "en": "Pick a zone, a wall or decor to change it",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanInspector"
+   ]
+  },
+  {
+   "key": "floorLocked",
+   "en": "Locked",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlan"
+   ]
+  },
+  {
+   "key": "floorArrange",
+   "en": "Arrange",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanToolbar"
+   ]
+  },
+  {
+   "key": "floorAlignLeft",
+   "en": "Align left edges",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanToolbar"
+   ]
+  },
+  {
+   "key": "floorAlignCenter",
+   "en": "Align centers (horizontal)",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanToolbar"
+   ]
+  },
+  {
+   "key": "floorAlignRight",
+   "en": "Align right edges",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanToolbar"
+   ]
+  },
+  {
+   "key": "floorAlignTop",
+   "en": "Align top edges",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanToolbar"
+   ]
+  },
+  {
+   "key": "floorAlignMiddle",
+   "en": "Align centers (vertical)",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanToolbar"
+   ]
+  },
+  {
+   "key": "floorAlignBottom",
+   "en": "Align bottom edges",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanToolbar"
+   ]
+  },
+  {
+   "key": "floorDistributeH",
+   "en": "Distribute horizontally",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanToolbar"
+   ]
+  },
+  {
+   "key": "floorDistributeV",
+   "en": "Distribute vertically",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanToolbar"
+   ]
+  },
+  {
+   "key": "floorLegend",
+   "en": "Table statuses",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanLegend"
+   ]
+  },
+  {
+   "key": "floorSeatsTaken",
+   "en": "{taken} of {total} seats taken",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanLegend"
+   ]
+  },
+  {
    "key": "floorTablesPicked",
    "en": "{n} tables picked",
    "pl": null,
@@ -5125,6 +6827,62 @@
   {
    "key": "floorDeleteCorner",
    "en": "Delete the corner",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanInspector"
+   ]
+  },
+  {
+   "key": "floorLock",
+   "en": "Lock",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanInspector"
+   ]
+  },
+  {
+   "key": "floorUnlock",
+   "en": "Unlock",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanInspector"
+   ]
+  },
+  {
+   "key": "floorLockedHint",
+   "en": "Locked: it doesn't move or resize on the plan",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanInspector"
+   ]
+  },
+  {
+   "key": "floorUnnamed",
+   "en": "No name",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanInspector"
+   ]
+  },
+  {
+   "key": "floorTurnLeft",
+   "en": "Turn {n}° left",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanInspector"
+   ]
+  },
+  {
+   "key": "floorTurnRight",
+   "en": "Turn {n}° right",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlanInspector"
+   ]
+  },
+  {
+   "key": "floorWallHint",
+   "en": "Tap a corner to pick it; double-click a segment for a new corner",
    "pl": null,
    "usedBy": [
     "MFloorPlanInspector"
@@ -5559,6 +7317,7 @@
    "en": "Subtotal",
    "pl": null,
    "usedBy": [
+    "MOrderSummary",
     "MReceipt"
    ]
   },
@@ -5567,6 +7326,7 @@
    "en": "Total",
    "pl": null,
    "usedBy": [
+    "MOrderSummary",
     "MReceipt"
    ]
   },
@@ -5582,6 +7342,175 @@
    "pl": null,
    "usedBy": [
     "MReceipt"
+   ]
+  },
+  {
+   "key": "commerceFree",
+   "en": "Free",
+   "pl": null,
+   "usedBy": [
+    "MPrice"
+   ]
+  },
+  {
+   "key": "commercePreviousPrice",
+   "en": "Previous price",
+   "pl": null,
+   "usedBy": [
+    "MPrice"
+   ]
+  },
+  {
+   "key": "commerceOff",
+   "en": "{n} off",
+   "pl": null,
+   "usedBy": [
+    "MPrice"
+   ]
+  },
+  {
+   "key": "commerceQuantity",
+   "en": "Quantity",
+   "pl": null,
+   "usedBy": [
+    "MCartItem",
+    "MQuantityStepper"
+   ]
+  },
+  {
+   "key": "commerceIncrease",
+   "en": "Increase quantity",
+   "pl": null,
+   "usedBy": [
+    "MQuantityStepper"
+   ]
+  },
+  {
+   "key": "commerceDecrease",
+   "en": "Decrease quantity",
+   "pl": null,
+   "usedBy": [
+    "MQuantityStepper"
+   ]
+  },
+  {
+   "key": "commerceAddToCart",
+   "en": "Add to cart",
+   "pl": null,
+   "usedBy": [
+    "MProductCard"
+   ]
+  },
+  {
+   "key": "commerceSoldOut",
+   "en": "Sold out",
+   "pl": null,
+   "usedBy": [
+    "MProductCard"
+   ]
+  },
+  {
+   "key": "commerceFavorite",
+   "en": "Add to favorites",
+   "pl": null,
+   "usedBy": [
+    "MProductCard"
+   ]
+  },
+  {
+   "key": "commerceUnfavorite",
+   "en": "Remove from favorites",
+   "pl": null,
+   "usedBy": [
+    "MProductCard"
+   ]
+  },
+  {
+   "key": "commerceReviews",
+   "en": "{count, plural, one {# review} other {# reviews}}",
+   "pl": null,
+   "usedBy": [
+    "MProductCard"
+   ]
+  },
+  {
+   "key": "commerceSaveForLater",
+   "en": "Save for later",
+   "pl": null,
+   "usedBy": [
+    "MCartItem"
+   ]
+  },
+  {
+   "key": "commerceEach",
+   "en": "{price} each",
+   "pl": null,
+   "usedBy": [
+    "MCartItem"
+   ]
+  },
+  {
+   "key": "commerceDiscount",
+   "en": "Discount",
+   "pl": null,
+   "usedBy": [
+    "MOrderSummary"
+   ]
+  },
+  {
+   "key": "commerceShipping",
+   "en": "Shipping",
+   "pl": null,
+   "usedBy": [
+    "MOrderSummary"
+   ]
+  },
+  {
+   "key": "commerceTax",
+   "en": "Taxes",
+   "pl": null,
+   "usedBy": [
+    "MOrderSummary"
+   ]
+  },
+  {
+   "key": "commerceCoupon",
+   "en": "Coupon code",
+   "pl": null,
+   "usedBy": [
+    "MOrderSummary"
+   ]
+  },
+  {
+   "key": "commerceApply",
+   "en": "Apply",
+   "pl": null,
+   "usedBy": [
+    "MOrderSummary"
+   ]
+  },
+  {
+   "key": "commerceRemoveCoupon",
+   "en": "Remove coupon {code}",
+   "pl": null,
+   "usedBy": [
+    "MOrderSummary"
+   ]
+  },
+  {
+   "key": "commerceItems",
+   "en": "{count, plural, one {# item} other {# items}}",
+   "pl": null,
+   "usedBy": [
+    "MOrderSummary"
+   ]
+  },
+  {
+   "key": "commerceCheckout",
+   "en": "Check out",
+   "pl": null,
+   "usedBy": [
+    "MOrderSummary"
    ]
   },
   {
@@ -5750,6 +7679,22 @@
    "pl": null,
    "usedBy": [
     "MCandlestickChart"
+   ]
+  },
+  {
+   "key": "fabMenuToggle",
+   "en": "Toggle menu",
+   "pl": null,
+   "usedBy": [
+    "MFabMenu"
+   ]
+  },
+  {
+   "key": "fabMenuClose",
+   "en": "Close menu",
+   "pl": null,
+   "usedBy": [
+    "MFabMenu"
    ]
   },
   {
@@ -6648,6 +8593,63 @@
    ]
   },
   {
+   "key": "healthBarLabel",
+   "en": "Health",
+   "pl": null,
+   "usedBy": [
+    "MHealthBar"
+   ]
+  },
+  {
+   "key": "healthBarValue",
+   "en": "{value} of {max}",
+   "pl": null,
+   "usedBy": [
+    "MHealthBar"
+   ]
+  },
+  {
+   "key": "healthBarValueShield",
+   "en": "{value} of {max}, shield {shield}",
+   "pl": null,
+   "usedBy": [
+    "MHealthBar"
+   ]
+  },
+  {
+   "key": "xpBarLabel",
+   "en": "Experience",
+   "pl": null,
+   "usedBy": [
+    "MExperienceBar"
+   ]
+  },
+  {
+   "key": "xpBarLevel",
+   "en": "Level {level}",
+   "pl": null,
+   "usedBy": [
+    "MCharacterStats",
+    "MExperienceBar"
+   ]
+  },
+  {
+   "key": "xpBarProgress",
+   "en": "{xp} / {max} XP",
+   "pl": null,
+   "usedBy": [
+    "MExperienceBar"
+   ]
+  },
+  {
+   "key": "xpBarLevelUp",
+   "en": "Level up! Level {level}",
+   "pl": null,
+   "usedBy": [
+    "MExperienceBar"
+   ]
+  },
+  {
    "key": "coinFlip",
    "en": "Flip the coin",
    "pl": null,
@@ -6784,6 +8786,783 @@
    ]
   },
   {
+   "key": "cooldownReady",
+   "en": "Ready",
+   "pl": null,
+   "usedBy": [
+    "MCooldown"
+   ]
+  },
+  {
+   "key": "cooldownRemaining",
+   "en": "{seconds, plural, one {# second} other {# seconds}} left",
+   "pl": null,
+   "usedBy": [
+    "MCooldown"
+   ]
+  },
+  {
+   "key": "cooldownMinutes",
+   "en": "{minutes}m",
+   "pl": null,
+   "usedBy": [
+    "MCooldown"
+   ]
+  },
+  {
+   "key": "cooldownCharges",
+   "en": "{count} of {max} charges",
+   "pl": null,
+   "usedBy": [
+    "MCooldown"
+   ]
+  },
+  {
+   "key": "cooldownReadyAnnounce",
+   "en": "{label} ready",
+   "pl": null,
+   "usedBy": [
+    "MCooldown"
+   ]
+  },
+  {
+   "key": "cooldownRefused",
+   "en": "{label} can't be used right now",
+   "pl": null,
+   "usedBy": [
+    "MCooldown"
+   ]
+  },
+  {
+   "key": "inventoryLabel",
+   "en": "Inventory",
+   "pl": null,
+   "usedBy": [
+    "MInventoryGrid"
+   ]
+  },
+  {
+   "key": "inventoryEmpty",
+   "en": "Empty",
+   "pl": null,
+   "usedBy": [
+    "MEquipmentPanel",
+    "MInventoryGrid"
+   ]
+  },
+  {
+   "key": "inventorySlot",
+   "en": "Row {row}, column {col}: {content}",
+   "pl": null,
+   "usedBy": [
+    "MInventoryGrid"
+   ]
+  },
+  {
+   "key": "inventoryQuantity",
+   "en": "{name}, {count}",
+   "pl": null,
+   "usedBy": [
+    "MInventoryGrid"
+   ]
+  },
+  {
+   "key": "inventoryGrabbed",
+   "en": "{name} picked up. Use the arrow keys to choose a slot, Space to drop it, Escape to cancel.",
+   "pl": null,
+   "usedBy": [
+    "MInventoryGrid"
+   ]
+  },
+  {
+   "key": "inventoryTargetMove",
+   "en": "Row {row}, column {col}.",
+   "pl": null,
+   "usedBy": [
+    "MInventoryGrid"
+   ]
+  },
+  {
+   "key": "inventoryTargetSwap",
+   "en": "Row {row}, column {col}: swap with {name}.",
+   "pl": null,
+   "usedBy": [
+    "MInventoryGrid"
+   ]
+  },
+  {
+   "key": "inventoryTargetStack",
+   "en": "Row {row}, column {col}: stack onto {name}.",
+   "pl": null,
+   "usedBy": [
+    "MInventoryGrid"
+   ]
+  },
+  {
+   "key": "inventoryTargetBlocked",
+   "en": "Row {row}, column {col}: can't go here.",
+   "pl": null,
+   "usedBy": [
+    "MInventoryGrid"
+   ]
+  },
+  {
+   "key": "inventoryDropped",
+   "en": "{name} placed in row {row}, column {col}.",
+   "pl": null,
+   "usedBy": [
+    "MInventoryGrid"
+   ]
+  },
+  {
+   "key": "inventoryCancelled",
+   "en": "Move cancelled.",
+   "pl": null,
+   "usedBy": [
+    "MInventoryGrid"
+   ]
+  },
+  {
+   "key": "equipmentLabel",
+   "en": "Equipment",
+   "pl": null,
+   "usedBy": [
+    "MEquipmentPanel"
+   ]
+  },
+  {
+   "key": "equipmentSlot",
+   "en": "{slot}: {content}",
+   "pl": null,
+   "usedBy": [
+    "MEquipmentPanel"
+   ]
+  },
+  {
+   "key": "equipmentEquipped",
+   "en": "{name} equipped on {slot}.",
+   "pl": null,
+   "usedBy": [
+    "MEquipmentPanel"
+   ]
+  },
+  {
+   "key": "equipmentUnequipped",
+   "en": "{name} removed from {slot}.",
+   "pl": null,
+   "usedBy": [
+    "MEquipmentPanel"
+   ]
+  },
+  {
+   "key": "characterStatsLabel",
+   "en": "Character",
+   "pl": null,
+   "usedBy": [
+    "MCharacterStats"
+   ]
+  },
+  {
+   "key": "characterStatsPoints",
+   "en": "{count, plural, one {# point to spend} other {# points to spend}}",
+   "pl": null,
+   "usedBy": [
+    "MCharacterStats"
+   ]
+  },
+  {
+   "key": "characterStatsIncrease",
+   "en": "Raise {name}",
+   "pl": null,
+   "usedBy": [
+    "MCharacterStats"
+   ]
+  },
+  {
+   "key": "characterStatsDecrease",
+   "en": "Lower {name}",
+   "pl": null,
+   "usedBy": [
+    "MCharacterStats"
+   ]
+  },
+  {
+   "key": "characterStatsEquipment",
+   "en": "Equipment",
+   "pl": null,
+   "usedBy": [
+    "MCharacterStats"
+   ]
+  },
+  {
+   "key": "gamepadLabel",
+   "en": "Gamepad",
+   "pl": null,
+   "usedBy": [
+    "MVirtualGamepad"
+   ]
+  },
+  {
+   "key": "gamepadLeftStick",
+   "en": "Left stick",
+   "pl": null,
+   "usedBy": [
+    "MVirtualGamepad"
+   ]
+  },
+  {
+   "key": "gamepadRightStick",
+   "en": "Right stick",
+   "pl": null,
+   "usedBy": [
+    "MVirtualGamepad"
+   ]
+  },
+  {
+   "key": "gamepadUp",
+   "en": "Up",
+   "pl": null,
+   "usedBy": [
+    "MVirtualGamepad"
+   ]
+  },
+  {
+   "key": "gamepadDown",
+   "en": "Down",
+   "pl": null,
+   "usedBy": [
+    "MVirtualGamepad"
+   ]
+  },
+  {
+   "key": "gamepadLeft",
+   "en": "Left",
+   "pl": null,
+   "usedBy": [
+    "MVirtualGamepad"
+   ]
+  },
+  {
+   "key": "gamepadRight",
+   "en": "Right",
+   "pl": null,
+   "usedBy": [
+    "MVirtualGamepad"
+   ]
+  },
+  {
+   "key": "gamepadStart",
+   "en": "Start",
+   "pl": null,
+   "usedBy": [
+    "MVirtualGamepad"
+   ]
+  },
+  {
+   "key": "gamepadSelect",
+   "en": "Select",
+   "pl": null,
+   "usedBy": [
+    "MVirtualGamepad"
+   ]
+  },
+  {
+   "key": "achievementLocked",
+   "en": "Locked",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "achievementUnlocked",
+   "en": "Unlocked",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "achievementUnlockedMsg",
+   "en": "Achievement unlocked: {name}",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "achievementUnlockedOn",
+   "en": "Unlocked {date}",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "achievementPoints",
+   "en": "{count, plural, one {# point} other {# points}}",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "achievementPercent",
+   "en": "{percent}% of players",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "achievementSecret",
+   "en": "Secret achievement",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "achievementSecretHint",
+   "en": "Keep playing to discover it.",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "achievementCommon",
+   "en": "Common",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "achievementUncommon",
+   "en": "Uncommon",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "achievementRare",
+   "en": "Rare",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "achievementEpic",
+   "en": "Epic",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "achievementLegendary",
+   "en": "Legendary",
+   "pl": null,
+   "usedBy": [
+    "MAchievementCard"
+   ]
+  },
+  {
+   "key": "dialogueLabel",
+   "en": "Dialogue",
+   "pl": null,
+   "usedBy": [
+    "MDialogueBox"
+   ]
+  },
+  {
+   "key": "dialogueHistory",
+   "en": "History",
+   "pl": null,
+   "usedBy": [
+    "MDialogueBox"
+   ]
+  },
+  {
+   "key": "dialogueChoices",
+   "en": "Choices",
+   "pl": null,
+   "usedBy": [
+    "MDialogueBox"
+   ]
+  },
+  {
+   "key": "dialogueYouChose",
+   "en": "You chose: {choice}",
+   "pl": null,
+   "usedBy": [
+    "MDialogueBox"
+   ]
+  },
+  {
+   "key": "questTrackerLabel",
+   "en": "Quests",
+   "pl": null,
+   "usedBy": [
+    "MQuestTracker"
+   ]
+  },
+  {
+   "key": "questProgress",
+   "en": "{done} of {total} objectives",
+   "pl": null,
+   "usedBy": [
+    "MQuestTracker"
+   ]
+  },
+  {
+   "key": "questComplete",
+   "en": "Quest complete",
+   "pl": null,
+   "usedBy": [
+    "MQuestTracker"
+   ]
+  },
+  {
+   "key": "questCompletedMsg",
+   "en": "{name} complete!",
+   "pl": null,
+   "usedBy": [
+    "MQuestTracker"
+   ]
+  },
+  {
+   "key": "questRewards",
+   "en": "Rewards",
+   "pl": null,
+   "usedBy": [
+    "MQuestTracker"
+   ]
+  },
+  {
+   "key": "questOptional",
+   "en": "Optional",
+   "pl": null,
+   "usedBy": [
+    "MQuestTracker"
+   ]
+  },
+  {
+   "key": "questIncrease",
+   "en": "Add one: {name}",
+   "pl": null,
+   "usedBy": [
+    "MQuestTracker"
+   ]
+  },
+  {
+   "key": "questDecrease",
+   "en": "Remove one: {name}",
+   "pl": null,
+   "usedBy": [
+    "MQuestTracker"
+   ]
+  },
+  {
+   "key": "leaderboardLabel",
+   "en": "Leaderboard",
+   "pl": null,
+   "usedBy": [
+    "MLeaderboard"
+   ]
+  },
+  {
+   "key": "leaderboardRow",
+   "en": "{rank}. {name}, {score}",
+   "pl": null,
+   "usedBy": [
+    "MLeaderboard"
+   ]
+  },
+  {
+   "key": "leaderboardYou",
+   "en": "You",
+   "pl": null,
+   "usedBy": [
+    "MLeaderboard"
+   ]
+  },
+  {
+   "key": "leaderboardUp",
+   "en": "up {count, plural, one {# place} other {# places}}",
+   "pl": null,
+   "usedBy": [
+    "MLeaderboard"
+   ]
+  },
+  {
+   "key": "leaderboardDown",
+   "en": "down {count, plural, one {# place} other {# places}}",
+   "pl": null,
+   "usedBy": [
+    "MLeaderboard"
+   ]
+  },
+  {
+   "key": "leaderboardEmpty",
+   "en": "No scores yet",
+   "pl": null,
+   "usedBy": [
+    "MLeaderboard"
+   ]
+  },
+  {
+   "key": "skillTreeLabel",
+   "en": "Skill tree",
+   "pl": null,
+   "usedBy": [
+    "MSkillTree"
+   ]
+  },
+  {
+   "key": "skillTreeLocked",
+   "en": "Locked",
+   "pl": null,
+   "usedBy": [
+    "MSkillTree"
+   ]
+  },
+  {
+   "key": "skillTreeAvailable",
+   "en": "Available",
+   "pl": null,
+   "usedBy": [
+    "MSkillTree"
+   ]
+  },
+  {
+   "key": "skillTreeUnlocked",
+   "en": "Unlocked",
+   "pl": null,
+   "usedBy": [
+    "MSkillTree"
+   ]
+  },
+  {
+   "key": "skillTreeMaxed",
+   "en": "Maxed out",
+   "pl": null,
+   "usedBy": [
+    "MSkillTree"
+   ]
+  },
+  {
+   "key": "skillTreeRank",
+   "en": "Rank {rank} / {max}",
+   "pl": null,
+   "usedBy": [
+    "MSkillTree"
+   ]
+  },
+  {
+   "key": "skillTreeCost",
+   "en": "{count, plural, one {# point} other {# points}}",
+   "pl": null,
+   "usedBy": [
+    "MSkillTree"
+   ]
+  },
+  {
+   "key": "skillTreeRequires",
+   "en": "Requires {names}",
+   "pl": null,
+   "usedBy": [
+    "MSkillTree"
+   ]
+  },
+  {
+   "key": "skillTreeNotEnough",
+   "en": "Not enough points",
+   "pl": null,
+   "usedBy": [
+    "MSkillTree"
+   ]
+  },
+  {
+   "key": "skillTreeUnlockedMsg",
+   "en": "{name} unlocked, rank {rank} of {max}",
+   "pl": null,
+   "usedBy": [
+    "MSkillTree"
+   ]
+  },
+  {
+   "key": "skillTreeRefunded",
+   "en": "{name}: point refunded",
+   "pl": null,
+   "usedBy": [
+    "MSkillTree"
+   ]
+  },
+  {
+   "key": "chessBoard",
+   "en": "Chessboard",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessWhite",
+   "en": "White",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessBlack",
+   "en": "Black",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessPiece",
+   "en": "{color} {piece}",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessPawn",
+   "en": "pawn",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessKnight",
+   "en": "knight",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessBishop",
+   "en": "bishop",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessRook",
+   "en": "rook",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessQueen",
+   "en": "queen",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessKing",
+   "en": "king",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessEmpty",
+   "en": "empty",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessTarget",
+   "en": "can move here",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessPicked",
+   "en": "{piece} on {square} picked up, {count, plural, one {# move} other {# moves}}. Choose a square and press Enter, or Escape to cancel.",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessTurn",
+   "en": "{color} to move",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessCheck",
+   "en": "Check",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessCheckmate",
+   "en": "Checkmate",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessStalemate",
+   "en": "Stalemate",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessDraw",
+   "en": "Draw",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "chessPromote",
+   "en": "Promote to",
+   "pl": null,
+   "usedBy": [
+    "MChessboard"
+   ]
+  },
+  {
+   "key": "inventoryTransferred",
+   "en": "{name} moved.",
+   "pl": null,
+   "usedBy": [
+    "MInventoryGrid"
+   ]
+  },
+  {
    "key": "optional",
    "en": "Optional",
    "pl": null,
@@ -6796,8 +9575,10 @@
    "en": "Copy",
    "pl": null,
    "usedBy": [
+    "MAiMessage",
     "MCopyButton",
     "MMarkdown",
+    "MPromptInput",
     "MSpreadsheet"
    ]
   },
@@ -6807,7 +9588,8 @@
    "pl": null,
    "usedBy": [
     "MCodeEditor",
-    "MCopyButton"
+    "MCopyButton",
+    "MLogViewer"
    ]
   },
   {
@@ -6823,7 +9605,8 @@
    "en": "Breadcrumb",
    "pl": null,
    "usedBy": [
-    "MBreadcrumbs"
+    "MBreadcrumbs",
+    "MFileExplorer"
    ]
   },
   {
@@ -6864,6 +9647,3538 @@
    "pl": null,
    "usedBy": [
     "MFlow"
+   ]
+  },
+  {
+   "key": "pinDigit",
+   "en": "Digit {index} of {total}",
+   "pl": null,
+   "usedBy": [
+    "MPinInput"
+   ]
+  },
+  {
+   "key": "editorPlaceholder",
+   "en": "Start writing...",
+   "pl": null,
+   "usedBy": [
+    "MRichTextEditor"
+   ]
+  },
+  {
+   "key": "passwordVeryWeak",
+   "en": "Very weak",
+   "pl": null,
+   "usedBy": [
+    "MPasswordMeter"
+   ]
+  },
+  {
+   "key": "passwordWeak",
+   "en": "Weak",
+   "pl": null,
+   "usedBy": [
+    "MPasswordMeter"
+   ]
+  },
+  {
+   "key": "passwordFair",
+   "en": "Fair",
+   "pl": null,
+   "usedBy": [
+    "MPasswordMeter"
+   ]
+  },
+  {
+   "key": "passwordGood",
+   "en": "Good",
+   "pl": null,
+   "usedBy": [
+    "MPasswordMeter"
+   ]
+  },
+  {
+   "key": "passwordStrong",
+   "en": "Strong",
+   "pl": null,
+   "usedBy": [
+    "MPasswordMeter"
+   ]
+  },
+  {
+   "key": "floorFree",
+   "en": "Free",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlan"
+   ]
+  },
+  {
+   "key": "floorOccupied",
+   "en": "Occupied",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlan"
+   ]
+  },
+  {
+   "key": "floorBillRequested",
+   "en": "Bill requested",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlan"
+   ]
+  },
+  {
+   "key": "floorReserved",
+   "en": "Reserved",
+   "pl": null,
+   "usedBy": [
+    "MFloorPlan"
+   ]
+  },
+  {
+   "key": "ratingValue",
+   "en": "{value} of {max}",
+   "pl": null,
+   "usedBy": [
+    "MRating"
+   ]
+  },
+  {
+   "key": "share",
+   "en": "Share",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "offline",
+   "en": "You're offline",
+   "pl": null,
+   "usedBy": [
+    "MAvatarGroup"
+   ]
+  },
+  {
+   "key": "backOnline",
+   "en": "Back online",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "permissionAllow",
+   "en": "Continue",
+   "pl": null,
+   "usedBy": [
+    "MPermissionPrompt"
+   ]
+  },
+  {
+   "key": "permissionNotNow",
+   "en": "Not now",
+   "pl": null,
+   "usedBy": [
+    "MPermissionPrompt"
+   ]
+  },
+  {
+   "key": "openSettings",
+   "en": "Open settings",
+   "pl": null,
+   "usedBy": [
+    "MPermissionPrompt"
+   ]
+  },
+  {
+   "key": "mathInvalid",
+   "en": "Invalid expression",
+   "pl": null,
+   "usedBy": [
+    "MMath",
+    "MMathField",
+    "MTruthTable"
+   ]
+  },
+  {
+   "key": "mathKeyboard",
+   "en": "Math keyboard",
+   "pl": null,
+   "usedBy": [
+    "MMathField"
+   ]
+  },
+  {
+   "key": "mathCaretLeft",
+   "en": "Move left",
+   "pl": null,
+   "usedBy": [
+    "MMathField"
+   ]
+  },
+  {
+   "key": "mathCaretRight",
+   "en": "Move right",
+   "pl": null,
+   "usedBy": [
+    "MMathField"
+   ]
+  },
+  {
+   "key": "mathBackspace",
+   "en": "Delete",
+   "pl": null,
+   "usedBy": [
+    "MCalculator",
+    "MMathField"
+   ]
+  },
+  {
+   "key": "plotLabel",
+   "en": "Plot",
+   "pl": null,
+   "usedBy": [
+    "MFunctionPlot"
+   ]
+  },
+  {
+   "key": "plotZoomIn",
+   "en": "Zoom in",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton",
+    "MComplexPlane",
+    "MFunctionPlot",
+    "MGeometryBoard",
+    "MGraph",
+    "MPlot3D",
+    "MVectorField"
+   ]
+  },
+  {
+   "key": "plotZoomOut",
+   "en": "Zoom out",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton",
+    "MComplexPlane",
+    "MFunctionPlot",
+    "MGeometryBoard",
+    "MGraph",
+    "MPlot3D",
+    "MVectorField"
+   ]
+  },
+  {
+   "key": "plotReset",
+   "en": "Reset view",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton",
+    "MComplexPlane",
+    "MFunctionPlot",
+    "MGeometryBoard",
+    "MGraph",
+    "MPlot3D",
+    "MVectorField"
+   ]
+  },
+  {
+   "key": "plot3dLabel",
+   "en": "3D surface plot",
+   "pl": null,
+   "usedBy": [
+    "MPlot3D"
+   ]
+  },
+  {
+   "key": "vectorFieldLabel",
+   "en": "Vector field",
+   "pl": null,
+   "usedBy": [
+    "MVectorField"
+   ]
+  },
+  {
+   "key": "plotPlay",
+   "en": "Play",
+   "pl": null,
+   "usedBy": [
+    "MVectorField"
+   ]
+  },
+  {
+   "key": "plotPause",
+   "en": "Pause",
+   "pl": null,
+   "usedBy": [
+    "MVectorField"
+   ]
+  },
+  {
+   "key": "complexPlaneLabel",
+   "en": "Complex plane",
+   "pl": null,
+   "usedBy": [
+    "MComplexPlane"
+   ]
+  },
+  {
+   "key": "geometryLabel",
+   "en": "Geometry board",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryTools",
+   "en": "Tools",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryMove",
+   "en": "Move",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryPoint",
+   "en": "Point",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometrySegment",
+   "en": "Segment",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryLine",
+   "en": "Line",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryRay",
+   "en": "Ray",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryCircle",
+   "en": "Circle",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryPolygon",
+   "en": "Polygon",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryIntersect",
+   "en": "Intersection",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryMidpoint",
+   "en": "Midpoint",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryPerpendicular",
+   "en": "Perpendicular line",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryParallel",
+   "en": "Parallel line",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryDelete",
+   "en": "Delete",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryPointAt",
+   "en": "Point {label} at ({x}, {y})",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryHintMove",
+   "en": "Drag points; drag the background to pan",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryHintPoint",
+   "en": "Tap to place a point",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryHintTwoPoints",
+   "en": "Select two points",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryHintCircle",
+   "en": "Select the center, then a point on the circle",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryHintPolygon",
+   "en": "Select the vertices, then the first one again",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryHintIntersect",
+   "en": "Select two lines or circles",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryHintThrough",
+   "en": "Select a line, then a point",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "geometryHintDelete",
+   "en": "Tap an object to delete it",
+   "pl": null,
+   "usedBy": [
+    "MGeometryBoard"
+   ]
+  },
+  {
+   "key": "graphLabel",
+   "en": "Graph",
+   "pl": null,
+   "usedBy": [
+    "MGraph"
+   ]
+  },
+  {
+   "key": "graphNodeAt",
+   "en": "Node {label}, {degree} connections",
+   "pl": null,
+   "usedBy": [
+    "MGraph"
+   ]
+  },
+  {
+   "key": "automatonLabel",
+   "en": "Finite automaton",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonState",
+   "en": "State {label}",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonStart",
+   "en": "start",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonAccepting",
+   "en": "accepting",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonActive",
+   "en": "active",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonEdge",
+   "en": "{from} to {to} on {symbols}",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonInput",
+   "en": "Input",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonAccepted",
+   "en": "Accepted",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonRejected",
+   "en": "Rejected",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonStepOf",
+   "en": "Step {n} of {total}",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonRead",
+   "en": "Read {symbol}",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonActiveStates",
+   "en": "Active: {states}",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonNoStates",
+   "en": "No active states",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonReset",
+   "en": "Start over",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonBack",
+   "en": "Step back",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonForward",
+   "en": "Next symbol",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonPlay",
+   "en": "Play",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonPause",
+   "en": "Pause",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonRunAll",
+   "en": "Run to the end",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonTools",
+   "en": "Automaton tools",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonToolMove",
+   "en": "Select and move",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonToolState",
+   "en": "Add state",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonToolTransition",
+   "en": "Add transition",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonDelete",
+   "en": "Delete",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonSetAccept",
+   "en": "Accepting state",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonSetStart",
+   "en": "Start state",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonName",
+   "en": "Name",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonSymbols",
+   "en": "Symbols, separated by commas (ε for none)",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonDfa",
+   "en": "DFA",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonNfa",
+   "en": "NFA",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonHintState",
+   "en": "Tap an empty spot to add a state",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "automatonHintTransition",
+   "en": "Drag from one state to another, or back onto itself",
+   "pl": null,
+   "usedBy": [
+    "MAutomaton"
+   ]
+  },
+  {
+   "key": "flashcardLabel",
+   "en": "Flashcard",
+   "pl": null,
+   "usedBy": [
+    "MFlashcard"
+   ]
+  },
+  {
+   "key": "flashcardFront",
+   "en": "Front side, press Space to flip",
+   "pl": null,
+   "usedBy": [
+    "MFlashcard"
+   ]
+  },
+  {
+   "key": "flashcardBack",
+   "en": "Back side, press Space to flip",
+   "pl": null,
+   "usedBy": [
+    "MFlashcard"
+   ]
+  },
+  {
+   "key": "flashcardKnown",
+   "en": "Got it",
+   "pl": null,
+   "usedBy": [
+    "MFlashcard"
+   ]
+  },
+  {
+   "key": "flashcardUnknown",
+   "en": "Learning",
+   "pl": null,
+   "usedBy": [
+    "MFlashcard"
+   ]
+  },
+  {
+   "key": "deckShowAnswer",
+   "en": "Show answer",
+   "pl": null,
+   "usedBy": [
+    "MFlashcardDeck"
+   ]
+  },
+  {
+   "key": "deckAgain",
+   "en": "Again",
+   "pl": null,
+   "usedBy": [
+    "MFlashcardDeck"
+   ]
+  },
+  {
+   "key": "deckHard",
+   "en": "Hard",
+   "pl": null,
+   "usedBy": [
+    "MFlashcardDeck"
+   ]
+  },
+  {
+   "key": "deckGood",
+   "en": "Good",
+   "pl": null,
+   "usedBy": [
+    "MFlashcardDeck"
+   ]
+  },
+  {
+   "key": "deckEasy",
+   "en": "Easy",
+   "pl": null,
+   "usedBy": [
+    "MFlashcardDeck"
+   ]
+  },
+  {
+   "key": "deckProgress",
+   "en": "{n} of {total}",
+   "pl": null,
+   "usedBy": [
+    "MFlashcardDeck"
+   ]
+  },
+  {
+   "key": "deckShuffle",
+   "en": "Shuffle",
+   "pl": null,
+   "usedBy": [
+    "MFlashcardDeck"
+   ]
+  },
+  {
+   "key": "deckUndo",
+   "en": "Undo",
+   "pl": null,
+   "usedBy": [
+    "MFlashcardDeck"
+   ]
+  },
+  {
+   "key": "deckDone",
+   "en": "Deck complete",
+   "pl": null,
+   "usedBy": [
+    "MFlashcardDeck"
+   ]
+  },
+  {
+   "key": "deckDoneText",
+   "en": "{n} cards reviewed",
+   "pl": null,
+   "usedBy": [
+    "MFlashcardDeck"
+   ]
+  },
+  {
+   "key": "deckRestart",
+   "en": "Study again",
+   "pl": null,
+   "usedBy": [
+    "MFlashcardDeck"
+   ]
+  },
+  {
+   "key": "periodicLabel",
+   "en": "Periodic table of the elements",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicSearch",
+   "en": "Search by name, symbol or number",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicColorBy",
+   "en": "Color by",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicCategory",
+   "en": "Category",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicAlkaliMetal",
+   "en": "Alkali metal",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicAlkalineEarthMetal",
+   "en": "Alkaline earth metal",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicTransitionMetal",
+   "en": "Transition metal",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicPostTransitionMetal",
+   "en": "Post-transition metal",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicMetalloid",
+   "en": "Metalloid",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicNonmetal",
+   "en": "Nonmetal",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicHalogen",
+   "en": "Halogen",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicNobleGas",
+   "en": "Noble gas",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicLanthanide",
+   "en": "Lanthanides",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicActinide",
+   "en": "Actinides",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicMass",
+   "en": "Atomic mass",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicElectronegativity",
+   "en": "Electronegativity",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicRadius",
+   "en": "Atomic radius",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicIonization",
+   "en": "Ionization energy",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicAffinity",
+   "en": "Electron affinity",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicMelting",
+   "en": "Melting point",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicBoiling",
+   "en": "Boiling point",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicDensity",
+   "en": "Density",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicYear",
+   "en": "Year discovered",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicAtomicNumber",
+   "en": "Atomic number",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicGroupPeriod",
+   "en": "Group · period · block",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicConfiguration",
+   "en": "Electron configuration",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicOxidation",
+   "en": "Oxidation states",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicState",
+   "en": "State at room temperature",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicSolid",
+   "en": "Solid",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicLiquid",
+   "en": "Liquid",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicGas",
+   "en": "Gas",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicAncient",
+   "en": "Antiquity",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicNoData",
+   "en": "Unknown",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "periodicSelectHint",
+   "en": "Select an element to see its details",
+   "pl": null,
+   "usedBy": [
+    "MPeriodicTable"
+   ]
+  },
+  {
+   "key": "proofNext",
+   "en": "Next step",
+   "pl": null,
+   "usedBy": [
+    "MProofSteps"
+   ]
+  },
+  {
+   "key": "proofShowAll",
+   "en": "Show all steps",
+   "pl": null,
+   "usedBy": [
+    "MProofSteps"
+   ]
+  },
+  {
+   "key": "proofRestart",
+   "en": "Start over",
+   "pl": null,
+   "usedBy": [
+    "MProofSteps"
+   ]
+  },
+  {
+   "key": "proofStep",
+   "en": "Step {n}",
+   "pl": null,
+   "usedBy": [
+    "MProofSteps"
+   ]
+  },
+  {
+   "key": "proofShowSubsteps",
+   "en": "Show details",
+   "pl": null,
+   "usedBy": [
+    "MProofSteps"
+   ]
+  },
+  {
+   "key": "proofHideSubsteps",
+   "en": "Hide details",
+   "pl": null,
+   "usedBy": [
+    "MProofSteps"
+   ]
+  },
+  {
+   "key": "matrixDeterminant",
+   "en": "Determinant",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "matrixInverse",
+   "en": "Inverse",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "matrixTranspose",
+   "en": "Transpose",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "matrixRank",
+   "en": "Rank",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "matrixRref",
+   "en": "Reduced row echelon form",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "matrixSingular",
+   "en": "Not invertible: its determinant is 0",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "matrixNotSquare",
+   "en": "Needs a square matrix",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "matrixSteps",
+   "en": "Steps",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "matrixAddRow",
+   "en": "Add row",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "matrixRemoveRow",
+   "en": "Remove row",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "matrixAddColumn",
+   "en": "Add column",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "matrixRemoveColumn",
+   "en": "Remove column",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "matrixCell",
+   "en": "Row {row}, column {col}",
+   "pl": null,
+   "usedBy": [
+    "MMatrix"
+   ]
+  },
+  {
+   "key": "statsCount",
+   "en": "Count",
+   "pl": null,
+   "usedBy": [
+    "MBoxPlot",
+    "MHistogram",
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsSum",
+   "en": "Sum",
+   "pl": null,
+   "usedBy": [
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsMean",
+   "en": "Mean",
+   "pl": null,
+   "usedBy": [
+    "MBoxPlot",
+    "MHistogram",
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsMedian",
+   "en": "Median",
+   "pl": null,
+   "usedBy": [
+    "MBoxPlot",
+    "MHistogram",
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsMode",
+   "en": "Mode",
+   "pl": null,
+   "usedBy": [
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsVariance",
+   "en": "Variance",
+   "pl": null,
+   "usedBy": [
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsSd",
+   "en": "Std. deviation",
+   "pl": null,
+   "usedBy": [
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsMin",
+   "en": "Minimum",
+   "pl": null,
+   "usedBy": [
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsMax",
+   "en": "Maximum",
+   "pl": null,
+   "usedBy": [
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsRange",
+   "en": "Range",
+   "pl": null,
+   "usedBy": [
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsQ1",
+   "en": "Q1",
+   "pl": null,
+   "usedBy": [
+    "MBoxPlot",
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsQ3",
+   "en": "Q3",
+   "pl": null,
+   "usedBy": [
+    "MBoxPlot",
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsIqr",
+   "en": "IQR",
+   "pl": null,
+   "usedBy": [
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsNoMode",
+   "en": "None",
+   "pl": null,
+   "usedBy": [
+    "MStatsSummary"
+   ]
+  },
+  {
+   "key": "statsNoData",
+   "en": "No data",
+   "pl": null,
+   "usedBy": [
+    "MBoxPlot",
+    "MHistogram"
+   ]
+  },
+  {
+   "key": "statsPercent",
+   "en": "Percent",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "statsDensity",
+   "en": "Density",
+   "pl": null,
+   "usedBy": [
+    "MHistogram"
+   ]
+  },
+  {
+   "key": "statsNormalCurve",
+   "en": "Normal curve",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "statsOutlier",
+   "en": "Outlier",
+   "pl": null,
+   "usedBy": [
+    "MBoxPlot"
+   ]
+  },
+  {
+   "key": "histogramLabel",
+   "en": "Histogram of {n} values",
+   "pl": null,
+   "usedBy": [
+    "MHistogram"
+   ]
+  },
+  {
+   "key": "histogramBin",
+   "en": "{from} to {to}: {count}",
+   "pl": null,
+   "usedBy": [
+    "MHistogram"
+   ]
+  },
+  {
+   "key": "boxPlotLabel",
+   "en": "Box plot",
+   "pl": null,
+   "usedBy": [
+    "MBoxPlot"
+   ]
+  },
+  {
+   "key": "boxPlotLowerWhisker",
+   "en": "Lower whisker",
+   "pl": null,
+   "usedBy": [
+    "MBoxPlot"
+   ]
+  },
+  {
+   "key": "boxPlotUpperWhisker",
+   "en": "Upper whisker",
+   "pl": null,
+   "usedBy": [
+    "MBoxPlot"
+   ]
+  },
+  {
+   "key": "numberLine",
+   "en": "Number line",
+   "pl": null,
+   "usedBy": [
+    "MNumberLine"
+   ]
+  },
+  {
+   "key": "numberLinePoint",
+   "en": "Point {n}",
+   "pl": null,
+   "usedBy": [
+    "MNumberLine"
+   ]
+  },
+  {
+   "key": "unitCircle",
+   "en": "Unit circle",
+   "pl": null,
+   "usedBy": [
+    "MComplexPlane",
+    "MUnitCircle"
+   ]
+  },
+  {
+   "key": "unitCircleAngle",
+   "en": "Angle",
+   "pl": null,
+   "usedBy": [
+    "MUnitCircle"
+   ]
+  },
+  {
+   "key": "fractionValue",
+   "en": "{n} of {d}",
+   "pl": null,
+   "usedBy": [
+    "MFractionBar"
+   ]
+  },
+  {
+   "key": "fractionPart",
+   "en": "Part {i} of {d}",
+   "pl": null,
+   "usedBy": [
+    "MFractionBar"
+   ]
+  },
+  {
+   "key": "calculator",
+   "en": "Calculator",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcClear",
+   "en": "Clear",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "calcAllClear",
+   "en": "All clear",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcEquals",
+   "en": "Equals",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcAnswer",
+   "en": "Last answer",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcHistory",
+   "en": "History",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcClearHistory",
+   "en": "Clear history",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcNoHistory",
+   "en": "No calculations yet",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcMemoryClear",
+   "en": "Memory clear",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcMemoryRecall",
+   "en": "Memory recall",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcMemoryAdd",
+   "en": "Add to memory",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcMemorySubtract",
+   "en": "Subtract from memory",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcDegrees",
+   "en": "Degrees",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcRadians",
+   "en": "Radians",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcSecond",
+   "en": "Inverse functions",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "calcError",
+   "en": "Error",
+   "pl": null,
+   "usedBy": [
+    "MCalculator"
+   ]
+  },
+  {
+   "key": "truthTable",
+   "en": "Truth table",
+   "pl": null,
+   "usedBy": [
+    "MTruthTable"
+   ]
+  },
+  {
+   "key": "truthTrue",
+   "en": "T",
+   "pl": null,
+   "usedBy": [
+    "MTruthTable"
+   ]
+  },
+  {
+   "key": "truthFalse",
+   "en": "F",
+   "pl": null,
+   "usedBy": [
+    "MTruthTable"
+   ]
+  },
+  {
+   "key": "truthOutput",
+   "en": "Output",
+   "pl": null,
+   "usedBy": [
+    "MTruthTable"
+   ]
+  },
+  {
+   "key": "truthCorrect",
+   "en": "Correct",
+   "pl": null,
+   "usedBy": [
+    "MTruthTable"
+   ]
+  },
+  {
+   "key": "truthWrong",
+   "en": "Wrong",
+   "pl": null,
+   "usedBy": [
+    "MTruthTable"
+   ]
+  },
+  {
+   "key": "resizeWidth",
+   "en": "Resize width",
+   "pl": null,
+   "usedBy": [
+    "MResizable"
+   ]
+  },
+  {
+   "key": "resizeHeight",
+   "en": "Resize height",
+   "pl": null,
+   "usedBy": [
+    "MResizable"
+   ]
+  },
+  {
+   "key": "resizeCorner",
+   "en": "Resize",
+   "pl": null,
+   "usedBy": [
+    "MResizable"
+   ]
+  },
+  {
+   "key": "resizeSize",
+   "en": "{width} by {height} pixels",
+   "pl": null,
+   "usedBy": [
+    "MResizable"
+   ]
+  },
+  {
+   "key": "zoomableLabel",
+   "en": "Zoomable view",
+   "pl": null,
+   "usedBy": [
+    "MZoomable"
+   ]
+  },
+  {
+   "key": "infiniteCanvasLabel",
+   "en": "Infinite canvas",
+   "pl": null,
+   "usedBy": [
+    "MInfiniteCanvas"
+   ]
+  },
+  {
+   "key": "infiniteCanvasMinimap",
+   "en": "Canvas overview",
+   "pl": null,
+   "usedBy": [
+    "MInfiniteCanvas"
+   ]
+  },
+  {
+   "key": "zoomIn",
+   "en": "Zoom in",
+   "pl": null,
+   "usedBy": [
+    "MZoomable"
+   ]
+  },
+  {
+   "key": "zoomOut",
+   "en": "Zoom out",
+   "pl": null,
+   "usedBy": [
+    "MZoomable"
+   ]
+  },
+  {
+   "key": "zoomReset",
+   "en": "Reset zoom",
+   "pl": null,
+   "usedBy": [
+    "MZoomable"
+   ]
+  },
+  {
+   "key": "zoomLevel",
+   "en": "Zoom {pct}%",
+   "pl": null,
+   "usedBy": [
+    "MInfiniteCanvas",
+    "MZoomable"
+   ]
+  },
+  {
+   "key": "scrollSpyLabel",
+   "en": "On this page",
+   "pl": null,
+   "usedBy": [
+    "MScrollSpy"
+   ]
+  },
+  {
+   "key": "propertySearch",
+   "en": "Search properties",
+   "pl": null,
+   "usedBy": [
+    "MPropertyGrid"
+   ]
+  },
+  {
+   "key": "propertyReset",
+   "en": "Reset to default",
+   "pl": null,
+   "usedBy": [
+    "MPropertyGrid"
+   ]
+  },
+  {
+   "key": "propertyAddItem",
+   "en": "Add item",
+   "pl": null,
+   "usedBy": [
+    "MPropertyGrid"
+   ]
+  },
+  {
+   "key": "propertyMoveUp",
+   "en": "Move up",
+   "pl": null,
+   "usedBy": [
+    "MPropertyGrid"
+   ]
+  },
+  {
+   "key": "propertyMoveDown",
+   "en": "Move down",
+   "pl": null,
+   "usedBy": [
+    "MPropertyGrid"
+   ]
+  },
+  {
+   "key": "propertyMixed",
+   "en": "Mixed",
+   "pl": null,
+   "usedBy": [
+    "MPropertyGrid"
+   ]
+  },
+  {
+   "key": "propertyOpen",
+   "en": "Open {name}",
+   "pl": null,
+   "usedBy": [
+    "MPropertyGrid"
+   ]
+  },
+  {
+   "key": "propertyPath",
+   "en": "Property path",
+   "pl": null,
+   "usedBy": [
+    "MPropertyGrid"
+   ]
+  },
+  {
+   "key": "propertyRoot",
+   "en": "Properties",
+   "pl": null,
+   "usedBy": [
+    "MPropertyGrid"
+   ]
+  },
+  {
+   "key": "contextualToolbar",
+   "en": "Contextual actions",
+   "pl": null,
+   "usedBy": [
+    "MContextualToolbar"
+   ]
+  },
+  {
+   "key": "logViewerLabel",
+   "en": "Log",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logLevels",
+   "en": "Levels",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logLevelTrace",
+   "en": "Trace",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "logLevelDebug",
+   "en": "Debug",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "logLevelInfo",
+   "en": "Info",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logLevelWarn",
+   "en": "Warning",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "logLevelError",
+   "en": "Error",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "logLevelFatal",
+   "en": "Fatal",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "logSearch",
+   "en": "Search logs",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logRegex",
+   "en": "Regular expression",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logInvalidRegex",
+   "en": "Invalid regular expression",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logMatchCount",
+   "en": "{current} of {total}",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logPrevMatch",
+   "en": "Previous match",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logNextMatch",
+   "en": "Next match",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logWrap",
+   "en": "Wrap lines",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logFollow",
+   "en": "Follow new lines",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logCopyAll",
+   "en": "Copy all",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logNewLines",
+   "en": "{count, plural, one {# new line} other {# new lines}}",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logEmpty",
+   "en": "No log lines yet",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "logFilteredEmpty",
+   "en": "No lines match the filters",
+   "pl": null,
+   "usedBy": [
+    "MLogViewer"
+   ]
+  },
+  {
+   "key": "thermostatLabel",
+   "en": "Target temperature",
+   "pl": null,
+   "usedBy": [
+    "MThermostatDial"
+   ]
+  },
+  {
+   "key": "thermostatHeating",
+   "en": "Heating",
+   "pl": null,
+   "usedBy": [
+    "MThermostatDial"
+   ]
+  },
+  {
+   "key": "thermostatCooling",
+   "en": "Cooling",
+   "pl": null,
+   "usedBy": [
+    "MThermostatDial"
+   ]
+  },
+  {
+   "key": "thermostatAuto",
+   "en": "Auto",
+   "pl": null,
+   "usedBy": [
+    "MThermostatDial"
+   ]
+  },
+  {
+   "key": "thermostatOff",
+   "en": "Off",
+   "pl": null,
+   "usedBy": [
+    "MThermostatDial"
+   ]
+  },
+  {
+   "key": "thermostatCurrent",
+   "en": "Indoor {value}",
+   "pl": null,
+   "usedBy": [
+    "MThermostatDial"
+   ]
+  },
+  {
+   "key": "deviceOn",
+   "en": "On",
+   "pl": null,
+   "usedBy": [
+    "MDeviceTile"
+   ]
+  },
+  {
+   "key": "deviceOff",
+   "en": "Off",
+   "pl": null,
+   "usedBy": [
+    "MDeviceTile"
+   ]
+  },
+  {
+   "key": "deviceLocked",
+   "en": "Locked",
+   "pl": null,
+   "usedBy": [
+    "MDeviceTile"
+   ]
+  },
+  {
+   "key": "deviceUnlocked",
+   "en": "Unlocked",
+   "pl": null,
+   "usedBy": [
+    "MDeviceTile"
+   ]
+  },
+  {
+   "key": "deviceLevel",
+   "en": "{label} level",
+   "pl": null,
+   "usedBy": [
+    "MDeviceTile"
+   ]
+  },
+  {
+   "key": "weatherNow",
+   "en": "Now",
+   "pl": null,
+   "usedBy": [
+    "MWeatherStrip"
+   ]
+  },
+  {
+   "key": "weatherHourly",
+   "en": "Hourly forecast",
+   "pl": null,
+   "usedBy": [
+    "MWeatherStrip"
+   ]
+  },
+  {
+   "key": "weatherDaily",
+   "en": "Daily forecast",
+   "pl": null,
+   "usedBy": [
+    "MWeatherStrip"
+   ]
+  },
+  {
+   "key": "weatherPrecip",
+   "en": "{value} chance of precipitation",
+   "pl": null,
+   "usedBy": [
+    "MWeatherStrip"
+   ]
+  },
+  {
+   "key": "weatherRange",
+   "en": "Low {min}, high {max}",
+   "pl": null,
+   "usedBy": [
+    "MWeatherStrip"
+   ]
+  },
+  {
+   "key": "marqueeLabel",
+   "en": "Scrolling content",
+   "pl": null,
+   "usedBy": [
+    "MMarquee"
+   ]
+  },
+  {
+   "key": "marqueePause",
+   "en": "Pause",
+   "pl": null,
+   "usedBy": [
+    "MMarquee"
+   ]
+  },
+  {
+   "key": "marqueePlay",
+   "en": "Play",
+   "pl": null,
+   "usedBy": [
+    "MMarquee"
+   ]
+  },
+  {
+   "key": "shortcutLabel",
+   "en": "Keyboard shortcuts",
+   "pl": null,
+   "usedBy": [
+    "MShortcutEditor"
+   ]
+  },
+  {
+   "key": "shortcutSearch",
+   "en": "Search commands or keys",
+   "pl": null,
+   "usedBy": [
+    "MShortcutEditor"
+   ]
+  },
+  {
+   "key": "shortcutRecord",
+   "en": "Press the keys…",
+   "pl": null,
+   "usedBy": [
+    "MShortcutEditor"
+   ]
+  },
+  {
+   "key": "shortcutChange",
+   "en": "Change shortcut for {name}",
+   "pl": null,
+   "usedBy": [
+    "MShortcutEditor"
+   ]
+  },
+  {
+   "key": "shortcutReset",
+   "en": "Reset to default",
+   "pl": null,
+   "usedBy": [
+    "MShortcutEditor"
+   ]
+  },
+  {
+   "key": "shortcutResetAll",
+   "en": "Reset all",
+   "pl": null,
+   "usedBy": [
+    "MShortcutEditor"
+   ]
+  },
+  {
+   "key": "shortcutRemove",
+   "en": "Remove shortcut",
+   "pl": null,
+   "usedBy": [
+    "MShortcutEditor"
+   ]
+  },
+  {
+   "key": "shortcutNone",
+   "en": "Not set",
+   "pl": null,
+   "usedBy": [
+    "MShortcutEditor"
+   ]
+  },
+  {
+   "key": "shortcutConflict",
+   "en": "Also used by {name}",
+   "pl": null,
+   "usedBy": [
+    "MShortcutEditor"
+   ]
+  },
+  {
+   "key": "shortcutEmpty",
+   "en": "No commands match",
+   "pl": null,
+   "usedBy": [
+    "MShortcutEditor"
+   ]
+  },
+  {
+   "key": "shortcutThen",
+   "en": "then",
+   "pl": null,
+   "usedBy": [
+    "MShortcutEditor"
+   ]
+  },
+  {
+   "key": "shortcutModified",
+   "en": "Changed from the default",
+   "pl": null,
+   "usedBy": [
+    "MShortcutEditor"
+   ]
+  },
+  {
+   "key": "runPassed",
+   "en": "Passed",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "runFailed",
+   "en": "Failed",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "runRunning",
+   "en": "Running",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "runPending",
+   "en": "Pending",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "runSkipped",
+   "en": "Skipped",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "runCanceled",
+   "en": "Canceled",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "runManual",
+   "en": "Waiting for a manual start",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "runTodo",
+   "en": "To do",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "runWarning",
+   "en": "Passed with warnings",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "pipelineLabel",
+   "en": "Pipeline: {status}",
+   "pl": null,
+   "usedBy": [
+    "MPipelineViewer"
+   ]
+  },
+  {
+   "key": "pipelineRetry",
+   "en": "Retry {name}",
+   "pl": null,
+   "usedBy": [
+    "MPipelineViewer"
+   ]
+  },
+  {
+   "key": "pipelineRetryStage",
+   "en": "Retry the failed jobs of {name}",
+   "pl": null,
+   "usedBy": [
+    "MPipelineViewer"
+   ]
+  },
+  {
+   "key": "pipelineRun",
+   "en": "Run {name}",
+   "pl": null,
+   "usedBy": [
+    "MPipelineViewer"
+   ]
+  },
+  {
+   "key": "testAll",
+   "en": "All",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testProgress",
+   "en": "{done} of {total} done",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testRunAll",
+   "en": "Run all",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testRerunFailed",
+   "en": "Rerun failed",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testStop",
+   "en": "Stop",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testFilter",
+   "en": "Filter by status",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testSearch",
+   "en": "Search tests",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testExpandAll",
+   "en": "Expand all",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testCollapseAll",
+   "en": "Collapse all",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testExpand",
+   "en": "Expand",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testCollapse",
+   "en": "Collapse",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testTree",
+   "en": "Tests",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testRun",
+   "en": "Run {name}",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testEmpty",
+   "en": "No tests match",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testExpected",
+   "en": "Expected",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testReceived",
+   "en": "Received",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testStack",
+   "en": "Stack trace",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testGroupSummary",
+   "en": "{passed} of {total} passed",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "testSelectHint",
+   "en": "Select a test to see its details",
+   "pl": null,
+   "usedBy": [
+    "MTestRunner"
+   ]
+  },
+  {
+   "key": "networkLabel",
+   "en": "Network requests",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkAll",
+   "en": "All",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkMedia",
+   "en": "Media",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkFont",
+   "en": "Font",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkOther",
+   "en": "Other",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkFilter",
+   "en": "Filter URLs",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkTypes",
+   "en": "Resource types",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkName",
+   "en": "Name",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkStatus",
+   "en": "Status",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkType",
+   "en": "Type",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkSize",
+   "en": "Size",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkTime",
+   "en": "Time",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkWaterfall",
+   "en": "Waterfall",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkEmpty",
+   "en": "No requests",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkCount",
+   "en": "{count, plural, one {# request} other {# requests}}",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkCountFiltered",
+   "en": "{count} / {total} requests",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkTransferred",
+   "en": "{size} transferred",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkFinish",
+   "en": "Finish: {time}",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkFailed",
+   "en": "(failed)",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkPending",
+   "en": "(pending)",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkQueued",
+   "en": "Queued",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkDns",
+   "en": "DNS lookup",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkConnect",
+   "en": "Initial connection",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkTls",
+   "en": "SSL/TLS",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkSend",
+   "en": "Request sent",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkWait",
+   "en": "Waiting for server response",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkReceive",
+   "en": "Content download",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkTotal",
+   "en": "Total",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkStartedAt",
+   "en": "Started at {time}",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "networkInitiator",
+   "en": "Initiator: {name}",
+   "pl": null,
+   "usedBy": [
+    "MNetworkWaterfall"
+   ]
+  },
+  {
+   "key": "apiResponse",
+   "en": "Response",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiPretty",
+   "en": "Pretty",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiRaw",
+   "en": "Raw",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiPreview",
+   "en": "Preview",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiNetworkError",
+   "en": "Could not get a response",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiBody",
+   "en": "Body",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest",
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiHeaders",
+   "en": "Headers",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest",
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiCookies",
+   "en": "Cookies",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiCopyBody",
+   "en": "Copy body",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiDownload",
+   "en": "Download",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiSending",
+   "en": "Sending request…",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiEmpty",
+   "en": "Send a request to see the response here",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiBinary",
+   "en": "Binary content ({size})",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiEmptyBody",
+   "en": "(empty body)",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiNoHeaders",
+   "en": "No headers",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiCookieName",
+   "en": "Name",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiCookieValue",
+   "en": "Value",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiCookieExpires",
+   "en": "Expires",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiSession",
+   "en": "Session",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiNoCookies",
+   "en": "No cookies",
+   "pl": null,
+   "usedBy": [
+    "MApiResponse"
+   ]
+  },
+  {
+   "key": "apiRequestLabel",
+   "en": "Request",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiMethod",
+   "en": "Method",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiUrl",
+   "en": "Request URL",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiUrlPlaceholder",
+   "en": "Enter the request URL",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiSend",
+   "en": "Send",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiCopyCurl",
+   "en": "Copy as cURL",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiParams",
+   "en": "Params",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiAuth",
+   "en": "Authorization",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiQueryParams",
+   "en": "Query parameters",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiPathVariables",
+   "en": "Path variables",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiKey",
+   "en": "Key",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiValue",
+   "en": "Value",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiValueOf",
+   "en": "Value of {name}",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiInclude",
+   "en": "Include",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiIncludeRow",
+   "en": "Send {name}",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiRemoveRow",
+   "en": "Remove",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiBodyNone",
+   "en": "None",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiBodyText",
+   "en": "Text",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiBodyUrlencoded",
+   "en": "URL-encoded",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiBodyForm",
+   "en": "Form data",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiBodyNoneHint",
+   "en": "This request has no body",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiBodyIgnored",
+   "en": "GET and HEAD requests are sent without a body",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiInvalidJson",
+   "en": "Invalid JSON: {message}",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiBeautify",
+   "en": "Format",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiAuthNone",
+   "en": "No auth",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiAuthBearer",
+   "en": "Bearer token",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiAuthBasic",
+   "en": "Basic",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiAuthApiKey",
+   "en": "API key",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiAuthNoneHint",
+   "en": "This request doesn't send credentials",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiToken",
+   "en": "Token",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiUsername",
+   "en": "Username",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiPassword",
+   "en": "Password",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "apiAddTo",
+   "en": "Add to",
+   "pl": null,
+   "usedBy": [
+    "MApiRequest"
+   ]
+  },
+  {
+   "key": "gitGraphLabel",
+   "en": "Commit history",
+   "pl": null,
+   "usedBy": [
+    "MGitGraph"
+   ]
+  },
+  {
+   "key": "gitGraphEmpty",
+   "en": "No commits yet",
+   "pl": null,
+   "usedBy": [
+    "MGitGraph"
+   ]
+  },
+  {
+   "key": "hexEditorLabel",
+   "en": "Hex editor",
+   "pl": null,
+   "usedBy": [
+    "MHexEditor"
+   ]
+  },
+  {
+   "key": "hexGoto",
+   "en": "Go to offset",
+   "pl": null,
+   "usedBy": [
+    "MHexEditor"
+   ]
+  },
+  {
+   "key": "hexInvalidOffset",
+   "en": "Offset out of range",
+   "pl": null,
+   "usedBy": [
+    "MHexEditor"
+   ]
+  },
+  {
+   "key": "hexInspector",
+   "en": "Data inspector",
+   "pl": null,
+   "usedBy": [
+    "MHexEditor"
+   ]
+  },
+  {
+   "key": "hexLittleEndian",
+   "en": "Little endian",
+   "pl": null,
+   "usedBy": [
+    "MHexEditor"
+   ]
+  },
+  {
+   "key": "hexBigEndian",
+   "en": "Big endian",
+   "pl": null,
+   "usedBy": [
+    "MHexEditor"
+   ]
+  },
+  {
+   "key": "hexOffset",
+   "en": "Offset",
+   "pl": null,
+   "usedBy": [
+    "MHexEditor"
+   ]
+  },
+  {
+   "key": "hexBytes",
+   "en": "{count, plural, one {# byte} other {# bytes}}",
+   "pl": null,
+   "usedBy": [
+    "MHexEditor"
+   ]
+  },
+  {
+   "key": "hexSelected",
+   "en": "{count, plural, one {# byte selected} other {# bytes selected}}",
+   "pl": null,
+   "usedBy": [
+    "MHexEditor"
+   ]
+  },
+  {
+   "key": "editorTabsCloseTab",
+   "en": "Close {name}",
+   "pl": null,
+   "usedBy": [
+    "MEditorTabs"
+   ]
+  },
+  {
+   "key": "editorTabsCloseOthers",
+   "en": "Close others",
+   "pl": null,
+   "usedBy": [
+    "MEditorTabs"
+   ]
+  },
+  {
+   "key": "editorTabsCloseRight",
+   "en": "Close to the right",
+   "pl": null,
+   "usedBy": [
+    "MEditorTabs"
+   ]
+  },
+  {
+   "key": "editorTabsCloseSaved",
+   "en": "Close saved",
+   "pl": null,
+   "usedBy": [
+    "MEditorTabs"
+   ]
+  },
+  {
+   "key": "editorTabsCloseAll",
+   "en": "Close all",
+   "pl": null,
+   "usedBy": [
+    "MEditorTabs"
+   ]
+  },
+  {
+   "key": "editorTabsPin",
+   "en": "Pin",
+   "pl": null,
+   "usedBy": [
+    "MEditorTabs"
+   ]
+  },
+  {
+   "key": "editorTabsUnpin",
+   "en": "Unpin",
+   "pl": null,
+   "usedBy": [
+    "MEditorTabs"
+   ]
+  },
+  {
+   "key": "editorTabsPinned",
+   "en": "Pinned",
+   "pl": null,
+   "usedBy": [
+    "MEditorTabs"
+   ]
+  },
+  {
+   "key": "editorTabsAdd",
+   "en": "New tab",
+   "pl": null,
+   "usedBy": [
+    "MEditorTabs"
+   ]
+  },
+  {
+   "key": "editorTabsAll",
+   "en": "All tabs",
+   "pl": null,
+   "usedBy": [
+    "MEditorTabs"
+   ]
+  },
+  {
+   "key": "dockMaximize",
+   "en": "Maximize",
+   "pl": null,
+   "usedBy": [
+    "MDockLayout"
+   ]
+  },
+  {
+   "key": "dockRestore",
+   "en": "Restore",
+   "pl": null,
+   "usedBy": [
+    "MDockLayout"
+   ]
+  },
+  {
+   "key": "dockSplitRight",
+   "en": "Split right",
+   "pl": null,
+   "usedBy": [
+    "MDockLayout"
+   ]
+  },
+  {
+   "key": "dockSplitDown",
+   "en": "Split down",
+   "pl": null,
+   "usedBy": [
+    "MDockLayout"
+   ]
+  },
+  {
+   "key": "dockEmpty",
+   "en": "No panels open",
+   "pl": null,
+   "usedBy": [
+    "MDockLayout"
+   ]
+  },
+  {
+   "key": "fileExplorerRoot",
+   "en": "Files",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerFolders",
+   "en": "Folders",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerName",
+   "en": "Name",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerModified",
+   "en": "Modified",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerSize",
+   "en": "Size",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerKind",
+   "en": "Kind",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerFolder",
+   "en": "Folder",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerEmpty",
+   "en": "This folder is empty",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerItems",
+   "en": "{count, plural, one {# item} other {# items}}",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerSelected",
+   "en": "{count} selected",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerUp",
+   "en": "Up one level",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerNewFolder",
+   "en": "New folder",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerOpen",
+   "en": "Open",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerRename",
+   "en": "Rename",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerDelete",
+   "en": "Delete",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerListView",
+   "en": "List view",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
+   ]
+  },
+  {
+   "key": "fileExplorerGridView",
+   "en": "Grid view",
+   "pl": null,
+   "usedBy": [
+    "MFileExplorer"
    ]
   }
  ],

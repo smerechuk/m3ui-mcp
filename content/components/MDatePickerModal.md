@@ -2,10 +2,7 @@
 name: MDatePickerModal
 category: inputs
 entry: "@m3ui-vue/m3ui-vue"
-m3:
-  component: "Date pickers"
-  url: "https://m3.material.io/components/date-pickers/overview"
-  expressive: false
+m3: null
 since: "0.4.0"
 ssr: ok
 peerDependencies: []
@@ -13,82 +10,19 @@ nuxt: { autoImport: true, name: MDatePickerModal }
 related: [MDatePicker, MDateRangePickerModal, MTimePickerModal, MDialog]
 keywords: [date picker modal, modal calendar, dialog date picker, date input mode, data]
 sources:
-  - "pkg:src/components/MDatePickerModal.vue:18-42"
-  - "pkg:src/components/MDatePickerModal.vue:56-165"
-  - "pkg:src/components/MDatePickerModal.vue:168-272"
-  - "pkg:src/components/MDialog.vue:57-73"
-  - "pkg:src/composables/_useCalendarMonth.ts:24-103"
-  - "pkg:src/composables/useLocale.ts:698-711"
-  - "pkg:src/__tests__/pickerModals.test.ts:20-112"
-  - "pkg:src/__tests__/calendarMonth.test.ts:49-117"
-  - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:287"
-  - "lib@9f843a3:CHANGELOG.md:652-653"
-  - "lib@9f843a3:CHANGELOG.md:1375"
-  - "docs@5c4de07:src/pages/components/inputs/MDatePickerModal.vue"
-  - "https://m3.material.io/components/date-pickers/overview"
-  - "pkg:src/components/_MYearGrid.vue:43-53"
-  - "https://nuxt.com/docs/4.x/api/components/teleports"
-  - "pkg:src/composables/_useFocusTrap.ts"
-verified: { by: "R2", at: "2026-12-02", method: "source-read" }
+  - "pkg:src/components/MDatePickerModal.vue"
+  - "docs@e5c48b9:src/pages/components/inputs/MDatePickerModal.vue"
+verified: { by: "draft-cards", at: "2026-12-24", method: "demo-read" }
 ---
 
 ## Summary
 
-A centered modal date picker built on `MDialog` (`bare`), combining a calendar month/year grid with a locale-ordered keyboard text-input mode and explicit Cancel/OK confirmation (source: pkg:src/components/MDatePickerModal.vue:1-8; pkg:src/components/MDatePickerModal.vue:168-272).
-
-## Usage
-
-### When to use
-
-- Picking a date from an action button, list row, or phone screen where a centered dialog is clearer than a field dropdown (source: pkg:src/components/MDatePickerModal.vue:1-4; pkg:src/components/MDatePickerModal.vue:169).
-- Workflows that allow users to either tap a day on the calendar or type a numeric date (`DD/MM/YYYY` or `MM/DD/YYYY` depending on locale) (source: pkg:src/components/MDatePickerModal.vue:108-148; pkg:src/__tests__/pickerModals.test.ts:71-112).
-
-### When not to use
-
-- Inline form fields where the selected date should sit inside an outlined input box with a clear button: use `MDatePicker`.
-- Picking a start and end date together: use `MDateRangePickerModal` or `MDateRangePicker`.
-- M3 guidance: https://m3.material.io/components/date-pickers/overview
-
-## Anatomy and variants
-
-- Built on `MDialog` (`MDialog.bare`, max width 360px), inheriting scrim dismissal, Escape-stack handling, and body scroll lock (source: pkg:src/components/MDatePickerModal.vue:168-169; pkg:src/__tests__/pickerModals.test.ts:20-66).
-- Header: `title` (or `selectDate`), formatted header date (`weekday: 'short', month: 'short', day: 'numeric'`, or `'—'` when unset), and a toggle `MIconButton` switching between `calendar` (`edit` icon) and `input` (`calendar_today` icon) modes (source: pkg:src/components/MDatePickerModal.vue:101-105; pkg:src/components/MDatePickerModal.vue:171-185).
-- Calendar mode: month/year title button + previous/next month arrows (hidden when the 3-column year grid is open) and a Monday-first 6-week day grid (source: pkg:src/components/MDatePickerModal.vue:190-250; pkg:src/composables/_useCalendarMonth.ts:50-90).
-- Input mode: `<input type="text">` with max length 14, labeled with `dateInputLabel` and the locale's pattern (`DD/MM/YYYY`, `MM/DD/YYYY`, etc.) (source: pkg:src/components/MDatePickerModal.vue:110-120; pkg:src/components/MDatePickerModal.vue:253-264).
-- Footer: `Cancel` and `OK` text `MButton`s; `OK` stays disabled while `selected` is `null` (source: pkg:src/components/MDatePickerModal.vue:267-270).
-
-## Behavior
-
-- **Draft state and confirmation**: opening (`show` changing to `true`) copies `modelValue` into internal `selected`, resets the mode to calendar, closes the year picker, and formats the text-input value (source: pkg:src/components/MDatePickerModal.vue:61-69). Clicking a day updates only `selected`; `update:modelValue` is emitted only when `OK` is clicked (source: pkg:src/components/MDatePickerModal.vue:95-98; pkg:src/components/MDatePickerModal.vue:153-159).
-- **Locale-aware text input**: the parser derives day/month/year order and separator from `Intl.DateTimeFormat` for the resolved locale (e.g., `DD/MM/YYYY` in `es`, `MM/DD/YYYY` in `en-US`) (source: pkg:src/components/MDatePickerModal.vue:110-126; pkg:src/__tests__/pickerModals.test.ts:71-112). Input parsing accepts any non-digit separator and 1- or 2-digit days/months, validates calendar validity (rejecting `31/02/2026`), and ignores values outside `min`/`max` (source: pkg:src/components/MDatePickerModal.vue:128-148).
-- **Dismissal**: clicking Cancel, clicking the scrim, or pressing `Escape` emits `update:show` with `false` without emitting `update:modelValue`; when nested inside another `MDialog`, closing preserves the parent dialog's scroll lock (source: pkg:src/components/MDatePickerModal.vue:151-164; pkg:src/__tests__/pickerModals.test.ts:37-65).
-
-## Styling
-
-- Uses `surface-container-high` dialog surface from `MDialog` (max width 360px), `outline-variant` divider, `primary` for selected day and focus ring, and `on-surface/25` for disabled days (source: pkg:src/components/MDatePickerModal.vue:169; pkg:src/components/MDatePickerModal.vue:187; pkg:src/components/MDatePickerModal.vue:223-260).
-- Accepts fallthrough attributes on the underlying `MDialog` (which forwards attrs to the dialog surface), while `title`, `locale`, `min`, `max`, and `yearRange` control the content (inferred from source: pkg:src/components/MDatePickerModal.vue:169; pkg:src/components/MDialog.vue:76-77).
-
-## Accessibility
-
-- Exposes `role="dialog"`, `aria-modal="true"`, and `aria-label` from `title || locale.selectDate` via `MDialog` (source: pkg:src/components/MDatePickerModal.vue:169; pkg:src/__tests__/pickerModals.test.ts:27-35).
-- The input-mode toggle `MIconButton` uses `locale.dateToggleInput` / `locale.dateToggleCalendar`, and the month/year switcher and year grid (`role="radiogroup"`) support full arrow-key navigation (source: pkg:src/components/MDatePickerModal.vue:179-248; pkg:src/__tests__/calendarMonth.test.ts:81-117).
-- In input mode, the `<label>` is not linked to the `<input>` via `for`/`id` (source: pkg:src/components/MDatePickerModal.vue:254-263).
-- The day cells are plain `<button>`s whose only name is the day number: no `aria-label` with the full date, no `aria-pressed`/`aria-selected`, no arrow-key navigation between days (Tab visits each enabled day); only the year grid has arrow-key navigation (source: pkg:src/components/MDatePickerModal.vue:217-237; pkg:src/components/_MYearGrid.vue:43-53).
-- Focus comes from `MDialog` since 1.11.0: on open it moves to the first control in the dialog (the close button is skipped), Tab stays inside, and focus returns to the opener on close; opening the year grid focuses a year (source: pkg:src/components/MDialog.vue:117-127; pkg:src/composables/_useFocusTrap.ts:3-12; pkg:src/components/_MYearGrid.vue:33-41).
-
-## SSR / Nuxt
-
-- Auto-imported as `<MDatePickerModal>` in Nuxt. Passes SSR tests both closed and with `show: true` without touching browser globals before mount (source: pkg:src/__tests__/ssr.test.ts:54-82).
-- **Hydration risk checked: not a problem while closed.** Setup calls `new Date()` (`viewDate`, `todayIso`) and `Intl.DateTimeFormat`, but `MDialog` renders its content with v-if="modelValue" inside `<Teleport to="body">`, so a closed picker outputs no markup that could differ between server and client (source: pkg:src/components/MDatePickerModal.vue:58; pkg:src/components/MDatePickerModal.vue:93; pkg:src/components/MDialog.vue:159-164). Keep `show` false on the server and set it from a click or `onMounted`.
-- If `show` is already `true` during SSR, the calendar (today's circle, the month on view, `Intl` names) is built from the server's clock and is teleported to `body`, which is not part of the app's own markup, so expect a mismatch or a missing dialog; open it after mount instead (source: pkg:src/components/MDialog.vue:158-164).
-
-- **Nuxt and `Teleport to="body"`**: Nuxt documents SSR support for teleports to the #teleports target only, and expects `<ClientOnly>` for other targets such as `body` (source: https://nuxt.com/docs/4.x/api/components/teleports). While the teleported part is closed (v-if) there is nothing to hydrate, but if a hydration warning ever names the teleport (for example after opening it before hydration finishes), wrap the component in `<ClientOnly>`.
+**Deprecated since 2.0.0: use MDatePicker with `mode="modal"` (a field that opens this dialog), or MDatePickerInline inside an MDialog. Kept working until it is removed in a later major.** A modal, centered date picker, Compose's `DatePickerDialog` around a `DatePicker`: the month grid or, with the header's toggle (or `displayMode="input"`), the date typed in the locale's order, then Cancel / OK. For a field that opens a dropdown calendar, use MDatePicker; for the picker laid out in the page, MDatePickerInline (the same insides).
 
 ## Examples
 
-### Minimal
+### Date Picker Modal
 
 ```vue
 <script setup lang="ts">
@@ -100,12 +34,15 @@ const date = ref<string | null>(null)
 </script>
 
 <template>
-  <MButton @click="show = true">{{ date ?? 'Pick a date' }}</MButton>
+  <div class="flex items-center gap-4">
+    <MButton @click="show = true">Pick date</MButton>
+    <span v-if="date" class="text-body-medium text-on-surface-variant">{{ date }}</span>
+  </div>
   <MDatePickerModal v-model="date" v-model:show="show" />
 </template>
 ```
 
-### Typical: bounded range and a German locale
+### Year Selection
 
 ```vue
 <script setup lang="ts">
@@ -113,86 +50,39 @@ import { ref } from 'vue'
 import { MButton, MDatePickerModal } from '@m3ui-vue/m3ui-vue'
 
 const show = ref(false)
-const deliveryDate = ref<string | null>('2026-11-28')
+const birth = ref<string | null>('1990-05-14')
+const today = new Date().toISOString().slice(0, 10)
 </script>
 
 <template>
-  <MButton variant="tonal" icon="calendar_today" @click="show = true">
-    Delivery: {{ deliveryDate ?? 'none' }}
-  </MButton>
-  <MDatePickerModal
-    v-model="deliveryDate"
-    v-model:show="show"
-    title="Planned delivery date"
-    min="2026-11-27"
-    max="2027-03-31"
-    locale="de-DE"
-  />
+  <div class="flex items-center gap-4">
+    <MButton @click="show = true">Birth date</MButton>
+    <span v-if="birth" class="text-body-medium text-on-surface-variant">{{ birth }}</span>
+  </div>
+  <MDatePickerModal v-model="birth" v-model:show="show" title="Birth date" :max="today" :year-range="[1920, 2100]" />
 </template>
 ```
 
-### Advanced: birth date with restricted year range and quick presets
+### Typing the date
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MButton, MChip, MDatePickerModal } from '@m3ui-vue/m3ui-vue'
+import { MButton, MDatePickerModal } from '@m3ui-vue/m3ui-vue'
 
 const show = ref(false)
-const birthDate = ref<string | null>(null)
+const date = ref<string | null>(null)
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center gap-2">
-    <MButton variant="outlined" @click="show = true">
-      {{ birthDate ? `Born: ${birthDate}` : 'Set the date of birth' }}
-    </MButton>
-    <MChip v-if="birthDate" removable @remove="birthDate = null">
-      {{ birthDate }}
-    </MChip>
+  <div class="flex items-center gap-4">
+    <MButton @click="show = true">Type a date</MButton>
+    <span v-if="date" class="text-body-medium text-on-surface-variant">{{ date }}</span>
   </div>
-  <MDatePickerModal
-    v-model="birthDate"
-    v-model:show="show"
-    title="Date of birth"
-    min="1940-01-01"
-    max="2008-12-31"
-    :year-range="[1940, 2008]"
-    locale="de-DE"
-  />
+  <MDatePickerModal v-model="date" v-model:show="show" display-mode="input" />
 </template>
 ```
-
-### Scenario: rescheduling a dispatch wave in Nuxt
-
-```vue
-<!-- nuxt -->
-<script setup lang="ts">
-const open = ref(false)
-const waveDate = ref<string | null>('2026-11-28')
-</script>
-
-<template>
-  <MButton size="md" icon="event" @click="open = true">
-    Change wave date ({{ waveDate }})
-  </MButton>
-  <MDatePickerModal
-    v-model="waveDate"
-    v-model:show="open"
-    title="New dispatch date"
-    min="2026-11-27"
-    locale="de-DE"
-  />
-</template>
-```
-
-## Pitfalls
-
-- `modelValue` is a required prop (defaulting to `null`), and there is no clear button inside the modal; once a date is picked, resetting to `null` must be done from outside (source: pkg:src/components/MDatePickerModal.vue:18-42; pkg:src/components/MDatePickerModal.vue:267-270).
-- In text-input mode, invalid or out-of-range input is silently ignored with no error feedback; if a date was already selected, clicking `OK` confirms the previous `selected` date instead of warning the user (source: pkg:src/components/MDatePickerModal.vue:141-159).
-- Switching from input mode back to calendar mode without blurring or pressing Enter does not apply the typed date — parsing only runs on Enter, blur, or `OK` (source: pkg:src/components/MDatePickerModal.vue:153-155; pkg:src/components/MDatePickerModal.vue:261-262).
-- `props.show` initializes the draft state only when `show` transitions to `true` (not `{ immediate: true }`), so mounting with `show="true"` on initial render leaves `selected` as `null` until `show` toggles (inferred from source: pkg:src/components/MDatePickerModal.vue:61-69).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MDatePickerModal.vue; site: https://m3ui.dev/components/inputs/mdatepickermodal.
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/inputs/MDatePickerModal.vue and https://m3ui.dev/components/inputs/mdatepickermodal

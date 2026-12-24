@@ -16,7 +16,7 @@ sources:
   - "material-web@875a8b6:labs/README.md:3-6"
   - "https://m3.material.io/components/segmented-buttons"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MSegmentedButton.vue:1-91"
+  - "pkg:src/components/MSegmentedButton.vue:1-193"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -51,7 +51,7 @@ Space/Enter toggles; there are no arrow keys (no handler in the sources). Always
   pkg:dist/api.json and pkg:src/components/MSegmentedButton.vue:3-12).
 - Root `inline-flex rounded-full border border-outline` with `role="group"`; segments are `<button type="button">` with
   `aria-pressed`, `h-10 px-6` (default), `h-8 px-3` (compact), `h-10 px-4` (comfortable); selected background is
-  `primary-container` by default (source: pkg:src/components/MSegmentedButton.vue:53-91).
+  `primary-container` by default (source: pkg:src/components/MSegmentedButton.vue:58-193).
 - `MButtonGroup` is the Expressive version (`variant` `standard` | `connected`, `size` xs–xl, `selectionRequired`,
   `multiSelect`); `MToggleButton` a single toggle.
 
@@ -61,7 +61,7 @@ Space/Enter toggles; there are no arrow keys (no handler in the sources). Always
 |---|---|---|
 | Authoring | child elements + set | `options` array |
 | Selected colour | `secondary-container` | `primary-container` by default; `color` prop for secondary/tertiary |
-| Check mark | shown when selected (`no-checkmark` hides) | check icon (18) always shown when selected, replaces the option icon; no way to hide it (pkg:src/components/MSegmentedButton.vue:82-88) |
+| Check mark | shown when selected (`no-checkmark` hides) | check icon (18) always shown when selected, replaces the option icon; no way to hide it (pkg:src/components/MSegmentedButton.vue:87-190) |
 | Height | 40px | 40dp default, 32dp compact |
 | Single select | `aria-pressed` buttons (no radio semantics) | same (`aria-pressed`) |
 | Group name | `aria-label` on set | author adds `aria-label` through attrs |

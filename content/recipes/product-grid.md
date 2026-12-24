@@ -8,16 +8,16 @@ guidelines: [accessibility, layout-adaptive]
 keywords: [product grid, product list, catalog, shop, store, e-commerce, product card, price, rating, add to cart, filter, sort, category chips]
 sources:
   - "pkg:src/components/MCard.vue:2-10"
-  - "pkg:src/components/MCard.vue:18-22"
-  - "pkg:src/components/MCard.vue:142-143"
-  - "pkg:src/components/MCard.vue:148-163"
-  - "pkg:src/components/MCard.vue:148-156"
-  - "pkg:src/components/MCard.vue:161-163"
-  - "pkg:src/components/MChip.vue:124"
-  - "pkg:src/components/MChip.vue:210"
-  - "pkg:src/components/MRating.vue:26-27"
-  - "pkg:src/components/MRating.vue:205"
-  - "pkg:src/components/MRating.vue:221-223"
+  - "pkg:src/components/MCard.vue:21-26"
+  - "pkg:src/components/MCard.vue:250-251"
+  - "pkg:src/components/MCard.vue:259-274"
+  - "pkg:src/components/MCard.vue:259-267"
+  - "pkg:src/components/MCard.vue:272-274"
+  - "pkg:src/components/MChip.vue:126"
+  - "pkg:src/components/MChip.vue:217"
+  - "pkg:src/components/MRating.vue:27-28"
+  - "pkg:src/components/MRating.vue:208"
+  - "pkg:src/components/MRating.vue:228-230"
 verified:
   by: "R3"
   at: "2026-12-04"
@@ -32,10 +32,10 @@ For a dense list of products with many columns (stock, SKU, supplier) use a tabl
 
 ## Components
 
-- `MCard`: `image` + `imageAlt` (a full-bleed `<img>`, `imageHeight` as a Tailwind height class, default `h-48`), `title` / `subtitle` or the `#header` slot, the default slot for the price and rating, `#actions` for the buttons. The `title` prop renders an `<h3>` (source: pkg:src/components/MCard.vue:2-10; pkg:src/components/MCard.vue:148-163).
-- `MChip type="filter"` with `v-model:selected`: one chip per category; it has `aria-pressed` (source: pkg:src/components/MChip.vue:124; pkg:src/components/MChip.vue:210).
+- `MCard`: `image` + `imageAlt` (a full-bleed `<img>`, `imageHeight` as a Tailwind height class, default `h-48`), `title` / `subtitle` or the `#header` slot, the default slot for the price and rating, `#actions` for the buttons. The `title` prop renders an `<h3>` (source: pkg:src/components/MCard.vue:2-10; pkg:src/components/MCard.vue:259-274).
+- `MChip type="filter"` with `v-model:selected`: one chip per category; it has `aria-pressed` (source: pkg:src/components/MChip.vue:126; pkg:src/components/MChip.vue:217).
 - `MSelect` (`options` of `{ label, value }`) for the sort order.
-- `MRating readonly`: stars as an image whose accessible name is the value, e.g. "4.5 / 5" (source: pkg:src/components/MRating.vue:26-27; pkg:src/components/MRating.vue:205; pkg:src/components/MRating.vue:221-223).
+- `MRating readonly`: stars as an image whose accessible name is the value, e.g. "4.5 / 5" (source: pkg:src/components/MRating.vue:27-28; pkg:src/components/MRating.vue:208; pkg:src/components/MRating.vue:228-230).
 - `MButton` for "Add to cart", `MEmptyState` when the filters leave nothing, `useToast` to confirm the cart.
 
 ## M3 guideline
@@ -156,9 +156,9 @@ Keep the grid at a readable width (`max-w-6xl`): four or five columns are enough
 
 ## Pitfalls
 
-- Do not make the whole card `clickable` when it has its own button: a clickable `MCard` is a `role="button"` with `tabindex`, and a button inside a button is invalid and confusing for screen readers. Link the name instead, as above (source: pkg:src/components/MCard.vue:18-22; pkg:src/components/MCard.vue:142-143).
-- The `title` prop renders an `<h3>`. Under a page `<h1>` with no `<h2>` in between that skips a level: use the `#header` slot with your own `<h2>` as above (source: pkg:src/components/MCard.vue:161-163).
-- `imageAlt` defaults to an empty string, so without it the picture is decorative. That is right only when the name next to it says everything; for a product photo the name is usually enough (source: pkg:src/components/MCard.vue:148-156).
-- The rating's accessible name is the plain value ("4.5 / 5", with a dot) whatever the app language; keep the visible number and the review count next to the stars (source: pkg:src/components/MRating.vue:205).
+- Do not make the whole card `clickable` when it has its own button: a clickable `MCard` is a `role="button"` with `tabindex`, and a button inside a button is invalid and confusing for screen readers. Link the name instead, as above (source: pkg:src/components/MCard.vue:21-26; pkg:src/components/MCard.vue:250-251).
+- The `title` prop renders an `<h3>`. Under a page `<h1>` with no `<h2>` in between that skips a level: use the `#header` slot with your own `<h2>` as above (source: pkg:src/components/MCard.vue:272-274).
+- `imageAlt` defaults to an empty string, so without it the picture is decorative. That is right only when the name next to it says everything; for a product photo the name is usually enough (source: pkg:src/components/MCard.vue:259-267).
+- The rating's accessible name is the plain value ("4.5 / 5", with a dot) whatever the app language; keep the visible number and the review count next to the stars (source: pkg:src/components/MRating.vue:208).
 - Cards of one row stretch to the same height only if the card fills its cell: `class="flex"` on the `<li>` and `w-full flex-col` on the card, with `flex-1` on the middle part so the button stays at the bottom.
 - Format prices with `Intl.NumberFormat` and the right currency; never build "$2.49" by hand.

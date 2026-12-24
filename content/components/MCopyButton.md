@@ -13,11 +13,11 @@ sources:
   - "pkg:src/components/MCopyButton.vue:12-44"
   - "pkg:src/components/MCopyButton.vue:46-64"
   - "pkg:src/components/MCopyButton.vue:69-78"
-  - "pkg:src/components/MIconButton.vue:251-269"
+  - "pkg:src/components/MIconButton.vue:321-345"
   - "pkg:src/__tests__/MCopyButton.test.ts:5-49"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md:1172"
-  - "docs@5c4de07:src/pages/components/buttons/MCopyButton.vue"
+  - "lib@cdd6293:CHANGELOG.md:1804"
+  - "docs@e5c48b9:src/pages/components/buttons/MCopyButton.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -45,7 +45,7 @@ verified:
 
 - A single `MIconButton`; the icon is `content_copy` and switches to `check` after a successful copy; both are props (`icon`, `copiedIcon`) (source: pkg:src/components/MCopyButton.vue:69-78; pkg:src/components/MCopyButton.vue:36-37).
 - Forwarded to `MIconButton`: `variant` (`standard` default, `filled`, `tonal`, `outlined`), `shape`, `size` (tier or pixel number), `disabled`, `icon` and `label`. Other `MIconButton` props (`color`, `contentColor`, `iconSize`, `to`) are not forwarded (source: pkg:src/components/MCopyButton.vue:69-78).
-- `label` and `copiedLabel` are the `aria-label` in each state; without them the locale's `copy` and `copied` are used (English "Copy" and "Copied") (source: pkg:src/components/MCopyButton.vue:21-23; pkg:src/components/MCopyButton.vue:72; lib@9f843a3:CHANGELOG.md:11).
+- `label` and `copiedLabel` are the `aria-label` in each state; without them the locale's `copy` and `copied` are used (English "Copy" and "Copied") (source: pkg:src/components/MCopyButton.vue:21-23; pkg:src/components/MCopyButton.vue:72; lib@cdd6293:CHANGELOG.md:643).
 
 ## Behavior
 
@@ -62,9 +62,9 @@ verified:
 
 ## Accessibility
 
-- The accessible name is `label` (default: the locale's `copy`) and becomes `copiedLabel` (default: `copied`) during the success state. Since 1.13.1 the defaults follow the app's locale; before, they were English props (source: pkg:src/components/MCopyButton.vue:72; lib@9f843a3:CHANGELOG.md:11).
+- The accessible name is `label` (default: the locale's `copy`) and becomes `copiedLabel` (default: `copied`) during the success state. Since 1.13.1 the defaults follow the app's locale; before, they were English props (source: pkg:src/components/MCopyButton.vue:72; lib@cdd6293:CHANGELOG.md:643).
 - There is no live region: a screen reader may not announce the change to "Copied". For important copies also show a visible message or a snackbar from the `copied` handler (inferred from source: pkg:src/components/MCopyButton.vue:69-78).
-- Same touch-target caveat as `MIconButton`: `sm` is 40px; use `size="md"` or a pixel number of 48 or more for touch (inferred from source: pkg:src/components/MIconButton.vue:126-139).
+- Same touch-target caveat as `MIconButton`: `sm` is 40px; use `size="md"` or a pixel number of 48 or more for touch (inferred from source: pkg:src/components/MIconButton.vue:163-176).
 
 ## SSR / Nuxt
 
@@ -164,14 +164,14 @@ defineProps<{ orderNumber: string }>()
 
 ## Pitfalls
 
-- Before 1.13.1 the labels were English and not taken from the locale; on 1.13.1 and later pass `label` and `copiedLabel` only for wording other than the locale's `copy` / `copied` (source: pkg:src/components/MCopyButton.vue:72; lib@9f843a3:CHANGELOG.md:11).
+- Before 1.13.1 the labels were English and not taken from the locale; on 1.13.1 and later pass `label` and `copiedLabel` only for wording other than the locale's `copy` / `copied` (source: pkg:src/components/MCopyButton.vue:72; lib@cdd6293:CHANGELOG.md:643).
 - Only `string` values are copied; convert numbers, dates and objects yourself (source: pkg:src/components/MCopyButton.vue:14-15).
 - On insecure origins (HTTP on a LAN address for a warehouse tablet, for example) the Clipboard API is unavailable and every click emits `error`: handle that event (inferred from source: pkg:src/components/MCopyButton.vue:54; pkg:src/components/MCopyButton.vue:59-61).
 - Not forwarded: `color`, `contentColor`, `iconSize`, `to`, `checked`; the success state is shown only by the icon and the accessible name (source: pkg:src/components/MCopyButton.vue:69-78).
 - `click` is not a declared emit, so a parent `@click` on `MCopyButton` falls through to the inner `MIconButton` root and runs in addition to the copy handler (it fires even while `disabled` is false but before the async copy has finished, and regardless of whether the copy succeeds). Use `@copied` / `@error` for logic that depends on the result. `class` and other attributes also fall through to the `<button>` (source: pkg:src/components/MCopyButton.vue:46; pkg:src/components/MCopyButton.vue:69-78).
-- Layout is that of `MIconButton`: an inline-flex `shrink-0` square with inline `width`/`height` from `size`; `w-*` classes do not resize it (source: pkg:src/components/MIconButton.vue:188-191; pkg:src/components/MIconButton.vue:260).
+- Layout is that of `MIconButton`: an inline-flex `shrink-0` square with inline `width`/`height` from `size`; `w-*` classes do not resize it (source: pkg:src/components/MIconButton.vue:229-232; pkg:src/components/MIconButton.vue:333).
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/buttons/MCopyButton.vue and https://m3ui.dev/components/buttons/mcopybutton
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/buttons/MCopyButton.vue and https://m3ui.dev/components/buttons/mcopybutton
 - Used by the example apps flick and forge: https://m3ui.dev/examples

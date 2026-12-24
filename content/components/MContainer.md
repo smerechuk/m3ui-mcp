@@ -13,20 +13,20 @@ sources:
   - "pkg:src/components/MContainer.vue"
   - "pkg:src/styles/theme.css"
   - "pkg:dist/api.json"
-  - "docs@5c4de07:src/pages/components/layout/MContainer.vue"
+  - "docs@e5c48b9:src/pages/components/layout/MContainer.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 
 ## Summary
 
-`MContainer` constrains page or section content width with `w-full`, a `maxWidth` breakpoint class (default `lg`), optional horizontal centering (`centered`, default `true`), and responsive horizontal padding (`padding`, default `true`) (source: pkg:src/components/MContainer.vue:2-45).
+`MContainer` constrains page or section content width with `w-full`, a `maxWidth` breakpoint class (default `lg`), optional horizontal centering (`centered`, default `true`), and responsive horizontal padding (`padding`, default `true`) (source: pkg:src/components/MContainer.vue:2-46).
 
 ## Usage
 
 ### When to use
 
-- Bounding main page body content (forms, settings, dashboard sections) to a readable maximum width with consistent side gutters (source: pkg:src/components/MContainer.vue:3; docs@5c4de07:src/pages/components/layout/MContainer.vue:23-37).
-- Full-width sections that still keep responsive horizontal gutters (`fluid` with `padding` true) (source: pkg:src/components/MContainer.vue:33-38).
+- Bounding main page body content (forms, settings, dashboard sections) to a readable maximum width with consistent side gutters (source: pkg:src/components/MContainer.vue:3; docs@e5c48b9:src/pages/components/layout/MContainer.vue:26-43).
+- Full-width sections that still keep responsive horizontal gutters (`fluid` with `padding` true) (source: pkg:src/components/MContainer.vue:34-39).
 
 ### When not to use
 
@@ -36,30 +36,30 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ## Anatomy and variants
 
-- Single `<div>` wrapping the default slot with computed utility classes (source: pkg:src/components/MContainer.vue:33-44).
-- `maxWidth`: `'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'` (default `'lg'`), mapped to `max-w-screen-xs` through `max-w-screen-2xl` and `max-w-full` (source: pkg:src/components/MContainer.vue:12; pkg:src/components/MContainer.vue:20-31).
-- `fluid`: boolean (default `false`); overrides `maxWidth` with `'max-w-full'` (source: pkg:src/components/MContainer.vue:14; pkg:src/components/MContainer.vue:20; pkg:src/components/MContainer.vue:35).
-- `centered`: boolean (default `true`); adds `'mx-auto'` (source: pkg:src/components/MContainer.vue:16; pkg:src/components/MContainer.vue:20; pkg:src/components/MContainer.vue:36).
-- `padding`: boolean (default `true`); adds `'px-4 sm:px-6 lg:px-8'` (source: pkg:src/components/MContainer.vue:18; pkg:src/components/MContainer.vue:20; pkg:src/components/MContainer.vue:37).
+- Single `<div>` wrapping the default slot with computed utility classes (source: pkg:src/components/MContainer.vue:34-45).
+- `maxWidth`: `'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'` (default `'lg'`), mapped to `max-w-screen-xs` through `max-w-screen-2xl` and `max-w-full` (source: pkg:src/components/MContainer.vue:12; pkg:src/components/MContainer.vue:20-32).
+- `fluid`: boolean (default `false`); overrides `maxWidth` with `'max-w-full'` (source: pkg:src/components/MContainer.vue:14; pkg:src/components/MContainer.vue:20; pkg:src/components/MContainer.vue:36).
+- `centered`: boolean (default `true`); adds `'mx-auto'` (source: pkg:src/components/MContainer.vue:16; pkg:src/components/MContainer.vue:20; pkg:src/components/MContainer.vue:37).
+- `padding`: boolean (default `true`); adds `'px-4 sm:px-6 lg:px-8'` (source: pkg:src/components/MContainer.vue:18; pkg:src/components/MContainer.vue:20; pkg:src/components/MContainer.vue:38).
 
 ## Behavior
 
-- Always emits `'w-full'` so the container spans the full available width up to its max-width cap (source: pkg:src/components/MContainer.vue:34-35).
-- When `fluid` is `true`, `maxWidth` is ignored and `'max-w-full'` is applied instead (source: pkg:src/components/MContainer.vue:35).
-- Single-root component: `class`, `style`, and attributes fall through to the `<div>` (inferred from source: pkg:src/components/MContainer.vue:41-45).
+- Always emits `'w-full'` so the container spans the full available width up to its max-width cap (source: pkg:src/components/MContainer.vue:35-36).
+- When `fluid` is `true`, `maxWidth` is ignored and `'max-w-full'` is applied instead (source: pkg:src/components/MContainer.vue:36).
+- Single-root component: `class`, `style`, and attributes fall through to the `<div>` (inferred from source: pkg:src/components/MContainer.vue:42-46).
 
 ## Styling
 
-- Horizontal padding uses Tailwind responsive breakpoints `px-4 sm:px-6 lg:px-8` (16px, 24px, 32px) (source: pkg:src/components/MContainer.vue:37).
+- Horizontal padding uses Tailwind responsive breakpoints `px-4 sm:px-6 lg:px-8` (16px, 24px, 32px) (source: pkg:src/components/MContainer.vue:38).
 - `MContainer` sets no vertical padding, background, or border; add `class="py-6"` or place `MSection` / `MBox` inside it as needed.
 
 ## Accessibility
 
-- Plain `<div>` with no landmark role; place `<main>` or `<section>` inside it (or wrap `MContainer` inside `<main>`) for landmark navigation (source: pkg:src/components/MContainer.vue:41-45).
+- Plain `<div>` with no landmark role; place `<main>` or `<section>` inside it (or wrap `MContainer` inside `<main>`) for landmark navigation (source: pkg:src/components/MContainer.vue:42-46).
 
 ## SSR / Nuxt
 
-- Pure computed class list with no client-only globals; SSR-safe (source: pkg:src/components/MContainer.vue:33-45).
+- Pure computed class list with no client-only globals; SSR-safe (source: pkg:src/components/MContainer.vue:34-46).
 - Auto-imported in Nuxt as `<MContainer>` (source: pkg:dist/api.json).
 
 ## Examples
@@ -128,10 +128,10 @@ const props = defineProps<{
 
 ## Pitfalls
 
-- `maxWidth` emits `max-w-screen-*` classes (`max-w-screen-xs`, `max-w-screen-sm`, …), and the library's `theme.css` does not define `--breakpoint-xs` (source: pkg:src/components/MContainer.vue:23-31; pkg:src/styles/theme.css:16-277). Unless your project defines `--breakpoint-xs`, `max-width="xs"` has no max-width constraint in Tailwind v4 — use `sm` or a `max-w-*` utility in `class` if you need an extra-narrow container.
-- `centered` and `padding` both default to `true`, so nesting two `<MContainer>` components doubles horizontal padding (`px-4 sm:px-6 lg:px-8`); pass `:padding="false"` on inner containers (source: pkg:src/components/MContainer.vue:20; pkg:src/components/MContainer.vue:37).
+- `maxWidth` emits `max-w-screen-*` classes (`max-w-screen-xs`, `max-w-screen-sm`, …), and the library's `theme.css` does not define `--breakpoint-xs` (source: pkg:src/components/MContainer.vue:23-32; pkg:src/styles/theme.css:16-301). Unless your project defines `--breakpoint-xs`, `max-width="xs"` has no max-width constraint in Tailwind v4 — use `sm` or a `max-w-*` utility in `class` if you need an extra-narrow container.
+- `centered` and `padding` both default to `true`, so nesting two `<MContainer>` components doubles horizontal padding (`px-4 sm:px-6 lg:px-8`); pass `:padding="false"` on inner containers (source: pkg:src/components/MContainer.vue:20; pkg:src/components/MContainer.vue:38).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MContainer.vue; site: https://m3ui.dev/components/layout/mcontainer.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MContainer.vue; site: https://m3ui.dev/components/layout/mcontainer.
 - Example apps: none in `m3ui-vue-docs`.

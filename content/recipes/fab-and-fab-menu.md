@@ -10,13 +10,13 @@ sources:
   - "https://m3.material.io/components/floating-action-button/overview"
   - "https://m3.material.io/components/floating-action-button-menu/overview"
   - "https://m3.material.io/blog/building-with-m3-expressive"
-  - "pkg:src/components/MFab.vue:2-9"
-  - "pkg:src/components/MFab.vue:25-61"
-  - "pkg:src/components/MFab.vue:115-127"
-  - "pkg:src/components/MFab.vue:335-353"
-  - "pkg:src/components/MFab.vue:366-397"
-  - "pkg:src/components/MFabMenu.vue:2-50"
-  - "pkg:src/components/MNavigationSuite.vue:72-106"
+  - "pkg:src/components/MFab.vue:2-12"
+  - "pkg:src/components/MFab.vue:34-92"
+  - "pkg:src/components/MFab.vue:186-201"
+  - "pkg:src/components/MFab.vue:627-659"
+  - "pkg:src/components/MFab.vue:685-727"
+  - "pkg:src/components/MFabMenu.vue:2-71"
+  - "pkg:src/components/MNavigationSuite.vue:250-357"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -31,9 +31,9 @@ Do not use a FAB for a destructive or rare action, or for navigation. If there a
 
 ## Components
 
-- `MFab`: `icon` (required), `label` (makes it an extended FAB), `expanded` (false collapses an extended FAB to a plain one, for example while scrolling), `color` (`primary`, `secondary`, `tertiary`, `surface`), `size` (`small`, `regular`, `medium`, `large`; with a label, the Expressive extended sizes are 56, 80 and 96 px high), `to` (renders a router link), `disabled`, and a speed dial through `items` and `direction` (source: pkg:src/components/MFab.vue:2-9; pkg:src/components/MFab.vue:25-61; pkg:src/components/MFab.vue:115-127).
-- `MFabMenu`: the M3 FAB menu, a thin wrapper over `MFab`. Props `icon` (use a symmetric one like `add`, which the component turns 45 degrees into a cross), `label`, `items` (`{ icon, label, to, onClick, disabled, color }`), `color`, `size`, `itemSize`, `direction` (`up`, `down`), `align` (`start`, `end`), `scrim` (default on), `persistent` (source: pkg:src/components/MFabMenu.vue:2-50).
-- `MNavigationSuite` `#fab` slot: places the FAB in the rail's header or floating above the bottom bar (source: pkg:src/components/MNavigationSuite.vue:72-106).
+- `MFab`: `icon` (required), `label` (makes it an extended FAB), `expanded` (false collapses an extended FAB to a plain one, for example while scrolling), `color` (`primary`, `secondary`, `tertiary`, `surface`), `size` (`small`, `regular`, `medium`, `large`; with a label, the Expressive extended sizes are 56, 80 and 96 px high), `to` (renders a router link), `disabled`, and a speed dial through `items` and `direction` (source: pkg:src/components/MFab.vue:2-12; pkg:src/components/MFab.vue:34-92; pkg:src/components/MFab.vue:186-201).
+- `MFabMenu`: the M3 FAB menu, a thin wrapper over `MFab`. Props `icon` (use a symmetric one like `add`, which the component turns 45 degrees into a cross), `label`, `items` (`{ icon, label, to, onClick, disabled, color }`), `color`, `size`, `itemSize`, `direction` (`up`, `down`), `align` (`start`, `end`), `scrim` (default on), `persistent` (source: pkg:src/components/MFabMenu.vue:2-71).
+- `MNavigationSuite` `#fab` slot: places the FAB in the rail's header or floating above the bottom bar (source: pkg:src/components/MNavigationSuite.vue:250-357).
 
 ## M3 guideline
 
@@ -142,7 +142,7 @@ function add() {
 
 ## Phone
 
-Put the FAB at the bottom end, 16 px from the edges, above the bottom bar: in `MNavigationSuite` the `fab` slot does it (`absolute right-4 bottom-4` above the bar) (source: pkg:src/components/MNavigationSuite.vue:72-106). A regular FAB is 56 px, an extended one with a label is at least 80 px wide, so both are comfortable targets with gloves. Use the extended form on screens where the action is new to the user, and collapse it when scrolling. A FAB menu opens its rows upward with a scrim over the content; the row size is set by `itemSize` (default `large`).
+Put the FAB at the bottom end, 16 px from the edges, above the bottom bar: in `MNavigationSuite` the `fab` slot does it (`absolute right-4 bottom-4` above the bar) (source: pkg:src/components/MNavigationSuite.vue:250-357). A regular FAB is 56 px, an extended one with a label is at least 80 px wide, so both are comfortable targets with gloves. Use the extended form on screens where the action is new to the user, and collapse it when scrolling. A FAB menu opens its rows upward with a scrim over the content; the row size is set by `itemSize` (default `large`).
 
 ## Wide window
 
@@ -150,15 +150,15 @@ In a rail the FAB sits in the rail's header, above the destinations, and the rai
 
 ## Pitfalls
 
-- A FAB without `label` has no accessible name. The button sets `aria-label` only when `label` is given and the FAB is not extended or is collapsed; attributes you pass (including `aria-label`) land on the wrapper `div`, because `inheritAttrs` is off and `$attrs` is bound to the root (inferred from source: pkg:src/components/MFab.vue:366-397). Always pass `label`; use `:expanded="false"` for an icon-only look.
-- You position the FAB yourself: its root is an `inline-flex` wrapper, not a fixed element (source: pkg:src/components/MFab.vue:366-397). Pass the placement classes to `MFab` (they reach the wrapper) or wrap it.
-- The `items` speed dial and `MFabMenu` are different: the speed dial has small round icon buttons (with a label beside each when the item has one), the menu has full rows with icon and label (source: pkg:src/components/MFabMenu.vue:2-50).
-- An open FAB (speed dial or menu) closes on an outside click, on scroll away (the observer closes it when it leaves the viewport) and after an item click unless `persistent` is set (source: pkg:src/components/MFab.vue:335-353).
-- The menu's trigger icon is rotated 45 degrees on open; a non-symmetric icon (`edit`) looks broken (source: pkg:src/components/MFabMenu.vue:2-50).
-- The menu and the speed dial are not keyboard-operable as shipped: `MFab` has no `keydown`/Escape handler, no focus move into the opened panel and no `aria-expanded` or `aria-haspopup` on the trigger. The panel is teleported to `<body>`, so after the trigger the Tab key goes to the next element of the page, not to the menu rows. Speed-dial items act on `pointerdown`, not `click`, so they cannot be activated with Enter or Space. For flows that must work from the keyboard, use `MMenu` or plain buttons, or offer the same actions elsewhere (source: pkg:src/components/MFab.vue:277-281; pkg:src/components/MFab.vue:351-353; pkg:src/components/MFab.vue:399-423; pkg:src/components/MFab.vue:443-450).
-- Any `scroll` event, in the capture phase from any element, closes an open FAB, even with `persistent`: the listener sits on `window` and does not check the prop. A menu that is open while a list behind it keeps scrolling (live data, auto-scroll) closes itself (source: pkg:src/components/MFab.vue:277-280; pkg:src/components/MFab.vue:352).
-- `MFabMenu` sizes are `small`, `regular` and `large` for both `size` and `itemSize`; `medium` belongs to `MFab` only. Item rows are `whitespace-nowrap` pills (`px-6 py-4` at `large`, the default) without truncation, so a long translated label widens its row (source: pkg:src/components/MFabMenu.vue:34-37; pkg:src/components/MFabMenu.vue:92-96; pkg:src/components/MFabMenu.vue:139).
-- Speed-dial `items` are rendered inside a `<Teleport to="body">` on the first render, invisible (`opacity: 0`, `pointer-events: none`, `position: fixed`). On the server that teleport content is not part of the page HTML in Nuxt (only `#teleports` targets are collected), so an `MFab` with `items` can trigger a hydration warning; `MFabMenu` and `#content` panels render nothing until opened, and are not affected. Wrap a speed-dial FAB in `<ClientOnly>` or prefer `MFabMenu` (inferred from source: pkg:src/components/MFab.vue:399-426; pkg:src/components/MFab.vue:443).
-- `to` renders a `RouterLink` by name, so it needs `vue-router` (Nuxt has it); in a plain Vue app without a router the link does not resolve (source: pkg:src/components/MFab.vue:88; pkg:src/components/MFab.vue:370-372).
+- A FAB without `label` has no accessible name. The button sets `aria-label` only when `label` is given and the FAB is not extended or is collapsed; attributes you pass (including `aria-label`) land on the wrapper `div`, because `inheritAttrs` is off and `$attrs` is bound to the root (inferred from source: pkg:src/components/MFab.vue:685-727). Always pass `label`; use `:expanded="false"` for an icon-only look.
+- You position the FAB yourself: its root is an `inline-flex` wrapper, not a fixed element (source: pkg:src/components/MFab.vue:685-727). Pass the placement classes to `MFab` (they reach the wrapper) or wrap it.
+- The `items` speed dial and `MFabMenu` are different: the speed dial has small round icon buttons (with a label beside each when the item has one), the menu has full rows with icon and label (source: pkg:src/components/MFabMenu.vue:2-71).
+- An open FAB (speed dial or menu) closes on an outside click, on scroll away (the observer closes it when it leaves the viewport) and after an item click unless `persistent` is set (source: pkg:src/components/MFab.vue:627-659).
+- The menu's trigger icon is rotated 45 degrees on open; a non-symmetric icon (`edit`) looks broken (source: pkg:src/components/MFabMenu.vue:2-71).
+- The menu and the speed dial are not keyboard-operable as shipped: `MFab` has no `keydown`/Escape handler, no focus move into the opened panel and no `aria-expanded` or `aria-haspopup` on the trigger. The panel is teleported to `<body>`, so after the trigger the Tab key goes to the next element of the page, not to the menu rows. Speed-dial items act on `pointerdown`, not `click`, so they cannot be activated with Enter or Space. For flows that must work from the keyboard, use `MMenu` or plain buttons, or offer the same actions elsewhere (source: pkg:src/components/MFab.vue:516-522; pkg:src/components/MFab.vue:657-659; pkg:src/components/MFab.vue:729-753; pkg:src/components/MFab.vue:773-783).
+- Any `scroll` event, in the capture phase from any element, closes an open FAB, even with `persistent`: the listener sits on `window` and does not check the prop. A menu that is open while a list behind it keeps scrolling (live data, auto-scroll) closes itself (source: pkg:src/components/MFab.vue:516-521; pkg:src/components/MFab.vue:658).
+- `MFabMenu` sizes are `small`, `regular` and `large` for both `size` and `itemSize`; `medium` belongs to `MFab` only. Item rows are `whitespace-nowrap` pills (`px-6 py-4` at `large`, the default) without truncation, so a long translated label widens its row (source: pkg:src/components/MFabMenu.vue:50-53; pkg:src/components/MFabMenu.vue:192-196; pkg:src/components/MFabMenu.vue:266).
+- Speed-dial `items` are rendered inside a `<Teleport to="body">` on the first render, invisible (`opacity: 0`, `pointer-events: none`, `position: fixed`). On the server that teleport content is not part of the page HTML in Nuxt (only `#teleports` targets are collected), so an `MFab` with `items` can trigger a hydration warning; `MFabMenu` and `#content` panels render nothing until opened, and are not affected. Wrap a speed-dial FAB in `<ClientOnly>` or prefer `MFabMenu` (inferred from source: pkg:src/components/MFab.vue:729-756; pkg:src/components/MFab.vue:773).
+- `to` renders a `RouterLink` by name, so it needs `vue-router` (Nuxt has it); in a plain Vue app without a router the link does not resolve (source: pkg:src/components/MFab.vue:144; pkg:src/components/MFab.vue:696-698).
 - Only one primary action: do not combine a FAB with a bottom app bar button of the same meaning. Inside `MBottomAppBar` the FAB takes the `secondary` color by default.
 - The FAB overlaps list content at the end of the list. Add bottom padding (`pb-24`) to the scrolling content so the last row can be scrolled above it.

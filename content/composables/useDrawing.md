@@ -10,39 +10,39 @@ keywords: [drawing, draw context, canvas state, custom toolbar, tool, undo, redo
 sources:
   - "pkg:src/composables/useDrawing.ts:1-53"
   - "pkg:src/composables/drawGeometry.ts:381-388"
-  - "pkg:src/components/MDrawCanvas.vue:622-682"
+  - "pkg:src/components/MDrawCanvas.vue:620-680"
   - "pkg:src/draw.ts:1-25"
   - "pkg:src/__tests__/MDrawCanvas.test.ts"
-  - "nuxt:dist/module.mjs:65-72"
-  - "nuxt:README.md:93"
-  - "lib@9f843a3:CHANGELOG.md:496"
-  - "docs@5c4de07:src/pages/composables/useDrawing.vue"
+  - "nuxt:dist/module.mjs:78-85"
+  - "nuxt:README.md:111"
+  - "lib@cdd6293:CHANGELOG.md:1128"
+  - "docs@e5c48b9:src/pages/composables/useDrawing.vue"
   - "https://m3ui.dev/composables/usedrawing.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size, items, selection, layers, pages, zoom, undo/redo, export) so a toolbar or panel of your own, placed inside the canvas, can drive it. `MDrawToolbar` and `MDrawLayers` are built the same way (source: pkg:src/composables/useDrawing.ts:48-53; pkg:src/components/MDrawCanvas.vue:654-679; docs@5c4de07:src/pages/composables/useDrawing.vue).
+Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size, items, selection, layers, pages, zoom, undo/redo, export) so a toolbar or panel of your own, placed inside the canvas, can drive it. `MDrawToolbar` and `MDrawLayers` are built the same way (source: pkg:src/composables/useDrawing.ts:48-53; pkg:src/components/MDrawCanvas.vue:652-677; docs@e5c48b9:src/pages/composables/useDrawing.vue).
 
 ## Usage
 
-- Call it in `<script setup>` of a component rendered **inside** `<MDrawCanvas>` (its default slot or any descendant). It is an `inject`, so the component that renders `MDrawCanvas` itself cannot use it (inferred from source: pkg:src/composables/useDrawing.ts:46-52; pkg:src/components/MDrawCanvas.vue:654).
-- Outside the canvas use a template ref instead: `MDrawCanvas` exposes `undo`, `redo`, `clear`, `deleteSelection`, `fitView`, `zoomIn`, `zoomOut`, `exportSvg`, `exportPng` and `toContent` (source: pkg:src/components/MDrawCanvas.vue:681).
+- Call it in `<script setup>` of a component rendered **inside** `<MDrawCanvas>` (its default slot or any descendant). It is an `inject`, so the component that renders `MDrawCanvas` itself cannot use it (inferred from source: pkg:src/composables/useDrawing.ts:46-52; pkg:src/components/MDrawCanvas.vue:652).
+- Outside the canvas use a template ref instead: `MDrawCanvas` exposes `undo`, `redo`, `clear`, `deleteSelection`, `fitView`, `zoomIn`, `zoomOut`, `exportSvg`, `exportPng` and `toContent` (source: pkg:src/components/MDrawCanvas.vue:679).
 - Reach for your own panel when `MDrawToolbar` is too wide for the layout (a vertical rail, a bottom bar on a phone) or you need a single action (a "Save" button). For the stock toolbar and layer list use `MDrawToolbar` and `MDrawLayers`.
 - Import from the `draw` entry point, not from the main one: `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/draw.ts:4-5).
 
 ## Returns
 
-The object is a plain (non-reactive) container of refs and functions (`DrawContext`); in a template read refs with `.value` (source: pkg:src/composables/useDrawing.ts:17-44; docs@5c4de07:src/pages/composables/useDrawing.vue).
+The object is a plain (non-reactive) container of refs and functions (`DrawContext`); in a template read refs with `.value` (source: pkg:src/composables/useDrawing.ts:17-44; docs@e5c48b9:src/pages/composables/useDrawing.vue).
 
 | Field | Meaning |
 |---|---|
-| `tool`, `color`, `size`, `fill` | Writable refs; the canvas follows them and its `v-model:tool`, `color`, `size`, `fill` update (source: pkg:src/components/MDrawCanvas.vue:97-102; pkg:src/components/MDrawCanvas.vue:655-658) |
+| `tool`, `color`, `size`, `fill` | Writable refs; the canvas follows them and its `v-model:tool`, `color`, `size`, `fill` update (source: pkg:src/components/MDrawCanvas.vue:100-105; pkg:src/components/MDrawCanvas.vue:653-656) |
 | `items`, `selection` | The drawing (`DrawItem[]`, read-only computed) and the ids of selected items (a ref) |
-| `layers`, `setLayers(layers)`, `layer` | Layers bottom first; replace them with `setLayers`; `layer` is a writable computed for the layer new items go on (source: pkg:src/components/MDrawCanvas.vue:661-663) |
+| `layers`, `setLayers(layers)`, `layer` | Layers bottom first; replace them with `setLayers`; `layer` is a writable computed for the layer new items go on (source: pkg:src/components/MDrawCanvas.vue:659-661) |
 | `mode`, `pages`, `addPage()` | `'infinite'` or `'pages'`; the page count (ref) and a function that adds one |
-| `zoom`, `zoomIn()`, `zoomOut()`, `fitView()` | The current zoom (computed) and view actions; steps are x1.25 and x0.8 (source: pkg:src/components/MDrawCanvas.vue:667-669) |
+| `zoom`, `zoomIn()`, `zoomOut()`, `fitView()` | The current zoom (computed) and view actions; steps are x1.25 and x0.8 (source: pkg:src/components/MDrawCanvas.vue:665-667) |
 | `canUndo`, `canRedo`, `undo()`, `redo()`, `clear()`, `deleteSelection()` | History and editing |
 | `exportSvg(opts?)`, `exportPng(opts?)` | The drawing or one page as SVG text or a PNG `Blob` (`DrawExportOptions`: `page`, `scale`, `background`) |
 
@@ -52,16 +52,16 @@ Type names: `DrawContext`, `DrawTool`, `DrawExportOptions`, all exported from `@
 
 - Throws `Error('useDrawing() must be called inside <MDrawCanvas>')` when there is no canvas above the caller, so a stray call fails at setup, not silently (source: pkg:src/composables/useDrawing.ts:50-52).
 - No own cleanup: the state belongs to the canvas and goes away with it.
-- SSR: the composable only injects, so it is safe wherever `MDrawCanvas` renders; the canvas measures its size in `onMounted` and `fitView()` does nothing until it has a size, so call view actions after mount (inferred from source: pkg:src/components/MDrawCanvas.vue:636-649; pkg:src/components/MDrawCanvas.vue:192-194). `exportPng` needs a browser (see `svgToPng`).
-- Nuxt: auto-imported as `useM3Drawing` (module option `composables`, default on, prefix `M3`). The `draw` entry point has no optional peer dependency, so nothing else is needed (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:65-72; nuxt:README.md:93).
+- SSR: the composable only injects, so it is safe wherever `MDrawCanvas` renders; the canvas measures its size in `onMounted` and `fitView()` does nothing until it has a size, so call view actions after mount (inferred from source: pkg:src/components/MDrawCanvas.vue:634-647; pkg:src/components/MDrawCanvas.vue:191-193). `exportPng` needs a browser (see `svgToPng`).
+- Nuxt: auto-imported as `useM3Drawing` (module option `composables`, default on, prefix `M3`). The `draw` entry point has no optional peer dependency, so nothing else is needed (source: nuxt:dist/module.mjs:8-19; nuxt:dist/module.mjs:78-85; nuxt:README.md:111).
 
 ## Behavior
 
-- `undo()` / `redo()` act on a history of up to `historySize` steps (default 100) and only when the canvas has `history` on; `canUndo` / `canRedo` follow that stack (source: pkg:src/components/MDrawCanvas.vue:88-89; pkg:src/components/MDrawCanvas.vue:137-143; pkg:src/components/MDrawCanvas.vue:671-672; pkg:src/__tests__/MDrawCanvas.test.ts).
-- `exportSvg()` uses the canvas' `paper` colour as background unless `background: false`, leaves out hidden layers, orders items by the layers and, in `mode="pages"`, exports one page (default 0) at exactly `pageSize` (source: pkg:src/components/MDrawCanvas.vue:622-634).
-- `exportPng()` is `svgToPng(exportSvg(opts), opts.scale ?? 2)` (source: pkg:src/components/MDrawCanvas.vue:634).
-- Items without a `layer` (imported or made before layers existed) belong to the first layer on screen, but `exportSvg()` only leaves out items whose `layer` id is in the hidden list, so such items still appear in the export when the first layer is hidden; give imported items an explicit `layer` (inferred from source: pkg:src/components/MDrawCanvas.vue:130-131; pkg:src/components/MDrawCanvas.vue:621; pkg:src/composables/drawGeometry.ts:382).
-- Setting `tool.value = 'select'` etc. is the same as `v-model:tool`; the canvas does not validate the value (inferred from source: pkg:src/components/MDrawCanvas.vue:655).
+- `undo()` / `redo()` act on a history of up to `historySize` steps (default 100) and only when the canvas has `history` on; `canUndo` / `canRedo` follow that stack (source: pkg:src/components/MDrawCanvas.vue:91-92; pkg:src/components/MDrawCanvas.vue:140-146; pkg:src/components/MDrawCanvas.vue:669-670; pkg:src/__tests__/MDrawCanvas.test.ts).
+- `exportSvg()` uses the canvas' `paper` colour as background unless `background: false`, leaves out hidden layers, orders items by the layers and, in `mode="pages"`, exports one page (default 0) at exactly `pageSize` (source: pkg:src/components/MDrawCanvas.vue:620-632).
+- `exportPng()` is `svgToPng(exportSvg(opts), opts.scale ?? 2)` (source: pkg:src/components/MDrawCanvas.vue:632).
+- Items without a `layer` (imported or made before layers existed) belong to the first layer on screen, but `exportSvg()` only leaves out items whose `layer` id is in the hidden list, so such items still appear in the export when the first layer is hidden; give imported items an explicit `layer` (inferred from source: pkg:src/components/MDrawCanvas.vue:133-134; pkg:src/components/MDrawCanvas.vue:619; pkg:src/composables/drawGeometry.ts:382).
+- Setting `tool.value = 'select'` etc. is the same as `v-model:tool`; the canvas does not validate the value (inferred from source: pkg:src/components/MDrawCanvas.vue:653).
 
 ## Examples
 
@@ -238,12 +238,12 @@ async function finish() {
 - `DrawContext` is not reactive as a whole: destructuring refs is fine, but in templates remember `.value` (`draw.tool.value`).
 - `items` is read-only (computed). Change the drawing through the canvas' `v-model` (or `clear()`, `undo()`).
 - `exportPng` returns a `Blob` and needs a browser; check `svgToPng` for what can fail.
-- `exportSvg()` without `mode="pages"` crops to the bounds of the items plus 16 units of padding, and an empty drawing gives a 1 x 1 SVG; `exportPng()` renders that SVG through an `<img>` and a canvas, so web fonts of the page are not available to text items (they use the computed `font-family` string of the canvas root, with the browser's fallback inside the image) (inferred from source: pkg:src/composables/drawGeometry.ts:381-405; pkg:src/components/MDrawCanvas.vue:622-634).
-- The canvas root is `div.m3-draw-canvas` with `select-none` and `touch-action: none` and no size of its own: it takes its size from the parent, and with zero width or height `fitView()` silently does nothing (source: pkg:src/components/MDrawCanvas.vue:192-194; pkg:src/components/MDrawCanvas.vue:684-691).
-- With `history` set to `false` the context's `canUndo` and `canRedo` stay `false` and `undo()` does nothing (source: pkg:src/components/MDrawCanvas.vue:137-143; pkg:src/components/MDrawCanvas.vue:671-672).
-- `clear()` removes only items that are editable: items on a hidden or locked layer stay, so a "clear all" button can leave a drawing that is not empty (source: pkg:src/components/MDrawCanvas.vue:131-132; pkg:src/components/MDrawCanvas.vue:160-163).
+- `exportSvg()` without `mode="pages"` crops to the bounds of the items plus 16 units of padding, and an empty drawing gives a 1 x 1 SVG; `exportPng()` renders that SVG through an `<img>` and a canvas, so web fonts of the page are not available to text items (they use the computed `font-family` string of the canvas root, with the browser's fallback inside the image) (inferred from source: pkg:src/composables/drawGeometry.ts:381-405; pkg:src/components/MDrawCanvas.vue:620-632).
+- The canvas root is `div.m3-draw-canvas` with `select-none` and `touch-action: none` and no size of its own: it takes its size from the parent, and with zero width or height `fitView()` silently does nothing (source: pkg:src/components/MDrawCanvas.vue:191-193; pkg:src/components/MDrawCanvas.vue:682-689).
+- With `history` set to `false` the context's `canUndo` and `canRedo` stay `false` and `undo()` does nothing (source: pkg:src/components/MDrawCanvas.vue:140-146; pkg:src/components/MDrawCanvas.vue:669-670).
+- `clear()` removes only items that are editable: items on a hidden or locked layer stay, so a "clear all" button can leave a drawing that is not empty (source: pkg:src/components/MDrawCanvas.vue:134-135; pkg:src/components/MDrawCanvas.vue:163-166).
 - `DRAW_KEY` is not exported from the public entry point; do not inject it yourself (source: pkg:src/draw.ts:4-5).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useDrawing.vue ; site: https://m3ui.dev/composables/usedrawing. Added in 1.3.0 with the drawing family (source: lib@9f843a3:CHANGELOG.md:496). Full app using the canvas: `sketchbook` example (https://m3ui.dev/examples/sketchbook).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/composables/useDrawing.vue ; site: https://m3ui.dev/composables/usedrawing. Added in 1.3.0 with the drawing family (source: lib@cdd6293:CHANGELOG.md:1128). Full app using the canvas: `sketchbook` example (https://m3ui.dev/examples/sketchbook).

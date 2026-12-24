@@ -12,11 +12,11 @@ keywords: [ticket, boarding pass, stub, perforated, route, voucher, event pass]
 sources:
   - "pkg:src/components/MTicket.vue:1-209"
   - "pkg:src/__tests__/MTicket.test.ts:5-38"
-  - "pkg:src/__tests__/ssr.test.ts:71-84"
+  - "pkg:src/__tests__/ssr.test.ts:111-124"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:318"
-  - "docs@5c4de07:src/pages/components/data-display/MTicket.vue"
+  - "lib@cdd6293:CHANGELOG.md:950"
+  - "docs@e5c48b9:src/pages/components/data-display/MTicket.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -28,7 +28,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Boarding passes, courier/dispatch route cards, event passes, vouchers or warehouse transfer manifests with a scannable `MQRCode` or `MBarcode` in `#stub` (source: pkg:src/components/MTicket.vue:23-29; docs@5c4de07:src/pages/components/data-display/MTicket.vue).
+- Boarding passes, courier/dispatch route cards, event passes, vouchers or warehouse transfer manifests with a scannable `MQRCode` or `MBarcode` in `#stub` (source: pkg:src/components/MTicket.vue:23-29; docs@e5c48b9:src/pages/components/data-display/MTicket.vue).
 - Transfer tickets showing origin (`from`) and destination (`to`) hub codes alongside structured `fields` (dock, carrier, weight, gate) (source: pkg:src/components/MTicket.vue:3-18; pkg:src/components/MTicket.vue:99-123).
 
 ### When not to use
@@ -65,8 +65,8 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## SSR / Nuxt
 
-- Renders cleanly on SSR without DOM APIs (`ssr.test.ts` passes) (source: pkg:src/__tests__/ssr.test.ts:71-84).
-- Auto-imported in Nuxt as `<MTicket>` (source: nuxt:dist/module.mjs:58-62).
+- Renders cleanly on SSR without DOM APIs (`ssr.test.ts` passes) (source: pkg:src/__tests__/ssr.test.ts:111-124).
+- Auto-imported in Nuxt as `<MTicket>` (source: nuxt:dist/module.mjs:71-75).
 
 ## Examples
 
@@ -173,4 +173,4 @@ const props = defineProps<{
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MTicket.vue and https://m3ui.dev/components/data-display/mticket
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MTicket.vue and https://m3ui.dev/components/data-display/mticket

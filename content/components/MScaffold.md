@@ -12,21 +12,21 @@ keywords: [scaffold, app frame, app shell, layout, top app bar, bottom bar, fab,
 sources:
   - "pkg:src/components/MScaffold.vue"
   - "pkg:dist/api.json"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/components/layout/MScaffold.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/components/layout/MScaffold.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MScaffold` is M3's app frame (Compose's `Scaffold`): a top app bar, content that scrolls on its own between the bars, a bottom bar, a floating action button and a snackbar host, each in its place (source: pkg:src/components/MScaffold.vue:2-15; lib@9f843a3:CHANGELOG.md:111).
+`MScaffold` is M3's app frame (Compose's `Scaffold`): a top app bar, content that scrolls on its own between the bars, a bottom bar, a floating action button and a snackbar host, each in its place (source: pkg:src/components/MScaffold.vue:2-21; lib@cdd6293:CHANGELOG.md:743).
 
 ## Usage
 
 ### When to use
 
-- A whole screen or app shell that needs a top bar, a bottom navigation bar, a FAB and snackbars to cooperate: the FAB sits above the bottom bar and moves up out of a snackbar's way (source: pkg:src/components/MScaffold.vue:51-64).
-- Showing one-at-a-time snackbars from code with a result (`'action'` or `'dismissed'`) instead of the global `useToast()` host (source: pkg:src/components/MScaffold.vue:85-118).
+- A whole screen or app shell that needs a top bar, a bottom navigation bar, a FAB and snackbars to cooperate: the FAB sits above the bottom bar and moves up out of a snackbar's way (source: pkg:src/components/MScaffold.vue:80-111).
+- Showing one-at-a-time snackbars from code with a result (`'action'` or `'dismissed'`) instead of the global `useToast()` host (source: pkg:src/components/MScaffold.vue:136-144).
 
 ### When not to use
 
@@ -35,32 +35,32 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Anatomy and variants
 
-- Slots: `#topBar` and the default slot both receive `{ scrollTarget }` (the scrolling content element, `null` until mounted), `#bottomBar` and `#fab` take no bindings (source: pkg:src/components/MScaffold.vue:38-43).
-- Prop `fabPosition`: `'start'`, `'center'`, `'end'` (default), or `'end-overlay'`, which puts the FAB over the bottom bar, 16dp from the bottom (source: pkg:src/components/MScaffold.vue:31-34; pkg:src/components/MScaffold.vue:58).
-- Event `snackbar` carries `'action'` or `'dismissed'` each time a snackbar closes (source: pkg:src/components/MScaffold.vue:36; pkg:src/components/MScaffold.vue:98-108).
-- Exposed on the template ref: `showSnackbar(message, options?)` returning a `Promise<'action' | 'dismissed'>`, and `dismissSnackbar()`. Options (`ScaffoldSnackbarOptions`): `actionLabel`, `withDismissAction`, `duration` (`'short'`, `'long'`, `'indefinite'` or ms) (source: pkg:src/components/MScaffold.vue:21-29; pkg:src/components/MScaffold.vue:110-127).
+- Slots: `#topBar` and the default slot both receive `{ scrollTarget }` (the scrolling content element, `null` until mounted), `#bottomBar` and `#fab` take no bindings (source: pkg:src/components/MScaffold.vue:65-71).
+- Prop `fabPosition`: `'start'`, `'center'`, `'end'` (default), or `'end-overlay'`, which puts the FAB over the bottom bar, 16dp from the bottom (source: pkg:src/components/MScaffold.vue:40-43; pkg:src/components/MScaffold.vue:88).
+- Event `snackbar` carries `'action'` or `'dismissed'` each time a snackbar closes (source: pkg:src/components/MScaffold.vue:63; pkg:src/components/MScaffold.vue:137).
+- Exposed on the template ref: `showSnackbar(message, options?)` returning a `Promise<'action' | 'dismissed'>`, and `dismissSnackbar()`. Options (`ScaffoldSnackbarOptions`): `actionLabel`, `withDismissAction`, `duration` (`'short'`, `'long'`, `'indefinite'` or ms) (source: pkg:src/components/MScaffold.vue:27-35; pkg:src/components/MScaffold.vue:139-151).
 
 ## Behavior
 
-- The component has no size of its own: it is a column flex container with `overflow: hidden`, so give it a height (`class="h-dvh"`) (source: pkg:src/components/MScaffold.vue:7-8; pkg:src/components/MScaffold.vue:190-196).
-- The content scrolls inside its own element between the bars. Pass `scrollTarget` to `MTopAppBar`'s `scroll-target` so `scroll-behavior` follows it (source: pkg:src/components/MScaffold.vue:132-137; docs@5c4de07:src/pages/components/layout/MScaffold.vue:22-24).
-- The bottom bar's height is tracked with a `ResizeObserver`, and since 1.10.1 a bottom bar added after mount (a navigation bar shown only on phones) is followed too; before, the FAB stayed over it (source: pkg:src/components/MScaffold.vue:66-76; lib@9f843a3:CHANGELOG.md:96).
-- Snackbars queue and show one at a time just above the bottom bar. Duration defaults to short (4 s), or indefinite when there is an `actionLabel`; `indefinite` stays until acted on or dismissed (source: pkg:src/components/MScaffold.vue:85-97).
-- While a snackbar shows, the FAB lifts to 16dp above it. Compose stacks the snackbar over the FAB instead; M3UI follows Gmail (source: pkg:src/components/MScaffold.vue:51-64).
-- Unmounting resolves every pending `showSnackbar()` with `'dismissed'` (source: pkg:src/components/MScaffold.vue:120-125).
+- The component has no size of its own: it is a column flex container with `overflow: hidden`, so give it a height (`class="h-dvh"`) (source: pkg:src/components/MScaffold.vue:7-8; pkg:src/components/MScaffold.vue:208-214).
+- The content scrolls inside its own element between the bars. Pass `scrollTarget` to `MTopAppBar`'s `scroll-target` so `scroll-behavior` follows it (source: pkg:src/components/MScaffold.vue:156-171; docs@e5c48b9:src/pages/components/layout/MScaffold.vue:26-28).
+- The bottom bar's height is tracked with a `ResizeObserver`, and since 1.10.1 a bottom bar added after mount (a navigation bar shown only on phones) is followed too; before, the FAB stayed over it (source: pkg:src/components/MScaffold.vue:113-127; lib@cdd6293:CHANGELOG.md:728).
+- Snackbars queue and show one at a time just above the bottom bar. Duration defaults to short (4 s), or indefinite when there is an `actionLabel`; `indefinite` stays until acted on or dismissed (source: pkg:src/components/MScaffold.vue:136-137).
+- While a snackbar shows, the FAB lifts to 16dp above it. Compose stacks the snackbar over the FAB instead; M3UI follows Gmail (source: pkg:src/components/MScaffold.vue:80-111).
+- Unmounting resolves every pending `showSnackbar()` with `'dismissed'` (source: pkg:src/components/MScaffold.vue:146-149).
 
 ## Styling
 
-- Root: `<div class="m3-scaffold">` with the base-layer rule `position: relative; display: flex; flex-direction: column; overflow: hidden; background-color: var(--color-surface)`. It has no height or width of its own, so it takes the parent's width and needs a height (`class="h-dvh"` or `h-full` in a sized parent); `class` and attrs fall through to it (source: pkg:src/components/MScaffold.vue:131; pkg:src/components/MScaffold.vue:188-196).
-- Layout: `#topBar` first, then a `relative min-h-0 flex-1` box holding an `absolute inset-0 overflow-y-auto overscroll-contain` scroller (the content must not rely on `body` scrolling), then `#bottomBar` in a `relative z-1 shrink-0` wrapper. The FAB is `absolute z-2` at `bottom: <bottomBarHeight + 16px>` and `start-4`/`end-4`, or `left-1/2` centred; the snackbar layer is `absolute inset-x-0 z-3` above the bottom bar, the snackbar is `w-full max-w-[600px]` (source: pkg:src/components/MScaffold.vue:132-163).
-- `fabPosition="end-overlay"` drops the bottom-bar offset, so the FAB overlaps the bottom bar (source: pkg:src/components/MScaffold.vue:58).
+- Root: `<div class="m3-scaffold">` with the base-layer rule `position: relative; display: flex; flex-direction: column; overflow: hidden; background-color: var(--color-surface)`. It has no height or width of its own, so it takes the parent's width and needs a height (`class="h-dvh"` or `h-full` in a sized parent); `class` and attrs fall through to it (source: pkg:src/components/MScaffold.vue:155; pkg:src/components/MScaffold.vue:206-214).
+- Layout: `#topBar` first, then a `relative min-h-0 flex-1` box holding an `absolute inset-0 overflow-y-auto overscroll-contain` scroller (the content must not rely on `body` scrolling), then `#bottomBar` in a `relative z-1 shrink-0` wrapper. The FAB is `absolute z-2` at `bottom: <bottomBarHeight + 16px>` and `start-4`/`end-4`, or `left-1/2` centred; the snackbar layer is `absolute inset-x-0 z-3` above the bottom bar, the snackbar is `w-full max-w-[600px]` (source: pkg:src/components/MScaffold.vue:156-201).
+- `fabPosition="end-overlay"` drops the bottom-bar offset, so the FAB overlaps the bottom bar (source: pkg:src/components/MScaffold.vue:88).
 ## Accessibility
 
-- The snackbar host is an `aria-live="polite"` region and the snackbar has `role="status"`; the optional close button is labelled from the locale's `close` text (source: pkg:src/components/MScaffold.vue:153-180).
+- The snackbar host is an `aria-live="polite"` region and the snackbar has `role="status"`; the optional close button is labelled from the locale's `close` text (source: pkg:src/components/MScaffold.vue:191-201).
 
 ## SSR / Nuxt
 
-- Auto-imported in Nuxt as `<MScaffold>`. The `ResizeObserver` is created in `onMounted` and guarded, so rendering on the server is safe (source: pkg:src/components/MScaffold.vue:66-76; pkg:dist/api.json).
+- Auto-imported in Nuxt as `<MScaffold>`. The `ResizeObserver` is created in `onMounted` and guarded, so rendering on the server is safe (source: pkg:src/components/MScaffold.vue:113-127; pkg:dist/api.json).
 
 ## Examples
 
@@ -157,11 +157,11 @@ function save() {
 
 ## Pitfalls
 
-- With no height on `MScaffold` the content never scrolls: the root has `overflow: hidden` and the scroller is absolutely positioned inside it (source: pkg:src/components/MScaffold.vue:133-137; pkg:src/components/MScaffold.vue:190-196).
-- `showSnackbar()` lives on the template ref, not on a composable; the ref is `undefined` until mounted (source: pkg:src/components/MScaffold.vue:127).
-- A snackbar with an `actionLabel` and no `duration` never closes by itself (source: pkg:src/components/MScaffold.vue:85-89).
-- Before 1.10.1 a bottom bar that appeared after mount left the FAB over it (source: lib@9f843a3:CHANGELOG.md:96).
+- With no height on `MScaffold` the content never scrolls: the root has `overflow: hidden` and the scroller is absolutely positioned inside it (source: pkg:src/components/MScaffold.vue:157-171; pkg:src/components/MScaffold.vue:208-214).
+- `showSnackbar()` lives on the template ref, not on a composable; the ref is `undefined` until mounted (source: pkg:src/components/MScaffold.vue:151).
+- A snackbar with an `actionLabel` and no `duration` never closes by itself (source: pkg:src/components/MScaffold.vue:136-137).
+- Before 1.10.1 a bottom bar that appeared after mount left the FAB over it (source: lib@cdd6293:CHANGELOG.md:728).
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MScaffold.vue; site: https://m3ui.dev/components/layout/mscaffold (source: docs@5c4de07:src/pages/components/layout/MScaffold.vue:1-60).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/layout/MScaffold.vue; site: https://m3ui.dev/components/layout/mscaffold (source: docs@e5c48b9:src/pages/components/layout/MScaffold.vue:1-67).

@@ -16,21 +16,21 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:README.md"
-  - "lib@9f843a3:CHANGELOG.md"
-  - "docs@5c4de07:src/pages/composables/useNotification.vue"
+  - "lib@cdd6293:CHANGELOG.md"
+  - "docs@e5c48b9:src/pages/composables/useNotification.vue"
   - "https://m3ui.dev/composables/usenotification.md"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
 
-A second, plainer queue of transient messages next to `useToast`: same shape (`success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`), but rendered by an internal host as dark "inverse surface" cards, top-right by default, with a `closable` option (source: pkg:src/composables/useNotification.ts:111-113; pkg:src/composables/useNotification.ts:28; pkg:src/components/MNotificationHost.vue:25-46).
+A second, plainer queue of transient messages next to `useToast`: same shape (`success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`), but rendered by an internal host as dark "inverse surface" cards, top-right by default, with a `closable` option (source: pkg:src/composables/useNotification.ts:119-121; pkg:src/composables/useNotification.ts:31; pkg:src/components/MNotificationHost.vue:31-52).
 
 ## Usage
 
 - Pick it instead of `useToast` when you want the compact dark card, the top-right corner (desktop admin panels), or no close button on a message. `useToast` is the richer one (variant colours, `color`, number shorthand for duration, error lasts longer).
-- Both composables are independent: different lists, different hosts (`#m3-notification-host` and `#m3-toast-host`) and different position refs. Choose one per app to keep the screen coherent (source: pkg:src/composables/useNotification.ts:31-35; pkg:src/composables/useToast.ts:37-39).
-- Differences from `useToast` (source: pkg:src/composables/useNotification.ts:45-103):
+- Both composables are independent: different lists, different hosts (`#m3-notification-host` and `#m3-toast-host`) and different position refs. Choose one per app to keep the screen coherent (source: pkg:src/composables/useNotification.ts:34-38; pkg:src/composables/useToast.ts:40-42).
+- Differences from `useToast` (source: pkg:src/composables/useNotification.ts:47-101):
 
 | | `useToast` | `useNotification` |
 |---|---|---|
@@ -45,35 +45,35 @@ A second, plainer queue of transient messages next to `useToast`: same shape (`s
 
 | Field | Meaning |
 |---|---|
-| `notifications` | `Ref<Notification[]>`, the live list; module-level, shared by all callers (source: pkg:src/composables/useNotification.ts:27) |
-| `position` | `Ref<NotificationPosition>`, default `'top-right'` (source: pkg:src/composables/useNotification.ts:28) |
-| `show`, `success`, `error`, `warning`, `info` | Create one and return its numeric `id` (source: pkg:src/composables/useNotification.ts:106-109) |
-| `loading(msg, opts?)` | `info` + spinner, no timeout, not closable unless `closable: true` (source: pkg:src/composables/useNotification.ts:102-104) |
-| `update(id, patch)`, `dismiss(id)` | Change or remove one (source: pkg:src/composables/useNotification.ts:87-100; pkg:src/composables/useNotification.ts:39-43) |
+| `notifications` | `Ref<Notification[]>`, the live list; module-level, shared by all callers (source: pkg:src/composables/useNotification.ts:30) |
+| `position` | `Ref<NotificationPosition>`, default `'top-right'` (source: pkg:src/composables/useNotification.ts:31) |
+| `show`, `success`, `error`, `warning`, `info` | Create one and return its numeric `id` (source: pkg:src/composables/useNotification.ts:104-107) |
+| `loading(msg, opts?)` | `info` + spinner, no timeout, not closable unless `closable: true` (source: pkg:src/composables/useNotification.ts:100-102) |
+| `update(id, patch)`, `dismiss(id)` | Change or remove one (source: pkg:src/composables/useNotification.ts:86-98; pkg:src/composables/useNotification.ts:42-45) |
 
 ## Lifecycle and SSR
 
-- The host is mounted on the first `show()` in its own Vue app, as `<div id="m3-notification-host">` in `<body>`; the same arrangement as `useToast`: state is module-level. Since 1.11.0 `show()` and the helpers do nothing on the server and return `-1` (an id nothing matches), so a notification called during SSR cannot leak into another request; call it from client code (source: pkg:src/composables/useNotification.ts:30-37; pkg:src/composables/useNotification.ts:58-61; pkg:src/__tests__/ssr.test.ts:202-212).
-- The close button label follows the `createM3UI()` locale (source: pkg:src/__tests__/hostLocale.test.ts:19-27; lib@9f843a3:CHANGELOG.md:804).
-- Nuxt: auto-imported as `useM3Notification` (source: nuxt:README.md:83).
+- The host is mounted on the first `show()` in its own Vue app, as `<div id="m3-notification-host">` in `<body>`; the same arrangement as `useToast`: state is module-level. Since 1.11.0 `show()` and the helpers do nothing on the server and return `-1` (an id nothing matches), so a notification called during SSR cannot leak into another request; call it from client code (source: pkg:src/composables/useNotification.ts:33-40; pkg:src/composables/useNotification.ts:60-63; pkg:src/__tests__/ssr.test.ts:288-298).
+- The close button label follows the `createM3UI()` locale (source: pkg:src/__tests__/hostLocale.test.ts:19-27; lib@cdd6293:CHANGELOG.md:1436).
+- Nuxt: auto-imported as `useM3Notification` (source: nuxt:README.md:101).
 
 ## Behavior
 
-- Merging: an identical (`message` + `variant`) non-loading, action-less notification raises `count` and restarts the timer instead of stacking (source: pkg:src/composables/useNotification.ts:64-77).
-- `duration: 0` keeps it until dismissed; default 3000 ms (source: pkg:src/composables/useNotification.ts:80).
-- `update(id, { loading: false, … })` restarts the timer with `patch.duration ?? 3000`. `closable` is stored when the notification is created, and `loading()` stores `false`, so the finished notification has no close button unless the patch sets `closable: true` (source: pkg:src/composables/useNotification.ts:81-82; pkg:src/composables/useNotification.ts:91-99; pkg:src/composables/useNotification.ts:103; pkg:src/components/MNotificationHost.vue:88-89).
-- The action button calls `onClick` and then dismisses (source: pkg:src/components/MNotificationHost.vue:80-87).
-- There is no countdown bar and no pause on hover (inferred from source: pkg:src/components/MNotificationHost.vue:66-98).
+- Merging: an identical (`message` + `variant`) non-loading, action-less notification raises `count` and restarts the timer instead of stacking (source: pkg:src/composables/useNotification.ts:66-76).
+- `duration: 0` keeps it until dismissed; default 3000 ms (source: pkg:src/composables/useNotification.ts:79).
+- `update(id, { loading: false, … })` restarts the timer with `patch.duration ?? 3000`. `closable` is stored when the notification is created, and `loading()` stores `false`, so the finished notification has no close button unless the patch sets `closable: true` (source: pkg:src/composables/useNotification.ts:80-81; pkg:src/composables/useNotification.ts:90-97; pkg:src/composables/useNotification.ts:101; pkg:src/components/MNotificationHost.vue:106-107).
+- The action button calls `onClick` and then dismisses (source: pkg:src/components/MNotificationHost.vue:98-105).
+- There is no countdown bar and no pause on hover (inferred from source: pkg:src/components/MNotificationHost.vue:84-116).
 
 ### Styling
 
-- Every variant uses `bg-inverse-surface text-inverse-on-surface`; the success, warning and error icons use the `success-container`, `warning-container` and `error-container` roles (fixed hex colours before 1.11.0), info uses a dimmed `inverse-on-surface`. Shadow `elevation-2`, layer `z-[300]`, width up to `max-w-sm` (source: pkg:src/components/MNotificationHost.vue:14; pkg:src/components/MNotificationHost.vue:25-46; pkg:src/components/MNotificationHost.vue:54; pkg:src/components/MNotificationHost.vue:67).
+- Every variant uses `bg-inverse-surface text-inverse-on-surface`; the success, warning and error icons use the `success-container`, `warning-container` and `error-container` roles (fixed hex colours before 1.11.0), info uses a dimmed `inverse-on-surface`. Shadow `elevation-2`, layer `z-[300]`, width up to `max-w-sm` (source: pkg:src/components/MNotificationHost.vue:20; pkg:src/components/MNotificationHost.vue:31-52; pkg:src/components/MNotificationHost.vue:72; pkg:src/components/MNotificationHost.vue:85).
 - No per-notification colour option; the card follows light/dark through the inverse tokens.
 
 ### Accessibility
 
-- Close button `aria-label` from locale key `close` (source: pkg:src/components/MNotificationHost.vue:92).
-- No `role` or `aria-live` on the host, so announcements to screen readers are not provided by the library (inferred from source: pkg:src/components/MNotificationHost.vue:51-102).
+- Close button `aria-label` from locale key `close` (source: pkg:src/components/MNotificationHost.vue:110).
+- No `role` or `aria-live` on the host, so announcements to screen readers are not provided by the library (inferred from source: pkg:src/components/MNotificationHost.vue:57-120).
 
 ## Examples
 
@@ -183,9 +183,9 @@ defineExpose({ onSynced })
 
 - The `closable: false` default of `loading()` survives `update(…, { loading: false })` (see Behavior).
 - Not announced to assistive technology (see Accessibility).
-- The 0.4.0 changelog entry mentions a separate notification component; the current package exports none, and the notifications are drawn by an internal host that you cannot place yourself (source: lib@9f843a3:CHANGELOG.md:1370; pkg:src/composables/useNotification.ts:2).
+- The 0.4.0 changelog entry mentions a separate notification component; the current package exports none, and the notifications are drawn by an internal host that you cannot place yourself (source: lib@cdd6293:CHANGELOG.md:2002; pkg:src/composables/useNotification.ts:3).
 - Same-text duplicates merge into a badge (see Behavior).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useNotification.vue ; site: https://m3ui.dev/composables/usenotification.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/composables/useNotification.vue ; site: https://m3ui.dev/composables/usenotification.

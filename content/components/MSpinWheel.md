@@ -15,15 +15,15 @@ sources:
   - "pkg:src/__tests__/games.test.ts:69-127"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:22-28"
-  - "lib@9f843a3:CHANGELOG.md:34"
-  - "docs@5c4de07:src/pages/components/games/MSpinWheel.vue"
+  - "lib@cdd6293:CHANGELOG.md:654-660"
+  - "lib@cdd6293:CHANGELOG.md:666"
+  - "docs@e5c48b9:src/pages/components/games/MSpinWheel.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MSpinWheel` is a prize wheel: slices with a label (and an icon) that spin and stop under the pointer on a result. The result comes from you (`spin(index)`, for example from your server) or, without one, is picked by slice `weight` with `crypto.getRandomValues`. The stop is a friction-like deceleration that lands somewhere inside the slice, and the pointer flaps at each slice it passes (source: pkg:src/components/MSpinWheel.vue:19-31; lib@9f843a3:CHANGELOG.md:34). 1.13.0 redesigned it: rounded slices with gaps, a rim with pegs, a centered hub, labels laid out upright or radially, and the other slices dimmed after a spin (source: lib@9f843a3:CHANGELOG.md:22-28). Not an M3 component.
+`MSpinWheel` is a prize wheel: slices with a label (and an icon) that spin and stop under the pointer on a result. The result comes from you (`spin(index)`, for example from your server) or, without one, is picked by slice `weight` with `crypto.getRandomValues`. The stop is a friction-like deceleration that lands somewhere inside the slice, and the pointer flaps at each slice it passes (source: pkg:src/components/MSpinWheel.vue:19-31; lib@cdd6293:CHANGELOG.md:666). 1.13.0 redesigned it: rounded slices with gaps, a rim with pegs, a centered hub, labels laid out upright or radially, and the other slices dimmed after a spin (source: lib@cdd6293:CHANGELOG.md:654-660). Not an M3 component.
 
 ## Usage
 
@@ -159,4 +159,4 @@ function onTick() {
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/games/MSpinWheel.vue and https://m3ui.dev/components/games/mspinwheel ; the `casino` example uses it for the daily bonus with `sizeByWeight`.
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/games/MSpinWheel.vue and https://m3ui.dev/components/games/mspinwheel ; the `casino` example uses it for the daily bonus with `sizeByWeight`.

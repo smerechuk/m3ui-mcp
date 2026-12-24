@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MGantt.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:492"
-  - "docs@5c4de07:src/pages/components/gantt/MGantt.vue"
-  - "docs@5c4de07:src/examples/roadmap/RoadmapExample.vue"
+  - "lib@cdd6293:CHANGELOG.md:1124"
+  - "docs@e5c48b9:src/pages/components/gantt/MGantt.vue"
+  - "docs@e5c48b9:src/examples/roadmap/RoadmapExample.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -34,7 +34,7 @@ Serialises tasks as the JSON envelope `{ "format": "m3ui-gantt", "version": 1, "
 ## Lifecycle and SSR
 
 - Pure, safe on the server (source: pkg:src/composables/ganttFormats.ts:1-4).
-- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:68-71).
+- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:81-84).
 
 ## Behavior
 
@@ -128,12 +128,12 @@ async function save() {
 
 ## Pitfalls
 
-- `useGantt().tasks` shows the live preview while a bar is being dragged; save from the array the chart emits through `update:tasks` instead of reading it mid-drag (source: pkg:src/components/MGantt.vue:147; pkg:src/components/MGantt.vue:840).
-- Summaries are saved with the dates you pass; arrays the chart emits are already rolled up, and the chart recomputes them on load anyway (source: pkg:src/components/MGantt.vue:146-147; pkg:src/components/MGantt.vue:156-158).
+- `useGantt().tasks` shows the live preview while a bar is being dragged; save from the array the chart emits through `update:tasks` instead of reading it mid-drag (source: pkg:src/components/MGantt.vue:149; pkg:src/components/MGantt.vue:842).
+- Summaries are saved with the dates you pass; arrays the chart emits are already rolled up, and the chart recomputes them on load anyway (source: pkg:src/components/MGantt.vue:148-149; pkg:src/components/MGantt.vue:158-160).
 - A task that holds a circular reference in `data` makes `JSON.stringify` throw a `TypeError`; the function does not guard against it (inferred from source: pkg:src/composables/ganttFormats.ts:159).
 - If your app stores device-local state in a validated persistence helper, pass this serialized payload into it rather than writing raw JSON manually.
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Import and Export demo).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Import and Export demo).
 - Example apps that use it: `roadmap` (https://m3ui.dev/examples/roadmap).

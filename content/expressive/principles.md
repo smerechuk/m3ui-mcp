@@ -93,14 +93,14 @@ sources:
   - "https://m3.material.io/foundations/usability/applying-m-3-expressive"
   - "https://m3.material.io/blog/m3-expressive-motion-theming"
   - "https://m3.material.io/styles/shape/shape-morph"
-  - "pkg:src/components/MButton.vue:141-156"
-  - "pkg:src/components/MFab.vue:39-42"
-  - "pkg:src/components/MShape.vue:1-70"
+  - "pkg:src/components/MButton.vue:207-222"
+  - "pkg:src/components/MFab.vue:50-53"
+  - "pkg:src/components/MShape.vue:1-73"
   - "pkg:src/composables/motion.ts:9-31"
-  - "pkg:src/directives/vSparkle.ts:97"
-  - "pkg:src/composables/useConfetti.ts:118"
-  - "pkg:README.md:158"
-  - "pkg:README.md:280"
+  - "pkg:src/directives/vSparkle.ts:98"
+  - "pkg:src/composables/useConfetti.ts:119"
+  - "pkg:README.md:179"
+  - "pkg:README.md:301"
   - "pkg:src/composables/_useSpring.ts"
 verified:
   by: "A3"
@@ -150,14 +150,14 @@ https://m3.material.io/blog/building-with-m3-expressive).
 M3 recommends one scheme chosen at theme level (source: https://m3.material.io/blog/m3-expressive-motion-theming). Since
 1.11.0 M3UI has it: `createM3UI({ motionScheme: 'expressive' })` (Nuxt module option `motionScheme`) sets
 `data-m3-motion-scheme` on `<html>`, and the library's internal springs read it when an animation starts (source:
-pkg:src/plugin.ts:113-118; pkg:src/composables/_useSpring.ts:10-23; pkg:src/composables/motion.ts:39-48). Expressive by
-design and unaffected: `MToolbar`, `MShape` and `MLoadingIndicator` (source: pkg:src/components/MToolbar.vue:129;
-pkg:src/components/MShape.vue:58-66; pkg:src/components/MLoadingIndicator.vue:94-101).
+pkg:src/plugin.ts:134-139; pkg:src/composables/_useSpring.ts:10-25; pkg:src/composables/motion.ts:39-48). Expressive by
+design and unaffected: `MToolbar`, `MShape` and `MLoadingIndicator` (source: pkg:src/components/MToolbar.vue:192;
+pkg:src/components/MShape.vue:61-69; pkg:src/components/MLoadingIndicator.vue:185-192).
 
 ### expressive-needs-compose-api
 
 M3's shape-morph page says that on web it is not currently available (source:
-https://m3.material.io/styles/shape/shape-morph); M3UI ships `MShape` (source: pkg:README.md:280).
+https://m3.material.io/styles/shape/shape-morph); M3UI ships `MShape` (source: pkg:README.md:301).
 
 ## In M3UI
 

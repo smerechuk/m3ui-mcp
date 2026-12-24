@@ -16,7 +16,7 @@ sources:
   - "material-web@875a8b6:labs/README.md:3-6"
   - "https://m3.material.io/components/toolbars"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MToolbar.vue:250-320"
+  - "pkg:src/components/MToolbar.vue:471-554"
   - "pkg:src/components/MToolbar.vue"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
@@ -46,7 +46,7 @@ WAI-ARIA toolbar pattern needs your own roving tabindex; the element does not pr
 - `MToolbar`: `variant` (`docked` default | `floating`), `orientation`, `color` (`surface` default | `primary` | `secondary`
   | `tertiary`), `fabPosition` (`start` | `end` | `none`), `align`, `collapseOnScroll`, `expanded` (model); slots `fab`,
   `leading`, `default`, `trailing` (source: pkg:dist/api.json).
-- Hidden parts are `inert` while collapsed (source: pkg:src/components/MToolbar.vue:260,298,313). No `role="toolbar"` or
+- Hidden parts are `inert` while collapsed (source: pkg:src/components/MToolbar.vue:490,532,547). No `role="toolbar"` or
   `aria-label` in the template (searched `role=` and `aria-`: none).
 
 ## Differences

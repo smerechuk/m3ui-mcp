@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { Part } from '../format.ts'
-import { code, joinParts, notFound, sourcesLine, table, withData } from '../format.ts'
+import { code, joinParts, notFound, reviewNote, sourcesLine, table, withData } from '../format.ts'
 import { DYNAMIC_SLOTS } from '../dynamic-slots.ts'
 import { aliasUnion } from '../template.ts'
 import { defineTool, findComponent, findValue, sectionBody, sectionTitle, suggestComponents } from '../tool.ts'
@@ -220,7 +220,8 @@ export default defineTool({
     const header = componentHeader(c)
     const sources = sourcesLine(c.sources)
 
-    const markdown = [header, joinParts(parts), sources].filter(Boolean).join('\n\n')
+    const note = keys.some((k) => !(API_PARTS as readonly string[]).includes(k) && !['examples', 'demo'].includes(k)) ? reviewNote(c.review, store.manifest()?.packages['@m3ui-vue/m3ui-vue'] ?? 'the current version') : null
+    const markdown = [header, note, joinParts(parts), sources].filter(Boolean).join('\n\n')
     return withData(markdown, {
       kind: 'component',
       name: c.name,

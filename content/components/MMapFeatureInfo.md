@@ -14,14 +14,14 @@ sources:
   - "pkg:src/components/MMapFeatureInfo.vue:1-41"
   - "pkg:src/components/MMapIdentify.vue:96-102"
   - "pkg:src/composables/mapAdapters.ts:179-208"
-  - "pkg:src/composables/useLocale.ts:264"
+  - "pkg:src/composables/useLocale.ts:402"
   - "pkg:src/__tests__/MMapLayers.test.ts:236-264"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:58-63"
-  - "lib@9f843a3:CHANGELOG.md:674"
-  - "docs@5c4de07:src/pages/components/map/MMapFeatureInfo.vue"
-  - "docs@5c4de07:src/examples/orvian/OrvianExample.vue:102"
+  - "nuxt:dist/module.mjs:16"
+  - "nuxt:dist/module.mjs:71-76"
+  - "lib@cdd6293:CHANGELOG.md:1306"
+  - "docs@e5c48b9:src/pages/components/map/MMapFeatureInfo.vue"
+  - "docs@e5c48b9:src/examples/orvian/OrvianExample.vue:102"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -36,7 +36,7 @@ verified:
 
 ### When to use
 
-- Displaying click-to-identify results from `MMapIdentify`'s `identify` event (with the `popup` prop of `MMapIdentify` set to false) inside a floating `MWindow`, `MSideSheet`, or `MBottomSheet` instead of a map popup (source: pkg:src/components/MMapFeatureInfo.vue:4-5; docs@5c4de07:src/examples/orvian/OrvianExample.vue:82-103).
+- Displaying click-to-identify results from `MMapIdentify`'s `identify` event (with the `popup` prop of `MMapIdentify` set to false) inside a floating `MWindow`, `MSideSheet`, or `MBottomSheet` instead of a map popup (source: pkg:src/components/MMapFeatureInfo.vue:4-5; docs@e5c48b9:src/examples/orvian/OrvianExample.vue:82-103).
 - Customizing how specific field values (links, status badges, clickable IDs) appear inside `MMapIdentify`'s default popup or external panel via the `#value` slot (source: pkg:src/components/MMapFeatureInfo.vue:7; pkg:src/components/MMapFeatureInfo.vue:32-36).
 
 ### When not to use
@@ -48,7 +48,7 @@ verified:
 
 - Root wrapper: `<div class="flex flex-col gap-2">` rendering one rounded-2xl `bg-surface-container` card per `result` in `results` (source: pkg:src/components/MMapFeatureInfo.vue:22-23).
 - Card header: `bg-primary-container/40` strip with a `layers` `MIcon` and `result.layer.title` in `text-label-large text-on-primary-container` (source: pkg:src/components/MMapFeatureInfo.vue:24-27).
-- Field list (`<dl>`): each `field` in `result.fields` renders a bordered row with `<dt>` (`field.label`, `text-label-small text-on-surface-variant`) and `<dd>` (`text-body-medium text-on-surface`); the `#value` slot receives `{ field, result }` and defaults to `field.value` or italic `t.mapNoValue` (`"Not available"`) when empty (source: pkg:src/components/MMapFeatureInfo.vue:28-38; pkg:src/composables/useLocale.ts:264).
+- Field list (`<dl>`): each `field` in `result.fields` renders a bordered row with `<dt>` (`field.label`, `text-label-small text-on-surface-variant`) and `<dd>` (`text-body-medium text-on-surface`); the `#value` slot receives `{ field, result }` and defaults to `field.value` or italic `t.mapNoValue` (`"Not available"`) when empty (source: pkg:src/components/MMapFeatureInfo.vue:28-38; pkg:src/composables/useLocale.ts:402).
 
 ## Behavior
 
@@ -69,7 +69,7 @@ verified:
 ## SSR / Nuxt
 
 - Fully SSR-safe: renders plain semantic HTML from `results` with no `window`, `document`, or `maplibre-gl` runtime imports (source: pkg:src/components/MMapFeatureInfo.vue:1-41).
-- Nuxt auto-imports `<MMapFeatureInfo>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
+- Nuxt auto-imports `<MMapFeatureInfo>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:16; nuxt:dist/module.mjs:71-76).
 
 ## Examples
 
@@ -203,5 +203,5 @@ function onIdentify(found: MapIdentifyResult[]) {
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/map/MMapFeatureInfo.vue and https://m3ui.dev/components/map/mmapfeatureinfo
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/map/MMapFeatureInfo.vue and https://m3ui.dev/components/map/mmapfeatureinfo
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

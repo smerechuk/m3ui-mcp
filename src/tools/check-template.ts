@@ -206,7 +206,7 @@ const isFalse = (s: { present: boolean, value: string | null }) => !s.present ||
  */
 function checkHazards(run: Run, el: ElNode, c: ComponentRecord, tag: string, mode: 'nuxt' | 'vue') {
   // Grouped expressive menus re-render their VNodes through `<component :is="() => group">`: Nuxt SSR reports a hydration mismatch (MMenu card, Pitfalls).
-  // source: pkg:src/components/MMenu.vue:440; pkg:src/components/MContextMenu.vue:361
+  // source: pkg:src/components/MMenu.vue:352; pkg:src/components/MContextMenu.vue:261
   if ((c.name === 'MMenu' || c.name === 'MContextMenu') && mode === 'nuxt' && propState(el, 'variant').value === 'expressive') {
     const gapped = [...walkElements(el.children)].find(child => child.tagType === 1 && tagToPascal(child.tag) === 'MMenuDivider' && !isFalse(propState(child, 'gap')))
     if (gapped) {
@@ -214,7 +214,7 @@ function checkHazards(run: Run, el: ElNode, c: ComponentRecord, tag: string, mod
     }
   }
   // An untyped MChip is one <button> when clickable, and removable adds a second <button> inside it: invalid HTML, the parser closes the outer one while hydrating.
-  // source: pkg:src/components/MChip.vue:241-242; pkg:src/components/MChip.vue:259-260
+  // source: pkg:src/components/MChip.vue:248-249; pkg:src/components/MChip.vue:268-269
   if (c.name === 'MChip' && !propState(el, 'type').present && !isFalse(propState(el, 'clickable')) && !isFalse(propState(el, 'removable'))) {
     push(run, el, 'warning', 'nested-interactive', `${tag} with both clickable and removable renders a <button> inside a <button> (invalid HTML; hydration mismatch in SSR).`, 'Use type="input" (separate remove button) or drop clickable.', tag)
   }

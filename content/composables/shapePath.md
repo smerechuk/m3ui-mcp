@@ -12,10 +12,10 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:25-33"
   - "pkg:src/composables/drawGeometry.ts:158-191"
   - "pkg:src/composables/drawGeometry.ts:349-353"
-  - "pkg:src/components/MDrawCanvas.vue:593-600"
-  - "lib@9f843a3:CHANGELOG.md:497"
-  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:65-72"
+  - "pkg:src/components/MDrawCanvas.vue:594-601"
+  - "lib@cdd6293:CHANGELOG.md:1129"
+  - "docs@e5c48b9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:78-85"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
 
@@ -28,7 +28,7 @@ Returns the SVG path of a drawing shape (`line`, `arrow`, `rect`, `ellipse`) giv
 - Input is `{ shape, from, to, size }` (a `Pick<DrawShape, ...>`): `shape` is a `DrawShapeKind`, `from`/`to` are `[x, y]`, `size` is the line width (and sets the arrow head size) (source: pkg:src/composables/drawGeometry.ts:8-9; pkg:src/composables/drawGeometry.ts:159).
 - It does not need `color`, `fill` or `id`. The fill of a rect or ellipse is not in the path: set `fill` on the `<path>` yourself (`itemSvg` does so only for `rect` and `ellipse`) (source: pkg:src/composables/drawGeometry.ts:349-353).
 - To render whole items use `itemSvg` / `toDrawSvg`; use `shapePath` when you draw with your own SVG attributes or components (source: pkg:src/composables/drawGeometry.ts:349-353).
-- While the user drags a new shape, run `constrain` on the end point when Shift is held (source: pkg:src/components/MDrawCanvas.vue:369).
+- While the user drags a new shape, run `constrain` on the end point when Shift is held (source: pkg:src/components/MDrawCanvas.vue:370).
 
 ## Returns
 
@@ -36,7 +36,7 @@ Returns the SVG path of a drawing shape (`line`, `arrow`, `rect`, `ellipse`) giv
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
+Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:78-85).
 
 ## Behavior
 
@@ -140,8 +140,8 @@ const line = shapePath({ shape: 'line', from: [0, 0], to: [80, 20], size: 2 })
 - Stroke `d`, fill `head`. Filling an arrow's `d` draws nothing visible; stroking `head` thickens the point.
 - The path does not include the shape's fill: set `fill` yourself for filled rect or ellipse; lines and arrows are never filled (source: pkg:src/composables/drawGeometry.ts:351).
 - The returned path is not the item's bounding box: for selection and export use `itemBox` (which adds `size / 2`, but ignores the arrow head width) (source: pkg:src/composables/drawGeometry.ts:213-229).
-- A zero-size shape yields a degenerate path; the canvas keeps a dragged shape only when its length is more than 2 units (source: pkg:src/components/MDrawCanvas.vue:418).
+- A zero-size shape yields a degenerate path; the canvas keeps a dragged shape only when its length is more than 2 units (source: pkg:src/components/MDrawCanvas.vue:419).
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@9f843a3:CHANGELOG.md:497).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@cdd6293:CHANGELOG.md:1129).

@@ -21,8 +21,8 @@ sources:
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-outlined-text-field.scss"
   - "material-web@875a8b6:tokens/_md-comp-filled-field.scss"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MTextField.vue:118-151"
-  - "pkg:src/components/MTextField.vue:177-252"
+  - "pkg:src/components/MTextField.vue:175-209"
+  - "pkg:src/components/MTextField.vue:257-320"
   - "material-web@875a8b6:textfield/internal/text-field.ts"
   - "pkg:src/composables/_splitAttrs.ts"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
@@ -75,16 +75,16 @@ separate family of specialised fields (`MNumberField`, `MMaskField`, `MSearchFie
 
 | Topic | Material Web | M3UI |
 |---|---|---|
-| Native attributes | `inputmode`, `pattern`, `maxlength`, `min/max/step`, `placeholder`, `readonly`, `name`… as properties | since 1.11.0 every attribute except `class`, `style` and `data-*` goes to the `<input>` (`inputmode`, `enterkeyhint`, `pattern`, `maxlength`, `readonly`, `aria-*`, `id`), and `placeholder` is a prop shown while focused; `type`, `name`, `autocomplete`, `required`, `disabled` are props (source: pkg:src/composables/_splitAttrs.ts:3-11; pkg:src/components/MTextField.vue:250-287) |
-| Error announcement | `role="alert"` on error text, `aria-invalid`, `aria-describedby` | error and hint are plain `<p>` elements below the field (pkg:src/components/MTextField.vue:249-250); no `aria-invalid`, no `aria-describedby` (inferred from source: pkg:src/components/MTextField.vue:249-250) |
+| Native attributes | `inputmode`, `pattern`, `maxlength`, `min/max/step`, `placeholder`, `readonly`, `name`… as properties | since 1.11.0 every attribute except `class`, `style` and `data-*` goes to the `<input>` (`inputmode`, `enterkeyhint`, `pattern`, `maxlength`, `readonly`, `aria-*`, `id`), and `placeholder` is a prop shown while focused; `type`, `name`, `autocomplete`, `required`, `disabled` are props (source: pkg:src/composables/_splitAttrs.ts:3-11; pkg:src/components/MTextField.vue:318-359) |
+| Error announcement | `role="alert"` on error text, `aria-invalid`, `aria-describedby` | error and hint are plain `<p>` elements below the field (pkg:src/components/MTextField.vue:317-318); no `aria-invalid`, no `aria-describedby` (inferred from source: pkg:src/components/MTextField.vue:317-318) |
 | Validation | constraint validation API, `reportValidity()` | none built in: drive `error` / `errorLabel` from your own validation |
 | Character counter | automatic with `maxlength` | none |
 | Prefix / suffix text | `prefix-text`, `suffix-text` | none (use `MMaskField`, `MNumberField`, or the `trailing` slot) |
 | Icons | leading/trailing icon slots | `leadingIcon` prop, `trailing` slot, `clearable` |
 | Textarea | `type="textarea"` | `multiline` (+ `autoGrow`) |
 | Form value | form-associated (`name`) | none: v-model only |
-| Floating label in outlined | notch in the outline | the label sits on a background patch (`--field-bg`, auto-detected or `fieldBg`) (pkg:src/components/MTextField.vue:179-188) |
-| Filled focus indicator | 3px (field) | `focus:border-b-2` (2px) (pkg:src/components/MTextField.vue:138) |
+| Floating label in outlined | notch in the outline | the label sits on a background patch (`--field-bg`, auto-detected or `fieldBg`) (pkg:src/components/MTextField.vue:257-263) |
+| Filled focus indicator | 3px (field) | `focus:border-b-2` (2px) (pkg:src/components/MTextField.vue:196) |
 
 ## Practical notes
 

@@ -12,11 +12,11 @@ keywords: [countdown, timer, deadline, days hours minutes seconds, remaining tim
 sources:
   - "pkg:src/components/MCountdown.vue:1-200"
   - "pkg:src/__tests__/MCountdown.test.ts:16-75"
-  - "pkg:src/__tests__/ssr.test.ts:65-77"
+  - "pkg:src/__tests__/ssr.test.ts:105-117"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9f843a3:CHANGELOG.md:300"
-  - "docs@5c4de07:src/pages/components/data-display/MCountdown.vue"
+  - "lib@cdd6293:CHANGELOG.md:932"
+  - "docs@e5c48b9:src/pages/components/data-display/MCountdown.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -28,7 +28,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Dispatch cutoffs, flash-sale deadlines, scheduled maintenance windows or SLA targets counting down to zero (docs@5c4de07:src/pages/components/data-display/MCountdown.vue).
+- Dispatch cutoffs, flash-sale deadlines, scheduled maintenance windows or SLA targets counting down to zero (docs@e5c48b9:src/pages/components/data-display/MCountdown.vue).
 - Compact inline timers inside toolbars or list subtitles (`variant="inline"`, `size="sm"`), or hero countdown blocks (`variant="boxes"`, `size="lg"`) (source: pkg:src/components/MCountdown.vue:37-40).
 - Custom layouts or completion states via `#default` (receiving `CountdownParts`) and `#finished` (source: pkg:src/components/MCountdown.vue:22-23; pkg:src/components/MCountdown.vue:170-171).
 
@@ -68,8 +68,8 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## SSR / Nuxt
 
-- Safe in SSR: computes initial `parts` against `Date.now()` on the server and starts its timer only on client mount (source: pkg:src/components/MCountdown.vue:70; pkg:src/components/MCountdown.vue:154-159; pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MCountdown>` (source: nuxt:dist/module.mjs:58-62).
+- Safe in SSR: computes initial `parts` against `Date.now()` on the server and starts its timer only on client mount (source: pkg:src/components/MCountdown.vue:70; pkg:src/components/MCountdown.vue:154-159; pkg:src/__tests__/ssr.test.ts:105-117).
+- Auto-imported in Nuxt as `<MCountdown>` (source: nuxt:dist/module.mjs:71-75).
 - **Hydration mismatch.** `now` starts as `Date.now()` in setup, so the digits and the root `aria-label` rendered on the server are those of the render instant; the client's first render reads a later `Date.now()` and usually shows different seconds. `onMounted` only refreshes `now` after hydration, and the `tick` / `finished` events never fire on the server. Use `<ClientOnly>` (with the same size placeholder) when the seconds are shown (source: pkg:src/components/MCountdown.vue:70-71; pkg:src/components/MCountdown.vue:154-158; pkg:src/components/MCountdown.vue:169).
 
 ## Examples
@@ -154,4 +154,4 @@ const urgent = ref(false)
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MCountdown.vue and https://m3ui.dev/components/data-display/mcountdown
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/e5c48b991023827359b01bd9ddfa896378fc6dcb/src/pages/components/data-display/MCountdown.vue and https://m3ui.dev/components/data-display/mcountdown
